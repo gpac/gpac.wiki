@@ -10,4 +10,4 @@ The MP4Box executable is located at:
 
 In a terminal, you can invoke it like any other executable.
 
-`$ /Applications/Osmo4.app/Contents/MacOS/MP4Box -mp4 file.xmt`  
+`$ /Applications/Osmo4.app/Contents/MacOS/MP4Box -add file.avi file.mp4`  
