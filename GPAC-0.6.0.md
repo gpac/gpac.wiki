@@ -10,7 +10,7 @@ Overview of the community activity:
 General:
 - Improved very high resolutions, high framerate, and high colorspace (10 bits) playback support.
 - HEVC top-notch support.
-- Improved video playback through OpenGL and openGL ES.
+- Improved video playback through OpenGL and OpenGL ES.
 - Video 360 navigation support on all platforms.
 - Many adaptive streaming improvement, see specific section below.
 - MP42TS (MPEG2-TS multiplexer) is production grade for adaptive streaming and reference vector streams.
@@ -59,4 +59,4 @@ Adaptive streaming:
 - MP4Box can do stateful live packaging using ```-dash-live``` and ```-dash-ctx```.
 - Better SAP handling (from Type 1 to 6) aligned with MPEG latest documents.
 - HDS preliminary support.
-- SRD playback support for independent videos and HEVC independent tiles (file format still experimental), with various rate allocation strategies per tiles
+- SRD playback support for independent videos and HEVC independent tiles (file format still experimental), with various rate allocation strategies per tiles.
