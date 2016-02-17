@@ -8,8 +8,9 @@ Overview of the community activity:
 - Built more free datasets based on GPAC (DASH, HEVC).
 
 General:
-- Improved very high resolutions, high framerate, and high colorspace (4:4:4, 10 bits) support.
-- HEVC, SHVC (scalable) top-notch support.
+- Improved very high resolutions, high framerate, and high colorspace (10 bits) playback support.
+- HEVC top-notch support.
+- Improved video playback through OpenGL and openGL ES.
 - Video 360 navigation support on all platforms.
 - Many adaptive streaming improvement, see specific section below.
 - MP42TS (MPEG2-TS multiplexer) is production grade for adaptive streaming and reference vector streams.
@@ -21,6 +22,7 @@ General:
 - Improved generic support for subtitles (METX/METT, STPP TTML, WebVTT, SBTT, STXT, etc.).
 - Parallel execution of GPAC tools.
 - Better network support for TTL and multi-interface.
+- SHVC (scalable) experimental (based on SHM4.1 and old ISOBMFF spec)
 
 Dev:
 - No API breakage.
@@ -46,15 +48,16 @@ MP4Client/Osmo4:
 - Can display interactive animated graphics for statistics (buffer levels, resolutions for adaptive streaming, additional services, IOs, etc.)
 - Mobile: several improvements. OpenGL ES2 support and better shaders.
 - SVG animation and mixed with HTML5/MSE.
-- Hybrid playback (broadcast/broadband, scalable codecs, fine syncronization, GUI in MP4Client).
+- Hybrid playback (broadcast/broadband, scalable codecs, fine synchronization, GUI in MP4Client).
 - Dektec output cards.
 
 Adaptive streaming:
 - Better HLS support (including startup improvement for huge VoD manifests).
 - Industry profiles support: DASH-IF 2.0, HbbTV 1.5. Others on the roadmap.
 - DASH segmenting: now cuts segments at average duration like other packagers. Less correct but improved player compatibility. Old behaviour xith ```-dash-strict```.
+- DASH segmenting: insertion of custom DASH descriptors at various level of the MPD hierarchy, including SRD descriptors
 - MP4Box can do stateful live packaging using ```-dash-live``` and ```-dash-ctx```.
 - Support for stream switching with no bitstream switching flag.
 - Better SAP handling (from Type 1 to 6) aligned with MPEG latest documents.
-- SRD descriptors.
 - HDS preliminary support.
+- SRD playback support for independent videos and HEVC independent tiles (file format still experimental), with various rate allocation strategies per tiles
