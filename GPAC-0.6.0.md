@@ -47,7 +47,7 @@ MP4Box:
 MP4Client/Osmo4:
 - Can display interactive animated graphics for statistics (buffer levels, resolutions for adaptive streaming, additional services, IOs, etc.)
 - Mobile: several improvements. OpenGL ES2 support and better shaders.
-- SVG animation and mixed with HTML5/MSE.
+- SVG animation and MediaSourceExtension support in SVG <video> tag.
 - Hybrid playback (broadcast/broadband, scalable codecs, fine synchronization, GUI in MP4Client).
 - Dektec output cards.
 
@@ -57,7 +57,6 @@ Adaptive streaming:
 - DASH segmenting: now cuts segments at average duration like other packagers. Less correct but improved player compatibility. Old behaviour xith ```-dash-strict```.
 - DASH segmenting: insertion of custom DASH descriptors at various level of the MPD hierarchy, including SRD descriptors
 - MP4Box can do stateful live packaging using ```-dash-live``` and ```-dash-ctx```.
-- Support for stream switching with no bitstream switching flag.
 - Better SAP handling (from Type 1 to 6) aligned with MPEG latest documents.
 - HDS preliminary support.
 - SRD playback support for independent videos and HEVC independent tiles (file format still experimental), with various rate allocation strategies per tiles
