@@ -3,7 +3,7 @@ v0.6.0
 Overview of the community activity:
 - Moved from Sourceforge to Github.
 - ~1200 commits since 0.5.2.
-- GPAC contains MP4Box, the MP4Client/Osmo4 player, and many other tools (MP42TS, etc.).
+- GPAC contains MP4Box, the MP4Client/Osmo4 player, and many [other tools (MP42TS, etc.)](https://github.com/gpac/gpac/tree/master/applications).
 - Launched new projects such as [MP4Box.js](https://github.com/gpac/mp4box.js) or [Zenbuild](https://github.com/gpac/zenbuild).
 - Built more free datasets based on GPAC (DASH, HEVC).
 
@@ -12,7 +12,7 @@ General:
 - HEVC top-notch support.
 - Improved video playback through OpenGL and OpenGL ES.
 - Video 360 navigation support on all platforms.
-- Many adaptive streaming improvement, see specific section below.
+- Many adaptive streaming improvement (HLS and DASH), see specific section below.
 - MP42TS (MPEG2-TS multiplexer) is production grade for adaptive streaming and reference vector streams.
 - TEMI extension for fine synchronization and hybrid delivery (mandated by HbbTV 2.0).
 - Better language tagging support.
@@ -25,20 +25,19 @@ General:
 - SHVC (scalable) experimental (based on SHM4.1 and old ISOBMFF spec)
 
 Dev:
-- No API breakage.
 - Improved security on the code.
 - Memory tracker can display the stack.
 - More examples of the API (player, demuxers, benchmarks, ...).
 
 Build:
 - Compatible with the latest dependencies (FFmpeg 3, etc.).
-- Improved compatibility for toolchains (MSYS, MSYS2, Cygwin ; MSVC 2015 ; updated XCode ; update Android and iOS build environments).
+- Improved compatibility for toolchains (MSYS, MSYS2, Cygwin ; MSVC 2015 ; updated XCode ; updated Android and iOS build environments).
 - Improved partial build.
 - Static builds (including for the MP4Client player).
 
 MP4Box:
-- Added timescale change (:timescale=) and overwrite (:rescale=) in MP4Box importers.
-- MP4Box to stdout with '-std'.
+- Added timescale change (```:timescale=```) and overwrite (```:rescale=```) in MP4Box importers.
+- MP4Box to stdout with ```-std```.
 - Better id3v2 support.
 - Better metadata handling.
 - Options to change or swap trackIDs.
@@ -54,7 +53,7 @@ MP4Client/Osmo4:
 Adaptive streaming:
 - Better HLS support (including startup improvement for huge VoD manifests).
 - Industry profiles support: DASH-IF 2.0, HbbTV 1.5. Others on the roadmap.
-- DASH segmenting: now cuts segments at average duration like other packagers. Less correct but improved player compatibility. Old behaviour xith ```-dash-strict```.
+- DASH segmenting: now cuts segments at average duration like other packagers. Less correct but improved player compatibility. Old behaviour with ```-dash-strict```.
 - DASH segmenting: insertion of custom DASH descriptors at various level of the MPD hierarchy, including SRD descriptors
 - MP4Box can do stateful live packaging using ```-dash-live``` and ```-dash-ctx```.
 - Better SAP handling (from Type 1 to 6) aligned with MPEG latest documents.
