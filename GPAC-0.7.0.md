@@ -5,4 +5,5 @@
 ## Overview of the community activity:
  - ~XXXXXXXX commits since 0.6.0.
  - Launched new projects such as [Signals](https://github.com/gpac/Signals).
+ - Colored log.
  - Expose more experimental options thru the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
