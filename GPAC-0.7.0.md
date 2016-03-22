@@ -9,3 +9,6 @@
  - Colorized log.
  - Expose more experimental options thru the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
  - Improvements on AVI dump.
+ - HLS and DASH playback minor fixes.
+ - More HEVC tiling.
+ - APIs: gf_mpd_() ...
