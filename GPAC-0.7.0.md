@@ -12,3 +12,6 @@
  - HLS and DASH playback minor fixes.
  - More HEVC tiling.
  - APIs: gf_mpd_() ...
+ - Improved alternate groups.
+ - Branch: Support for more PIFF and Smooth Streaming file format.
+ - Branch: add encryption hardware acceleration.
