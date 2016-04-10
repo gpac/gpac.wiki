@@ -22,5 +22,6 @@ Roadmap:
 
  - more doxygen
  - fix pkg-config
+ - auto bump on abi/api breakage
  - do not require external defines on the command-line when building: it prevents .h inclusion in external projects
  - see https://github.com/gpac/gpac/issues?q=is%3Aopen+is%3Aissue+label%3Abuild
