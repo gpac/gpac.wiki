@@ -7,6 +7,7 @@
  - Launched new projects such as [Signals](https://github.com/gpac/Signals).
  - New test public infrastructure.
  - Colorized log.
+ - Fix pkg-config Private.libs.
  - Expose more experimental options thru the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
  - Improvements on AVI dump.
  - HLS and DASH playback minor fixes.
