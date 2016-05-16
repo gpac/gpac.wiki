@@ -16,6 +16,7 @@
  - Improved alternate groups.
  - Branch: Support for more PIFF and Smooth Streaming file format.
  - Branch: add encryption hardware acceleration.
+ - SHM6?
 
 Roadmap:
 
