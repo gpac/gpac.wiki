@@ -6,6 +6,7 @@
  - ~XXXXXXXX commits since 0.6.0.
  - Launched new projects such as [Signals](https://github.com/gpac/Signals).
  - New test public infrastructure.
+ - Security (https://github.com/gpac/gpac/commit/18e8ce2a19205b248c4d81572f2a0e0de947687c)
  - Colorized log.
  - Fix pkg-config Private.libs.
  - Expose more experimental options thru the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
