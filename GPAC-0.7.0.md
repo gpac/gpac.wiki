@@ -13,11 +13,13 @@
  - Improvements on AVI dump.
  - HLS and DASH playback minor fixes.
  - More HEVC tiling.
+ - L-HEVC.
+ - Range extension support for AVC and HEVC.
  - APIs: gf_mpd_() ...
  - Improved alternate groups.
  - Branch: Support for more PIFF and Smooth Streaming file format.
  - Branch: add encryption hardware acceleration.
- - SHM6?
+ - SHVC: SHM6 compatibility.
 
 Roadmap:
 
