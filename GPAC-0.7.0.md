@@ -22,6 +22,7 @@
  - SHVC: SHM6 compatibility.
  - HW acceleration for 422 and 444 conversions.
  - Apple VideoToolBox decoding support for OSX and iOS.
+ - SAT>IP modified RTSP client.
 
 Roadmap:
 
