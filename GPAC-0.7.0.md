@@ -26,6 +26,7 @@
  - SAT>IP modified RTSP client.
 
 Roadmap:
+ -improve build and provide MP4Box static builds #629 #242 #308
 
 ### Improve usability
 
