@@ -13,7 +13,7 @@
  - Expose more experimental options thru the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
  - Improvements on AVI dump.
  - HLS and DASH playback minor fixes.
- - More HEVC tiling.
+ - More HEVC tiling => Added SRD+360 support for tiled HEVC streams?
  - L-HEVC.
  - Range extension support for AVC and HEVC.
  - APIs: gf_mpd_() ...
@@ -23,6 +23,7 @@
  - SHVC: SHM6 compatibility.
  - HW acceleration for 422 and 444 conversions.
  - Apple VideoToolBox decoding support for OSX and iOS.
+ - TO BE MERGED: Android decoding hardware acceleration for H264 and H265 + Android Studio + New FileManager for Android
  - SAT>IP modified RTSP client.
 
 Roadmap:
