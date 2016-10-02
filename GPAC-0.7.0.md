@@ -14,7 +14,7 @@
  - Improvements on AVI dump.
  - HLS and DASH playback minor fixes.
  - More HEVC tiling => Added SRD+360 support for tiled HEVC streams?
- - L-HEVC.
+ - L-HEVC + FF.
  - Range extension support for AVC and HEVC.
  - APIs: gf_mpd_() ...
  - Improved alternate groups.
@@ -23,11 +23,13 @@
  - SHVC: SHM6 compatibility.
  - HW acceleration for 422 and 444 conversions.
  - Apple VideoToolBox decoding support for OSX and iOS.
- - TO BE MERGED: Android decoding hardware acceleration for H264 and H265 + Android Studio + New FileManager for Android
+ - Android decoding hardware acceleration for H264 and H265
+ - Android build is based on Android Studio
+ - Android: new File Manager.
  - SAT>IP modified RTSP client.
 
 Roadmap:
- -improve build and provide MP4Box static builds #629 #242 #308
+ - improve build and provide MP4Box static builds #629 #242 #308
 
 ### Improve usability
 
