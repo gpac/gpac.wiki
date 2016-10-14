@@ -27,6 +27,8 @@
  - Android build is based on Android Studio
  - Android: new File Manager.
  - SAT>IP modified RTSP client.
+ - More Smooth Streaming muxing boxes
+ - The counter source from the DASH sequences added to the public content.
 
 Roadmap:
  - improve build and provide MP4Box static builds #629 #242 #308
