@@ -15,6 +15,7 @@
  - HLS and DASH playback minor fixes.
  - More HEVC tiling => Added SRD+360 support for tiled HEVC streams?
  - L-HEVC + FF.
+ - MPEG IFF (image File Format).
  - Range extension support for AVC and HEVC.
  - APIs: gf_mpd_() ...
  - Improved alternate groups.
@@ -27,6 +28,7 @@
  - Android build is based on Android Studio
  - Android: new File Manager.
  - SAT>IP modified RTSP client.
+ - Simple MPEG-TS over UDP streamer (doesn't remux).
  - More Smooth Streaming muxing boxes
  - The counter source from the DASH sequences added to the public content.
 
