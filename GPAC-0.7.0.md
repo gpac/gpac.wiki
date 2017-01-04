@@ -6,6 +6,7 @@
  - ~XXXXXXXX commits since 0.6.0.
  - Launched new projects such as [Signals](https://github.com/gpac/Signals).
  - New test public infrastructure.
+ - Fuzzing option while executing tests.
  - Security (https://github.com/gpac/gpac/commit/18e8ce2a19205b248c4d81572f2a0e0de947687c)
  - Colorized log.
  - Fix pkg-config Private.libs.
@@ -31,6 +32,9 @@
  - Simple MPEG-TS over UDP streamer (doesn't remux).
  - More Smooth Streaming muxing boxes
  - The counter source from the DASH sequences added to the public content.
+ - Import of TTML via NHML according to MPEG-4 part 30 improved.
+ - DASH client more algos??
+ - Cleanup of DASH client logs.
 
 Roadmap:
  - improve build and provide MP4Box static builds #629 #242 #308
