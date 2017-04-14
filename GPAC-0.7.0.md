@@ -23,21 +23,22 @@
  - SHVC and MV-HEVC: moved to final spec version (SHM6+).
 
 ## Adaptive streaming:
- - HLS and DASH playback minor fixes.
+ - Support of HLS with fragmented MP4 playback.
  - APIs: gf_mpd_() functions and new segmenter API.
  - Improved alternate groups.
  - More support for PIFF PSEC and Smooth Streaming ( file format & playback).
  - DASH client: pluggable algorithms + improvements with scalable contents.
  - The counter source from the DASH sequences added to the public content.
+ - HLS and DASH playback minor fixes.
  - Cleanup of DASH client logs.
 
 ## VR and 360:
- - Added support for DASH SRD in 360 for independent videos videos (NxM partial spheres)
- - Added support for DASH SRD in 360 for HEV Ctiled videos (NxM tiles on one sphere)
+ - Added support for DASH SRD in 360 for independent videos videos (NxM partial spheres) [more](https://gpac.wp.imt.fr/2016/05/25/srd/)
+ - Added support for DASH SRD in 360 for HEV Ctiled videos (NxM tiles on one sphere) - [checkout tuto](https://gpac.wp.imt.fr/2017/02/01/hevc-tile-based-adaptation-guide/)
 
 ## Mobile:
- - Apple VideoToolBox hardware decoding support for OSX and iOS for AVC.
- - Android hardware decoding hardware acceleration for H264 (HEVC on its way).
+ - Apple VideoToolBox hardware decoding support for OSX and iOS for AVC|H264.
+ - Android hardware decoding hardware acceleration for AVC|H264 (HEVC on its way).
  - Android build is based on Android Studio.
  - Android: new File Manager.
 
