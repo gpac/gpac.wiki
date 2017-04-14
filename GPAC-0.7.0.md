@@ -6,7 +6,7 @@
  - New test public infrastructure.
 
 ## General:
- - Security fixes through [fuzzing](https://github.com/gpac/gpac/commit/18e8ce2a19205b248c4d81572f2a0e0de947687c), always ongoing
+ - Many security fixes (static compile and fuzzing through [AFL](http://lcamtuf.coredump.cx/afl/), always ongoing)
  - Colorized log.
  - Fix pkg-config Private.libs.
  - Changed default audio volume to 100% instead of 75%.
