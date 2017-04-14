@@ -1,7 +1,7 @@
 # v0.7.0
 
 ## Overview of the community activity:
- - ~1550 commits since 0.6.1.
+ - ~1550 commits since 0.6.0.
  - Launched a few side projects - cf https://github.com/gpac/.
  - New test public infrastructure.
 
@@ -20,7 +20,7 @@
  - Added L-HEVC File Format support (SHVC/MV-HEVC tracks and HEVC Tile Tracks).
  - Added MPEG IFF (image File Format) support.
  - Range extension support for AVC and HEVC.
- - SHVC and MV-HEVC: moved to final spec version (SHM6+).
+ - SHVC and MV-HEVC importers and playback: moved to final spec version (SHM6+).
 
 ## Adaptive streaming:
  - Support of HLS with fragmented MP4 playback.
