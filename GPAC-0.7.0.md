@@ -17,7 +17,7 @@
  - SAT>IP modified RTSP client.
 
 ## Codecs and File Formats 
- - Added L-HEVC + File Format support.
+ - Added L-HEVC File Format support (SHVC/MV-HEVC tracks and HEVC Tile Tracks).
  - Added MPEG IFF (image File Format) support.
  - Range extension support for AVC and HEVC.
  - SHVC and MV-HEVC: moved to final spec version (SHM6+).
