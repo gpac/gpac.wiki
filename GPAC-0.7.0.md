@@ -1,7 +1,7 @@
 # v0.7.0
 
 ## Overview of the community activity:
- - ~1500 commits since 0.6.1.
+ - ~1550 commits since 0.6.1.
  - Launched a few side projects - cf https://github.com/gpac/.
  - New test public infrastructure.
 
