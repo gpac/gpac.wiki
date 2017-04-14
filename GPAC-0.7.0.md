@@ -6,11 +6,11 @@
  - New test public infrastructure.
 
 ## General:
- - Security fixes (https://github.com/gpac/gpac/commit/18e8ce2a19205b248c4d81572f2a0e0de947687c), always ongoing
+ - Security fixes through [fuzzing](https://github.com/gpac/gpac/commit/18e8ce2a19205b248c4d81572f2a0e0de947687c), always ongoing
  - Colorized log.
  - Fix pkg-config Private.libs.
  - Changed default audio volume to 100% instead of 75%.
- - Expose more experimental options through the [documentation](https://github.com/gpac/gpac/blob/master/doc/configuration.html).
+ - Expose more experimental options through the [documentation](https://raw.githubusercontent.com/gpac/gpac/master/doc/configuration.html).
  - Improved GLES renderer on mobile platforms 
  - YUV422 and YUV444 8 and 10 bit support in GLES renderer 
  - Improvements on AVI dump.
