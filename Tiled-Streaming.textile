@@ -27,3 +27,27 @@ bc. gf_sc_render_frame
                visual_3d_draw_node // for root
                for each scenegraph
                   gf_sc_traverse_subscene
+
+h2. Scene Graph in #360LIVE Mode
+
+bc. TAG_MPEG4_OrderedGroup
+   |
+   |--- TAG_MPEG4_Background2D
+   |--- TAG_MPEG4_Viewpoint
+   |--- TAG_MPEG4_NavigationInfo
+   |--- TAG_MPEG4_Sound2D
+   |       |
+   |       |--- Source: TAG_MPEG4_AudioClip
+   |
+   |--- TAG_MPEG4_Transform2D
+           |
+	   |--- TAG_MPEG4_TouchSensor
+	   |--- TAG_MPEG4_Transform2D
+	           |
+		   |--- TAG_MPEG4_Shape
+		          |
+			  |--- Appearance: TAG_MPEG4_Appearance
+				  |       |
+				  |	  |--- Texture: TAG_MPEG4_MovieTexture
+				  |
+				  |--- Geometry: TAG_MPEG4_Sphere
