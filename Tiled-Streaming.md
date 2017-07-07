@@ -16,13 +16,23 @@ The main loop to render the VR content is roughly as follows.
 	`gf_sc_draw_scene`
 
 		`visual_draw_frame`
+
 			`visual_3d_draw_frame`
+
 				`visual_3d_setup`
+
 				`visual_3d_setup_traversing_state`
+
 				`visual_3d_setup_clipper`
+
 				`visual_3d_init_shaders`
+
 				`for each view`
+
 					`visual_3d_draw_node // for root`
+
 					`for each scenegraph`
+
 						`gf_sc_traverse_subscene`
+
  
