@@ -47,7 +47,7 @@ bc. TAG_MPEG4_OrderedGroup
 		   |--- TAG_MPEG4_Shape
 		          |
 			  |--- Appearance: TAG_MPEG4_Appearance
-				  |       |
-				  |	  |--- Texture: TAG_MPEG4_MovieTexture
-				  |
-				  |--- Geometry: TAG_MPEG4_Sphere
+			  |                  |
+		          |	             |--- Texture: TAG_MPEG4_MovieTexture
+		          |
+			  |--- Geometry: TAG_MPEG4_Sphere
