@@ -11,6 +11,7 @@ Once the content is generated and stored, you can stream it using MP4Client. The
 # Main Loop
 The main loop to render the VR content is roughly as follows.
 
+
 `gf_sc_render_frame`
 
 	`gf_sc_draw_scene`
