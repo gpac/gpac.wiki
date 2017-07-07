@@ -1,8 +1,8 @@
-GPAC supports streaming HEVC tiled DASH VR videos. In this page, you will find some helpful information to get started with this feature.
+GPAC supports streaming HEVC tiled DASH 360 videos. In this page, you will find some helpful information to get started with this feature.
 
-h1. How to generate streamable VR content 
+h1. How to generate streamable 360 video content 
 
-h1. How to stream VR content 
+h1. How to stream 360 video content 
 
 Once the content is generated and stored, you can stream it using MP4Client. The only required argument is the url of the MPD file. In order to render only the viewport use #360LIVE right after the url. For example:
 >m4pclient http://server:port/test.mpd
@@ -10,11 +10,11 @@ Once the content is generated and stored, you can stream it using MP4Client. The
 
 h1. Coding Aspects
 
-h2. Main Loop
+h2. Main Rendering Loop in Compositor Module
 
-The main loop to render the VR content is roughly as follows.
+The main loop to render the 360 video content (in #360LIVE mode) is roughly as follows.
 
-<pre><code>gf_sc_render_frame
+bc. gf_sc_render_frame
    gf_sc_draw_scene
       visual_draw_frame
          visual_3d_draw_frame
@@ -25,5 +25,4 @@ The main loop to render the VR content is roughly as follows.
             for each view
                visual_3d_draw_node // for root
                for each scenegraph
-                  gf_sc_traverse_subscene</code></pre>
- 
+                  gf_sc_traverse_subscene
