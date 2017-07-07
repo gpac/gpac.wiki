@@ -5,6 +5,7 @@ GPAC supports streaming HEVC tiled DASH VR videos. In this page, you will find s
 # How to stream VR content 
 Once the content is generated and stored, you can stream it using MP4Client. The only required argument is the url of the MPD file. In order to render only the viewport use #360LIVE right after the url. For example:
 >m4pclient http://server:port/test.mpd
+
 >m4pclient http://server:port/test.mpd#360LIVE
 
 # Main Loop
