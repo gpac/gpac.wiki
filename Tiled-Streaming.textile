@@ -15,18 +15,21 @@ h2. Main Rendering Loop in Compositor Module
 
 The main loop to render the 360 video content (in #360LIVE mode) is roughly as follows.
 
-bc. gf_sc_render_frame
-   gf_sc_draw_scene
-      visual_draw_frame
-         visual_3d_draw_frame
-            visual_3d_setup
-            visual_3d_setup_traversing_state
-            visual_3d_setup_clipper
-            visual_3d_init_shaders
-            for each view
-               visual_3d_draw_node // for root
-               for each scenegraph
-                  gf_sc_traverse_subscene
+bc. gf_sc_draw_frame 
+   gf_sc_render_frame
+      gf_sc_draw_scene
+         visual_draw_frame
+            visual_3d_draw_frame
+               visual_3d_setup
+               visual_3d_setup_traversing_state
+               visual_3d_setup_clipper
+               visual_3d_init_shaders
+               for each view
+                  visual_3d_draw_node // for root
+                  for each scenegraph
+                     gf_sc_traverse_subscene
+
+p. @gf_sc_draw_frame@ function is called in @MMLoop@ function. @MMLoop@ is part of Media Manager module and is run by Terminal module in a separate thread.
 
 h2. Scene Graph in #360LIVE Mode
 
