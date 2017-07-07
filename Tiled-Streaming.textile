@@ -8,7 +8,9 @@ Once the content is generated and stored, you can stream it using MP4Client. The
 >m4pclient http://server:port/test.mpd
 >m4pclient http://server:port/test.mpd#360LIVE
 
-h1. Main Loop
+h1. Coding Aspects
+
+h2. Main Loop
 
 The main loop to render the VR content is roughly as follows.
 
