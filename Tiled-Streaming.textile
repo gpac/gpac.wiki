@@ -31,7 +31,7 @@ bc. gf_sc_draw_frame
 
 p. @gf_sc_draw_frame@ function is called in @MMLoop@ function. @MMLoop@ is part of Media Manager module and is run by Terminal module in a separate thread.
 
-p. Since HEVC supports tiling, putting the tiles back to form the whole frame is done inside the decoder. Therefore, the output of the decoder is the projected 2D video (e.g. Equirectangular). The decoder puts each decoded frame as a composition unit (CU) inside the composition buffer (CB). The compositor takes out CUs one at a time (by calling @gf_sc_texture_update_frame@ function) and tries to push the texture to the graphics device (by calling @gf_sc_texture_set_data@ function). Then it renders the sphere mesh. 
+p. Since HEVC supports tiling, putting the tiles back to form the whole frame is done inside the decoder. Therefore, the output of the decoder is the projected 2D video (e.g. Equirectangular). The decoder puts each decoded frame as a composition unit (CU) inside the composition buffer (CB). The compositor takes out CUs one at a time (by calling @gf_sc_texture_update_frame@ function) and tries to push the texture to the graphics device (by calling @gf_sc_texture_push_image@ function). 
 
 h2. Scene Graph in #360LIVE Mode
 
