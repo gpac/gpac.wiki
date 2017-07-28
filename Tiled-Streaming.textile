@@ -49,7 +49,7 @@ p. Since HEVC supports tiling, putting the tiles back to form the whole frame is
 
 p. The conversion from YUV (YU12) to RGB is done with the help of a fragment shader. @visual_3d_shader_with_flags@ function is used to load the shaders.
 
-p. The video output interface (DirectX, SDL, or Raw) is loaded from a module in `gf_sc_create` function and signaled to setup in `gf_sc_reconfig_task` function.
+p. The video output interface (DirectX, SDL, or Raw) is loaded from a module in @gf_sc_create@ function and signaled to setup in @gf_sc_reconfig_task@ function.
 
 h2. Scene Graph in #360LIVE Mode
 
