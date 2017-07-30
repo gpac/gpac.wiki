@@ -55,13 +55,13 @@ bc. gf_sc_draw_frame
                   for each scenegraph
                      gf_sc_traverse_subscene
 
-p. @gf_sc_draw_frame@ function is called in @MMLoop@ function. @MMLoop@ is part of Media Manager module and is run by Terminal module in a separate thread.
+p. @gf_sc_draw_frame()@ function is called in @MMLoop@ function. @MMLoop@ is part of Media Manager module and is run by Terminal module in a separate thread.
 
-p. Since HEVC supports tiling, putting the tiles back to form the whole frame is done inside the decoder. Therefore, the output of the decoder is the projected 2D video (e.g. Equirectangular). The decoder puts each decoded frame as a composition unit (CU) inside the composition buffer (CB). The compositor takes out CUs one at a time (by calling @gf_sc_texture_update_frame@ function) and tries to push the texture to the graphics device (by calling @gf_sc_texture_push_image@ function). 
+p. Since HEVC supports tiling, putting the tiles back to form the whole frame is done inside the decoder. Therefore, the output of the decoder is the projected 2D video (e.g. equirectangular). The decoder puts each decoded frame as a composition unit (CU) inside the composition buffer (CB). The compositor takes out CUs one at a time (by calling @gf_sc_texture_update_frame()@ function) and tries to push the texture to the graphics device (by calling @gf_sc_texture_push_image()@ function). 
 
-p. The conversion from YUV (YU12) to RGB is done with the help of a fragment shader. @visual_3d_shader_with_flags@ function is used to load the shaders.
+p. The conversion from YUV (YU12) to RGB is done with the help of a fragment shader. @visual_3d_shader_with_flags()@ function is used to load the shaders.
 
-p. The video output interface (DirectX, SDL, or Raw) is loaded from a module in @gf_sc_create@ function and signaled to setup in @gf_sc_reconfig_task@ function.
+p. The video output interface (DirectX, SDL, or Raw) is loaded from a module in @gf_sc_create()@ function and signaled to setup in @gf_sc_reconfig_task()@ function.
 
 h2. Scene Graph in #360LIVE Mode
 
