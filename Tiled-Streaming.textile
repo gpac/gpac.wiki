@@ -30,7 +30,7 @@ For more information, please refer to "this article":https://gpac.wp.imt.fr/2017
 
 h1. How to stream 360 video content 
 
-Once the content is generated and stored on the server side, you can stream it using MP4Client from the client side. The only required argument is the URL of the MPD file. In order to render only the viewport use #360LIVE right after the URL. For example:
+Once the content is generated and stored on the server side, you can stream it using MP4Client from the client side. The only required argument is the URL of the MPD file. In order to render only the viewport use @#360LIVE@ right after the URL. For example:
 
 bc. $ m4pclient http://server:port/test.mpd
 $ m4pclient http://server:port/test.mpd#360LIVE
