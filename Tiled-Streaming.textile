@@ -4,7 +4,9 @@ h1. How to generate streamable 360 video content
 
 The open-source "Kvazaar encoder":https://github.com/ultravideo/kvazaar allows encoding HEVC with motion constrained tiling. It should be set to encapsulate each tile in one slice. 
 
-bc. $ kvazaar -i input.mp4 --input-res 3840x2160 -o output.hvc --tiles 3x3 --slices tiles --mv-constraint frametilemargin  -q 30 -p 30 --input-fps 30 
+```bash
+$ kvazaar -i input.mp4 --input-res 3840x2160 -o output.hvc --tiles 3x3 --slices tiles --mv-constraint frametilemargin  -q 30 -p 30 --input-fps 30 
+```
 
 We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. It will turn the rate controller on.
 The output of the encoder is a raw bitstream and should be packaged. To do so, MP4Box from GPAC can be used as follows. 
