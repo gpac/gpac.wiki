@@ -14,7 +14,7 @@ We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. 
 $ MP4Box -add video_tiled.hvc:split_tiles -fps 30 -new video_tiled.mp4
 ```
 
-The generated MP4 file includes one base track plus one track for each tile. Now you can generate DASH segments and descriptor for the packaged video as follows.
+The generated MP4 file includes one base track containing parameter sets and/or SEI messages plus one track for each tile. Now you can generate DASH segments and descriptor for the packaged video as follows.
 
 ```bash
 $ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4  
