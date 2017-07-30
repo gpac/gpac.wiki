@@ -1,25 +1,30 @@
-GPAC supports streaming HEVC tiled DASH 360 videos. In this page, you will find some helpful information to get started with this feature.
+GPAC supports streaming HEVC tiled DASH 360 videos. In this page, you will find some helpful information to get started with this feature. In the following, we assume the input video has resolution of 3840x2160 and a frame rate of 30 frames/sec.
 
-h1. How to generate streamable 360 video content 
+h1. How to generate tiled streamable 360 video content 
 
 The open-source "Kvazaar encoder":https://github.com/ultravideo/kvazaar allows encoding HEVC with motion constrained tiling. It should be set to encapsulate each tile in one slice. 
 
 ```bash
-$ kvazaar -i input.mp4 --input-res 3840x2160 -o output.hvc --tiles 3x3 --slices tiles --mv-constraint frametilemargin  -q 30 -p 30 --input-fps 30 
+$ kvazaar -i input.mp4 --input-res 3840x2160 -o output.hvc --tiles 3x3 --slices tiles --mv-constraint frametilemargin -q 30 --period 30 --input-fps 30 
 ```
 
-We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. It will turn the rate controller on.
-The output of the encoder is a raw bitstream and should be packaged. To do so, MP4Box from GPAC can be used as follows. 
+We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. It will turn the rate controller on. The output of the encoder is a raw bitstream and should be packaged within a container. To do so, MP4Box from GPAC can be used as follows. 
 
-bc. $ MP4Box -add video_tiled.hvc:split_tiles -new video_tiled.mp4
+```bash
+$ MP4Box -add video_tiled.hvc:split_tiles -fps 30 -new video_tiled.mp4
+```
 
-The output MP4 file includes one base track plus one track for each tile. Now you can DASH your video as follows.
+The output MP4 file includes one base track plus one track for each tile. Now you can generate DASH segments and descriptor for the packaged video as follows.
 
-bc. $ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4  
+```bash
+$ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4  
+```
 
 You can add different representation within one command like as follows. 
 
-bc. $ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled_rep1.mp4 video_tiled_rep2.mp4  
+```bash
+$ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled_rep1.mp4 video_tiled_rep2.mp4  
+```
 
 For more information, please refer to "this article":https://gpac.wp.imt.fr/2017/02/01/hevc-tile-based-adaptation-guide/.
 
