@@ -8,7 +8,7 @@ The open-source "Kvazaar encoder":https://github.com/ultravideo/kvazaar allows e
 $ kvazaar -i input.yuv --input-res 3840x2160 -o output.hvc --tiles 3x3 --slices tiles --mv-constraint frametilemargin -q 30 --period 30 --input-fps 30 
 ```
 
-We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. It will turn the rate controller on. The output of the encoder is a raw bitstream and should be packaged within a container. To do so, MP4Box from GPAC can be used as follows, where the set value for @-fps@ should match that of the encoded video.
+We can also set the target bitrate by @--bitrate@ in bps instead of setting QP. It will turn the rate controller on. If you plan on merging tiles with different quality, keep the same QP settings and adjust the bitrate (changing QP would generate incompatible bitstreams). The output of the encoder is a raw bitstream and should be packaged within a container. To do so, MP4Box from GPAC can be used as follows, where the set value for @-fps@ should match that of the encoded video.
 
 ```bash
 $ MP4Box -add video_tiled.hvc:split_tiles -fps 30 -new video_tiled.mp4
