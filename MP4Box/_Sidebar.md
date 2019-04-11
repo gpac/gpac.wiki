@@ -17,7 +17,7 @@
 [[DASH Sequences]]  
 [[HEVC Tile-based adaptation|HEVC Tile-based adaptation guide]]       
 [[DASH SRD and HEVC tiling|MPEG-DASH SRD and HEVC tiling for VR videos]]  
-[[Fragmented MP4 in HLS|Support for Apple latest adaptive streaming format]]   
+[[Fragmented MP4 in HLS|Support for Apple fMP4 adaptive streaming format]]   
 
 
 **Encryption**
@@ -50,12 +50,3 @@
 [[SVC|SVC Support in MP4Box]]  
 [[HEVC|MPEG-HEVC Support in GPAC]]  
 [[HEIF|GPAC support for HEIF]]  
-
-
- 
- 
-  
-
-
-
-

@@ -15,22 +15,20 @@ As of version 0.2.4, MP4Box always stores the file with 0.5 second interleaving 
 
 MP4Box usually generates a temporary file when creating a new IsoMedia file. The location of this temporary file is OS-dependent, and it may happen that the drive/partition the temporary file is created on has not enough space or no write access. In such a case, you can specify a temporary file location with the `-tmp path_to_dir` option.
 
-**WARNING:** _MP4Box may create a file in this temporary directory, and then renamed it to the output name. If the final destination folder and the temporary folder are not on the same partition of the drive MP4Box will fail renaming the file. This applies to all edit operations using an existing input file and saving the result to this same file (not using -out switch to specify a different output filename) ._
-
 MP4Box does NOT perform audio/video/image transcoding (re-encoding media tracks to a different coded format). If you need to transcode content, you will need other tools.
 
 As of version 0.2.2, you don't need to follow any specific option ordering at prompt.
 
 Please be aware that this page documents the latest version of MP4Box and may therefore give details on options available only on GPAC SVN. If your version of MP4Box does not support an option please upgrade.
 
-MP4Box can be used to create MPEG-DASH content, as explained in [this post](https://gpac.wp.imt.fr/2012/02/01/dash-support/ "DASH Streaming Support").
+MP4Box can be used to create MPEG-DASH content, as explained in [[this post|DASH Introduction]].
 
 General operations
 ==================
 
 For more help, type `MP4Box -h general`
 
-For more info on MP4Box and DASH, see [this post](https://gpac.wp.imt.fr/2012/02/01/dash-support/ "DASH Streaming Support").
+For more info on MP4Box and DASH, see [[this post|DASH Support in MP4Box]].
 
 Most of these options are used to specify how to store a given file, either just created/converted or existing.
 
