@@ -4,7 +4,9 @@
 # rtpin  
   
 Description: RTP/RTSP/SDP input  
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content (SDP, RTP or RTSP URL). No default.  
 __firstport__ (unsigned int):               default first port number to use. 0 lets the filter decide. Default 0.  
 __ifce__ (string):                          default interface IP to use for multicast. If NULL, the default system interface will be used. No default.  

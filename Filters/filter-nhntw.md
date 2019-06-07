@@ -4,7 +4,9 @@
 # nhntw  
   
 Description: NHNT writer  
-Options (expert):  
+
+# Options    
+  
 __exporter__ (boolean):                     compatibility with old exporter, displays export results. Default false.  
 __large__ (boolean):                        use large file mode. Default false.  
   

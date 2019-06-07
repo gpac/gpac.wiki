@@ -4,7 +4,9 @@
 # probe  
   
 Description: Probe source  
-Options (expert):  
+
+# Options    
+  
 __log__ (string):                           set inspect log filename. Default stderr. minmax: fileName or stderr or stdout  
 __mode__ (unsigned int):                    dump mode  
 - pck: dumps full packet  

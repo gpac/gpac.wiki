@@ -4,5 +4,7 @@
 # hevccombine  
   
 Description: HEVC tile merger  
-Options (expert):  
+
+# Options    
+  
   

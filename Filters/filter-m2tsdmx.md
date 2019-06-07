@@ -4,7 +4,9 @@
 # m2tsdmx  
   
 Description: MPEG-2 TS demuxer  
-Options (expert):  
+
+# Options    
+  
 __temi_url__ (string):                      force TEMI URL. No default.  
 __dsmcc__ (boolean):                        enable DSMCC receiver. Default no.  
   

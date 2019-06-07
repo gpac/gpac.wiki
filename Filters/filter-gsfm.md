@@ -29,7 +29,9 @@ This will remove properties of type 4CC1 and properties (built-in or not) of nam
   
   
   
-Options (expert):  
+
+# Options    
+  
 __sigsn__ (boolean):                        signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN. Default false.  
 __sigdur__ (boolean):                       signal duration. Default true.  
 __sigbo__ (boolean):                        signal byte offset. Default false.  

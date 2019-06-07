@@ -8,7 +8,9 @@ Description: AVC/HEVC reframer
 This demuxer only produces ISOBMFF-compatible output: start codes are removed, NALU length field added and avcC/hvcC config created.  
 	The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS > CTS.  
   
-Options (expert):  
+
+# Options    
+  
 __fps__ (fraction):                         import frame rate. Default 25000/1000.  
 __autofps__ (boolean):                      detect FPS from bitstream, fallback to fps option if not possible. Default true.  
 __index_dur__ (number):                     indexing window length. If 0, bitstream is not probed for duration. Default 1.0.  

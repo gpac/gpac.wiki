@@ -16,7 +16,9 @@ TCP unix domain sockets are used for source URLs formatted as tcpu://NAME
   
 On OSX with VM packet replay you will need to force multicast routing, eg: route add -net 239.255.1.4/32 -interface vboxnet0  
   
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content. No default.  
 __block_size__ (unsigned int):              block size used to read socket. Default 10000.  
 __sockbuf__ (unsigned int):                 socket max buffer size. Default 65536.  

@@ -148,7 +148,9 @@ The dasher will add the following properties to the output PIDs:
 - DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
   
   
-Options (expert):  
+
+# Options    
+  
 __dur__ (number):                           target segment duration in seconds. Default 1.0.  
 __tpl__ (boolean):                          use template mode (multiple segment, template URLs). Default true.  
 __stl__ (boolean):                          use segment timeline (ignored in on_demand mode). Default false.  

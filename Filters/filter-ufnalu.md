@@ -4,7 +4,9 @@
 # ufnalu  
   
 Description: AVC/HEVC to AnnexB writer  
-Options (expert):  
+
+# Options    
+  
 __rcfg__ (boolean):                         force repeating decoder config at each I-frame. Default true.  
 __extract__ (unsigned int):                 layer extraction mode  
 - full: extracts all layers  

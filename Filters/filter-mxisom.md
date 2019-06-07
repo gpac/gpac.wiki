@@ -16,7 +16,9 @@ Example
 ```  
   
   
-Options (expert):  
+
+# Options    
+  
 __m4sys__ (boolean):                        force MPEG-4 Systems signaling of tracks. Default false.  
 __dref__ (boolean):                         only references data from source file - not compatible with all media sources. Default false.  
 __ctmode__ (unsigned int):                  set composition offset mode for video tracks.  

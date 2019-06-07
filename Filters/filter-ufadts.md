@@ -4,7 +4,9 @@
 # ufadts  
   
 Description: ADTS writer  
-Options (expert):  
+
+# Options    
+  
 __mpeg2__ (unsigned int):                   signal as MPEG2 AAC  
 - auto: selects based on AAC profile  
 - no: always signals as MPEG-4 AAC  

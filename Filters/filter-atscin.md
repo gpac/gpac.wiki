@@ -20,7 +20,9 @@ If needed, one pid per TSI can be used rather than a single pid. This avoids mix
   
 On OSX with VM packet replay you will need to force multicast routing, eg: "route add -net 239.255.1.4/32 -interface vboxnet0"  
   
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content - see filter help. No default.  
 __ifce__ (string):                          default interface to use for multicast. If NULL, the default system interface will be used. No default.  
 __cache__ (boolean):                        indicate the files should populate GPAC HTTP cache - see filter help. Default true.  

@@ -4,6 +4,8 @@
 # vttdec  
   
 Description: WebVTT decoder  
-Options (expert):  
+
+# Options    
+  
 __script__ (string):                        location of WebVTT SVG JS renderer. Default $GPAC_SHARED/scripts/webvtt-renderer.js.  
   

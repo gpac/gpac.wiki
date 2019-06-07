@@ -8,7 +8,9 @@ Description: Stream to file
 Generic single stream to file converter, used when extracting/converting PIDs.  
 The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any pid connection.  
   
-Options (expert):  
+
+# Options    
+  
 __exporter__ (boolean):                     compatibility with old exporter, displays export results. Default false.  
 __pfmt__ (pixel format):                    pixel format for raw extract. If not set, derived from extension. Default none. minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas  
 __afmt__ (audio format):                    audio format for raw extract. If not set, derived from extension. Default none. minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp  

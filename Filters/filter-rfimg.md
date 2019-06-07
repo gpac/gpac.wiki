@@ -4,7 +4,9 @@
 # rfimg  
   
 Description: JPG/J2K/PNG/BMP reframer  
-Options (expert):  
+
+# Options    
+  
 __timescale__ (unsigned int):               timescale for media timestamps when loading from file not stream. Default 1000.  
 __dur__ (unsigned int):                     duration of image when loading from file not stream. Default 1000.  
   

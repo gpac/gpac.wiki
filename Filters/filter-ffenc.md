@@ -9,7 +9,9 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 Note that if no codec is explicited through ffc option and no pixel format is given, codecs will be enumerated to find a matching pixel format.  
   
   
-Options (expert):  
+
+# Options    
+  
 __c__ (string):                             codec identifier. Can be any supported GPAC ID or ffmpeg ID or filter subclass name. No default.  
 __pfmt__ (pixel format):                    pixel format for input video. When not set, input format is used. Default none.  
 __all_intra__ (boolean):                    only produce intra frames. Default false. Updatable  

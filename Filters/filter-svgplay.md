@@ -4,6 +4,8 @@
 # svgplay  
   
 Description: SVG loader  
-Options (expert):  
+
+# Options    
+  
 __sax_dur__ (unsigned int):                 loading duration for SAX parsing, 0 disables SAX parsing. Default 0.  
   

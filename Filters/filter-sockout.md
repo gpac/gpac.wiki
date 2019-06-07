@@ -32,7 +32,9 @@ This reverts the send order of one random packet in each 100 packet window
   
   
   
-Options (expert):  
+
+# Options    
+  
 __dst__ (string):                           location of destination file. No default.  
 __sockbuf__ (unsigned int):                 block size used to read file. Default 65536.  
 __port__ (unsigned int):                    default port if not specified. Default 1234.  

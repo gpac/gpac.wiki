@@ -4,7 +4,9 @@
 # aout  
   
 Description: Audio output  
-Options (expert):  
+
+# Options    
+  
 __drv__ (string):                           audio driver name. No default.  
 __bnum__ (unsigned int):                    number of audio buffers - 0 for auto. Default 2.  
 __bdur__ (unsigned int):                    total duration of all buffers in ms - 0 for auto. The longer the audio buffer is, the longer the audio latency will be (pause/resume). The quality of fast forward audio playback will also be degradated when using large audio buffers. Default 100.  

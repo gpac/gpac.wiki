@@ -14,7 +14,9 @@ Typical device name can be the webcam name:
 X display name (eg ':0.0') on linux  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on capture devices options  
   
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           url of device, video:// audio:// or av://. No default.  
 __fmt__ (string):                           name of device class - see filter help. If not set, defaults to first device class. No default.  
 __dev__ (string):                           name of device or index of device - see filter help. Default 0.  

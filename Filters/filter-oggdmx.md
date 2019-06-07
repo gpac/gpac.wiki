@@ -4,6 +4,8 @@
 # oggdmx  
   
 Description: OGG demuxer  
-Options (expert):  
+
+# Options    
+  
 __index_dur__ (number):                     indexing window length (unimplemented, only 0 disables stream probing for duration), . Default 1.0.  
   

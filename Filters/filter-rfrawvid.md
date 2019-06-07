@@ -4,7 +4,9 @@
 # rfrawvid  
   
 Description: RAW video reframer  
-Options (expert):  
+
+# Options    
+  
 __size__ (vec2d int):                       source video resolution. Default 0x0.  
 __spfmt__ (pixel format):                   source pixel format. When not set, derived from file extension. Default none. minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas  
 __fps__ (fraction):                         number of frames per second. Default 25/1.  

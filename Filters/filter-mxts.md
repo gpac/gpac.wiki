@@ -26,7 +26,9 @@ temi="#20#4,,#10#URL": inserts an external temi with ID 4 in the first stream of
 In DASH mode, the PCR is always initialized at 0, and flush_rap is automatically set.  
   
   
-Options (expert):  
+
+# Options    
+  
 __breq__ (unsigned int):                    buffer requirements in ms for input pids. Default 100.  
 __pmt_id__ (unsigned int):                  define the ID of the first PMT to use in the mux. Default 100.  
 __rate__ (unsigned int):                    target rate in bps of the multiplex. If not set, variable rate is used. Default 0.  

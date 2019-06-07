@@ -25,7 +25,9 @@ Any destination name starting with \\ is used as is, with \ translated in /
 The pipe input can create the pipe if not found using mkp option. On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction  
   
-Options (expert):  
+
+# Options    
+  
 __dst__ (string):                           location of destination file. No default.  
 __ext__ (string):                           indicate file extension of pipe data. No default.  
 __mime__ (string):                          indicate mime type of pipe data. No default.  

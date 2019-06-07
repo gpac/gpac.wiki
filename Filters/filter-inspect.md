@@ -46,7 +46,9 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 since the inspector fetches one packet at a time on each PID  
   
   
-Options (expert):  
+
+# Options    
+  
 __log__ (string):                           set inspect log filename. Default stderr. minmax: fileName or stderr or stdout  
 __mode__ (unsigned int):                    dump mode  
 - pck: dumps full packet  

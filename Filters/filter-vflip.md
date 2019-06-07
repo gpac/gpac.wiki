@@ -7,7 +7,9 @@ Description: Video flip
   
 Filter used to flip video frames vertically, horizontally, in both directions or no flip  
   
-Options (expert):  
+
+# Options    
+  
 __mode__ (unsigned int):                    flip mode  
 - off: no flipping (passthrough)  
 - vert: vertical flip  

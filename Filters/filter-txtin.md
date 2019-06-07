@@ -4,7 +4,9 @@
 # txtin  
   
 Description: Subtitle loader  
-Options (expert):  
+
+# Options    
+  
 __webvtt__ (boolean):                       force WebVTT import of SRT files. Default false.  
 __nodefbox__ (boolean):                     skip default text box. Default false.  
 __noflush__ (boolean):                      skip final sample flush for srt. Default false.  

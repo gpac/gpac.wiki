@@ -14,7 +14,9 @@ using either pipes or sockets
   
 The stream format can be encrypted in AES 128 CBC mode, in which case the demux filters must be given a 128 bit key.  
   
-Options (expert):  
+
+# Options    
+  
 __key__ (data):                             key for decrypting packets. No default.  
 __magic__ (string):                         magic string to check in setup packet. No default.  
 __mq__ (unsigned int):                      set max packet queue length for loss detection. 0 will flush incomplete packet when a new one starts. Default 4.  

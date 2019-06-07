@@ -9,7 +9,9 @@ The file output filter can work as a null sink when its destination is "null", d
 In regular mode, the filter will dump to file incomming packets (stream type file), starting a new file for each packet having a start block set, unless operating in cat mode.  
 The ouput file name can use gpac templating mechanism, see gpac help.  
   
-Options (expert):  
+
+# Options    
+  
 __dst__ (string):                           location of destination file - see filter help . No default.  
 __append__ (boolean):                       open in append mode. Default false.  
 __dynext__ (boolean):                       indicate the file extension is set by filter chain, not dst. Default false.  

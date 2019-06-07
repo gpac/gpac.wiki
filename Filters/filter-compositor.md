@@ -28,7 +28,9 @@ In this case, inplace processing (rasterizing over the input frame data) will be
 If 3D graphics are used or display driver is forced, OpenGL will be used on offscreen surface and the output packet will be an OpenGL texture.  
   
   
-Options (expert):  
+
+# Options    
+  
 __aa__ (unsigned int):                      set anti-aliasing mode for raster graphics - whether the setting is applied or not depends on the graphics module / graphic card.  
 - none: no anti-aliasing  
 - text: anti-aliasing for text only  

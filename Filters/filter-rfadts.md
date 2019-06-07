@@ -4,7 +4,9 @@
 # rfadts  
   
 Description: ADTS reframer  
-Options (expert):  
+
+# Options    
+  
 __frame_size__ (unsigned int):              size of AAC frame in audio samples. Default 1024.  
 __index_dur__ (number):                     indexing window length. Default 1.0.  
 __mpeg4__ (boolean):                        force signaling as MPEG-4 AAC. Default false.  

@@ -35,7 +35,9 @@ Sender side: cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264
 The pipe input can be created in blocking mode or non-blocking mode. If the filter creates the pipe, blocking mode is always enabled.  
   
   
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content. No default.  
 __block_size__ (unsigned int):              buffer size used to read pipe. Default 5000.  
 __ext__ (string):                           indicate file extension of pipe data. No default.  

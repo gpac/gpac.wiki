@@ -4,7 +4,9 @@
 # resample  
   
 Description: Audio resampler  
-Options (expert):  
+
+# Options    
+  
 __ch__ (unsigned int):                      desired number of output audio channels - 0 for auto. Default 0.  
 __sr__ (unsigned int):                      desired sample rate of output audio - 0 for auto. Default 0.  
 __fmt__ (audio format):                     desired format of output audio - none for auto. Default none.  

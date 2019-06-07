@@ -4,6 +4,8 @@
 # uflatm  
   
 Description: Raw AAC to LATM writer  
-Options (expert):  
+
+# Options    
+  
 __fdsi__ (fraction):                        set delay between two LATM Audio Config. Default 0.  
   

@@ -4,6 +4,8 @@
 # rfqcp  
   
 Description: QCP reframer  
-Options (expert):  
+
+# Options    
+  
 __index_dur__ (number):                     indexing window length. Default 1.0.  
   

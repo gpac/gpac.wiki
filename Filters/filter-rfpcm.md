@@ -4,7 +4,9 @@
 # rfpcm  
   
 Description: PCM reframer  
-Options (expert):  
+
+# Options    
+  
 __sr__ (unsigned int):                      sample rate. Default 44100.  
 __safmt__ (audio format):                   audio format. Default none. minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp  
 __ch__ (unsigned int):                      number of channels. Default 2.  

@@ -12,7 +12,9 @@ It then determines the earliest packet to send next on each input pid, potential
 It then compares the packet mapped timestamp TS to the system clock SC. When TS-SC is less than tt, the RTP packets for the source packet are sent  
 .  
   
-Options (expert):  
+
+# Options    
+  
 __ip__ (string):                            destination IP adress (NULL is 127.0.0.1). No default.  
 __port__ (unsigned int):                    port for first stream in session. Default 7000.  
 __loop__ (boolean):                         loop all streams in session (not always possible depending on source type). Default true.  

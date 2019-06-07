@@ -4,7 +4,9 @@
 # ohevcdec  
   
 Description: OpenHEVC decoder  
-Options (expert):  
+
+# Options    
+  
 __threading__ (unsigned int):               set threading mode  
 - frameslice: parallel decoding of both frames and slices  
 - frame: parallel decoding of frames  

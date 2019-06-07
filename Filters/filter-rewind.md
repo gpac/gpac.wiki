@@ -7,6 +7,8 @@ Description: Audio/Video rewinder
   
 The filter is in passthrough if speed is positive. Otherwise, it reverts decoded GOPs for video, or revert samples in decoded frame for audio.  
   
-Options (expert):  
+
+# Options    
+  
 __rbuffer__ (unsigned int):                 size of video rewind buffer in frames. If more frames than this, flush is performed. Default 100.  
   

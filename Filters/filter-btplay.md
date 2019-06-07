@@ -4,7 +4,9 @@
 # btplay  
   
 Description: BT/XMT/X3D loader  
-Options (expert):  
+
+# Options    
+  
 __progressive__ (boolean):                  enable progressive loading. Default false.  
 __sax_dur__ (unsigned int):                 loading duration for SAX parsing (XMT), 0 disables SAX parsing. Default 1000.  
   

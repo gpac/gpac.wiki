@@ -4,7 +4,9 @@
 # rfmp3  
   
 Description: MP3 reframer  
-Options (expert):  
+
+# Options    
+  
 __index_dur__ (number):                     indexing window length. Default 1.0.  
 __expart__ (boolean):                       expose pictures as a dedicated video pid. Default false.  
   

@@ -4,7 +4,9 @@
 # httpin  
   
 Description: HTTP input  
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content. No default.  
 __block_size__ (unsigned int):              block size used to read file. Default 1000000.  
 __cache__ (unsigned int):                   set cache mode  

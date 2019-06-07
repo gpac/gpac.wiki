@@ -15,7 +15,9 @@ In this case, the window is not visible and only the listed frames are drawn to 
 The pixel format of the dumped frame is always RGB in OpenGL and matches the video backbuffer format in 2D mode.  
   
   
-Options (expert):  
+
+# Options    
+  
 __drv__ (string):                           video driver name. No default.  
 __vsync__ (boolean):                        enable video screen sync. Default true.  
 __drop__ (boolean):                         enable droping late frames. Default false.  

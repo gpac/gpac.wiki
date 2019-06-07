@@ -4,6 +4,8 @@
 # tileagg  
   
 Description: HEVC tile aggregator  
-Options (expert):  
+
+# Options    
+  
 __drop__ (uint list):                       specify indexes of tiles to drop. Default . Updatable  
   

@@ -4,7 +4,9 @@
 # nhmlw  
   
 Description: NHML writer  
-Options (expert):  
+
+# Options    
+  
 __exporter__ (boolean):                     compatibility with old exporter, displays export results. Default false.  
 __dims__ (boolean):                         use DIMS mode. Default false.  
 __name__ (string):                          set output name of files produced (needed media/info files refered to from XML. Default dump.nhml.  

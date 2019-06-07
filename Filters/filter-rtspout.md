@@ -35,7 +35,9 @@ Consequently, only DESCRIBE methods are processed for such sessions, other metho
 The scheduling algorithm and RTP options are the same as the RTP output filter, see gpac -h rtpout  
   
   
-Options (expert):  
+
+# Options    
+  
 __dst__ (string):                           location of destination file - see filter help . No default.  
 __port__ (unsigned int):                    server port. Default 554.  
 __firstport__ (unsigned int):               port for first stream in session. Default 6000.  

@@ -4,7 +4,9 @@
 # rfav1  
   
 Description: AV1/IVF/VP9 reframer  
-Options (expert):  
+
+# Options    
+  
 __fps__ (fraction):                         import frame rate. Default 25000/1000.  
 __autofps__ (boolean):                      detect FPS from bitstream, fallback to fps option if not possible. Default true.  
 __index_dur__ (number):                     indexing window length. Default 1.0.  

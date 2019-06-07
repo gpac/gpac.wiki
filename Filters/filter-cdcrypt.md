@@ -11,6 +11,8 @@ The file can be set per PID using the property DecryptFile (highest priority), C
 or set at the filter option level (lowest priority).  
 When the file set per PID, the first CrypTrack with the same ID is used, otherwise the first CrypTrack is used.  
   
-Options (expert):  
+
+# Options    
+  
 __cfile__ (string):                         crypt file location - see filter help. No default.  
   

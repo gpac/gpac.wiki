@@ -4,7 +4,9 @@
 # jpgenc  
   
 Description: JPG encoder  
-Options (expert):  
+
+# Options    
+  
 __dctmode__ (unsigned int):                 type of DCT used  
 - slow: precise but slow integer DCT  
 - fast: less precise but faster integer DCT  

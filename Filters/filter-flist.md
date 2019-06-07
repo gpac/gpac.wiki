@@ -31,7 +31,9 @@ The playlist file is refreshed whenever the next source has to be reloaded in or
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded  
   
   
-Options (expert):  
+
+# Options    
+  
 __loop__ (boolean):                         continuously loop playlist/list of files - see filter help. Default false.  
 __in__ (string list):                       list of files to play - see filter help. No default.  
 __dur__ (fraction):                         for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!. Default 1/25.  

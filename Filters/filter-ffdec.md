@@ -7,6 +7,8 @@ Description: FFMPEG decoder
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on decoder options  
   
-Options (expert):  
+
+# Options    
+  
 __*__ (string):                             any possible args defined for AVCodecContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`. No default. Meta  
   

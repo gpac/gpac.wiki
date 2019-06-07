@@ -4,7 +4,9 @@
 # avidmx  
   
 Description: AVI demuxer  
-Options (expert):  
+
+# Options    
+  
 __fps__ (fraction):                         import frame rate, default is AVI one. Default 1/0.  
 __importer__ (boolean):                     compatibility with old importer, displays import results. Default false.  
   

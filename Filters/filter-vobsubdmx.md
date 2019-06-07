@@ -4,6 +4,8 @@
 # vobsubdmx  
   
 Description: VobSub demuxer  
-Options (expert):  
+
+# Options    
+  
 __blankframe__ (boolean):                   force inserting a blank frame if first subpic is not at 0. Default true.  
   

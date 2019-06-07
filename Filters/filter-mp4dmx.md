@@ -17,7 +17,9 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
   
   
   
-Options (expert):  
+
+# Options    
+  
 __src__ (string):                           location of source content. No default.  
 __allt__ (boolean):                         load all tracks even if unknown  
 	. Default false.  
