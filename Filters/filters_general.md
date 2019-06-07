@@ -1,0 +1,323 @@
+[**HOME**](Home) » [**Filters**](Filters) » General Concepts
+
+# General  
+  
+Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A pid is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output pid may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
+_Note: When a pid cannot be connected to any filter, a warning is thrown and all packets dispatched on this pid will be destroyed. The session may however still run._  
+Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __`abcd__, see `gpac -h props`), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting pids.  
+Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use `gpac -seps` to change them.  
+
+# Property format  
+  
+- boolean: formatted as `yes`|`true`|`1` or `no`|`false`|`0`  
+- enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
+-  1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x1000) or `m`|`M` (x1000000) or `g`|`G` (x1000000000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
+- fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
+- unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
+- N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
+- data: formatted as:  
+-- `size@address`: constant data block, not internally copied; `size` gives the size of the block, `address` the data pointer.  
+-- `0xBYTESTRING`: data block specified in hexadecimal, internally copied.  
+- pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
+- string lists: formatted as `val1,val2[,...]`  
+- interget lists: formatted as `val1,val2[,...]`  
+_Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be configured._  
+
+# Filter declaration [_FILTER_]  
+  
+
+## Generic declaration  
+Filters are listed by name, with options appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
+- boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
+- enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
+When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.  
+Example
+```
+filter:ARG=http://foo/bar?yes:gpac:opt=VAL
+```  
+This will properly extract the URL  
+Example
+```
+filter:ARG=http://foo/bar?yes:opt=VAL
+```  
+This will fail to extract it and keep `:opt=VAL` as part of the URL  
+The escape mechanism is not needed for local source, for which file existence is probed during argument parsing. It is also not needed for builtin procotol handlers (`avin://`, `video://`, `audio://`, `pipe://`)  
+For `tcp://` and `udp://` protocols, the escape is not needed if a trailing `/` is appended after the port number.  
+Example
+```
+-i tcp://127.0.0.1:1234:OPT
+```  
+This will fail to extract the URL and options  
+Example
+```
+-i tcp://127.0.0.1:1234/:OPT
+```  
+This will extract the URL and options  
+_Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
+
+## Source and Sink filters  
+Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells  
+Example
+```
+src=file.mp4 EX: -src file.mp4 EX: -i file.mp4
+```  
+This will find a filter (for example `fin`) able to load `file.mp4`. The same result can be achieved by using `fin:src=file.mp4`  
+Example
+```
+src=file.mp4 dst=dump.yuv
+```  
+This will dump the video content of `file.mp4` in `dump.yuv`.  
+Specific source or sink filters may also be specified using `filterName:src=URL` or `filterName:dst=URL`.  
+
+## Forcing specific filters  
+There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs  
+Example
+```
+src=file.mp4:gfreg=ffdmx,ffdec
+```  
+This will use _ffdmx_ to read `file.mp4` and _ffdec_ to decode it.  
+This can be used to test a specific filter when alternate filter chains are possible.  
+
+## Specifying encoders and decoders  
+By default filters chain will be resolved without any decoding/encoding if the destination accepts the desired format. Otherwise, decoders/encoders will be dynamically loaded to perform the conversion, unless dynamic resolution is disabled. There is a special shorcut filter name for encoders `enc` allowing to match a filter providing the desired encoding. The parameters for `enc` are:  
+- c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
+- b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
+- g=UINT, gop=UINT: indicates the GOP size in frames  
+- pfmt=NAME: indicates the target pixel format name (see `gpac -h props`) of the source, if supported by codec  
+- all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
+Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
+Example
+```
+src=dump.yuv:size=320x240:fps=25 enc:c=avc:b=150000:g=50:cgop=true:fast=true dst=raw.264
+```  
+This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using closed gop and fast encoding settings for ffmpeg  
+  
+The inverse operation (forcing a decode to happen) is possible using the _reframer_ filter.  
+Example
+```
+src=file.mp4 reframer:raw @ -o null
+```  
+This will force decoding media from `file.mp4` and trash (send to `null`) the result (doing a decoder benchmark for example).  
+  
+When a filter uses an option defined as a string using the same separator character as gpac, you can either modify the set of separators, or escape the seperator by duplicating it. The options enclosed by duplicated separator are not parsed. This is mostly used for meta filters, such as ffmpeg, to pass options to subfilters such as libx264 (cf `x264opts` parameter).  
+Example
+```
+f:a=foo:b=bar
+```  
+This will set option `a` to `foo` and option `b` to `bar` on the filter  
+Example
+```
+f::a=foo:b=bar
+```  
+This will set option `a` to `foo:b=bar` on the filter  
+Example
+```
+f:a=foo::b=bar:c::d=fun
+```  
+This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter  
+
+# Expliciting links between filters [_LINK_]  
+  
+
+## Quick links  
+Link between filters may be manually specified. The syntax is an `@` character optionnaly followed by an integer (0 if omitted). This indicates which previous (0-based) filters should be link to the next filter listed. Only the last link directive occuring before a filter is used to setup links for that filter.  
+Example
+```
+fA fB @1 fC
+```  
+This indicates to direct `fA` outputs to `fC`  
+Example
+```
+fA fB @1 @0 fC
+```  
+This indicates to direct `fB` outputs to `fC`, `@1` is ignored  
+If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
+  
+
+## Complex links  
+The link directive is just a quick shortcut to set the following filter arguments:  
+- FID=name, which assigns an identifier to the filter  
+- SID=name1[,name2...], which set a list of filter identifiers , or _sourceIDs_, restricting the list of possible inputs for a filter.  
+  
+Example
+```
+fA fB @1 fC
+```  
+This is equivalent to `fA:FID=1 fB fC:SID=1`   
+Link directives specify which source a filter can accept connections from. They do not specifiy which destination a filter can connect to.  
+Example
+```
+fA:FID=1 fB fC:SID=1
+```  
+This indicates that `fC` only accpets input from `fA`, but `fB` might accept inputs from `fA`.  
+Example
+```
+fA:FID=1 fB:FID=2 fC:SID=1 fD:SID=1,2
+```  
+This indicates that `fD` only accepts input from `fA` and `fB` and `fC` only from `fA`  
+_Note: A filter with sourceID set cannot get input from filters with no IDs._  
+A sourceID name can be further extended using fragment identifier (`#` by default):  
+- name#PIDNAME: accepts only pid(s) with name `PIDNAME`  
+- name#TYPE: accepts only pids of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
+- name#TYPEN: accepts only `N`th pid of matching type from source  
+- name#P4CC=VAL: accepts only pids with property matching `VAL`.  
+- name#PName=VAL: same as above, using the builtin name corresponding to the property.  
+- name#AnyName=VAL: same as above, using the name of a non built-in property.  
+If the property is not defined on the pid, the property is matched. Otherwise, its value is checked against the given value.  
+  
+The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`)  
+- name#P4CC=!VAL: accepts only pids with property NOT matching `VAL`.  
+- name#P4CC-VAL: accepts only pids with property strictly less than `VAL` (only for 1-dimension number properties).  
+- name#P4CC+VAL: accepts only pids with property strictly greater than `VAL` (only for 1-dimension number properties).  
+  
+A sourceID name can also use wildcard or be empty to match a property regardless of the source filter:  
+Example
+```
+fA fB:SID=*#ServiceID=2
+```  
+fA fB:SID=#ServiceID=2  
+This indicates to match connection between `fA` and `fB` only for PIDs with a `ServiceID` property of `2`.  
+These extensions also work with the _LINK_ `@` shortcut  
+Example
+```
+fA fB @1#video fC
+```  
+This indicates to direct `fA` video outputs to `fC`  
+Example
+```
+src=img.heif @#ItemID=200 vout
+```  
+This indicates to connect to `vout` only pids with `ItemID` property equal to `200`  
+Example
+```
+src=vid.mp4 @#PID=1 vout
+```  
+This indicates to connect to `vout` only pids with `ID` property equal to `1`  
+Example
+```
+src=vid.mp4 @#Width=640 vout
+```  
+This indicates to connect to `vout` only pids with `Width` property equal to `640`  
+Example
+```
+src=vid.mp4 @#Width-640 vout
+```  
+This indicates to connect to `vout` only pids with `Width` property less than `640`  
+  
+Multiple fragment can be specified to check for multiple pid properties  
+Example
+```
+src=vid.mp4 @#Width=640#Height+380 vout
+```  
+This indicates to connect to `vout` only pids with `Width` property equal to `640` and `Height` greater than `380`  
+  
+
+__Warning: If a filter pid gets connected to a loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
+  
+Example
+```
+src=file.mp4 @ reframer dst=dump.mp4
+```  
+This will link src `file.mp4` pid (type _file_) to dst `dump.mp4`filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the pid is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
+Example
+```
+src=file.mp4 reframer @ dst=dump.mp4
+```  
+This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src pid will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remux of the source file.  
+
+# Arguments inheriting  
+  
+Unless explicitly disabled (see `-max-chain` option), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
+Example
+```
+src=file.mp4:OPT dst=file.aac dst=file.264
+```  
+This will pass the `:OPT` to all filters loaded between the source and the two destinations  
+Example
+```
+src=file.mp4 dst=file.aac:OPT dst=file.264
+```  
+This will pass the `:OPT` to all filters loaded between the source and the file.aac destination  
+_Note: the destination arguments inherited are the arguments placed __`AFTER__ the `dst=` option._  
+Example
+```
+src=file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
+```  
+This will pass the `:OPTBAR` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTFOO`  
+Arguments inheriting can be stopped by using the keyword `locarg`: arguments after the keyword will not be inherited  
+Example
+```
+src=file.mp4 dst=file.aac:OPTFOO:locarg:OPTBAR dst=file.264
+```  
+This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
+
+# URL templating  
+  
+Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with N zeros if needed. `$$` is an escape for $  
+`KEYWORD` is __`case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
+- num: replaced by file number if defined, 0 otherwise  
+- PID: ID of the source pid  
+- URL: URL of source file  
+- File: path on disk for source file  
+- p4cc=ABCD: uses pid property with 4CC value `ABCD`  
+- pname=VAL: uses pid property with name `VAL`  
+- OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
+Templating can be usefull when encoding several qualities in one pass  
+Example
+```
+src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264
+```  
+This will create a croped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the croped version and `dump_0x0x640x360.264` for the non-croped one.  
+
+# Cloning filters  
+  
+When a filter accepts a single connection and has a connected input, it is no longer available for dynamic resolution. There may be cases where this behaviour is undesired. Take a HEIF file with N items and do:  
+Example
+```
+src=img.heif dst=dump_$ItemID$.jpg
+```  
+In this case, only one item (likely the first declared in the file) will connect to the destination.  
+Other items will not be connected since the destination only accepts one input pid.  
+There is a special option `clone` allowing destination filters (__`and only them__) to be cloned with the same arguments:  
+Example
+```
+src=img.heif dst=dump_$ItemID$.jpg:clone
+```  
+In this case, the destination will be cloned for each item, and all will be exported to different JPEGs thanks to URL templating.  
+
+# Templating filter chains  
+  
+There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files.  
+It is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value.  
+
+__Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
+  
+In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
+Example
+```
+src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*
+```  
+Example
+```
+src=source.ts dst=file_$ServiceID$.mp4:SID=#ServiceID=
+```  
+In this case, each new `ServiceID` value found when connecting PIDs to the destination will create a new destination file.  
+
+# Assigning PID properties  
+  
+It is possible to define properties on output pids that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg #Name=Value. This sets output pids property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be delared as string.  
+
+__Warning: Properties are not filtered and override the source props, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
+  
+Example
+```
+-i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
+```  
+This will mux the streams in `dump.ts`, using `ServiceID` 4 for pids from `v1.mp4` and `ServiceID` 2 for pids from `v2.mp4`  
+
+# External filters  
+  
+GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named _gf_*_ and shall export a single function  
+returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
+  

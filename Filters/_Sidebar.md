@@ -1,13 +1,16 @@
 [**HOME**](Home) » [**Filters**](Filters-Introduction)
 
 
-**General**
+**GPAC Configuration**
 
-[[Overview|Filters Introduction]]  
-[[Overview|Filters Introduction]]        
+[[Configuration File|core_config]]        
+[[Global Options|core_options]]        
+[[Logging|core_logs]]        
 
-**General**
+**Filters Overview**
 
-[[Overview|Filters Introduction]]  
-[[Overview|Filters Introduction]]        
+[[gpac General Usage|gpac_general]]  
+[[General Filters Concepts|filters_general]]  
+[[Built-in Properties|filters_properties]]  
+
 

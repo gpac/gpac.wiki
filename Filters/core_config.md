@@ -1,0 +1,52 @@
+[**HOME**](Home) » [**Filters**](Filters) » Configuration
+
+# Configuration file  
+  
+GPAC uses a configuration file to modify default options of libgpac and filters. This configuration file is located in `$HOME/.gpac/GPAC.cfg`.  
+Applications in GPAC can also specify a different configuration file through the `-p` option to indicate a profile, see `gpac -hx`. This allows different configurations for different usages and simplifies command line typing.  
+By default the configuration file only holds a few system specific options and directories. It is possbible to serialize the entire set of options to the configuration file, using `gpac -wc -wf`. This should be avoided as the resulting configuration file size will be quite large.  
+The options specified in the configuration file may be overriden by the values in _restrict.cfg_ file located in GPAC share directory, if present; this allows enforcing system-wide configuration values.  
+_Note: The methods describe in this section apply to any application in GPAC transferring their arguments to libgpac. This is the case for _gpac_, _MP4Box_, _MP4Client/Osmo4_._  
+
+# Core options  
+  
+The options from libgpac core can also be assigned though the config file from section _core_ using option name __`without initial dash__ as key name.  
+Example
+```
+[core]threads=2 in the config file is similar as using -threads=2
+```  
+The options specified at prompt overrides the value of the config file.  
+
+# Filter options in configuration  
+  
+It is possible to alter the default value of a filter option by modifing the configuration file. Filter _foo_ options are stored in section `[filter@foo]`, using option name and value as key-value pair. Options specified through the configuration file do not take precedence over options specified at prompt or through alias.  
+Example
+```
+[filter@rtpin]interleave=yes
+```  
+This will force the rtp input filter to always request RTP over RTSP by default.  
+To generate a configuration file with all filters options serialized, use `gpac -wf` (see `gpac -hx`)  
+
+# Global filter options  
+  
+It is possible to specify options global to multiple filters using `--OPTNAME=VAL`. Global options do not override filter options but take precedence over options loaded from configuration file.  
+This will set option `OPTNAME`, when present, to `VAL` in any loaded filter.  
+Example
+```
+--buffer=100 -i file vout aout
+```  
+This is equivalent as specifying `vout:buffer=100 aout:buffer=100`  
+Example
+```
+--buffer=100 -i file vout aout:buffer=10
+```  
+This is equivalent as specifying `vout:buffer=100 aout:buffer=10`  
+
+__Warning: This syntax only applies to regular filter options. It cannot be used with builtin shortcuts (gfreg, enc, ...).__  
+  
+Meta-filter options can be set in the same way using the syntax `-+OPT_NAME=VAL`.  
+Example
+```
+-+vprofile=Baseline -i file.cmp -o dump.264
+```  
+This is equivalent as specifying `-o dump.264:vprofile=Baseline`  
