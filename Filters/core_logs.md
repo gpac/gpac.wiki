@@ -2,9 +2,9 @@
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 # GPAC Log System
 libgpac logs options:  
-__-log-file__ -lf (string): set output log file  
-__-log-clock__ -lc (boolean): log time in micro sec since start time of GPAC before each log line  
-__-log-utc__ -lu (boolean): log UTC time in ms before each log line  
+__-log-file______ -lf                                     (string): set output log file  
+__-log-clock______ -lc                                     (boolean): log time in micro sec since start time of GPAC before each log line  
+__-log-utc______ -lu                                     (boolean): log UTC time in ms before each log line  
 __-logs__ (string): set log tools and levels.  
 You can independently log different tools involved in a session.  
 log_args is formatted as a ':'-separated list of toolX[:toolZ]@levelX  
