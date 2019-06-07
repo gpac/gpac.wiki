@@ -7,14 +7,14 @@ __-log-clock__ __-lc__ (boolean): log time in micro sec since start time of GPAC
 __-log-utc__ __-lu__ (boolean): log UTC time in ms before each log line  
 __-logs__ (string): set log tools and levels.  
 You can independently log different tools involved in a session.  
-log_args is formatted as a ':'-separated list of toolX[:toolZ]@levelX  
-levelX can be one of:  
+log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`  
+`levelX` can be one of:  
 - quiet: skip logs  
 - error: logs only error messages  
 - warning: logs error+warning messages  
 - info: logs error+warning+info messages  
 - debug: logs all messages  
-toolX can be one of:  
+`toolX` can be one of:  
 - core: libgpac core  
 - coding: bitstream formats (audio, video, scene)  
 - container: container formats (ISO File, MPEG-2 TS, AVI, ...)  
@@ -41,8 +41,8 @@ toolX can be one of:
 - sched: filter session scheduler debugging  
 - mutex: log all mutex calls  
 - all: all tools logged - other tools can be specified afterwards.  
-The special keyword "ncl" can be set to disable color logs.  
-The special keyword "strict" can be set to exit at first error.  
+The special keyword `ncl` can be set to disable color logs.  
+The special keyword `strict` can be set to exit at first error.  
 Example
 ```
 -logs all@info:dash@debug:ncl
