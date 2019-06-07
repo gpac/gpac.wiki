@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Logging System
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Log System
 libgpac logs options:  
 __-log-file__ __-lf__ (string): set output log file  

@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » IVF/OBU/annexB writer
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
 # ufobu  
   

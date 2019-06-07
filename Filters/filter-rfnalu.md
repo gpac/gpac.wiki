@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC reframer
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
 # rfnalu  
   

@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS demuxer
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
 # m2tsdmx  
   

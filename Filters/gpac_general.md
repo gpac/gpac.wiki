@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Usage
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
@@ -49,6 +49,7 @@ __-wf__ (boolean): write all filter options in the config file unless already se
 __-wfx__ (boolean): write all filter options and all meta filter arguments in the config file unless already set (large config file !)  
 __-k__ (boolean): enable keyboard interaction from command line  
 __-unit-tests__ (boolean): enable unit tests of some functions otherwise not covered by gpac test suite  
+__-genmd__ (boolean): generate markdown doc  
 __-dbg-edges__ (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 __-no-block__ (boolean): disable blocking mode of filters  
 __-no-reg__ (boolean): disable regulation (no sleep) in session  

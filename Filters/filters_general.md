@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » General Concepts
-<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
 # General  
   
