@@ -9,5 +9,5 @@ In addition to the information provided here, you can also find the full generat
 
 | [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] |
 |:-------------:|:-------------:|:-----:|:-----:|
-| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client](MP4Client-Configuration) | [Filters](Filters-Introduction) |
+| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client](MP4Client-Configuration) | [Filters](Filters) |
 |Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Introducing a new architecture|
