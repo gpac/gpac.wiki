@@ -13,7 +13,6 @@
 [[General Filters Concepts|filters_general]]  
 [[Built-in Properties|filters_properties]]  
 
-
 **Filters Help**
 [[Inspect packets on pids|filter-inspect]]  
 [[Inspect packets on demux pids (not file)|filter-probe]]  
@@ -107,5 +106,3 @@
 [[FFMPEG video rescaler SwS5.4.100|filter-ffsws]]  
 [[FFMPEG encoder Lavc58.44.100|filter-ffenc]]  
 [[OpenHEVC decoder|filter-ohevcdec]]  
-
-
