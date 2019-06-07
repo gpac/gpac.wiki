@@ -70,8 +70,8 @@ __-no-graph-cache__ (boolean): disable internal caching of filter graph connecti
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
   
 To assign an alias, use the syntax 'gpac -alias="NAME VALUE"'.  
-NAME: shall be a single string, with no space.  
-VALUE: the list of argument this alias replaces. If not set, the alias is destroyed  
+- `NAME`: shall be a single string, with no space.  
+- `VALUE`: the list of argument this alias replaces. If not set, the alias is destroyed  
   
 When parsing arguments, the alias will be replace by its value.  
 Example
@@ -81,22 +81,38 @@ gpac -alias="output aout vout"
 This allows later playback using 'gpac -i src.mp4 output'  
   
 Aliases can use arguments from the command line. The allowed syntaxes are:  
-	@{a}: replaced by the value of the argument with index a after the alias  
-	@{a,b}: replaced by the value of the arguments with index a and b  
-	@{-a,b}: replaced by the value of the arguments with index a and b, inserting a list separator (comma by default) between them  
-	@{+a,b}: clones the alias for each value listed, replacing in each clone with the corresponding argument  
+- `@{a}`: replaced by the value of the argument with index `a` after the alias  
+- `@{a,b}`: replaced by the value of the arguments with index `a` and `b`  
+- `@{-a,b}`: replaced by the value of the arguments with index `a` and `b`, inserting a list separator (comma by default) between them  
+- `@{+a,b}`: clones the alias for each value listed, replacing in each clone with the corresponding argument  
   
 The specified index can be:  
-	forward index: a strictly positive integer, 1 being the first argument after the alias  
-	backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by -x to rewind arguments (eg @{n-1} is the before last argument)  
+- forward index: a strictly positive integer, 1 being the first argument after the alias  
+- backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by -x to rewind arguments (eg @{n-1} is the before last argument)  
   
 Arguments not used by any aliases are kept on the command line, other ones are removed  
   
-EX: For alias foo: src=@{N} dst=test.mp4', gpac command 'foo f1 f2' expands to 'src=f2 dst=test.mp4 f1'    
-EX: For alias list: inspect src=@{+:N}', gpac command 'list f1 f2 f3' expands to 'inspect src=f1 src=f2 src=f3'    
-EX: For alias list: inspect src=@{+2:N}', gpac command 'list f1 f2 f3' expands to 'inspect src=f2 src=f3 f1'    
-EX: For alias plist: aout vout flist:in=@{-:N}', gpac command 'plist f1 f2 f3' expands to 'aout vout plist:in="f1,f2,f3"'    
+Example
+```
+-alias="foo src=@{N} dst=test.mp4"
+```  
+The command 'gpac foo f1 f2' expands to 'gpac src=f2 dst=test.mp4 f1'  
+Example
+```
+-alias="list: inspect src=@{+:N}"
+```  
+The command 'gpac list f1 f2 f3' expands to 'gpac inspect src=f1 src=f2 src=f3'  
+Example
+```
+-alias="list inspect src=@{+2:N}'"
+```  
+The command 'gpac list f1 f2 f3' expands to 'gpac inspect src=f2 src=f3 f1'  
+Example
+```
+-alias="plist aout vout flist:in=@{-:N}'"
+```  
+The command 'gpac plist f1 f2 f3' expands to 'gpac aout vout plist:in="f1,f2,f3"'    
   
-Alias documentation can be set using 'gpac -aliasdoc="NAME VALUE"', with NAME the alias name and VALUE the documentation.  
+Alias documentation can be set using 'gpac -aliasdoc="NAME VALUE"', with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  
   

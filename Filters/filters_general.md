@@ -61,8 +61,10 @@ _Note: one trick to avoid the escape sequence is to declare the URLs option at t
 Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells  
 Example
 ```
-src=file.mp4 EX: -src file.mp4 EX: -i file.mp4
+src=file.mp4  
 ```  
+-src file.mp4    
+ -i file.mp4  
 This will find a filter (for example `fin`) able to load `file.mp4`. The same result can be achieved by using `fin:src=file.mp4`  
 Example
 ```

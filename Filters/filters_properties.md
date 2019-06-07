@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**Filters**](Filters) » Built-in Properties
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 # GPAC Built-in properties
-Built-in properties for PIDs and packets. See gsfm filter help for more info on dropable.  
+Built-in properties for PIDs and packets, pixel formats and audio formats. See gsfm filter help for more info on dropable.  
     
   Name | 4CC | type | Dropable | Packet| Description    
 --- | --- | --- | --- | --- | ---    
@@ -213,3 +213,4 @@ s24p | s24p | 24 bit PCM planar
 s32p | s32p | 32 bit PCM Little Endian planar    
 fltp | fltp | 32-bit floating point PCM planar    
 dblp | dblp | 64-bit floating point PCM planar    
+Listing 92 supported filters:  
