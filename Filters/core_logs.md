@@ -48,5 +48,6 @@ Example
 -logs all@info:dash@debug:ncl
 ```  
 This moves all log to info level, dash to debug level and disable color logs  
+  
 __-noprog__ (boolean): disable progress messages  
 __-quiet__ (boolean): disable all messages, including errors  

@@ -11,8 +11,9 @@ __-ifce__ (string): set default multicast interface through interface IP address
 __-lang__ (string): set preferred language  
 __-cfg__ -opt (string): set configuration file value. The string parameter can be formatted as:  
 - section:key=val: set the key to a new value  
-- section:key=null , section:key: remove the key  
+- section:key , section:key=null: remove the key  
 - section:*=null: remove the section  
+  
 __-no-save__ (boolean): discard any changes made to the config file upon exit  
 __-mod-reload__ (boolean): unload / reload module shared libs when no longer used  
 __-for-test__ (boolean): disable all creation/modif dates and GPAC versions in files  
@@ -42,6 +43,7 @@ __-sched__ (string) (default free) (values free|lock|flock|freex|direct): set sc
 - freex: lock-free queues including for task lists (experimental)  
 - flock: mutexes for queues even when no thread (debug mode)  
 - direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
+  
 __-max-chain__ (int) (default 6): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux [-> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 __-max-sleep__ (int) (default 50): set maximum sleep time slot in milliseconds when regulation is enabled  
 __-threads__ (int): set N extra thread for the session. -1 means use all available cores  
@@ -53,6 +55,7 @@ __-hwvmem__ (int) (default auto) (values auto|always|never): specify (2D renderi
 - always: always on hardware  
 - never: always on system memory  
 - auto: selected by GPAC based on content type (graphics or video)  
+  
 __-pref-yuv4cc__ (string): set prefered YUV 4CC for overlays (used by DirectX only)  
 __-offscreen-yuv__ (boolean): indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 __-overlay-color-key__ (string): color to use for overlay keying, hex format  
@@ -61,6 +64,7 @@ __-gl-offscreen__ (string) (values Window|VisibleWindow|Pixmap|PBuffer): openGL 
 - VisibleWindow: a visible window is used to perform offscreen rendering. This can be usefull while debugging  
 - Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
 - PBuffer: use opengl PBuffers for drawing, not always supported  
+  
 __-gl-bits-comp__ (int) (default 8): number of bits per color component in openGL  
 __-gl-bits-depth__ (int) (default 16): number of bits for depth buffer in openGL  
 __-gl-doublebuf__ (boolean) (default yes): enable openGL double buffering  

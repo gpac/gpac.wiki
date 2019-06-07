@@ -19,8 +19,11 @@ __-seps__ (string) (default :=#,!@): set the default character sets used to sepe
 - the fourth char, if present, is used for list separators (sourceIDs, gfreg, ...)  
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (cf -h doc)  
+  
 __-i__ -src (string): specify an input file - see filters help -h doc  
+  
 __-o__ -dst (string): specify an output file - see filters help -h doc  
+  
 __-h__ -help -ha -hx -hh (string): print help. Use help/-h for basic options, -ha for advanced options, -hx for expert options and -hh for all. String parameter can be:  
 - empty: prints command line options help  
 - doc: prints the general filter info  
@@ -35,6 +38,7 @@ __-h__ -help -ha -hx -hh (string): print help. Use help/-h for basic options, -h
 - props: prints the supported builtin pid properties  
 - links: prints possible connections between each supported filters. If a filter name is specified (eg -h links reframer), prints sources for this filter  
 - FNAME: prints filter FNAME info (multiple FNAME can be given). For meta-filters, use FNAME:INST, eg ffavin:avfoundation. Use * to print info on all filters (warning, big output!), *:* to print info on all filters including meta filter instances (warning, big big output!). By default only basic filter options and description are shown. Use -ha to show advanced options and filter IO capabilities, -hx for expert options, -hh for all options and filter capbilities  
+  
 __-p__ (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
 __-alias__ (string): assign a new alias or remove an alias. Can be specified several times. See gpac -h alias  
 __-aliasdoc__ (string): assign documentation for a given alias (optionnal). Can be specified several times  
@@ -55,6 +59,7 @@ __-sched__ (string) (default free) (values free|lock|flock|freex|direct): set sc
 - freex: lock-free queues including for task lists (experimental)  
 - flock: mutexes for queues even when no thread (debug mode)  
 - direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
+  
 __-max-chain__ (int) (default 6): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux [-> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 __-max-sleep__ (int) (default 50): set maximum sleep time slot in milliseconds when regulation is enabled  
 __-threads__ (int): set N extra thread for the session. -1 means use all available cores  
