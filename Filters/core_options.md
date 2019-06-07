@@ -4,12 +4,12 @@
 libgpac core options:  
 __-noprog__ (boolean): disable progress messages  
 __-quiet__ (boolean): disable all messages, including errors  
-__-strict-error______ -se                                     (boolean): exit after the first error is reported  
+__-strict-error__ __-se__ (boolean): exit after the first error is reported  
 __-store-dir__ (string): set storage directory  
 __-mod-dirs__ (string list): set module directories  
 __-ifce__ (string): set default multicast interface through interface IP address  
 __-lang__ (string): set preferred language  
-__-cfg______ -opt                                    (string): set configuration file value. The string parameter can be formatted as:  
+__-cfg__ __-opt__ (string): set configuration file value. The string parameter can be formatted as:  
 - `section:key=val`: set the key to a new value  
 - `section:key=null`, `section:key`: remove the key  
 - `section:*=null`: remove the section  
@@ -29,9 +29,9 @@ __-cache-size__ (int, default: __100M__): specify cache size in bytes
 __-head-timeout__ (int, default: __5000__): set HTTP head request timeout in milliseconds  
 __-req-timeout__ (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
 __-broken-cert__ (boolean): enable accepting broken SSL certificates  
-__-user-agent______ -ua                                     (string): set user agent name for HTTP/RTSP  
-__-user-profileid______ -upid                                   (string): set user profile ID (through __X-UserProfileID__ entity header)  
-__-user-profile______ -up                                     (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
+__-user-agent__ __-ua__ (string): set user agent name for HTTP/RTSP  
+__-user-profileid__ __-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
+__-user-profile__ __-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
 __-query-string__ (string): insert query string (without ?) to URL on requests  
 __-dbg-edges__ (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 __-no-block__ (boolean): disable blocking mode of filters  
