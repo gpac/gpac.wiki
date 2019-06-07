@@ -12,7 +12,7 @@ __-loop__ (int): loop execution of session, creating a session at each loop, mai
 __-runfor__ (int): run for the given amount of milliseconds  
 __-stats__ (boolean): print stats after execution. Stats can be viewed at runtime by typing 's' in the prompt  
 __-graph__ (boolean): print graph after execution. Graph can be viewed at runtime by typing 'g' in the prompt  
-__-seps__ (string, default: __`:=#,!@__): set the default character sets used to seperate various arguments  
+__-seps__ (string, default: __:=#,!@__): set the default character sets used to seperate various arguments  
 - the first char is used to seperate argument names  
 - the second char, if present, is used to seperate names and values  
 - the third char, if present, is used to seperate fragments for pid sources  
@@ -53,15 +53,15 @@ __-dbg-edges__ (boolean): log edges status in filter graph before dijkstra resol
 __-no-block__ (boolean): disable blocking mode of filters  
 __-no-reg__ (boolean): disable regulation (no sleep) in session  
 __-no-reassign__ (boolean): disable source filter reassignment in pid graph resolution  
-__-sched__ (string, default: __`free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
+__-sched__ (string, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
 - free: lock-free queues except for task list (default)  
 - lock: mutexes for queues when several threads  
 - freex: lock-free queues including for task lists (experimental)  
 - flock: mutexes for queues even when no thread (debug mode)  
 - direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-__-max-chain__ (int, default: __`6__): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux [-> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
-__-max-sleep__ (int, default: __`50__): set maximum sleep time slot in milliseconds when regulation is enabled  
+__-max-chain__ (int, default: __6__): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux [-> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+__-max-sleep__ (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 __-threads__ (int): set N extra thread for the session. -1 means use all available cores  
 __-no-probe__ (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
 __-blacklist__ (string): blacklist the filters listed in the given string (comma-seperated list)  

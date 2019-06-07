@@ -11,7 +11,7 @@ _Note: The methods describe in this section apply to any application in GPAC tra
 
 # Core options  
   
-The options from libgpac core can also be assigned though the config file from section _core_ using option name __`without initial dash__ as key name.  
+The options from libgpac core can also be assigned though the config file from section _core_ using option name __without initial dash__ as key name.  
 Example
 ```
 [core]threads=2 in the config file is similar as using -threads=2

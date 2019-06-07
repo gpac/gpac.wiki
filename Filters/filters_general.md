@@ -5,7 +5,7 @@
   
 Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A pid is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output pid may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
 _Note: When a pid cannot be connected to any filter, a warning is thrown and all packets dispatched on this pid will be destroyed. The session may however still run._  
-Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __`abcd__, see `gpac -h props`), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see `gpac -h props`), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting pids.  
 Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use `gpac -seps` to change them.  
 
@@ -240,7 +240,7 @@ Example
 src=file.mp4 dst=file.aac:OPT dst=file.264
 ```  
 This will pass the `:OPT` to all filters loaded between the source and the file.aac destination  
-_Note: the destination arguments inherited are the arguments placed __`AFTER__ the `dst=` option._  
+_Note: the destination arguments inherited are the arguments placed __AFTER__ the `dst=` option._  
 Example
 ```
 src=file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
@@ -256,7 +256,7 @@ This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and 
 # URL templating  
   
 Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with N zeros if needed. `$$` is an escape for $  
-`KEYWORD` is __`case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
+`KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
 - num: replaced by file number if defined, 0 otherwise  
 - PID: ID of the source pid  
 - URL: URL of source file  
@@ -280,7 +280,7 @@ src=img.heif dst=dump_$ItemID$.jpg
 ```  
 In this case, only one item (likely the first declared in the file) will connect to the destination.  
 Other items will not be connected since the destination only accepts one input pid.  
-There is a special option `clone` allowing destination filters (__`and only them__) to be cloned with the same arguments:  
+There is a special option `clone` allowing destination filters (__and only them__) to be cloned with the same arguments:  
 Example
 ```
 src=img.heif dst=dump_$ItemID$.jpg:clone
