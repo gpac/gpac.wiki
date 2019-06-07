@@ -20,11 +20,11 @@ __-seps__ (string, default: :=#,!@): set the default character sets used to sepe
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (cf -h doc)  
   
-__-i______ -src                                    (string): specify an input file - see filters help -h doc  
+__-i__ -src (string): specify an input file - see filters help -h doc  
   
-__-o______ -dst                                    (string): specify an output file - see filters help -h doc  
+__-o__ -dst (string): specify an output file - see filters help -h doc  
   
-__-h______ -help -ha -hx -hh                       (string): print help. Use help/-h for basic options, -ha for advanced options, -hx for expert options and -hh for all. String parameter can be:  
+__-h__ -help -ha -hx -hh (string): print help. Use help/-h for basic options, -ha for advanced options, -hx for expert options and -hh for all. String parameter can be:  
 - empty: prints command line options help  
 - doc: prints the general filter info  
 - alias: prints the gpac alias syntax  
