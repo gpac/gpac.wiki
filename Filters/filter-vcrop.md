@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Video cropping filter
+[**HOME**](Home) » [**Filters**](Filters) » Video crop
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # vcrop  
   
-Description: Video cropping filter  
+Description: Video crop  
 Options (expert):  
 __wnd__ (string):                           size of output to crop, indicated as TxLxWxH. If % is indicated after a number, the value is in percent of the source width (for L and W) or height (for T and H). An absolute offset (+x, -x) can be added after percent. No default.  
 __copy__ (boolean):                         copy the source pixels. By default the filter will try to forward crop frames by adjusting offsets and strides of the source if possible (window contained in frame). Default false.  

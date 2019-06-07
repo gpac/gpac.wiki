@@ -1,10 +1,11 @@
-[**HOME**](Home) » [**Filters**](Filters) » Generic single stream to file converter, used when extracting/converting PIDs
+[**HOME**](Home) » [**Filters**](Filters) » Stream to file
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # writegen  
   
-Description: Generic single stream to file converter, used when extracting/converting PIDs  
+Description: Stream to file  
   
+Generic single stream to file converter, used when extracting/converting PIDs.  
 The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any pid connection.  
   
 Options (expert):  

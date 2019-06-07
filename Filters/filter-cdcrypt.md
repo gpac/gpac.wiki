@@ -1,11 +1,11 @@
-[**HOME**](Home) » [**Filters**](Filters) » CENC, ISMA and adobe decryptor
+[**HOME**](Home) » [**Filters**](Filters) » CENC decryptor
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # cdcrypt  
   
-Description: CENC, ISMA and adobe decryptor  
+Description: CENC decryptor  
   
-The CENC/ISMA decryptor uses a configuration file for retrieving keys. The syntax is available at:  
+The CENC decryptor supports decrypting CENC, ISMA and Adobe streams. It uses a configuration file for retrieving keys. The syntax is available at:  
 https://gpac.wp.imt.fr/mp4box/encryption/common-encryption/  
 The file can be set per PID using the property DecryptFile (highest priority), CryptFile (lower priority)  
 or set at the filter option level (lowest priority).  

@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Inspect packets on pids
+[**HOME**](Home) » [**Filters**](Filters) » Inspect packets
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # inspect  
   
-Description: Inspect packets on pids  
+Description: Inspect packets  
   
 The inspector filter can be used to dump pid and packets. Te default options load only pid changes.  
 The packet inspector mode can be configured to dump specific properties of packets using the fmt option.  

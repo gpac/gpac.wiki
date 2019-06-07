@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Inspect packets on demux pids (not file)
+[**HOME**](Home) » [**Filters**](Filters) » Probe source
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # probe  
   
-Description: Inspect packets on demux pids (not file)  
+Description: Probe source  
 Options (expert):  
 __log__ (string):                           set inspect log filename. Default stderr. minmax: fileName or stderr or stdout  
 __mode__ (unsigned int):                    dump mode  

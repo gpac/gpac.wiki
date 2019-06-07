@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-DASH & HLS access engine
+[**HOME**](Home) » [**Filters**](Filters) » MPEG-DASH and HLS client
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # dashin  
   
-Description: MPEG-DASH & HLS access engine  
+Description: MPEG-DASH and HLS client  
 Options (expert):  
 __auto_switch__ (unsigned int):             switch quality every N segments, disabled if 0. Default 0.  
 __store__ (unsigned int):                   enable file caching  

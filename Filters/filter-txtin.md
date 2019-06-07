@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Timed text  SRT, SUB, TTXT, QT-TeXML, WebVTT, TTML and SWF2SVG loader
+[**HOME**](Home) » [**Filters**](Filters) » Subtitle loader
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # txtin  
   
-Description: Timed text  SRT, SUB, TTXT, QT-TeXML, WebVTT, TTML and SWF2SVG loader  
+Description: Subtitle loader  
 Options (expert):  
 __webvtt__ (boolean):                       force WebVTT import of SRT files. Default false.  
 __nodefbox__ (boolean):                     skip default text box. Default false.  

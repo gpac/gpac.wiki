@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Video flip filter
+[**HOME**](Home) » [**Filters**](Filters) » Video flip
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # vflip  
   
-Description: Video flip filter  
+Description: Video flip  
   
 Filter used to flip video frames vertically, horizontally, in both directions or no flip  
   

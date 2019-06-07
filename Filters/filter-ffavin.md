@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » FFMPEG Audio Video Capture Lavd58.6.101
+[**HOME**](Home) » [**Filters**](Filters) » FFMPEG AV Capture
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # ffavin  
   
-Description: FFMPEG Audio Video Capture Lavd58.6.101  
+Description: FFMPEG AV Capture  
   
 Typical classes ar 'dshow' on windows, 'avfoundation' on OSX, 'video4linux2' or 'x11grab' on linux  
   
@@ -25,5 +25,5 @@ __copy__ (unsigned int):                    set copy mode of raw frames
 - AV: all frames are copied. Default A. Enum: N|A|V|AV  
 __sclock__ (boolean):                       use system clock (us) instead of device timestamp (for buggy devices). Default false.  
 __probes__ (unsigned int):                  probe a given number of video frames before emitting - this usually helps with bad timing of the first frames. Default 10. minmax: 0-100  
-__*__ (string):                             any possible args defined for AVInputFormat and AVFormatContext. No default. Meta  
+__*__ (string):                             any possible args defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`. No default. Meta  
   

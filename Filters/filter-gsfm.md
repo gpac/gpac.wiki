@@ -1,9 +1,12 @@
-[**HOME**](Home) » [**Filters**](Filters) » GPAC Super/Simple/Serialized/Stream/State Format multiplexer
+[**HOME**](Home) » [**Filters**](Filters) » GSF Muxer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # gsfm  
   
-Description: GPAC Super/Simple/Serialized/Stream/State Format multiplexer  
+Description: GSF Muxer  
+  
+
+# GPAC Super/Simple/Serialized/Stream/State Format multiplexer  
   
 This filter serializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs. This allows either saving to file a session, or forwarding the state/data of streams to another instance of GPAC using either pipes or sockets. Upstream events are not serialized.  
   

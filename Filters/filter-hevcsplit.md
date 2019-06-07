@@ -1,8 +1,8 @@
-[**HOME**](Home) » [**Filters**](Filters) » Stream spliter
+[**HOME**](Home) » [**Filters**](Filters) » HEVC tile spliter
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # hevcsplit  
   
-Description: Stream spliter  
+Description: HEVC tile spliter  
 Options (expert):  
   

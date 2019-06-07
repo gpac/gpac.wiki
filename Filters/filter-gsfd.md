@@ -1,9 +1,12 @@
-[**HOME**](Home) » [**Filters**](Filters) » GPAC Super/Simple/Serialized/Stream/State Format demultiplexer
+[**HOME**](Home) » [**Filters**](Filters) » GSF Demuxer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # gsfd  
   
-Description: GPAC Super/Simple/Serialized/Stream/State Format demultiplexer  
+Description: GSF Demuxer  
+  
+
+# GPAC Super/Simple/Serialized/Stream/State Format demultiplexer  
   
 This filter deserializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs.  
 This allows either reading a session saved to file, or receiving the state/data of streams from another instance of GPAC  

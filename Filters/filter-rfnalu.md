@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » NALU Video (AVC & HEVC) reframer
+[**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rfnalu  
   
-Description: NALU Video (AVC & HEVC) reframer  
+Description: AVC/HEVC reframer  
   
 This demuxer only produces ISOBMFF-compatible output: start codes are removed, NALU length field added and avcC/hvcC config created.  
 	The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS > CTS.  

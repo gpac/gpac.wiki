@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 Transport Stream muxer
+[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS muxer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # mxts  
   
-Description: MPEG-2 Transport Stream muxer  
+Description: MPEG-2 TS muxer  
   
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  

@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » GPAC interactive media compositor
+[**HOME**](Home) » [**Filters**](Filters) » Compositor
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # compositor  
   
-Description: GPAC interactive media compositor  
+Description: Compositor  
   
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
 The filter is explicit only and is never loaded during link resolution.  

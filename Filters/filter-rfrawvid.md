@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » RAW video (YUV, RGB) reframer
+[**HOME**](Home) » [**Filters**](Filters) » RAW video reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rfrawvid  
   
-Description: RAW video (YUV, RGB) reframer  
+Description: RAW video reframer  
 Options (expert):  
 __size__ (vec2d int):                       source video resolution. Default 0x0.  
 __spfmt__ (pixel format):                   source pixel format. When not set, derived from file extension. Default none. minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas  

@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Generic file input
+[**HOME**](Home) » [**Filters**](Filters) » File input
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # fin  
   
-Description: Generic file input  
+Description: File input  
 Options (expert):  
 __src__ (string):                           location of source content. No default.  
 __block_size__ (unsigned int):              block size used to read file. Default 5000.  

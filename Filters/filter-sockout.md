@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » UDP / TCP socket output
+[**HOME**](Home) » [**Filters**](Filters) » UDP/TCP output
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # sockout  
   
-Description: UDP / TCP socket output  
+Description: UDP/TCP output  
   
 This filter handles generic output sockets (mono-directionnal) in blocking mode only.  
 The filter can work in server mode, waiting for source connections, or or in client mode, directly connecting.  

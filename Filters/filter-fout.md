@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Generic file output
+[**HOME**](Home) » [**Filters**](Filters) » File output
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # fout  
   
-Description: Generic file output  
+Description: File output  
   
 The file output filter can work as a null sink when its destination is "null", dropping all input packets. In this case it accepts ANY type of input pid, not just file ones.  
 In regular mode, the filter will dump to file incomming packets (stream type file), starting a new file for each packet having a start block set, unless operating in cat mode.  

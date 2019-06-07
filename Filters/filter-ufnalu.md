@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » ISOBMFF to AnnexB (start codes) writer for AVC|H264 and HEVC
+[**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC to AnnexB writer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # ufnalu  
   
-Description: ISOBMFF to AnnexB (start codes) writer for AVC|H264 and HEVC  
+Description: AVC/HEVC to AnnexB writer  
 Options (expert):  
 __rcfg__ (boolean):                         force repeating decoder config at each I-frame. Default true.  
 __extract__ (unsigned int):                 layer extraction mode  

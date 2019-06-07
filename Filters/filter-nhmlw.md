@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » NHML file writer
+[**HOME**](Home) » [**Filters**](Filters) » NHML writer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # nhmlw  
   
-Description: NHML file writer  
+Description: NHML writer  
 Options (expert):  
 __exporter__ (boolean):                     compatibility with old exporter, displays export results. Default false.  
 __dims__ (boolean):                         use DIMS mode. Default false.  

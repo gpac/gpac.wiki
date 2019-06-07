@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-1 MPEG-2 MPEG-4(Part2) video reframer
+[**HOME**](Home) » [**Filters**](Filters) » M1V/M4V reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rfmpgvid  
   
-Description: MPEG-1 MPEG-2 MPEG-4(Part2) video reframer  
+Description: M1V/M4V reframer  
   
 The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS > CTS  
   

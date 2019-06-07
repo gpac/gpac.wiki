@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-DASH and HLS segmenter
+[**HOME**](Home) » [**Filters**](Filters) » DASH and HLS segmenter
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # dasher  
   
-Description: MPEG-DASH and HLS segmenter  
+Description: DASH and HLS segmenter  
   
 
 # GPAC DASH and HLS segmenter  

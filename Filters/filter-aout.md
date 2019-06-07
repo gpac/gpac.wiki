@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Audio soundcard output
+[**HOME**](Home) » [**Filters**](Filters) » Audio output
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # aout  
   
-Description: Audio soundcard output  
+Description: Audio output  
 Options (expert):  
 __drv__ (string):                           audio driver name. No default.  
 __bnum__ (unsigned int):                    number of audio buffers - 0 for auto. Default 2.  

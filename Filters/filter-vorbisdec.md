@@ -1,8 +1,8 @@
-[**HOME**](Home) » [**Filters**](Filters) » OGG/Vorbis decoder
+[**HOME**](Home) » [**Filters**](Filters) » Vorbis decoder
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # vorbisdec  
   
-Description: OGG/Vorbis decoder  
+Description: Vorbis decoder  
 No options  
   

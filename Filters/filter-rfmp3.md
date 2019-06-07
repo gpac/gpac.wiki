@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-1/2 audio reframer
+[**HOME**](Home) » [**Filters**](Filters) » MP3 reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rfmp3  
   
-Description: MPEG-1/2 audio reframer  
+Description: MP3 reframer  
 Options (expert):  
 __index_dur__ (number):                     indexing window length. Default 1.0.  
 __expart__ (boolean):                       expose pictures as a dedicated video pid. Default false.  

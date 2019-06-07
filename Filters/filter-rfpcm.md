@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » PCM audio reframer
+[**HOME**](Home) » [**Filters**](Filters) » PCM reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rfpcm  
   
-Description: PCM audio reframer  
+Description: PCM reframer  
 Options (expert):  
 __sr__ (unsigned int):                      sample rate. Default 44100.  
 __safmt__ (audio format):                   audio format. Default none. minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp  

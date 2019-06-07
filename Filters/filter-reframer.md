@@ -1,10 +1,11 @@
-[**HOME**](Home) » [**Filters**](Filters) » Passthrough filter ensuring reframing, and optionnally decoding, of inputs
+[**HOME**](Home) » [**Filters**](Filters) » Media Reframer
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # reframer  
   
-Description: Passthrough filter ensuring reframing, and optionnally decoding, of inputs  
+Description: Media Reframer  
   
+Passthrough filter ensuring reframing, and optionnally decoding, of inputs  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  
 The filter can be used to filter out packets based on SAP types, for example to extract only the key frames (SAP 1,2,3) of a video  
 The filter can be used to add real-time regulation of input packets. For example to simulate a live DASH:  

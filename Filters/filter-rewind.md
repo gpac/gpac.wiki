@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**Filters**](Filters) » Audio and video rewinder
+[**HOME**](Home) » [**Filters**](Filters) » Audio/Video rewinder
 <!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # rewind  
   
-Description: Audio and video rewinder  
+Description: Audio/Video rewinder  
   
 The filter is in passthrough if speed is positive. Otherwise, it reverts decoded GOPs for video, or revert samples in decoded frame for audio.  
   
