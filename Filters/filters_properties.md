@@ -1,4 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Built-in Properties
+<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 # GPAC Built-in properties
 Built-in properties for PIDs and packets "Name (4CC type FLAGS): description"  
 FLAGS can be D (dropable - cf gsfm help), P (packet)  

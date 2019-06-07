@@ -1,4 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Configuration
+<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 
 # Configuration file  
   

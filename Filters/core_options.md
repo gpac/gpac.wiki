@@ -1,4 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Core Options
+<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 # GPAC Core Options
 libgpac core options:  
 __-noprog__ (boolean): disable progress messages  

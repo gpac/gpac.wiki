@@ -1,4 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Usage
+<!-- automatically generated - do not edit, patch gpac/application/gpac/main.c -->
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
