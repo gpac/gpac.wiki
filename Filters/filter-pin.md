@@ -38,11 +38,11 @@ The pipe input can be created in blocking mode or non-blocking mode. If the filt
 
 # Options    
   
-__src__ (string):                           location of source content. No default.  
-__block_size__ (unsigned int):              buffer size used to read pipe. Default 5000.  
-__ext__ (string):                           indicate file extension of pipe data. No default.  
-__mime__ (string):                          indicate mime type of pipe data. No default.  
-__blk__ (boolean):                          open pipe in block mode - see filter help. Default false.  
-__ka__ (boolean):                           keep-alive pipe when end of input is detected - see filter help. Default false.  
-__mkp__ (boolean):                          create pipe if not found - see filter help. Default false.  
+__src__ (string):                            No default.location of source content.  
+__block_size__ (unsigned int):               Default 5000.buffer size used to read pipe.  
+__ext__ (string):                            No default.indicate file extension of pipe data.  
+__mime__ (string):                           No default.indicate mime type of pipe data.  
+__blk__ (boolean):                           Default false.open pipe in block mode - see filter help.  
+__ka__ (boolean):                            Default false.keep-alive pipe when end of input is detected - see filter help.  
+__mkp__ (boolean):                           Default false.create pipe if not found - see filter help.  
   

@@ -10,5 +10,5 @@ This filter parses AMR, AMR Wideband, EVRC and SMV files/data and outputs corres
 
 # Options    
   
-__index_dur__ (number):                     indexing window length. Default 1.0.  
+__index_dur__ (number):                      Default 1.0.indexing window length.  
   

@@ -29,43 +29,46 @@ In DASH mode, the PCR is always initialized at 0, and flush_rap is automatically
 
 # Options    
   
-__breq__ (unsigned int):                    buffer requirements in ms for input pids. Default 100.  
-__pmt_id__ (unsigned int):                  define the ID of the first PMT to use in the mux. Default 100.  
-__rate__ (unsigned int):                    target rate in bps of the multiplex. If not set, variable rate is used. Default 0.  
-__pmt_rate__ (unsigned int):                interval between PMT in ms. Default 200.  
-__pat_rate__ (unsigned int):                interval between PAT in ms. Default 200.  
-__pcr_offset__ (unsigned int):              offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media. Default -1.  
-__mpeg4__ (unsigned int):                   force usage of MPEG-4 signaling (IOD and SL Config).  
+__breq__ (unsigned int):                     Default 100.buffer requirements in ms for input pids.  
+__pmt_id__ (unsigned int):                   Default 100.define the ID of the first PMT to use in the mux.  
+__rate__ (unsigned int):                     Default 0.target rate in bps of the multiplex. If not set, variable rate is used.  
+__pmt_rate__ (unsigned int):                 Default 200.interval between PMT in ms.  
+__pat_rate__ (unsigned int):                 Default 200.interval between PAT in ms.  
+__pcr_offset__ (unsigned int):               Default -1.offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media.  
+__mpeg4__ (unsigned int):                    Default none. Enum: none|full|sceneforce usage of MPEG-4 signaling (IOD and SL Config).  
 - none: disables 4on2  
 - full: sends AUs as SL packets over section for OD, section/pes for scene (cf bifs_pes)  
-- scene: sends only scene streams as 4on2 but uses regular PES without SL for audio and video. Default none. Enum: none|full|scene  
-__pmt_version__ (unsigned int):             set version number of the PMT. Default 200.  
-__disc__ (boolean):                         set the discontinuity marker for the first packet of each stream. Default false.  
-__repeat_rate__ (unsigned int):             interval in ms between two carousel send for MPEG-4 systems. Is overriden by carousel duration PID property if defined. Default 0.  
-__repeat_img__ (unsigned int):              interval in ms between resending (as PES) of single-image streams. If 0, image data is sent once only. Default 0.  
-__max_pcr__ (unsigned int):                 set max interval in ms between 2 PCR. Default 100.  
-__nb_pack__ (unsigned int):                 pack N TS packets in output packets. Default 4.  
-__pes_pack__ (unsigned int):                set AU to PES packing mode.  
+- scene: sends only scene streams as 4on2 but uses regular PES without SL for audio and video.  
+  
+__pmt_version__ (unsigned int):              Default 200.set version number of the PMT.  
+__disc__ (boolean):                          Default false.set the discontinuity marker for the first packet of each stream.  
+__repeat_rate__ (unsigned int):              Default 0.interval in ms between two carousel send for MPEG-4 systems. Is overriden by carousel duration PID property if defined.  
+__repeat_img__ (unsigned int):               Default 0.interval in ms between resending (as PES) of single-image streams. If 0, image data is sent once only.  
+__max_pcr__ (unsigned int):                  Default 100.set max interval in ms between 2 PCR.  
+__nb_pack__ (unsigned int):                  Default 4.pack N TS packets in output packets.  
+__pes_pack__ (unsigned int):                 Default audio. Enum: audio|none|allset AU to PES packing mode.  
 - audio: will pack only multiple audio AUs in a PES  
 - none: make exactly one AU per PES  
-- all: will pack multiple AUs per PES for all streams. Default audio. Enum: audio|none|all  
-__rt__ (boolean):                           use real-time output. Default false.  
-__bifs_pes__ (unsigned int):                select BIFS streams packetization (PES vs sections)  
+- all: will pack multiple AUs per PES for all streams.  
+  
+__rt__ (boolean):                            Default false.use real-time output.  
+__bifs_pes__ (unsigned int):                 Default off. Enum: off|on|copyselect BIFS streams packetization (PES vs sections)  
 - on: uses BIFS PES  
 - off: uses BIFS sections  
-- copy: uses BIFS PES but removes timestamps in BIFS SL and only carries PES timestamps. Default off. Enum: off|on|copy  
-__flush_rap__ (boolean):                    force flushing mux program when RAP is found on video, and injects PAT and PMT before the next video PES begin. Default false.  
-__pcr_only__ (boolean):                     enable PCR-only TS packets. Default false.  
-__pcr_init__ (long int):                    set initial PCR value for the programs. Negative value implies random value is picked. Default -1.  
-__sid__ (unsigned int):                     set service ID for the program - see filter help. Default 0.  
-__name__ (string):                          set service name for the program - see filter help. No default.  
-__provider__ (string):                      set service provider name for the program - see filter help. No default.  
-__sdt_rate__ (unsigned int):                interval in ms between two DVB SDT tables. If 0, SDT is disabled. Default 0.  
-__temi__ (string):                          insert TEMI time codes in adaptation field - see filter help. No default.  
-__temi_delay__ (unsigned int):              set delay in ms between two TEMI url descriptors. Default 1000.  
-__temi_offset__ (unsigned int):             set offset in ms  to add to TEMI timecodes. Default 0.  
-__temi_ntp__ (boolean):                     insert NTP timestamp in TEMI timeline descriptor. Default false.  
-__log_freq__ (unsigned int):                delay between logs for realtime mux. Default 500.  
-__latm__ (boolean):                         use LATM AAC encapsulation instead of regular ADTS. Default false.  
-__subs_sidx__ (int):                        number of subsegments per sidx. negative value disables sidx. Default -1.  
+- copy: uses BIFS PES but removes timestamps in BIFS SL and only carries PES timestamps.  
+  
+__flush_rap__ (boolean):                     Default false.force flushing mux program when RAP is found on video, and injects PAT and PMT before the next video PES begin.  
+__pcr_only__ (boolean):                      Default false.enable PCR-only TS packets.  
+__pcr_init__ (long int):                     Default -1.set initial PCR value for the programs. Negative value implies random value is picked.  
+__sid__ (unsigned int):                      Default 0.set service ID for the program - see filter help.  
+__name__ (string):                           No default.set service name for the program - see filter help.  
+__provider__ (string):                       No default.set service provider name for the program - see filter help.  
+__sdt_rate__ (unsigned int):                 Default 0.interval in ms between two DVB SDT tables. If 0, SDT is disabled.  
+__temi__ (string):                           No default.insert TEMI time codes in adaptation field - see filter help.  
+__temi_delay__ (unsigned int):               Default 1000.set delay in ms between two TEMI url descriptors.  
+__temi_offset__ (unsigned int):              Default 0.set offset in ms  to add to TEMI timecodes.  
+__temi_ntp__ (boolean):                      Default false.insert NTP timestamp in TEMI timeline descriptor.  
+__log_freq__ (unsigned int):                 Default 500.delay between logs for realtime mux.  
+__latm__ (boolean):                          Default false.use LATM AAC encapsulation instead of regular ADTS.  
+__subs_sidx__ (int):                         Default -1.number of subsegments per sidx. negative value disables sidx.  
   

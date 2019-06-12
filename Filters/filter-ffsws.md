@@ -13,9 +13,10 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 
 # Options    
   
-__osize__ (vec2d int):                      osize of output video. When not set, input osize is used. No default.  
-__ofmt__ (pixel format):                    pixel format for output video. When not set, input format is used. Default none. minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas  
-__scale__ (unsigned int):                   scaling mode - see filter info. Default bicubic. Enum: fastbilinear|bilinear|bicubic|X|point|area|bicublin|gauss|sinc|lanzcos|spline  
-__p1__ (number):                            scaling algo param1 - see filter info. Default +I.  
-__p2__ (number):                            scaling algo param2 - see filter info. Default +I.  
+__osize__ (vec2d int):                       No default.osize of output video. When not set, input osize is used.  
+__ofmt__ (pixel format):                     Default none. minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbaspixel format for output video. When not set, input format is used.  
+__scale__ (unsigned int):                    Default bicubic. Enum: fastbilinear|bilinear|bicubic|X|point|area|bicublin|gauss|sinc|lanzcos|splinescaling mode - see filter info.  
+  
+__p1__ (number):                             Default +I.scaling algo param1 - see filter info.  
+__p2__ (number):                             Default +I.scaling algo param2 - see filter info.  
   

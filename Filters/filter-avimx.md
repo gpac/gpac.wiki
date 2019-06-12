@@ -10,7 +10,7 @@ This filter multiplexes raw or compressed audio and video to produce an AVI outp
 
 # Options    
   
-__dst__ (string):                           location of destination file. No default.  
-__fps__ (fraction):                         default framerate if none indicated in stream. Default 25/1.  
-__noraw__ (boolean):                        disable raw output in AVI, only compressed ones allowed. Default false.  
+__dst__ (string):                            No default.location of destination file.  
+__fps__ (fraction):                          Default 25/1.default framerate if none indicated in stream.  
+__noraw__ (boolean):                         Default false.disable raw output in AVI, only compressed ones allowed.  
   

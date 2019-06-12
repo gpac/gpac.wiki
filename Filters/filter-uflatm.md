@@ -10,5 +10,5 @@ This filter converts AAC streams into LATM encapsulated data.
 
 # Options    
   
-__fdsi__ (fraction):                        set delay between two LATM Audio Config. Default 0.  
+__fdsi__ (fraction):                         Default 0.set delay between two LATM Audio Config.  
   

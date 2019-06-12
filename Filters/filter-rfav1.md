@@ -10,9 +10,9 @@ This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and out
 
 # Options    
   
-__fps__ (fraction):                         import frame rate. Default 25000/1000.  
-__autofps__ (boolean):                      detect FPS from bitstream, fallback to fps option if not possible. Default true.  
-__index_dur__ (number):                     indexing window length. Default 1.0.  
-__importer__ (boolean):                     compatibility with old importer. Default false.  
-__deps__ (boolean):                         import samples dependencies information. Default false.  
+__fps__ (fraction):                          Default 25000/1000.import frame rate.  
+__autofps__ (boolean):                       Default true.detect FPS from bitstream, fallback to fps option if not possible.  
+__index_dur__ (number):                      Default 1.0.indexing window length.  
+__importer__ (boolean):                      Default false.compatibility with old importer.  
+__deps__ (boolean):                          Default false.import samples dependencies information.  
   

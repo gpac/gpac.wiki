@@ -18,26 +18,27 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 
 # Options    
   
-__drv__ (string):                           video driver name. No default.  
-__vsync__ (boolean):                        enable video screen sync. Default true.  
-__drop__ (boolean):                         enable droping late frames. Default false.  
-__disp__ (unsigned int):                    display mode  
+__drv__ (string):                            No default.video driver name.  
+__vsync__ (boolean):                         Default true.enable video screen sync.  
+__drop__ (boolean):                          Default false.enable droping late frames.  
+__disp__ (unsigned int):                     Default gl. Enum: gl|pbo|blit|softdisplay mode  
 - gl: OpenGL  
 - pbo: OpenGL with PBO  
 - blit: 2D hardware blit  
-- soft: software blit. Default gl. Enum: gl|pbo|blit|soft  
-__start__ (number):                         set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur. Default 0.0.  
-__dur__ (fraction):                         only play the specified duration. Default 0.  
-__speed__ (number):                         set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1. Default 1.0.  
-__hold__ (number):                          number of seconds to hold display for single-frame streams. A negative value force a hold on last frame for single or multi-frames streams. Default 1.0.  
-__linear__ (boolean):                       use linear filtering instead of nearest pixel for GL mode. Default false.  
-__back__ (unsigned int):                    back color for transparent images. Default 0x808080.  
-__wsize__ (vec2d int):                      default init window size. 0x0 holds the window size of the first frame. Negative values indicate video media size. Default -1x-1.  
-__wpos__ (vec2d int):                       default position (0,0 top-left). Default -1x-1.  
-__delay__ (fraction):                       set delay, positive value displays after audio clock. Default 0. Updatable  
-__hide__ (boolean):                         hide output window. Default false.  
-__fullscreen__ (boolean):                   use fullcreen. Default false.  
-__buffer__ (unsigned int):                  set buffer in ms. Default 100.  
-__dumpframes__ (uint list):                 ordered list of frames to dump, 1 being first frame - see filter help. No default.  
-__out__ (string):                           radical of dump frame filenames. If no extension is provided, frames as exported as $OUT_%d.PFMT.. Default dump.  
+- soft: software blit.  
+  
+__start__ (number):                          Default 0.0.set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur.  
+__dur__ (fraction):                          Default 0.only play the specified duration.  
+__speed__ (number):                          Default 1.0.set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1.  
+__hold__ (number):                           Default 1.0.number of seconds to hold display for single-frame streams. A negative value force a hold on last frame for single or multi-frames streams.  
+__linear__ (boolean):                        Default false.use linear filtering instead of nearest pixel for GL mode.  
+__back__ (unsigned int):                     Default 0x808080.back color for transparent images.  
+__wsize__ (vec2d int):                       Default -1x-1.default init window size. 0x0 holds the window size of the first frame. Negative values indicate video media size.  
+__wpos__ (vec2d int):                        Default -1x-1.default position (0,0 top-left).  
+__delay__ (fraction):                        Default 0. Updatableset delay, positive value displays after audio clock.  
+__hide__ (boolean):                          Default false.hide output window.  
+__fullscreen__ (boolean):                    Default false.use fullcreen.  
+__buffer__ (unsigned int):                   Default 100.set buffer in ms.  
+__dumpframes__ (uint list):                  No default.ordered list of frames to dump, 1 being first frame - see filter help.  
+__out__ (string):                            Default dump.radical of dump frame filenames. If no extension is provided, frames as exported as $OUT_%d.PFMT..  
   

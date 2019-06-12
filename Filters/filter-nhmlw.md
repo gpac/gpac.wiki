@@ -10,14 +10,15 @@ This filter converts a single stream to an NHML output file.
 
 # Options    
   
-__exporter__ (boolean):                     compatibility with old exporter, displays export results. Default false.  
-__dims__ (boolean):                         use DIMS mode. Default false.  
-__name__ (string):                          set output name of files produced (needed media/info files refered to from XML. Default dump.nhml.  
-__nhmlonly__ (boolean):                     only dump NHML info, not media. Default false.  
-__full__ (boolean):                         full NHML dump. Default false.  
-__chksum__ (unsigned int):                  insert frame checksum  
+__exporter__ (boolean):                      Default false.compatibility with old exporter, displays export results.  
+__dims__ (boolean):                          Default false.use DIMS mode.  
+__name__ (string):                           Default dump.nhml.set output name of files produced (needed media/info files refered to from XML.  
+__nhmlonly__ (boolean):                      Default false.only dump NHML info, not media.  
+__full__ (boolean):                          Default false.full NHML dump.  
+__chksum__ (unsigned int):                   Default none. Enum: none|crc|sha1insert frame checksum  
 - none: no checksum  
 - crc: CRC32 checksum  
-- sha1: SHA1 checksum. Default none. Enum: none|crc|sha1  
-__filep__ (pointer):                        dump directly to the given FILE pointer (used by MP4Box). No default.  
+- sha1: SHA1 checksum.  
+  
+__filep__ (pointer):                         No default.dump directly to the given FILE pointer (used by MP4Box).  
   

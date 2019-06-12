@@ -38,28 +38,29 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 
 # Options    
   
-__dst__ (string):                           location of destination file - see filter help . No default.  
-__port__ (unsigned int):                    server port. Default 554.  
-__firstport__ (unsigned int):               port for first stream in session. Default 6000.  
-__mtu__ (unsigned int):                     size of RTP MTU in bytes. Default 1460.  
-__ttl__ (unsigned int):                     time-to-live for muticast packets. A value of 0 uses client requested TTL, or 1. Default 0.  
-__ifce__ (string):                          default network inteface to use. No default.  
-__payt__ (unsigned int):                    payload type to use for dynamic configs.. Default 96. minmax: 96-127  
-__mpeg4__ (boolean):                        send all streams using MPEG-4 generic payload format if posible. Default false.  
-__delay__ (int):                            send delay for packet (negative means send earlier). Default 0.  
-__tt__ (unsigned int):                      time tolerance in microseconds. Whenever schedule time minus realtime is below this value, the packet is sent right away. Default 1000.  
-__runfor__ (int):                           run the session for the given time in ms. Negative value means run for ever (if loop) or source duration, 0 only outputs the sdp. Default -1.  
-__tso__ (int):                              set timestamp offset in microsecs. Negative value means random initial timestamp. Default -1.  
-__xps__ (boolean):                          force parameter set injection at each SAP. If not set, only inject if different from SDP ones. Default false.  
-__latm__ (boolean):                         use latm for AAC payload format. Default false.  
-__mounts__ (string list):                   list of directories to expose in server mode. No default.  
-__block_size__ (unsigned int):              block size used to read TCP socket. Default 4096.  
-__user_agent__ (string):                    user agent string, by default solved from GPAC preferences. Default $GPAC_UA.  
-__close__ (boolean):                        close RTSP connection after each request, except when RTP over RTSP is used. Default true.  
-__loop__ (boolean):                         loop all streams in session (not always possible depending on source type) - see filter help.. Default true.  
-__dynurl__ (boolean):                       allow dynamic service assembly - see filter help.. Default false.  
-__mcast__ (unsigned int):                   control multicast setup of a session.  
+__dst__ (string):                            No default.location of destination file - see filter help .  
+__port__ (unsigned int):                     Default 554.server port.  
+__firstport__ (unsigned int):                Default 6000.port for first stream in session.  
+__mtu__ (unsigned int):                      Default 1460.size of RTP MTU in bytes.  
+__ttl__ (unsigned int):                      Default 0.time-to-live for muticast packets. A value of 0 uses client requested TTL, or 1.  
+__ifce__ (string):                           No default.default network inteface to use.  
+__payt__ (unsigned int):                     Default 96. minmax: 96-127payload type to use for dynamic configs..  
+__mpeg4__ (boolean):                         Default false.send all streams using MPEG-4 generic payload format if posible.  
+__delay__ (int):                             Default 0.send delay for packet (negative means send earlier).  
+__tt__ (unsigned int):                       Default 1000.time tolerance in microseconds. Whenever schedule time minus realtime is below this value, the packet is sent right away.  
+__runfor__ (int):                            Default -1.run the session for the given time in ms. Negative value means run for ever (if loop) or source duration, 0 only outputs the sdp.  
+__tso__ (int):                               Default -1.set timestamp offset in microsecs. Negative value means random initial timestamp.  
+__xps__ (boolean):                           Default false.force parameter set injection at each SAP. If not set, only inject if different from SDP ones.  
+__latm__ (boolean):                          Default false.use latm for AAC payload format.  
+__mounts__ (string list):                    No default.list of directories to expose in server mode.  
+__block_size__ (unsigned int):               Default 4096.block size used to read TCP socket.  
+__user_agent__ (string):                     Default $GPAC_UA.user agent string, by default solved from GPAC preferences.  
+__close__ (boolean):                         Default true.close RTSP connection after each request, except when RTP over RTSP is used.  
+__loop__ (boolean):                          Default true.loop all streams in session (not always possible depending on source type) - see filter help..  
+__dynurl__ (boolean):                        Default false.allow dynamic service assembly - see filter help..  
+__mcast__ (unsigned int):                    Default off. Enum: off|on|mirrorcontrol multicast setup of a session.  
 - off: clients are never allowed to create a multicast  
 - on: clients can create multicast sessions  
-- mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session. Default off. Enum: off|on|mirror  
+- mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session.  
+  
   

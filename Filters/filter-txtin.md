@@ -10,16 +10,16 @@ This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and 
 
 # Options    
   
-__webvtt__ (boolean):                       force WebVTT import of SRT files. Default false.  
-__nodefbox__ (boolean):                     skip default text box. Default false.  
-__noflush__ (boolean):                      skip final sample flush for srt. Default false.  
-__fontname__ (string):                      default font to use. No default.  
-__fontsize__ (unsigned int):                default font size. Default 18.  
-__lang__ (string):                          default language to use. No default.  
-__width__ (unsigned int):                   default width of text area, set to 0 to resolve against visual PIDs. Default 0.  
-__height__ (unsigned int):                  default height of text area, set to 0 to resolve against visual PIDs. Default 0.  
-__x__ (unsigned int):                       default horizontal offset of text area: -1 (left), 0 (center) or 1 (right). Default 0.  
-__y__ (unsigned int):                       default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top). Default 0.  
-__zorder__ (int):                           default z-order of the PID. Default 0.  
-__timescale__ (unsigned int):               default timescale of the PID. Default 1000.  
+__webvtt__ (boolean):                        Default false.force WebVTT import of SRT files.  
+__nodefbox__ (boolean):                      Default false.skip default text box.  
+__noflush__ (boolean):                       Default false.skip final sample flush for srt.  
+__fontname__ (string):                       No default.default font to use.  
+__fontsize__ (unsigned int):                 Default 18.default font size.  
+__lang__ (string):                           No default.default language to use.  
+__width__ (unsigned int):                    Default 0.default width of text area, set to 0 to resolve against visual PIDs.  
+__height__ (unsigned int):                   Default 0.default height of text area, set to 0 to resolve against visual PIDs.  
+__x__ (unsigned int):                        Default 0.default horizontal offset of text area: -1 (left), 0 (center) or 1 (right).  
+__y__ (unsigned int):                        Default 0.default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top).  
+__zorder__ (int):                            Default 0.default z-order of the PID.  
+__timescale__ (unsigned int):                Default 1000.default timescale of the PID.  
   

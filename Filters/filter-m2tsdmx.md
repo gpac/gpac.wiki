@@ -10,6 +10,6 @@ This filter demultiplexes MPEG-2 Transport Stream files/data into a set of media
 
 # Options    
   
-__temi_url__ (string):                      force TEMI URL. No default.  
-__dsmcc__ (boolean):                        enable DSMCC receiver. Default no.  
+__temi_url__ (string):                       No default.force TEMI URL.  
+__dsmcc__ (boolean):                         Default no.enable DSMCC receiver.  
   
