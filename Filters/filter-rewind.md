@@ -11,5 +11,6 @@ The filter is in passthrough if speed is positive. Otherwise, it reverts decoded
 
 # Options    
   
-__rbuffer__ (unsigned int):                  Default 100. size of video rewind buffer in frames. If more frames than this, flush is performed  
+__rbuffer__ (unsigned int                    Default 100. ):    
+size of video rewind buffer in frames. If more frames than this, flush is performed  
   

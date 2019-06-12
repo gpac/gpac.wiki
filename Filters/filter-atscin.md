@@ -23,13 +23,22 @@ On OSX with VM packet replay you will need to force multicast routing, eg: "rout
 
 # Options    
   
-__src__ (string):                            No default. location of source content - see filter help  
-__ifce__ (string):                           No default. default interface to use for multicast. If NULL, the default system interface will be used  
-__cache__ (boolean):                         Default true. indicate the files should populate GPAC HTTP cache - see filter help  
-__service__ (int):                           Default -2. service ID to bootstrap on. 0 means tune to no service, -1 tune all services -2 means tune on first service found  
-__buffer__ (unsigned int):                   Default 0x80000. receive buffer size to use in bytes  
-__timeout__ (unsigned int):                  Default 5000. timeout in ms after which tunein fails  
-__kc__ (boolean):                            Default false. keep corrupted file  
-__sr__ (boolean):                            Default true. skip repeated files - ignored in cache mode  
-__stsi__ (boolean):                          Default false. define one output pid per tsi/serviceID - ignored in cache mode, see filter help  
+__src__ (string                              No default. ):    
+location of source content - see filter help  
+__ifce__ (string                             No default. ):    
+default interface to use for multicast. If NULL, the default system interface will be used  
+__cache__ (boolean                           Default true. ):    
+indicate the files should populate GPAC HTTP cache - see filter help  
+__service__ (int                             Default -2. ):    
+service ID to bootstrap on. 0 means tune to no service, -1 tune all services -2 means tune on first service found  
+__buffer__ (unsigned int                     Default 0x80000. ):    
+receive buffer size to use in bytes  
+__timeout__ (unsigned int                    Default 5000. ):    
+timeout in ms after which tunein fails  
+__kc__ (boolean                              Default false. ):    
+keep corrupted file  
+__sr__ (boolean                              Default true. ):    
+skip repeated files - ignored in cache mode  
+__stsi__ (boolean                            Default false. ):    
+define one output pid per tsi/serviceID - ignored in cache mode, see filter help  
   

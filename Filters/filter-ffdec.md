@@ -10,5 +10,6 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 
 # Options    
   
-__*__ (string):                              No default.  Metaany possible args defined for AVCodecContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`  
+__*__ (string                                No default.  Meta):    
+any possible args defined for AVCodecContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`  
   

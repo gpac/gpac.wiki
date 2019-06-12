@@ -13,15 +13,21 @@ Unless disabled at session level (see `-h core`), mime and file extensions are u
 
 # Options    
   
-__src__ (string):                            No default. location of source content  
-__block_size__ (unsigned int):               Default 1000000. block size used to read file  
-__cache__ (unsigned int):                    Default disk.  Enum: disk|keep|mem|none. set cache mode  
+__src__ (string                              No default. ):    
+location of source content  
+__block_size__ (unsigned int                 Default 1000000. ):    
+block size used to read file  
+__cache__ (unsigned int                      Default disk.  Enum: disk|keep|mem|none.):    
+set cache mode  
 - disk: cache to disk,  discard once session is no longer used  
 - disk: cache to disk and keep  
 - mem: stores to memory, discard once session is no longer used  
 - none: no cache  
   
-__range__ (64-bit fraction):                 Default 0-0. set byte range, as fraction  
-__ext__ (string):                            No default. override file extension  
-__mime__ (string):                           No default. set file mime type  
+__range__ (64-bit fraction                   Default 0-0. ):    
+set byte range, as fraction  
+__ext__ (string                              No default. ):    
+override file extension  
+__mime__ (string                             No default. ):    
+set file mime type  
   
