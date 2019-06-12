@@ -10,6 +10,6 @@ This filter parses H263 files/data and outputs corresponding visual PID and fram
 
 # Options    
   
-__fps__ (fraction):                          Default 15000/1000.import frame rate.  
-__index_dur__ (number):                      Default 1.0.indexing window length.  
+__fps__ (fraction):                          Default 15000/1000. import frame rate  
+__index_dur__ (number):                      Default 1.0. indexing window length  
   

@@ -151,44 +151,44 @@ The dasher will add the following properties to the output PIDs:
 
 # Options    
   
-__dur__ (number):                            Default 1.0.target segment duration in seconds.  
-__tpl__ (boolean):                           Default true.use template mode (multiple segment, template URLs).  
-__stl__ (boolean):                           Default false.use segment timeline (ignored in on_demand mode).  
-__dmode__ (unsigned int):                    Default static. Enum: static|dynamic|dynlast Updatabledash content mode  
+__dur__ (number):                            Default 1.0. target segment duration in seconds  
+__tpl__ (boolean):                           Default true. use template mode (multiple segment, template URLs)  
+__stl__ (boolean):                           Default false. use segment timeline (ignored in on_demand mode)  
+__dmode__ (unsigned int):                    Default static.  Enum: static|dynamic|dynlast.  Updatabledash content mode  
 - static: static content  
 - dynamic: live generation  
-- dynlast: last call for live, will turn the MPD into static.  
+- dynlast: last call for live, will turn the MPD into static  
   
-__sseg__ (boolean):                          Default false.single segment is used.  
-__sfile__ (boolean):                         Default false.use a single file for all segments (default in on_demand).  
-__align__ (boolean):                         Default true.enable segment time alignment between representations.  
-__sap__ (boolean):                           Default true.enable spliting segments at SAP boundaries.  
-__mix_codecs__ (boolean):                    Default false.enable mixing different codecs in an adaptation set.  
-__ntp__ (unsigned int):                      Default rem. Enum: rem|yes|keepinsert/override NTP clock at the begining of each segment  
+__sseg__ (boolean):                          Default false. single segment is used  
+__sfile__ (boolean):                         Default false. use a single file for all segments (default in on_demand)  
+__align__ (boolean):                         Default true. enable segment time alignment between representations  
+__sap__ (boolean):                           Default true. enable spliting segments at SAP boundaries  
+__mix_codecs__ (boolean):                    Default false. enable mixing different codecs in an adaptation set  
+__ntp__ (unsigned int):                      Default rem.  Enum: rem|yes|keep. insert/override NTP clock at the begining of each segment  
 - rem: removes NTP from all input packets  
 - yes: inserts NTP at each segment start  
-- keep: leaves input packet NTP untouched..  
+- keep: leaves input packet NTP untouched.  
   
-__no_sar__ (boolean):                        Default false.do not check for identical sample aspect ratio for adaptation sets.  
-__m2ts__ (boolean):                          Default false.generate MPEG-2 TS output.  
-__forcep__ (boolean):                        Default false.force profile string for avc/hevc/aac.  
-__bs_switch__ (unsigned int):                Default def. Enum: def|off|on|inband|force|multibitstream switching mode (single init segment)  
+__no_sar__ (boolean):                        Default false. do not check for identical sample aspect ratio for adaptation sets  
+__m2ts__ (boolean):                          Default false. generate MPEG-2 TS output  
+__forcep__ (boolean):                        Default false. force profile string for avc/hevc/aac  
+__bs_switch__ (unsigned int):                Default def.  Enum: def|off|on|inband|force|multi. bitstream switching mode (single init segment)  
 - def: resolves to off for onDemand and inband for live  
 - off: disables BS switching  
 - on: enables it if same decoder configuration is possible  
 - inband: moves decoder config inband if possible  
 - force: enables it even if only one representation  
-- multi: uses multiple stsd entries in ISOBMFF.  
+- multi: uses multiple stsd entries in ISOBMFF  
   
-__avcp__ (string):                           No default.profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile.  
-__hvcp__ (string):                           No default.profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile.  
-__aacp__ (string):                           No default.profile to use for AAC if no profile could be found. If forcep is set, enforces this profile.  
-__av1p__ (string):                           No default.profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile.  
-__vpxp__ (string):                           No default.profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile.  
-__template__ (string):                       No default.template string to use to generate segment name - see filter help.  
-__ext__ (string):                            Default m4s.file extension to use for segments.  
-__asto__ (unsigned int):                     Default 0.availabilityStartTimeOffset to use. A negative value simply increases the AST, a positive value sets the ASToffset to representations.  
-__profile__ (unsigned int):                  Default auto. Enum: auto|live|onDemand|main|full|hbbtv1.5.live|dashavc264.live|dashavc264.onDemandtarget DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
+__avcp__ (string):                           No default. profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
+__hvcp__ (string):                           No default. profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
+__aacp__ (string):                           No default. profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
+__av1p__ (string):                           No default. profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
+__vpxp__ (string):                           No default. profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
+__template__ (string):                       No default. template string to use to generate segment name - see filter help  
+__ext__ (string):                            Default m4s. file extension to use for segments  
+__asto__ (unsigned int):                     Default 0. availabilityStartTimeOffset to use. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
+__profile__ (unsigned int):                  Default auto.  Enum: auto|live|onDemand|main|full|hbbtv1.5.live|dashavc264.live|dashavc264.onDemand. target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
 - auto: turns profile to live for dynamic and full for non-dynamic  
 - live: DASH live profile, using segment template  
 - onDemand: MPEG-DASH live profile  
@@ -196,45 +196,45 @@ __profile__ (unsigned int):                  Default auto. Enum: auto|live|onDem
 - full: MPEG-DASH full profile  
 - hbbtv1.5.live: HBBTV 1.5 DASH profile  
 - dashavc264.live: DASH-IF live profile  
-- dashavc264.onDemand: DASH-IF onDemand profile.  
+- dashavc264.onDemand: DASH-IF onDemand profile  
   
-__profX__ (string):                          No default.list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used.  
-__cp__ (unsigned int):                       Default set. Enum: set|rep|bothcontent protection element location  
+__profX__ (string):                          No default. list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
+__cp__ (unsigned int):                       Default set.  Enum: set|rep|both. content protection element location  
 - set: in adaptation set element  
 - rep: in representation element  
-- both: in both adaptation set and representation elements.  
+- both: in both adaptation set and representation elements  
   
-__pssh__ (unsigned int):                     Default v. Enum: v|f|mv|mf|m|nstorage mode for PSSH box  
+__pssh__ (unsigned int):                     Default v.  Enum: v|f|mv|mf|m|n. storage mode for PSSH box  
 - f: stores in movie fragment only  
 - v: stores in movie only  
 - m: stores in mpd only  
 - mf: stores in mpd and movie fragment  
 - mv: stores in mpd and movie  
-- n: discard pssh from mpd and segments.  
+- n: discard pssh from mpd and segments  
   
-__buf__ (int):                               Default -100.min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur).  
-__timescale__ (int):                         Default 0.set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale.  
-__check_dur__ (boolean):                     Default true.check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used.  
-__skip_seg__ (boolean):                      Default false.increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT.  
-__title__ (string):                          No default.MPD title.  
-__source__ (string):                         No default.MPD Source.  
-__info__ (string):                           No default.MPD info url.  
-__cprt__ (string):                           No default.MPD copyright string.  
-__lang__ (string):                           No default.language of MPD Info.  
-__location__ (string list):                  No default.set MPD locations to given URL.  
-__base__ (string list):                      No default.set base URLs of MPD.  
-__refresh__ (number):                        Default 0.refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration.  
-__tsb__ (number):                            Default 30.time-shift buffer depth in seconds. A negative value means infinity.  
-__subdur__ (number):                         Default 0.maximum duration of the input file to be segmentated. This does not change the segment duration, segmentation stops once segments produced exceeded the duration..  
-__ast__ (string):                            No default.set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!.  
-__state__ (string):                          No default.path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions.  
-__loop__ (boolean):                          Default false.loop source file when dashing with subdur and state. If not set, a new period is created once the source is over.  
-__split__ (boolean):                         Default true.enable cloning samples for text/metadata/scene description streams, marking further clones as redundant.  
-__hlsc__ (boolean):                          Default false.insert clock reference in variant playlist in live HLS.  
-__cues__ (string):                           No default.set cue file - see filter help.  
-__strict_cues__ (boolean):                   Default false.strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found.  
-__subs_sidx__ (int):                         Default -1.number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination.  
-__cmpd__ (boolean):                          Default false.skip line feed and spaces in MPD XML for more compacity.  
-___p_gentime__ (pointer):                    No default.pointer to u64 holding the ntp clock in ms of next DASH generation in live mode.  
-___p_mpdtime__ (pointer):                    No default.pointer to u64 holding the mpd time in ms of the last generated segment.  
+__buf__ (int):                               Default -100. min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur)  
+__timescale__ (int):                         Default 0. set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
+__check_dur__ (boolean):                     Default true. check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
+__skip_seg__ (boolean):                      Default false. increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT  
+__title__ (string):                          No default. MPD title  
+__source__ (string):                         No default. MPD Source  
+__info__ (string):                           No default. MPD info url  
+__cprt__ (string):                           No default. MPD copyright string  
+__lang__ (string):                           No default. language of MPD Info  
+__location__ (string list):                  No default. set MPD locations to given URL  
+__base__ (string list):                      No default. set base URLs of MPD  
+__refresh__ (number):                        Default 0. refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
+__tsb__ (number):                            Default 30. time-shift buffer depth in seconds. A negative value means infinity  
+__subdur__ (number):                         Default 0. maximum duration of the input file to be segmentated. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
+__ast__ (string):                            No default. set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
+__state__ (string):                          No default. path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
+__loop__ (boolean):                          Default false. loop source file when dashing with subdur and state. If not set, a new period is created once the source is over  
+__split__ (boolean):                         Default true. enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
+__hlsc__ (boolean):                          Default false. insert clock reference in variant playlist in live HLS  
+__cues__ (string):                           No default. set cue file - see filter help  
+__strict_cues__ (boolean):                   Default false. strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
+__subs_sidx__ (int):                         Default -1. number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
+__cmpd__ (boolean):                          Default false. skip line feed and spaces in MPD XML for more compacity  
+___p_gentime__ (pointer):                    No default. pointer to u64 holding the ntp clock in ms of next DASH generation in live mode  
+___p_mpdtime__ (pointer):                    No default. pointer to u64 holding the mpd time in ms of the last generated segment  
   

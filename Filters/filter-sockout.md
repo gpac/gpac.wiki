@@ -35,19 +35,19 @@ This reverts the send order of one random packet in each 100 packet window
 
 # Options    
   
-__dst__ (string):                            No default.location of destination file.  
-__sockbuf__ (unsigned int):                  Default 65536.block size used to read file.  
-__port__ (unsigned int):                     Default 1234.default port if not specified.  
-__ifce__ (string):                           No default.default multicast interface.  
-__ext__ (string):                            No default.file extension of pipe data - see filter help.  
-__mime__ (string):                           No default.mime type of pipe data - see filter help.  
-__listen__ (boolean):                        Default false.indicate the output socket works in server mode.  
-__maxc__ (unsigned int):                     Default +I.max number of concurrent connections.  
-__ka__ (boolean):                            Default false.keep socket alive if no more connections.  
-__kp__ (boolean):                            Default true.keep packets in queue if no more clients.  
-__start__ (number):                          Default 0.0.set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur.  
-__speed__ (number):                          Default 1.0.set playback speed. If speed is negative and start is 0, start is set to -1.  
-__rate__ (unsigned int):                     Default 0.set send rate in bps, disabled by default (as fast as possible).  
-__pckr__ (fraction):                         Default 0/0.reverse packet every N - see filter help.  
-__pckd__ (fraction):                         Default 0/0.drop packet every N - see filter help.  
+__dst__ (string):                            No default. location of destination file  
+__sockbuf__ (unsigned int):                  Default 65536. block size used to read file  
+__port__ (unsigned int):                     Default 1234. default port if not specified  
+__ifce__ (string):                           No default. default multicast interface  
+__ext__ (string):                            No default. file extension of pipe data - see filter help  
+__mime__ (string):                           No default. mime type of pipe data - see filter help  
+__listen__ (boolean):                        Default false. indicate the output socket works in server mode  
+__maxc__ (unsigned int):                     Default +I. max number of concurrent connections  
+__ka__ (boolean):                            Default false. keep socket alive if no more connections  
+__kp__ (boolean):                            Default true. keep packets in queue if no more clients  
+__start__ (number):                          Default 0.0. set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
+__speed__ (number):                          Default 1.0. set playback speed. If speed is negative and start is 0, start is set to -1  
+__rate__ (unsigned int):                     Default 0. set send rate in bps, disabled by default (as fast as possible)  
+__pckr__ (fraction):                         Default 0/0. reverse packet every N - see filter help  
+__pckd__ (fraction):                         Default 0/0. drop packet every N - see filter help  
   
