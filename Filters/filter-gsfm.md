@@ -33,33 +33,33 @@ This will remove properties of type 4CC1 and properties (built-in or not) of nam
 # Options    
   
 __sigsn__ (boolean                           Default false. ):    
-signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN  
+	signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN  
 __sigdur__ (boolean                          Default true. ):    
-signal duration  
+	signal duration  
 __sigbo__ (boolean                           Default false. ):    
-signal byte offset  
+	signal byte offset  
 __sigdts__ (boolean                          Default true. ):    
-signal decoding timestamp  
+	signal decoding timestamp  
 __dbg__ (unsigned int                        Default no.  Enum: no|nodata|nopck.):    
-set debug mode  
+	set debug mode  
 - no: disable debug  
 - nodata: force packet size to 0  
 - nopck: skip packet  
   
 __key__ (data                                No default. ):    
-encrypt packets using given key - see filter helps  
+	encrypt packets using given key - see filter helps  
 __IV__ (data                                 No default. ):    
-set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  
+	set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  
 __pattern__ (fraction                        Default 1/0. ):    
-set nb crypt / nb_skip block pattern. default is all encrypted  
+	set nb crypt / nb_skip block pattern. default is all encrypted  
 __mpck__ (unsigned int                       Default 0. ):    
-set max packet size. 0 means no fragmentation (each AU is sent in one packet)  
+	set max packet size. 0 means no fragmentation (each AU is sent in one packet)  
 __magic__ (string                            No default. ):    
-magic string to append in setup packet  
+	magic string to append in setup packet  
 __skp__ (string                              No default. ):    
-comma separated list of pid property names to skip - see filter help  
+	comma separated list of pid property names to skip - see filter help  
 __minp__ (boolean                            Default false. ):    
-include only the minimum set of properties required for stream processing - see filter help  
+	include only the minimum set of properties required for stream processing - see filter help  
 __crate__ (number                            Default 0. ):    
-carousel period for tune-in info in seconds - see filter help  
+	carousel period for tune-in info in seconds - see filter help  
   

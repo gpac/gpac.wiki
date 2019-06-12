@@ -18,22 +18,22 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 # Options    
   
 __src__ (string                              No default. ):    
-url of device, video:// audio:// or av://  
+	url of device, video:// audio:// or av://  
 __fmt__ (string                              No default. ):    
-name of device class - see filter help. If not set, defaults to first device class  
+	name of device class - see filter help. If not set, defaults to first device class  
 __dev__ (string                              Default 0. ):    
-name of device or index of device - see filter help  
+	name of device or index of device - see filter help  
 __copy__ (unsigned int                       Default A.  Enum: N|A|V|AV.):    
-set copy mode of raw frames  
+	set copy mode of raw frames  
 - N: frames are only forwarded (shared memory, no copy)  
 - A: audio frames are copied, video frames are forwarded  
 - V: video frames are copied, audio frames are forwarded  
 - AV: all frames are copied  
   
 __sclock__ (boolean                          Default false. ):    
-use system clock (us) instead of device timestamp (for buggy devices)  
+	use system clock (us) instead of device timestamp (for buggy devices)  
 __probes__ (unsigned int                     Default 10.  minmax: 0-100.):    
-probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
+	probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
 __*__ (string                                No default.  Meta):    
-any possible args defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
+	any possible args defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
   

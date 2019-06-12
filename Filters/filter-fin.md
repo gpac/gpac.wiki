@@ -14,13 +14,13 @@ Unless disabled at session level (see `-h core`), mime and file extensions are u
 # Options    
   
 __src__ (string                              No default. ):    
-location of source content  
+	location of source content  
 __block_size__ (unsigned int                 Default 5000. ):    
-block size used to read file  
+	block size used to read file  
 __range__ (64-bit fraction                   Default 0-0. ):    
-byte range  
+	byte range  
 __ext__ (string                              No default. ):    
-override file extension  
+	override file extension  
 __mime__ (string                             No default. ):    
-set file mime type  
+	set file mime type  
   

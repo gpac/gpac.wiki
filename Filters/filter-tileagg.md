@@ -11,5 +11,5 @@ This filter reaggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in 
 # Options    
   
 __drop__ (uint list                          Default .  Updatable):    
-specify indexes of tiles to drop  
+	specify indexes of tiles to drop  
   

@@ -11,7 +11,7 @@ This filter parses JPG/J2K/PNG/BMP files/data and outputs corresponding visual P
 # Options    
   
 __timescale__ (unsigned int                  Default 1000. ):    
-timescale for media timestamps when loading from file not stream  
+	timescale for media timestamps when loading from file not stream  
 __dur__ (unsigned int                        Default 1000. ):    
-duration of image when loading from file not stream  
+	duration of image when loading from file not stream  
   

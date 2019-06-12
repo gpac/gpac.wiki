@@ -11,5 +11,5 @@ This filter decodes WebVTT streams directly into a javascript context of the com
 # Options    
   
 __script__ (string                           Default $GPAC_SHARED/scripts/webvtt-renderer.js. ):    
-location of WebVTT SVG JS renderer  
+	location of WebVTT SVG JS renderer  
   
