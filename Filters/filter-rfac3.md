@@ -4,6 +4,9 @@
 # rfac3  
   
 Description: AC3 reframer  
+  
+This filter parses AC3 and E-AC3 files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

@@ -5,8 +5,9 @@
   
 Description: AVC/HEVC reframer  
   
+This filter parses AVC|H264 and HEVC files/data and outputs corresponding video PID and frames.  
 This demuxer only produces ISOBMFF-compatible output: start codes are removed, NALU length field added and avcC/hvcC config created.  
-	The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS > CTS.  
+_Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS > CTS._  
   
 
 # Options    

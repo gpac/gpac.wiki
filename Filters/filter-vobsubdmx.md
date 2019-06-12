@@ -4,6 +4,9 @@
 # vobsubdmx  
   
 Description: VobSub demuxer  
+  
+This filter demultiplexes VobSub files/data to produce media PIDs and frames.  
+  
 
 # Options    
   

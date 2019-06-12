@@ -4,6 +4,9 @@
 # txtin  
   
 Description: Subtitle loader  
+  
+This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and frames.  
+  
 
 # Options    
   

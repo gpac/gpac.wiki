@@ -4,6 +4,9 @@
 # rfadts  
   
 Description: ADTS reframer  
+  
+This filter parses AAC files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

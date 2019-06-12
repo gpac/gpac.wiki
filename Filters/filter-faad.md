@@ -4,5 +4,8 @@
 # faad  
   
 Description: FAAD decoder  
+  
+This filter decodes AAC streams through faad library.  
+  
 No options  
   

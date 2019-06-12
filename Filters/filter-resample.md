@@ -4,6 +4,9 @@
 # resample  
   
 Description: Audio resampler  
+  
+This filter resamples raw audio to a target sample rate, number of channels or audio format.  
+  
 
 # Options    
   

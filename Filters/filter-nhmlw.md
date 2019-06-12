@@ -4,6 +4,9 @@
 # nhmlw  
   
 Description: NHML writer  
+  
+This filter converts a single stream to an NHML output file.  
+  
 
 # Options    
   

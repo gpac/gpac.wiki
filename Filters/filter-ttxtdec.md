@@ -4,6 +4,9 @@
 # ttxtdec  
   
 Description: TTXT/TX3G decoder  
+  
+This filter decodes TTXT/TX3G streams directly into the scene graph of the compositor. It cannot be used to dump TTXT/TX3G content.  
+  
 
 # Options    
   

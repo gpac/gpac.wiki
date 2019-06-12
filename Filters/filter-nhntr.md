@@ -4,6 +4,9 @@
 # nhntr  
   
 Description: NHNT reader  
+  
+This filter reads NHNT files/data to produce a media PID and frames.  
+  
 
 # Options    
   

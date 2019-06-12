@@ -4,6 +4,9 @@
 # vcrop  
   
 Description: Video crop  
+  
+This filter is used to crop raw video data.  
+  
 
 # Options    
   

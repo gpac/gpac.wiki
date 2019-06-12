@@ -4,6 +4,9 @@
 # vttdec  
   
 Description: WebVTT decoder  
+  
+This filter decodes WebVTT streams directly into a javascript context of the compositor. It cannot be used to dump WebVTT content.  
+  
 
 # Options    
   

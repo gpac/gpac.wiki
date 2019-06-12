@@ -5,7 +5,8 @@
   
 Description: Audio/Video rewinder  
   
-The filter is in passthrough if speed is positive. Otherwise, it reverts decoded GOPs for video, or revert samples in decoded frame for audio.  
+This filter reverses audio and video frames in negative playback spped.  
+The filter is in passthrough if speed is positive. Otherwise, it reverts decoded GOPs for video, or revert samples in decoded frame for audio (not really nice for most codecs).  
   
 
 # Options    

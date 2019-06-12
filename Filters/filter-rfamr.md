@@ -4,6 +4,9 @@
 # rfamr  
   
 Description: AMR/EVRC reframer  
+  
+This filter parses AMR, AMR Wideband, EVRC and SMV files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

@@ -4,5 +4,8 @@
 # theoradec  
   
 Description: Theora decoder  
+  
+This filter decodes Theora streams through libtheora library.  
+  
 No options  
   

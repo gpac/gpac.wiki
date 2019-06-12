@@ -4,5 +4,8 @@
 # imgdec  
   
 Description: PNG/JPG decoder  
+  
+This filter decodes JPEG and PNG images.  
+  
 No options  
   

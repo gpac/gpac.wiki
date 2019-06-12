@@ -4,6 +4,9 @@
 # ufadts  
   
 Description: ADTS writer  
+  
+This filter converts AAC streams into ADTS encapsulated data.  
+  
 
 # Options    
   

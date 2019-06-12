@@ -4,6 +4,9 @@
 # avidmx  
   
 Description: AVI demuxer  
+  
+This filter demultiplexes AVI files/data to produce media PIDs and frames.  
+  
 
 # Options    
   

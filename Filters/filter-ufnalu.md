@@ -4,6 +4,9 @@
 # ufnalu  
   
 Description: AVC/HEVC to AnnexB writer  
+  
+This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband parameter sets and start codes.  
+  
 
 # Options    
   

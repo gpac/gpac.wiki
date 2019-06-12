@@ -4,6 +4,9 @@
 # jpgenc  
   
 Description: JPG encoder  
+  
+This filter encodes a single uncompressed video PID to JPEG using libjpeg.  
+  
 
 # Options    
   

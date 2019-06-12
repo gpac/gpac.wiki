@@ -4,6 +4,9 @@
 # aout  
   
 Description: Audio output  
+  
+This filter outputs a single uncompressed audio PID to a soundcard.  
+  
 
 # Options    
   

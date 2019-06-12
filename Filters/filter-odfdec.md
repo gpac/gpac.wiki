@@ -4,5 +4,8 @@
 # odfdec  
   
 Description: MPEG-4 OD decoder  
+  
+This filter decodes MPEG-4 OD frames directly into the scene manager of the compositor. It cannot be used to dump OD content.  
+  
 No options  
   

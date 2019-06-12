@@ -4,6 +4,9 @@
 # rfmp3  
   
 Description: MP3 reframer  
+  
+This filter parses MPEG-1/2 audio files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

@@ -4,6 +4,9 @@
 # svgplay  
   
 Description: SVG loader  
+  
+This filter parses SVG files directly into the scene graph of the compositor. It cannot be used to dump content.  
+  
 
 # Options    
   

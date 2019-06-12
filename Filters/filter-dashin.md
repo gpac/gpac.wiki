@@ -4,6 +4,9 @@
 # dashin  
   
 Description: MPEG-DASH and HLS client  
+  
+This filter reads MPEG-DASH, HLS and MS Smooth (on demand only) manifests and produces media PIDs and frames.  
+  
 
 # Options    
   

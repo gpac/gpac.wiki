@@ -4,6 +4,9 @@
 # rtpin  
   
 Description: RTP/RTSP/SDP input  
+  
+This filter handles SDP file reading, rtp direct url and RTSP session and produces media PIDs and frames.  
+  
 
 # Options    
   

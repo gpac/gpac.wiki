@@ -4,5 +4,8 @@
 # osvcdec  
   
 Description: OpenSVC decoder  
+  
+This filter decodes scalable AVC|H264 streams through OpenSVC library.  
+  
 No options  
   

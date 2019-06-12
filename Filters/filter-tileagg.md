@@ -4,6 +4,9 @@
 # tileagg  
   
 Description: HEVC tile aggregator  
+  
+This filter reaggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in isobmff) into a single HEVC stream.  
+  
 
 # Options    
   

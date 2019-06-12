@@ -4,5 +4,8 @@
 # bifsdec  
   
 Description: MPEG-4 BIFS decoder  
+  
+This filter decodes MPEG-4 BIFS frames directly into the scene graph of the compositor. It cannot be used to dump BIFS content.  
+  
 No options  
   

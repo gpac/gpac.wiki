@@ -4,6 +4,9 @@
 # writevtt  
   
 Description: WebVTT writer  
+  
+This filter converts a single stream to a WebVTT output file.  
+  
 
 # Options    
   

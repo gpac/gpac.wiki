@@ -4,6 +4,9 @@
 # rfqcp  
   
 Description: QCP reframer  
+  
+This filter parses QCP files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

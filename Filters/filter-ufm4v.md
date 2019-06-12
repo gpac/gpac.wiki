@@ -4,6 +4,9 @@
 # ufm4v  
   
 Description: M4V writer  
+  
+This filter converts MPEG-4 part 2 visual streams into dumpable format (reinsert decoder config).  
+  
 
 # Options    
   

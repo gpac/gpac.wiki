@@ -4,6 +4,12 @@
 # httpin  
   
 Description: HTTP input  
+  
+This filter dispatch raw blocks from input file into a filter chain.  
+Block size can be adjusted using `block_size` option, and disk caching policies can be adjusted.  
+Content format can be forced through `mime` option and file extension can be changed through `ext` option.  
+Unless disabled at session level (see `-h core`), mime and file extensions are usually ignored and format probing is done on the first data block.  
+  
 
 # Options    
   

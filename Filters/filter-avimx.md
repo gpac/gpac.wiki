@@ -4,6 +4,9 @@
 # avimx  
   
 Description: AVI muxer  
+  
+This filter multiplexes raw or compressed audio and video to produce an AVI output.  
+  
 
 # Options    
   

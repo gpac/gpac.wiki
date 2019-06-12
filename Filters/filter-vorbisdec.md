@@ -4,5 +4,8 @@
 # vorbisdec  
   
 Description: Vorbis decoder  
+  
+This filter decodes Vorbis streams through libvorbis library.  
+  
 No options  
   

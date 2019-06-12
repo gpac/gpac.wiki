@@ -4,6 +4,9 @@
 # m2tsdmx  
   
 Description: MPEG-2 TS demuxer  
+  
+This filter demultiplexes MPEG-2 Transport Stream files/data into a set of media PIDs and frames.  
+  
 
 # Options    
   

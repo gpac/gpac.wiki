@@ -4,6 +4,9 @@
 # rfpcm  
   
 Description: PCM reframer  
+  
+This filter parses raw PCM file/data and outputs corresponding raw audio PID and frames.  
+  
 
 # Options    
   

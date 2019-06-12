@@ -4,6 +4,9 @@
 # uflatm  
   
 Description: Raw AAC to LATM writer  
+  
+This filter converts AAC streams into LATM encapsulated data.  
+  
 
 # Options    
   

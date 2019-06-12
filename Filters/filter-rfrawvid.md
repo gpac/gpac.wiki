@@ -4,6 +4,9 @@
 # rfrawvid  
   
 Description: RAW video reframer  
+  
+This filter parses raw YUV and RGB files/data and outputs corresponding raw video PID and frames.  
+  
 
 # Options    
   

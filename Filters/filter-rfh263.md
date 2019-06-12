@@ -4,6 +4,9 @@
 # rfh263  
   
 Description: H263 reframer  
+  
+This filter parses H263 files/data and outputs corresponding visual PID and frames.  
+  
 
 # Options    
   

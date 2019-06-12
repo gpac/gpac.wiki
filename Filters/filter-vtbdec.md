@@ -4,6 +4,9 @@
 # vtbdec  
   
 Description: VideoToolBox decoder  
+  
+This filter decodes MPEG-2, H263, AVC|H264 and HEVC streams through VideoToolBox. It allows GPU frame dispatch or direct frame copy.  
+  
 
 # Options    
   

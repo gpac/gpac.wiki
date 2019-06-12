@@ -4,6 +4,9 @@
 # btplay  
   
 Description: BT/XMT/X3D loader  
+  
+This filter parses MPEG-4 BIFS (BT and XMT), VRML97 and X3D (wrl and XML) files directly into the scene graph of the compositor. It cannot be used to dump content.  
+  
 
 # Options    
   

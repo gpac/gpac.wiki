@@ -4,6 +4,9 @@
 # hevcsplit  
   
 Description: HEVC tile spliter  
+  
+This filter splits a motion-constrained tiled HEVC PID into N independent HEVC PIDs.  
+  
 
 # Options    
   

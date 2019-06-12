@@ -4,6 +4,9 @@
 # rflatm  
   
 Description: LATM reframer  
+  
+This filter parses AAC in LATM files/data and outputs corresponding audio PID and frames.  
+  
 
 # Options    
   

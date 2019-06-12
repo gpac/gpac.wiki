@@ -4,6 +4,9 @@
 # nhmlr  
   
 Description: NHML parser  
+  
+This filter reads NHML files/data to produce a media PID and frames.  
+  
 
 # Options    
   

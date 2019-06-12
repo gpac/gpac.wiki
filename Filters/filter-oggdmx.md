@@ -4,6 +4,9 @@
 # oggdmx  
   
 Description: OGG demuxer  
+  
+This filter demultiplexes OGG files/data into a set of media PIDs and frames.  
+  
 
 # Options    
   

@@ -4,6 +4,9 @@
 # writeqcp  
   
 Description: QCP writer  
+  
+This filter converts a single stream to a QCP output file.  
+  
 
 # Options    
   

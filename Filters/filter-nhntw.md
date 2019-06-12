@@ -4,6 +4,9 @@
 # nhntw  
   
 Description: NHNT writer  
+  
+This filter converts a single stream to an NHNT output file.  
+  
 
 # Options    
   

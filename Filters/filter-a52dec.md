@@ -4,5 +4,8 @@
 # a52dec  
   
 Description: A52 decoder  
+  
+This filter decodes AC3 streams through a52dec library.  
+  
 No options  
   
