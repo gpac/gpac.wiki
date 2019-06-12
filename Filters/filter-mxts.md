@@ -48,7 +48,7 @@ __nb_pack__ (unsigned int):                 pack N TS packets in output packets.
 __pes_pack__ (unsigned int):                set AU to PES packing mode.  
 - audio: will pack only multiple audio AUs in a PES  
 - none: make exactly one AU per PES  
-- all will pack multiple AUs per PES for all streams. Default audio. Enum: audio|none|all  
+- all: will pack multiple AUs per PES for all streams. Default audio. Enum: audio|none|all  
 __rt__ (boolean):                           use real-time output. Default false.  
 __bifs_pes__ (unsigned int):                select BIFS streams packetization (PES vs sections)  
 - on: uses BIFS PES  

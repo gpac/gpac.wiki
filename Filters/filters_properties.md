@@ -79,7 +79,7 @@ RedirectURL | RELO | string | yes | no | Redirection URL of source
 SourcePath | FSRC | string | yes | no | Path of source file on file system    
 MIME Type | MIME | string | yes | no | MIME type of source    
 Extension | FEXT | string | yes | no | File extension of source    
-Cached | CACH | boolean | yes | no | indicates the file is completely cached - changes are signaled through pid info (no reconfigure)    
+Cached | CACH | boolean | yes | no | indicates the file is completely cached    
 DownloadRate | DLBW | unsigned int | yes | no | Dowload rate of resource in bits per second - changes are signaled through pid info (no reconfigure)    
 DownloadSize | DLSZ | unsigned long int | yes | no | Size of resource in bytes    
 DownBytes | DLBD | unsigned long int | yes | no | Number of bytes downloaded - changes are signaled through pid info (no reconfigure)    

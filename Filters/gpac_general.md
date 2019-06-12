@@ -48,6 +48,7 @@ __-we__ (boolean): write all file extensions in the config file unless already s
 __-wf__ (boolean): write all filter options in the config file unless already set  
 __-wfx__ (boolean): write all filter options and all meta filter arguments in the config file unless already set (large config file !)  
 __-k__ (boolean): enable keyboard interaction from command line  
+__-r__ (boolean): enable reports  
 __-unit-tests__ (boolean): enable unit tests of some functions otherwise not covered by gpac test suite  
 __-genmd__ (boolean): generate markdown doc  
 __-dbg-edges__ (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  

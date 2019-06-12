@@ -142,7 +142,7 @@ __fpack__ (unsigned int):                   default frame packing of input video
 - none: no frame packing  
 - top: top bottom frame packing  
 - side: side by side packing. Default none. Enum: none|top|side Updatable  
-__camlay__ (unsigned int):                   camera layout in multiview modes  
+__camlay__ (unsigned int):                  camera layout in multiview modes  
 - straight: camera is moved along a straight line, no rotation  
 - offaxis: off-axis projection is used  
 - linear: camera is moved along a straight line with rotation  
