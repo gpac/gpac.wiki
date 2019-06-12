@@ -13,6 +13,5 @@ When the file is set per PID, the first CrypTrack with the same ID is used, othe
 
 # Options    
   
-__cfile__ (string                            No default. ):    
-	crypt file location - see filter help  
+__cfile__ (string                           , no default): crypt file location - see filter help  
   

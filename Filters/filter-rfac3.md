@@ -10,6 +10,5 @@ This filter parses AC3 and E-AC3 files/data and outputs corresponding audio PID 
 
 # Options    
   
-__index_dur__ (number                        Default 1.0. ):    
-	indexing window length  
+__index_dur__ (number                       , default 1.0): indexing window length  
   

@@ -11,12 +11,8 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 
 # Options    
   
-__fps__ (fraction                            Default 25000/1000. ):    
-	import frame rate  
-__index_dur__ (number                        Default 1.0. ):    
-	indexing window length  
-__vfr__ (boolean                             Default false. ):    
-	set variable frame rate import  
-__importer__ (boolean                        Default false. ):    
-	compatibility with old importer, displays import results  
+__fps__ (fraction                           , default 25000/1000): import frame rate  
+__index_dur__ (number                       , default 1.0): indexing window length  
+__vfr__ (boolean                            , default false): set variable frame rate import  
+__importer__ (boolean                       , default false): compatibility with old importer, displays import results  
   

@@ -10,8 +10,7 @@ Filter used to flip video frames vertically, horizontally, in both directions or
 
 # Options    
   
-__mode__ (unsigned int                       Default vert.  Enum: off|vert|horiz|both. Updatable):    
-	flip mode  
+__mode__ (unsigned int                      , default vert, Enum: off|vert|horiz|both, updatable): flip mode  
 - off: no flipping (passthrough)  
 - vert: vertical flip  
 - horiz: horizontal flip  

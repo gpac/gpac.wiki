@@ -10,8 +10,6 @@ This filter parses AAC in LATM files/data and outputs corresponding audio PID an
 
 # Options    
   
-__frame_size__ (unsigned int                 Default 1024. ):    
-	size of AAC frame in audio samples  
-__index_dur__ (number                        Default 1.0. ):    
-	indexing window length  
+__frame_size__ (unsigned int                , default 1024): size of AAC frame in audio samples  
+__index_dur__ (number                       , default 1.0): indexing window length  
   

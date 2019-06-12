@@ -20,31 +20,20 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 
 # Options    
   
-__src__ (string                              No default. ):    
-	location of source content  
-__allt__ (boolean                            Default false. ):    
-	load all tracks even if unknown  
+__src__ (string                             , no default): location of source content  
+__allt__ (boolean                           , default false): load all tracks even if unknown  
 	  
-__noedit__ (boolean                          Default false. ):    
-	do not use edit lists  
-__itt__ (boolean                             Default false. ):    
-	convert all items of root meta into a single PID  
-__itemid__ (boolean                          Default true. ):    
-	keep item IDs in PID properties  
-__smode__ (unsigned int                      Default split.  Enum: split|splitx|single.):    
-	load mode for scalable/tile tracks  
+__noedit__ (boolean                         , default false): do not use edit lists  
+__itt__ (boolean                            , default false): convert all items of root meta into a single PID  
+__itemid__ (boolean                         , default true): keep item IDs in PID properties  
+__smode__ (unsigned int                     , default split, Enum: split|splitx|single): load mode for scalable/tile tracks  
 - split: each track is declared, extractors are removed  
 - splitx: each track is declared, extractors are kept  
 - single: a single track is declared (highest level for scalable, tile base for tiling)  
   
-__alltk__ (boolean                           Default false. ):    
-	declare all tracks even disabled ones  
-__frame_size__ (unsigned int                 Default 1024. ):    
-	frame size for raw audio samples (dispatches frame_size samples per packet)  
-__expart__ (boolean                          Default true. ):    
-	expose cover art as a dedicated video pid  
-__stsd__ (unsigned int                       Default 0. ):    
-	only extract sample mapped to the given sample desciption index. 0 means no filter  
-__mov__ (pointer                             No default. ):    
-	pointer to a read/edit ISOBMF file used internally by importers and exporters  
+__alltk__ (boolean                          , default false): declare all tracks even disabled ones  
+__frame_size__ (unsigned int                , default 1024): frame size for raw audio samples (dispatches frame_size samples per packet)  
+__expart__ (boolean                         , default true): expose cover art as a dedicated video pid  
+__stsd__ (unsigned int                      , default 0): only extract sample mapped to the given sample desciption index. 0 means no filter  
+__mov__ (pointer                            , no default): pointer to a read/edit ISOBMF file used internally by importers and exporters  
   
