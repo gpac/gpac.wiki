@@ -10,8 +10,8 @@ This filter decodes TTXT/TX3G streams directly into the scene graph of the compo
 
 # Options    
   
-__texture__ (boolean                        , default false): use texturing for output text  
-__outline__ (boolean                        , default false): draw text outline  
-__width__ (unsigned int                     , default 400): default width when standalone rendering  
-__height__ (unsigned int                    , default 200): default height when standalone rendering  
+__texture__ (boolean, default: _false_): use texturing for output text  
+__outline__ (boolean, default: _false_): draw text outline  
+__width__ (unsigned int, default: _400_): default width when standalone rendering  
+__height__ (unsigned int, default: _200_): default height when standalone rendering  
   

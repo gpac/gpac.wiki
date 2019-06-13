@@ -10,6 +10,6 @@ This filter reads NHML files/data to produce a media PID and frames.
 
 # Options    
   
-__reframe__ (boolean                        , default false): force reparsing of referenced content  
-__index_dur__ (number                       , default 1.0): indexing window length  
+__reframe__ (boolean, default: _false_): force reparsing of referenced content  
+__index_dur__ (number, default: _1.0_):  indexing window length  
   

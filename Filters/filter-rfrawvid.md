@@ -10,8 +10,8 @@ This filter parses raw YUV and RGB files/data and outputs corresponding raw vide
 
 # Options    
   
-__size__ (vec2d int                         , default 0x0): source video resolution  
-__spfmt__ (pixel format                     , default none, minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas): source pixel format. When not set, derived from file extension  
-__fps__ (fraction                           , default 25/1): number of frames per second  
-__copy__ (boolean                           , default false): copy source bytes into output frame. If not set, source bytes are referenced only  
+__size__ (vec2d int, default: _0x0_):    source video resolution  
+__spfmt__ (pixel format, default: _none_, minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas): source pixel format. When not set, derived from file extension  
+__fps__ (fraction, default: _25/1_):     number of frames per second  
+__copy__ (boolean, default: _false_):    copy source bytes into output frame. If not set, source bytes are referenced only  
   

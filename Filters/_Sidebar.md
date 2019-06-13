@@ -50,7 +50,7 @@
 [[MPEG-DASH and HLS client (dashin)|filter-dashin]]  
 [[CENC decryptor (cdcrypt)|filter-cdcrypt]]  
 [[CENC  encryptor (cecrypt)|filter-cecrypt]]  
-[[ISOBMFF muxer (mxisom)|filter-mxisom]]  
+[[ISOBMFF/QT muxer (mxisom)|filter-mxisom]]  
 [[QCP reframer (rfqcp)|filter-rfqcp]]  
 [[H263 reframer (rfh263)|filter-rfh263]]  
 [[M1V/M2V/M4V reframer (rfmpgvid)|filter-rfmpgvid]]  

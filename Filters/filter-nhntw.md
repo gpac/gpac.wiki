@@ -10,6 +10,6 @@ This filter converts a single stream to an NHNT output file.
 
 # Options    
   
-__exporter__ (boolean                       , default false): compatibility with old exporter, displays export results  
-__large__ (boolean                          , default false): use large file mode  
+__exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
+__large__ (boolean, default: _false_):   use large file mode  
   

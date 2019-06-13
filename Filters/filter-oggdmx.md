@@ -10,5 +10,5 @@ This filter demultiplexes OGG files/data into a set of media PIDs and frames.
 
 # Options    
   
-__index_dur__ (number                       , default 1.0): indexing window length (unimplemented, only 0 disables stream probing for duration),   
+__index_dur__ (number, default: _1.0_):  indexing window length (unimplemented, only 0 disables stream probing for duration),   
   

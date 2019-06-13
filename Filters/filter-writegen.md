@@ -11,17 +11,17 @@ The writegen filter should usually not be explicetly loaded without a source ID 
 
 # Options    
   
-__exporter__ (boolean                       , default false): compatibility with old exporter, displays export results  
-__pfmt__ (pixel format                      , default none, minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas): pixel format for raw extract. If not set, derived from extension  
-__afmt__ (audio format                      , default none, minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): audio format for raw extract. If not set, derived from extension  
-__decinfo__ (unsigned int                   , default auto, Enum: no|first|sap|auto): decoder config insert mode  
-- no: never inserted  
-- first: inserted on first packet  
-- sap: inserted at each SAP  
-- auto: selects between no and first based on media type  
+__exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
+__pfmt__ (pixel format, default: _none_, minmax: none,yuv420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,nv12,nv21,nv1l,nv2l,yuva,yuvd,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas): pixel format for raw extract. If not set, derived from extension  
+__afmt__ (audio format, default: _none_, minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): audio format for raw extract. If not set, derived from extension  
+__decinfo__ (enum, default: _auto_):     decoder config insert mode  
+	* no: never inserted  
+	* first: inserted on first packet  
+	* sap: inserted at each SAP  
+	* auto: selects between no and first based on media type  
   
-__split__ (boolean                          , default false): force one file per decoded frame.  
-__frame__ (boolean                          , default false): force single frame dump with no rewrite. In this mode, all codecids are supported  
-__sstart__ (unsigned int                    , default 0): start number of frame to dump. If 0, all samples are dumped  
-__send__ (unsigned int                      , default 0): end number of frame to dump. If start<end, all samples after start are dumped  
+__split__ (boolean, default: _false_):   force one file per decoded frame.  
+__frame__ (boolean, default: _false_):   force single frame dump with no rewrite. In this mode, all codecids are supported  
+__sstart__ (unsigned int, default: _0_): start number of frame to dump. If 0, all samples are dumped  
+__send__ (unsigned int, default: _0_):   end number of frame to dump. If start<end, all samples after start are dumped  
   

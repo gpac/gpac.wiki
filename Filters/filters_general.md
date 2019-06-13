@@ -11,18 +11,18 @@ Each filter exposes a set of argument to configure itself, using property types 
 
 # Property format  
   
-- boolean: formatted as `yes`|`true`|`1` or `no`|`false`|`0`  
-- enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
--  1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x1000) or `m`|`M` (x1000000) or `g`|`G` (x1000000000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
-- fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
-- unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
-- N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
-- data: formatted as:  
+	* boolean: formatted as `yes`|`true`|`1` or `no`|`false`|`0`  
+	* enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
+	*  1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x1000) or `m`|`M` (x1000000) or `g`|`G` (x1000000000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
+	* fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
+	* unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
+	* N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
+	* data: formatted as:  
 -- `size@address`: constant data block, not internally copied; `size` gives the size of the block, `address` the data pointer.  
 -- `0xBYTESTRING`: data block specified in hexadecimal, internally copied.  
-- pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
-- string lists: formatted as `val1,val2[,...]`  
-- interget lists: formatted as `val1,val2[,...]`  
+	* pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
+	* string lists: formatted as `val1,val2[,...]`  
+	* interget lists: formatted as `val1,val2[,...]`  
 _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be configured._  
 
 # Filter declaration [_FILTER_]  
@@ -30,8 +30,8 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
 
 ## Generic declaration  
 Filters are listed by name, with options appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
-- boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
-- enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
+	* boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
+	* enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
 When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.  
 Example
 ```
@@ -84,11 +84,11 @@ This can be used to test a specific filter when alternate filter chains are poss
 
 ## Specifying encoders and decoders  
 By default filters chain will be resolved without any decoding/encoding if the destination accepts the desired format. Otherwise, decoders/encoders will be dynamically loaded to perform the conversion, unless dynamic resolution is disabled. There is a special shorcut filter name for encoders `enc` allowing to match a filter providing the desired encoding. The parameters for `enc` are:  
-- c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
-- b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
-- g=UINT, gop=UINT: indicates the GOP size in frames  
-- pfmt=NAME: indicates the target pixel format name (see `gpac -h props`) of the source, if supported by codec  
-- all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
+	* c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
+	* b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
+	* g=UINT, gop=UINT: indicates the GOP size in frames  
+	* pfmt=NAME: indicates the target pixel format name (see `gpac -h props`) of the source, if supported by codec  
+	* all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
 Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
 Example
 ```
@@ -161,18 +161,18 @@ fA:FID=1 fB:FID=2 fC:SID=1 fD:SID=1,2
 This indicates that `fD` only accepts input from `fA` and `fB` and `fC` only from `fA`  
 _Note: A filter with sourceID set cannot get input from filters with no IDs._  
 A sourceID name can be further extended using fragment identifier (`#` by default):  
-- name#PIDNAME: accepts only pid(s) with name `PIDNAME`  
-- name#TYPE: accepts only pids of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
-- name#TYPEN: accepts only `N`th pid of matching type from source  
-- name#P4CC=VAL: accepts only pids with property matching `VAL`.  
-- name#PName=VAL: same as above, using the builtin name corresponding to the property.  
-- name#AnyName=VAL: same as above, using the name of a non built-in property.  
+	* name#PIDNAME: accepts only pid(s) with name `PIDNAME`  
+	* name#TYPE: accepts only pids of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
+	* name#TYPEN: accepts only `N`th pid of matching type from source  
+	* name#P4CC=VAL: accepts only pids with property matching `VAL`.  
+	* name#PName=VAL: same as above, using the builtin name corresponding to the property.  
+	* name#AnyName=VAL: same as above, using the name of a non built-in property.  
 If the property is not defined on the pid, the property is matched. Otherwise, its value is checked against the given value.  
   
 The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`)  
-- name#P4CC=!VAL: accepts only pids with property NOT matching `VAL`.  
-- name#P4CC-VAL: accepts only pids with property strictly less than `VAL` (only for 1-dimension number properties).  
-- name#P4CC+VAL: accepts only pids with property strictly greater than `VAL` (only for 1-dimension number properties).  
+	* name#P4CC=!VAL: accepts only pids with property NOT matching `VAL`.  
+	* name#P4CC-VAL: accepts only pids with property strictly less than `VAL` (only for 1-dimension number properties).  
+	* name#P4CC+VAL: accepts only pids with property strictly greater than `VAL` (only for 1-dimension number properties).  
   
 A sourceID name can also use wildcard or be empty to match a property regardless of the source filter:  
 Example
@@ -259,13 +259,13 @@ This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and 
   
 Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with N zeros if needed. `$$` is an escape for $  
 `KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
-- num: replaced by file number if defined, 0 otherwise  
-- PID: ID of the source pid  
-- URL: URL of source file  
-- File: path on disk for source file  
-- p4cc=ABCD: uses pid property with 4CC value `ABCD`  
-- pname=VAL: uses pid property with name `VAL`  
-- OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
+	* num: replaced by file number if defined, 0 otherwise  
+	* PID: ID of the source pid  
+	* URL: URL of source file  
+	* File: path on disk for source file  
+	* p4cc=ABCD: uses pid property with 4CC value `ABCD`  
+	* pname=VAL: uses pid property with name `VAL`  
+	* OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
 Templating can be usefull when encoding several qualities in one pass  
 Example
 ```

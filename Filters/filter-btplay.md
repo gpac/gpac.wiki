@@ -10,6 +10,6 @@ This filter parses MPEG-4 BIFS (BT and XMT), VRML97 and X3D (wrl and XML) files 
 
 # Options    
   
-__progressive__ (boolean                    , default false): enable progressive loading  
-__sax_dur__ (unsigned int                   , default 1000): loading duration for SAX parsing (XMT), 0 disables SAX parsing  
+__progressive__ (boolean, default: _false_): enable progressive loading  
+__sax_dur__ (unsigned int, default: _1000_): loading duration for SAX parsing (XMT), 0 disables SAX parsing  
   

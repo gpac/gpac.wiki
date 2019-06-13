@@ -18,15 +18,15 @@ Example
 
 # Options    
   
-__exporter__ (boolean                       , default false): compatibility with old exporter, displays export results  
-__rt__ (unsigned int                        , default off, Enum: off|on|sync): real-time regulation mode of input  
-- off: disables real-time regulation  
-- on: enables real-time regulation, one clock per pid  
-- sync: enables real-time regulation one clock for all pids  
+__exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
+__rt__ (enum, default: _off_):           real-time regulation mode of input  
+	* off: disables real-time regulation  
+	* on: enables real-time regulation, one clock per pid  
+	* sync: enables real-time regulation one clock for all pids  
   
-__saps__ (uint list                         , no default, Enum: 0|1|2|3|4): drop non-SAP packets, off by default. The string contains the list (whitespace or comma-separated) of SAP types (0,1,2,3,4) to forward. Note that forwarding only sap 0 will break the decoding  
+__saps__ (uint list, no default, minmax: 0|1|2|3|4): drop non-SAP packets, off by default. The string contains the list (whitespace or comma-separated) of SAP types (0,1,2,3,4) to forward. Note that forwarding only sap 0 will break the decoding  
   
-__refs__ (boolean                           , default false): forward only frames used as reference frames, if indicated in the input stream  
-__speed__ (number                           , default 1.0): speed for real-time regulation mode - only positive value  
-__raw__ (boolean                            , default false): force input streams to be in raw format (i.e. forces decoding of input)  
+__refs__ (boolean, default: _false_):    forward only frames used as reference frames, if indicated in the input stream  
+__speed__ (number, default: _1.0_):      speed for real-time regulation mode - only positive value  
+__raw__ (boolean, default: _false_):     force input streams to be in raw format (i.e. forces decoding of input)  
   

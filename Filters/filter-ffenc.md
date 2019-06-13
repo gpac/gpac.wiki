@@ -6,16 +6,16 @@
 Description: FFMPEG encoder  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on encoder options  
-Note that if no codec is explicited through ffc option and no pixel format is given, codecs will be enumerated to find a matching pixel format.  
+_Note: if no codec is explicited through ffc option and no pixel format is given, codecs will be enumerated to find a matching pixel format._  
   
   
 
 # Options    
   
-__c__ (string                               , no default): codec identifier. Can be any supported GPAC ID or ffmpeg ID or filter subclass name  
-__pfmt__ (pixel format                      , default none): pixel format for input video. When not set, input format is used  
-__all_intra__ (boolean                      , default false, updatable): only produce intra frames  
-__ls__ (boolean                             , default false): output log  
-__ffc__ (string                             , no default): ffmpeg codec name. This allows enforcing a given codec if multiple codecs support the codec ID set (eg aac vs vo_aacenc)  
-__*__ (string                               , no default, meta): any possible args defined for AVCodecContext and sub-classes. see `gpac -hx ffenc` and `gpac -hx ffenc:*`  
+__c__ (string, no default):              codec identifier. Can be any supported GPAC ID or ffmpeg ID or filter subclass name  
+__pfmt__ (pixel format, default: _none_): pixel format for input video. When not set, input format is used  
+__all_intra__ (boolean, default: _false_, updatable): only produce intra frames  
+__ls__ (boolean, default: _false_):      output log  
+__ffc__ (string, no default):            ffmpeg codec name. This allows enforcing a given codec if multiple codecs support the codec ID set (eg aac vs vo_aacenc)  
+__*__ (string, no default, meta):        any possible args defined for AVCodecContext and sub-classes. see `gpac -hx ffenc` and `gpac -hx ffenc:*`  
   

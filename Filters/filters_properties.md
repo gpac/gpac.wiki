@@ -12,7 +12,7 @@ ServiceID | PSID | unsigned int | yes | no | ID of parent service
 ClockID | CKID | unsigned int | yes | no | ID of clock reference pid    
 DependencyID | DPID | unsigned int | no | no | ID of layer dependended on    
 SubLayer | DPSL | boolean | no | no | pid is a sublayer of the stream depended on rather than an enhancement layer    
-PlaybackMode | PBKM | unsigned int | yes | no | Playback mode supported:  <br/>- 0: no time control  <br/>- 1: play/pause/seek,speed=1  <br/>- 2: play/pause/seek,speed>=0  <br/>- 3: play/pause/seek, reverse playback    
+PlaybackMode | PBKM | unsigned int | yes | no | Playback mode supported:  <br/>	* 0: no time control  <br/>	* 1: play/pause/seek,speed=1  <br/>	* 2: play/pause/seek,speed>=0  <br/>	* 3: play/pause/seek, reverse playback    
 Scalable | SCAL | boolean | no | no | Scalable stream    
 TileBase | SABT | boolean | no | no | Tile base stream    
 Language | LANG | string | no | no | Language code: ISO639 2/3 character code or RFC 4646    

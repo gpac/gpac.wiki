@@ -10,5 +10,5 @@ This filter is used to rewrite AV1 OBU bitstream into IVF, annex B or OBU sequen
 
 # Options    
   
-__rcfg__ (boolean                           , default true): force repeating decoder config at each I-frame  
+__rcfg__ (boolean, default: _true_):     force repeating decoder config at each I-frame  
   

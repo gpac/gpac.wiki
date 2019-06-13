@@ -10,6 +10,6 @@ This filter converts a single stream to a WebVTT output file.
 
 # Options    
   
-__exporter__ (boolean                       , default false): compatibility with old exporter, displays export results  
-__merge__ (boolean                          , default false): merge VTT cue if needed  
+__exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
+__merge__ (boolean, default: _false_):   merge VTT cue if needed  
   
