@@ -17,8 +17,8 @@ For other packets, the entire packet is encrypted before fragmentation (fragment
 For header/tunein packets, the first 25 bytes after the header are in the clear (signature,version,IV and pattern).  
 The IV is constant to avoid packet overhead, randomly generated if not set and sent in the initial stream header. Pattern mode can be used (cf CENC cbcs) to encrypt K block and leave N blocks in the clear  
   
-The header/tunein packet may get quite big when all pid properties are kept. In order to help reduce its size, the minp option can be used: this will remove all built-in properties marked as dropable (cf property help) as well as all non built-in properties.  
-The skp option may also be used to specify which property to drop:  
+The header/tunein packet may get quite big when all pid properties are kept. In order to help reduce its size, the [minp](#minp) option can be used: this will remove all built-in properties marked as dropable (cf property help) as well as all non built-in properties.  
+The [skp](#skp) option may also be used to specify which property to drop:  
 Example
 ```
 skp="4CC1,Name2
