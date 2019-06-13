@@ -3,7 +3,7 @@
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
-boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except `-i`, `-src`, `-o`, `-dst` and `-h` options.  
+boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), [-src](#src), [-o](#o), [-dst](#dst) and [-h](#h) options.  
   
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  

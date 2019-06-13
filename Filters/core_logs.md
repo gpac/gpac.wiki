@@ -2,6 +2,8 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Log System
 libgpac logs options:  
+<a id="noprog">__-noprog__</a> (boolean): disable progress messages  
+<a id="quiet">__-quiet__</a> (boolean):  disable all messages, including errors  
 <a id="log-file">__-log-file__</a> __-lf__ (string): set output log file  
 <a id="log-clock">__-log-clock__</a> __-lc__ (boolean): log time in micro sec since start time of GPAC before each log line  
 <a id="log-utc">__-log-utc__</a> __-lu__ (boolean): log UTC time in ms before each log line  
@@ -50,5 +52,3 @@ Example
 ```  
 This moves all log to info level, dash to debug level and disable color logs  
   
-<a id="noprog">__-noprog__</a> (boolean): disable progress messages  
-<a id="quiet">__-quiet__</a> (boolean):  disable all messages, including errors  
