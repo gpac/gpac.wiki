@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » File input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# fin  
+# File input  
   
-Description: File input  
+Registry name used to load filter: fin  
   
 This filter dispatch raw blocks from input file into a filter chain.  
 Block size can be adjusted using `block_size` option.  

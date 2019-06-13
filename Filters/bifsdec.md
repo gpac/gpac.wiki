@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-4 BIFS decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# bifsdec  
+# MPEG-4 BIFS decoder  
   
-Description: MPEG-4 BIFS decoder  
+Registry name used to load filter: bifsdec  
   
 This filter decodes MPEG-4 BIFS frames directly into the scene graph of the compositor. It cannot be used to dump BIFS content.  
   

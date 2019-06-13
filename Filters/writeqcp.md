@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » QCP writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# writeqcp  
+# QCP writer  
   
-Description: QCP writer  
+Registry name used to load filter: writeqcp  
   
 This filter converts a single stream to a QCP output file.  
   

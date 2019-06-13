@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » WebVTT writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# writevtt  
+# WebVTT writer  
   
-Description: WebVTT writer  
+Registry name used to load filter: writevtt  
   
 This filter converts a single stream to a WebVTT output file.  
   

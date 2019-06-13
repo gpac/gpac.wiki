@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » VideoToolBox decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# vtbdec  
+# VideoToolBox decoder  
   
-Description: VideoToolBox decoder  
+Registry name used to load filter: vtbdec  
   
 This filter decodes MPEG-2, H263, AVC|H264 and HEVC streams through VideoToolBox. It allows GPU frame dispatch or direct frame copy.  
   

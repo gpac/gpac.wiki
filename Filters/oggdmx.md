@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » OGG demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# oggdmx  
+# OGG demuxer  
   
-Description: OGG demuxer  
+Registry name used to load filter: oggdmx  
   
 This filter demultiplexes OGG files/data into a set of media PIDs and frames.  
   

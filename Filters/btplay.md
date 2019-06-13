@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » BT/XMT/X3D loader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# btplay  
+# BT/XMT/X3D loader  
   
-Description: BT/XMT/X3D loader  
+Registry name used to load filter: btplay  
   
 This filter parses MPEG-4 BIFS (BT and XMT), VRML97 and X3D (wrl and XML) files directly into the scene graph of the compositor. It cannot be used to dump content.  
   

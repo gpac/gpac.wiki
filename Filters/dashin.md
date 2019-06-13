@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-DASH and HLS client
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# dashin  
+# MPEG-DASH and HLS client  
   
-Description: MPEG-DASH and HLS client  
+Registry name used to load filter: dashin  
   
 This filter reads MPEG-DASH, HLS and MS Smooth (on demand only) manifests and produces media PIDs and frames.  
   

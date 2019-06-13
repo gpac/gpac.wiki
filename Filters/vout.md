@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Video output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# vout  
+# Video output  
   
-Description: Video output  
+Registry name used to load filter: vout  
   
 This filter displays a single visual pid in a window.  
 The window is created unless a window handle (HWND, xWindow, etc) is indicated in the config file ( [Temp]OSWnd=ptr).  

@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » NHNT reader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# nhntr  
+# NHNT reader  
   
-Description: NHNT reader  
+Registry name used to load filter: nhntr  
   
 This filter reads NHNT files/data to produce a media PID and frames.  
   

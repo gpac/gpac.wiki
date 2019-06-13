@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-4 OD decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# odfdec  
+# MPEG-4 OD decoder  
   
-Description: MPEG-4 OD decoder  
+Registry name used to load filter: odfdec  
   
 This filter decodes MPEG-4 OD frames directly into the scene manager of the compositor. It cannot be used to dump OD content.  
   

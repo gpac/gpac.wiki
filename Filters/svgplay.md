@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » SVG loader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# svgplay  
+# SVG loader  
   
-Description: SVG loader  
+Registry name used to load filter: svgplay  
   
 This filter parses SVG files directly into the scene graph of the compositor. It cannot be used to dump content.  
   

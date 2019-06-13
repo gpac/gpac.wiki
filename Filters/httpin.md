@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » HTTP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# httpin  
+# HTTP input  
   
-Description: HTTP input  
+Registry name used to load filter: httpin  
   
 This filter dispatch raw blocks from input file into a filter chain.  
 Block size can be adjusted using `block_size` option, and disk caching policies can be adjusted.  

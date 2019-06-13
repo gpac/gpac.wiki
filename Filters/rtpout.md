@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTP Streamer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rtpout  
+# RTP Streamer  
   
-Description: RTP Streamer  
+Registry name used to load filter: rtpout  
   
 The RTP streamer outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated port.  
 The RTP packets produced have a maximum payload set by the mtu option (IP packet will be mtu + 40 bytes of IP+UDP+RTP headers)  

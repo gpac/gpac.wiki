@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » IVF/OBU/annexB writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ufobu  
+# IVF/OBU/annexB writer  
   
-Description: IVF/OBU/annexB writer  
+Registry name used to load filter: ufobu  
   
 This filter is used to rewrite AV1 OBU bitstream into IVF, annex B or OBU sequence, reinserting the temporal delimiter OBU.  
   

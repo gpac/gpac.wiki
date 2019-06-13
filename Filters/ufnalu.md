@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC to AnnexB writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ufnalu  
+# AVC/HEVC to AnnexB writer  
   
-Description: AVC/HEVC to AnnexB writer  
+Registry name used to load filter: ufnalu  
   
 This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband parameter sets and start codes.  
   

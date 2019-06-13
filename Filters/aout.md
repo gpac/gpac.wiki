@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Audio output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# aout  
+# Audio output  
   
-Description: Audio output  
+Registry name used to load filter: aout  
   
 This filter outputs a single uncompressed audio PID to a soundcard.  
   

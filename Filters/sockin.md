@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » UDP/TCP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# sockin  
+# UDP/TCP input  
   
-Description: UDP/TCP input  
+Registry name used to load filter: sockin  
   
 This filter handles generic TCP and UDP input sockets. It can also probe for MPEG-2 TS over RTP input. Probing of MPEG-2 TS over UDP/RTP is enabled by default but can be turned off.  
   

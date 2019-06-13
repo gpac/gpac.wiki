@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » QCP reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfqcp  
+# QCP reframer  
   
-Description: QCP reframer  
+Registry name used to load filter: rfqcp  
   
 This filter parses QCP files/data and outputs corresponding audio PID and frames.  
   

@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » pipe input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# pin  
+# pipe input  
   
-Description: pipe input  
+Registry name used to load filter: pin  
   
 This filter handles generic input pipes (mono-directionnal) in blocking or non blocking mode.  
 Input pipes cannot seek  

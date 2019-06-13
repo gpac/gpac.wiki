@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » CENC decryptor
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# cdcrypt  
+# CENC decryptor  
   
-Description: CENC decryptor  
+Registry name used to load filter: cdcrypt  
   
 The CENC decryptor supports decrypting CENC, ISMA and Adobe streams. It uses a configuration file for retrieving keys. The syntax is available at:  
 https://gpac.wp.imt.fr/mp4box/encryption/common-encryption/  

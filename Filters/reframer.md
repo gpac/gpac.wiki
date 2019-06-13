@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Media Reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# reframer  
+# Media Reframer  
   
-Description: Media Reframer  
+Registry name used to load filter: reframer  
   
 Passthrough filter ensuring reframing, and optionnally decoding, of inputs  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  

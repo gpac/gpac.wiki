@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » DASH and HLS segmenter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# dasher  
+# DASH and HLS segmenter  
   
-Description: DASH and HLS segmenter  
+Registry name used to load filter: dasher  
   
 
 # GPAC DASH and HLS segmenter  

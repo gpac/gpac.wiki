@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Raw AAC to LATM writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# uflatm  
+# Raw AAC to LATM writer  
   
-Description: Raw AAC to LATM writer  
+Registry name used to load filter: uflatm  
   
 This filter converts AAC streams into LATM encapsulated data.  
   

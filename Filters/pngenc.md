@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » PNG encoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# pngenc  
+# PNG encoder  
   
-Description: PNG encoder  
+Registry name used to load filter: pngenc  
   
 This filter encodes a single uncompressed video PID to PNG using libpng.  
   

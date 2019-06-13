@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# mp4dmx  
+# ISOBMFF/QT demuxer  
   
-Description: ISOBMFF/QT demuxer  
+Registry name used to load filter: mp4dmx  
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using smode option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  

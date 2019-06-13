@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » RAW video reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfrawvid  
+# RAW video reframer  
   
-Description: RAW video reframer  
+Registry name used to load filter: rfrawvid  
   
 This filter parses raw YUV and RGB files/data and outputs corresponding raw video PID and frames.  
   

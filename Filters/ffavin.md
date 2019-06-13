@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG AV Capture
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ffavin  
+# FFMPEG AV Capture  
   
-Description: FFMPEG AV Capture  
+Registry name used to load filter: ffavin  
   
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
   

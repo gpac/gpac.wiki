@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » LATM reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rflatm  
+# LATM reframer  
   
-Description: LATM reframer  
+Registry name used to load filter: rflatm  
   
 This filter parses AAC in LATM files/data and outputs corresponding audio PID and frames.  
   

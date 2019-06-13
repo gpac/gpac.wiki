@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » CENC  encryptor
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# cecrypt  
+# CENC  encryptor  
   
-Description: CENC  encryptor  
+Registry name used to load filter: cecrypt  
   
 The CENC encryptor supports CENC, ISAM and Adobe encryption. It uses a configuration file for declaring keys. The syntax is available at:  
 https://gpac.wp.imt.fr/mp4box/encryption/common-encryption/  

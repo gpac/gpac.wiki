@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Stream to file
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# writegen  
+# Stream to file  
   
-Description: Stream to file  
+Registry name used to load filter: writegen  
   
 Generic single stream to file converter, used when extracting/converting PIDs.  
 The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any pid connection.  

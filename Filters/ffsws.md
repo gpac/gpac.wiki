@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG video rescaler
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ffsws  
+# FFMPEG video rescaler  
   
-Description: FFMPEG video rescaler  
+Registry name used to load filter: ffsws  
   
 For bicubic, to tune the shape of the basis function, p1 tunes f(1) and p2 f´(1)  
 For gauss p1 tunes the exponent and thus cutoff frequency  

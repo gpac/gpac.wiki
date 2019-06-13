@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » ADTS reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfadts  
+# ADTS reframer  
   
-Description: ADTS reframer  
+Registry name used to load filter: rfadts  
   
 This filter parses AAC files/data and outputs corresponding audio PID and frames.  
   

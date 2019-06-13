@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » M4V writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ufm4v  
+# M4V writer  
   
-Description: M4V writer  
+Registry name used to load filter: ufm4v  
   
 This filter converts MPEG-4 part 2 visual streams into dumpable format (reinsert decoder config).  
   

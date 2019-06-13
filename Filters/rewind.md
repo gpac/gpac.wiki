@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Audio/Video rewinder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rewind  
+# Audio/Video rewinder  
   
-Description: Audio/Video rewinder  
+Registry name used to load filter: rewind  
   
 This filter reverses audio and video frames in negative playback spped.  
 The filter is in passthrough if speed is positive. Otherwise, it reverts decoded GOPs for video, or revert samples in decoded frame for audio (not really nice for most codecs).  

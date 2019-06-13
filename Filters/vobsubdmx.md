@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » VobSub demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# vobsubdmx  
+# VobSub demuxer  
   
-Description: VobSub demuxer  
+Registry name used to load filter: vobsubdmx  
   
 This filter demultiplexes VobSub files/data to produce media PIDs and frames.  
   

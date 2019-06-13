@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » GSF Muxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# gsfm  
+# GSF Muxer  
   
-Description: GSF Muxer  
+Registry name used to load filter: gsfm  
   
 
 # GPAC Super/Simple/Serialized/Stream/State Format multiplexer  

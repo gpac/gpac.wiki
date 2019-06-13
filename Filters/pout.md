@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » pipe output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# pout  
+# pipe output  
   
-Description: pipe output  
+Registry name used to load filter: pout  
   
 This filter handles generic output pipes (mono-directionnal) in blocking mode only.  
 Output pipes don't currently support non blocking mode  

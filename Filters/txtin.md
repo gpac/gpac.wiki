@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Subtitle loader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# txtin  
+# Subtitle loader  
   
-Description: Subtitle loader  
+Registry name used to load filter: txtin  
   
 This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and frames.  
   

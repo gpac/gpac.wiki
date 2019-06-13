@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » NHML writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# nhmlw  
+# NHML writer  
   
-Description: NHML writer  
+Registry name used to load filter: nhmlw  
   
 This filter converts a single stream to an NHML output file.  
   

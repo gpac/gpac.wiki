@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ffdmx  
+# FFMPEG demuxer  
   
-Description: FFMPEG demuxer  
+Registry name used to load filter: ffdmx  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on demuxers options  
   

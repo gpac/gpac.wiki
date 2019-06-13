@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » AC3 reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfac3  
+# AC3 reframer  
   
-Description: AC3 reframer  
+Registry name used to load filter: rfac3  
   
 This filter parses AC3 and E-AC3 files/data and outputs corresponding audio PID and frames.  
   

@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Vorbis decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# vorbisdec  
+# Vorbis decoder  
   
-Description: Vorbis decoder  
+Registry name used to load filter: vorbisdec  
   
 This filter decodes Vorbis streams through libvorbis library.  
   

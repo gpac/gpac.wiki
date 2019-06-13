@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » HEVC tile aggregator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# tileagg  
+# HEVC tile aggregator  
   
-Description: HEVC tile aggregator  
+Registry name used to load filter: tileagg  
   
 This filter reaggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in isobmff) into a single HEVC stream.  
   

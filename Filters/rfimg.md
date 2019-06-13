@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » JPG/J2K/PNG/BMP reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfimg  
+# JPG/J2K/PNG/BMP reframer  
   
-Description: JPG/J2K/PNG/BMP reframer  
+Registry name used to load filter: rfimg  
   
 This filter parses JPG/J2K/PNG/BMP files/data and outputs corresponding visual PID and frames.  
   

@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » AV1/IVF/VP9 reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfav1  
+# AV1/IVF/VP9 reframer  
   
-Description: AV1/IVF/VP9 reframer  
+Registry name used to load filter: rfav1  
   
 This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and outputs corresponding visual PID and frames.  
   

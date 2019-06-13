@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » PCM reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfpcm  
+# PCM reframer  
   
-Description: PCM reframer  
+Registry name used to load filter: rfpcm  
   
 This filter parses raw PCM file/data and outputs corresponding raw audio PID and frames.  
   

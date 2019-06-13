@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » MP3 reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfmp3  
+# MP3 reframer  
   
-Description: MP3 reframer  
+Registry name used to load filter: rfmp3  
   
 This filter parses MPEG-1/2 audio files/data and outputs corresponding audio PID and frames.  
   

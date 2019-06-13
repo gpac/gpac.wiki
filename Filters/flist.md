@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » sources concatenator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# flist  
+# sources concatenator  
   
-Description: sources concatenator  
+Registry name used to load filter: flist  
   
 This filter can be used to play playlist files (extension txt or m3u) or a list of sources using flist:l="f1[,f2]", where f1 can be a file or a directory to enum.  
 Syntax for directory is:  

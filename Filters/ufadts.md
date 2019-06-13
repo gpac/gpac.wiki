@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » ADTS writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ufadts  
+# ADTS writer  
   
-Description: ADTS writer  
+Registry name used to load filter: ufadts  
   
 This filter converts AAC streams into ADTS encapsulated data.  
   

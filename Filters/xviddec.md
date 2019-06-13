@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » XVid decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# xviddec  
+# XVid decoder  
   
-Description: XVid decoder  
+Registry name used to load filter: xviddec  
   
 This filter decodes MPEG-4 part 2 (and DivX) through libxvidcore library.  
   

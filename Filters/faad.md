@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » FAAD decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# faad  
+# FAAD decoder  
   
-Description: FAAD decoder  
+Registry name used to load filter: faad  
   
 This filter decodes AAC streams through faad library.  
   

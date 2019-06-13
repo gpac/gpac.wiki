@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » JPG encoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# jpgenc  
+# JPG encoder  
   
-Description: JPG encoder  
+Registry name used to load filter: jpgenc  
   
 This filter encodes a single uncompressed video PID to JPEG using libjpeg.  
   

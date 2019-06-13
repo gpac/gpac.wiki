@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » ATSC input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# atscin  
+# ATSC input  
   
-Description: ATSC input  
+Registry name used to load filter: atscin  
   
 This filter is a receiver for ATSC 3.0 ROUTE sessions. Source is identified using the string atsc://.  
 The default behaviour is to populate GPAC HTTP cache with the recieved files, using "http://gpatsc/serviceN/" as service root, N being the ATSC service ID.  

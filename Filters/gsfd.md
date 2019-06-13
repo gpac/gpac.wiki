@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » GSF Demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# gsfd  
+# GSF Demuxer  
   
-Description: GSF Demuxer  
+Registry name used to load filter: gsfd  
   
 
 # GPAC Super/Simple/Serialized/Stream/State Format demultiplexer  

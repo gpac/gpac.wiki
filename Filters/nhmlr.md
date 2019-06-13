@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » NHML parser
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# nhmlr  
+# NHML parser  
   
-Description: NHML parser  
+Registry name used to load filter: nhmlr  
   
 This filter reads NHML files/data to produce a media PID and frames.  
   

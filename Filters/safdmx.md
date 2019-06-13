@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » SAF demuxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# safdmx  
+# SAF demuxer  
   
-Description: SAF demuxer  
+Registry name used to load filter: safdmx  
   
 This filter demultiplexes SAF (MPEG-4 Simple Aggregation Format for LASeR) files/data into a set of media PIDs and frames.  
   

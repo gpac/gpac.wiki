@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Video crop
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# vcrop  
+# Video crop  
   
-Description: Video crop  
+Registry name used to load filter: vcrop  
   
 This filter is used to crop raw video data.  
   

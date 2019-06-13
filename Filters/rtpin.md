@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTP/RTSP/SDP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rtpin  
+# RTP/RTSP/SDP input  
   
-Description: RTP/RTSP/SDP input  
+Registry name used to load filter: rtpin  
   
 This filter handles SDP file reading, rtp direct url and RTSP session and produces media PIDs and frames.  
   

@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » A52 decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# a52dec  
+# A52 decoder  
   
-Description: A52 decoder  
+Registry name used to load filter: a52dec  
   
 This filter decodes AC3 streams through a52dec library.  
   

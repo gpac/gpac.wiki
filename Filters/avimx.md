@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVI muxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# avimx  
+# AVI muxer  
   
-Description: AVI muxer  
+Registry name used to load filter: avimx  
   
 This filter multiplexes raw or compressed audio and video to produce an AVI output.  
   

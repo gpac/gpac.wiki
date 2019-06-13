@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Audio resampler
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# resample  
+# Audio resampler  
   
-Description: Audio resampler  
+Registry name used to load filter: resample  
   
 This filter resamples raw audio to a target sample rate, number of channels or audio format.  
   

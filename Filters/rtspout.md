@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTSP Server
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rtspout  
+# RTSP Server  
   
-Description: RTSP Server  
+Registry name used to load filter: rtspout  
   
 The RTSP server partially implements RTSP 1.0, with support for OPTIONS, DESCRIBE, SETUP, PLAY, PAUSE and TEARDOWN.  
 Multiple PLAY ranges are not supported, PLAY range end is not supported, PAUSE range is not supported.  

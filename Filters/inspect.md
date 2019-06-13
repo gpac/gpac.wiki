@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » Inspect packets
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# inspect  
+# Inspect packets  
   
-Description: Inspect packets  
+Registry name used to load filter: inspect  
   
 The inspector filter can be used to dump pid and packets. It may be used to also analys payload of the packets. The default options load only pid changes.  
 The packet inspector mode can be configured to dump specific properties of packets using the fmt option.  

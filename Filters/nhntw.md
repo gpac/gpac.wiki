@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » NHNT writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# nhntw  
+# NHNT writer  
   
-Description: NHNT writer  
+Registry name used to load filter: nhntw  
   
 This filter converts a single stream to an NHNT output file.  
   

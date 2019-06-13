@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT muxer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# mxisom  
+# ISOBMFF/QT muxer  
   
-Description: ISOBMFF/QT muxer  
+Registry name used to load filter: mxisom  
   
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
   

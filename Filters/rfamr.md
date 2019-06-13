@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » AMR/EVRC reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# rfamr  
+# AMR/EVRC reframer  
   
-Description: AMR/EVRC reframer  
+Registry name used to load filter: rfamr  
   
 This filter parses AMR, AMR Wideband, EVRC and SMV files/data and outputs corresponding audio PID and frames.  
   

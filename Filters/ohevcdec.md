@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**Filters**](Filters) » OpenHEVC decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ohevcdec  
+# OpenHEVC decoder  
   
-Description: OpenHEVC decoder  
+Registry name used to load filter: ohevcdec  
   
 This filter decodes HEVC and LHVC (HEVC scalable extensions) from one or more PIDs through the OpenHEVC library  
   
