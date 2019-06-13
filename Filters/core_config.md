@@ -4,8 +4,8 @@
 # Configuration file  
   
 GPAC uses a configuration file to modify default options of libgpac and filters. This configuration file is located in `$HOME/.gpac/GPAC.cfg`.  
-Applications in GPAC can also specify a different configuration file through the `-p` option to indicate a profile, see `gpac` `p](GPAC). This allows different configurations for different usages and simplifies command line typing.`  
-By default the configuration file only holds a few system specific options and directories. It is possbible to serialize the entire set of options to the configuration file, using `gpac` [-wc](../gpac_general#wc)` `  
+Applications in GPAC can also specify a different configuration file through the `-p` option to indicate a profile, see `gpac` [-p](../gpac_general#p). This allows different configurations for different usages and simplifies command line typing.  
+By default the configuration file only holds a few system specific options and directories. It is possbible to serialize the entire set of options to the configuration file, using `gpac` [-wc](../gpac_general#wc) [-wf](../gpac_general#wf). This should be avoided as the resulting configuration file size will be quite large, hence larger memory usage for the applications.  
 The options specified in the configuration file may be overriden by the values in _restrict.cfg_ file located in GPAC share directory, if present; this allows enforcing system-wide configuration values.  
 _Note: The methods describe in this section apply to any application in GPAC transferring their arguments to libgpac. This is the case for _gpac_, _MP4Box_, _MP4Client/Osmo4_._  
 

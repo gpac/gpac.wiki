@@ -17,7 +17,7 @@ This filter outputs a single uncompressed audio PID to a soundcard.
 <a id="dur">__dur__</a> (fraction, default: _0_): only play the specified duration  
 <a id="clock">__clock__</a> (boolean, default: _true_): hint audio clock for this stream (reports system time and CTS), for other filters to use  
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
-<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, `1, 0] means percent of media dur, eg -1 == dur`  
+<a id="start">__start__</a> (number, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="vol">__vol__</a> (unsigned int, default: _100_, minmax: 0-100, updatable): set default audio volume, as a percentage between 0 and 100  
 <a id="pan">__pan__</a> (unsigned int, default: _50_, minmax: 0-100, updatable): set stereo pan, as a percentage between 0 and 100, 50 being centered  
 <a id="buffer">__buffer__</a> (unsigned int, default: _100_): set buffer in ms  
