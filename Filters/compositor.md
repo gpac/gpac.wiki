@@ -15,8 +15,8 @@ The audio part acts as a regular filter.
   
 In non-player mode, the compositor acts as a regular filter generating frames based on the scene loaded.  
 It will generate its outputs based on the input video frames.  
-If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the fps option, at constant or variable frame rate.  
-It will stop generating frames as soon as all input streams are done, unless extended/reduced by the dur option.  
+If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
+It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
 In non-player mode, the special URL 'gpid://' is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a pid is associated to a Background2D node in BIFS, the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
@@ -64,7 +64,7 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 <a id="timeout">__timeout__</a> (unsigned int, default: _10000_, updatable): timeout in ms after which a source is considered dead  
 <a id="fps">__fps__</a> (fraction, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
 <a id="timescale">__timescale__</a> (unsigned int, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
-<a id="autofps">__autofps__</a> (boolean, default: _true_): use video input fps for output. If no video or not set, uses fps option. Ignored in player mode  
+<a id="autofps">__autofps__</a> (boolean, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
 <a id="vfr">__vfr__</a> (boolean, default: _false_): only emit frames when changes are detected. Always true in player mode  
 <a id="dur">__dur__</a> (number, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  
 <a id="fsize">__fsize__</a> (boolean, default: _false_, updatable): force the scene to resize to the biggest bitmap available if no size info is given in the BIFS configuration  
@@ -146,7 +146,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * rows: images are interleaved by columns, left view on even rows and left view on odd rows (forces views=2).  
 * spv5: images are interleaved by for SpatialView 19'' 5 views display, fullscreen mode (forces views=5).  
 * alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8).  
-* custom: images are interleaved according to the shader file indicated in mvshader option. The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
+* custom: images are interleaved according to the shader file indicated in [mvshader](#mvshader). The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
   
 <a id="mvshader">__mvshader__</a> (string, no default, updatable): file path to the custom multiview interleaving shader  
 <a id="fpack">__fpack__</a> (enum, default: _none_, updatable): default frame packing of input video  

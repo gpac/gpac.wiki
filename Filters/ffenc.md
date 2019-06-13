@@ -6,7 +6,7 @@
 Registry name used to load filter: __ffenc__  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on encoder options  
-_Note: if no codec is explicited through ffc option and no pixel format is given, codecs will be enumerated to find a matching pixel format._  
+_Note: if no codec is explicited through [ffc](#ffc) option and no pixel format is given, codecs will be enumerated to find a matching pixel format._  
   
   
 

@@ -133,7 +133,7 @@ Output muxers allowing segmented output must obey the following:
  * FileNumber: gives the signal of a new DASH segment  
  * FileName: gives the optional file name (if not present, output shall be a single file). It is only set for packet carrying the "FileNumber" property, and only on one PID (usually the first) for multiplexed outputs  
  * IDXName: gives the optional index name (if not present, index shall be in the same file as dash segment). Only used for MPEG-2 TS for now  
- * EODS: property is set on packets with no DATA, no TS to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see dasher "subdur" option)  
+ * EODS: property is set on packets with no DATA, no TS to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  
 - for muxers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
 - the following filter options are passed to muxers, which should declare them as arguments:  

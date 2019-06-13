@@ -8,20 +8,36 @@ Registry name used to load filter: __mxts__
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
 Streams are grouped in programs based on input PID property ServiceID if present. If absent, stream will go in the program with service ID as indicated by sid option  
-name option is overriden by input PID property ServiceName  
-provider option is overriden by input PID property ServiceProvider  
+[name](#name) option is overriden by input PID property ServiceName  
+[provider](#provider) option is overriden by input PID property ServiceProvider  
   
-The temi option allows specifying a list of URLs or timeline IDs to insert in the program.  
+The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in the program.  
 Only a single TEMI timeline can be specified per PID.  
 The syntax is a comma-separated list of one or more TEMI description, each of them separated by '#'  
 Each TEMI description is formated as #ServiceID#ID_OR_URL, with:  
 * ServiceID: optional, number indicating the target serviceID  
 * ID_OR_URL: If numbern indicates the TEMI ID to use for external timeline. Otherwise, gives the URL to insert  
-Each comma-separated description designs a stream index in the target service. Ex:  
-temi="url": inserts a temi URL+timecode in the first stream of all programs  
-temi="url,4": inserts a temi URL+timecode in the first stream of all programs and an external temi with ID 4 in the second stream of all programs  
-temi="#20#4,#10#URL": inserts an external temi with ID 4 in the first stream of program with ServiceID 20 and a temi URL to the second stream of program with ServiceID 10  
-temi="#20#4,,#10#URL": inserts an external temi with ID 4 in the first stream of program with ServiceID 20 and a temi URL to the third stream of program with ServiceID 10 (and nothing on second stream)  
+Each comma-separated description designs a stream index in the target service.  
+Example
+```
+temi="url"
+```  
+Iinserts a temi URL+timecode in the first stream of all programs  
+Example
+```
+temi="url,4"
+```  
+Inserts a temi URL+timecode in the first stream of all programs and an external temi with ID 4 in the second stream of all programs  
+Example
+```
+temi="#20#4,#10#URL"
+```  
+Inserts an external temi with ID 4 in the first stream of program with ServiceID 20 and a temi URL to the second stream of program with ServiceID 10  
+Example
+```
+temi="#20#4,,#10#URL"
+```  
+Inserts an external temi with ID 4 in the first stream of program with ServiceID 20 and a temi URL to the third stream of program with ServiceID 10 (and nothing on second stream)  
   
 In DASH mode, the PCR is always initialized at 0, and flush_rap is automatically set.  
   

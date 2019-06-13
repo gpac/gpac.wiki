@@ -7,7 +7,7 @@ Registry name used to load filter: __sockin__
   
 This filter handles generic TCP and UDP input sockets. It can also probe for MPEG-2 TS over RTP input. Probing of MPEG-2 TS over UDP/RTP is enabled by default but can be turned off.  
   
-Format of data can be specified by setting either ext or mime option. If not set, the format will be guessed by probing the first data packet  
+Format of data can be specified by setting either [ext](#ext) or [mime](#mime) options. If not set, the format will be guessed by probing the first data packet  
   
 UDP sockets are used for source URLs formatted as udp://NAME  
 TCP sockets are used for source URLs formatted as tcp://NAME  

@@ -7,7 +7,7 @@ Registry name used to load filter: __vout__
   
 This filter displays a single visual pid in a window.  
 The window is created unless a window handle (HWND, xWindow, etc) is indicated in the config file ( [Temp]OSWnd=ptr).  
-The output uses GPAC's video output module indicated in drv option or in the config file (see GPAC core help).  
+The output uses GPAC's video output module indicated in [drv](#drv) option or in the config file (see GPAC core help).  
 The GPAC's video output module can be further configured (see GPAC core help).  
 The filter can use openGL or 2D blitter of the graphics card, depending on the OS support.  
 The filter can be used do dump frames as written on the grapics card.  

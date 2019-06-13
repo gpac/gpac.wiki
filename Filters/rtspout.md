@@ -20,14 +20,14 @@ Example
 ```
 gpac -i source dst=rtsp://myip/sessionname
 ```  
-In this mode, only one session is possible. It is possible to loop the input source(s) by specifying the loop option.  
+In this mode, only one session is possible. It is possible to loop the input source(s) by specifying [loop](#loop).  
   
-The filter can work as a regular RTSP server by specifying the mounts option to indicate paths of media file to be served:  
+The filter can work as a regular RTSP server by specifying the [mounts](#mounts) option to indicate paths of media file to be served:  
 Example
 ```
 gpac rtspout:mounts=mydir1,mydir2
 ```  
-In server mode, it is possible to load any source supported by gpac by setting the option 'dynurl'.  
+In server mode, it is possible to load any source supported by gpac by setting the option [dynurl](#dynurl).  
 The expected syntax of the dynamic RTSP URLs is 'rtsp://servername/?URL1[&URLN]' or 'rtsp://servername/@URL1[@URLN]'   
 Each URL can be absolute or local, in which case it is resolved against the mount point(s).  
 Example
@@ -37,11 +37,11 @@ Example
 The server will resolve this URL in a new session containing streams from myfile.mp4 and streams from pipe mynamepipe.  
 When setting the 'runfor' in server mode, the server will exit at the end of the last session being closed.  
   
-In both modes, clients can setup multicast if the mcast option is 'on' or 'mirror'.  
+In both modes, clients can setup multicast if the [mcast](#mcast) option is `on` or `mirror`.  
 In 'mirror' mode, any DESCRIBE command on a resource already delivered through a multicast session will use that multicast.  
 Consequently, only DESCRIBE methods are processed for such sessions, other methods will return Unauthorized.  
   
-The scheduling algorithm and RTP options are the same as the RTP output filter, see gpac -h rtpout  
+The scheduling algorithm and RTP options are the same as the RTP output filter, see [gpac -h rtpout](rtpout)  
   
   
 

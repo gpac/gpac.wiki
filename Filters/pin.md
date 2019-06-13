@@ -25,10 +25,10 @@ Any destination name starting with \\ is used as is, with \ translated in /
   
 Input pipes are created by default in non-blocking mode  
   
-The pipe input can create the pipe if not found using mkp option. On windows hosts, this will create a pipe server.  
+The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction  
   
-Input pipes can be setup to run forever using the ka option. In this case, end of stream will never be triggered  
+Input pipes can be setup to run forever using [ka](#ka). In this case, end of stream will never be triggered  
 This can be usefull to pipe raw streams from different process into gpac:  
 Receiver side: gpac -i pipe://mypipe:ext=.264:mkp:ka  
 Sender side: cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264  

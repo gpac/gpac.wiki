@@ -6,7 +6,7 @@
 Registry name used to load filter: __inspect__  
   
 The inspector filter can be used to dump pid and packets. It may be used to also analys payload of the packets. The default options load only pid changes.  
-The packet inspector mode can be configured to dump specific properties of packets using the fmt option.  
+The packet inspector mode can be configured to dump specific properties of packets using [fmt](#fmt).  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by $TOKEN$ are printed use $, @ or % for TOKEN separator. TOKEN can be:  
 * pn: packet (frame in framed mode) number  
 * dts: decoding time stamp in stream timescale, N/A if not available  

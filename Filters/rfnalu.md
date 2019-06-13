@@ -13,7 +13,7 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 # Options    
   
 <a id="fps">__fps__</a> (fraction, default: _25000/1000_): import frame rate  
-<a id="autofps">__autofps__</a> (boolean, default: _true_): detect FPS from bitstream, fallback to fps option if not possible  
+<a id="autofps">__autofps__</a> (boolean, default: _true_): detect FPS from bitstream, fallback to [fps](#fps) option if not possible  
 <a id="index_dur">__index_dur__</a> (number, default: _1.0_): indexing window length. If 0, bitstream is not probed for duration  
 <a id="explicit">__explicit__</a> (boolean, default: _false_): use explicit layered (SVC/LHVC) import  
 <a id="strict_poc">__strict_poc__</a> (boolean, default: _false_): delay frame output of an entire GOP to ensure CTS info is correct when POC suddenly changes  

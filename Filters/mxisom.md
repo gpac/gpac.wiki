@@ -8,7 +8,7 @@ Registry name used to load filter: __mxisom__
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
   
 By default all input PIDs with ItemID property set are muxed as items, otherwise they are muxed as tracks.  
-To prevent source items to be muxed as items, use `itemid` option from ISOBMF demuxer.  
+To prevent source items to be muxed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMF demuxer.  
 Example
 ```
 -i source.mp4:itemid=false -o file.mp4

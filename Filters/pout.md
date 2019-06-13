@@ -22,7 +22,7 @@ dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
 ```  
 Any destination name starting with \\ is used as is, with \ translated in /  
   
-The pipe input can create the pipe if not found using mkp option. On windows hosts, this will create a pipe server.  
+The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction  
   
 
