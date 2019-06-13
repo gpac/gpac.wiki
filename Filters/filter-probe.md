@@ -13,10 +13,10 @@ The filter does not produce any output nor feedback, it is up to the app develop
   
 __log__ (string, default: _stderr_, minmax: fileName or stderr or stdout): set inspect log filename  
 __mode__ (enum, default: _pck_):         dump mode  
-	* pck: dumps full packet  
-	* blk: dumps packets before reconstruction  
-	* frame: force reframer  
-	* raw: dumps source packets without demuxing  
+* pck: dumps full packet  
+* blk: dumps packets before reconstruction  
+* frame: force reframer  
+* raw: dumps source packets without demuxing  
   
 __interleave__ (boolean, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
 __deep__ (boolean, default: _false_):    dump packets along with PID state change - implied when fmt is set  
@@ -33,9 +33,9 @@ __dur__ (fraction, default: _0/0_):      set inspect duration
 __analyze__ (boolean, default: _false_): analyse sample content (NALU, OBU). This will force XML formatting  
 __xml__ (boolean, default: _false_):     use xml formatting. This disables any custom format set through fmt option  
 __test__ (enum, default: _no_):          skip some properties  
-	* no: no properties skipped  
-	* noprop: all properties/info changes on pid are skipped, only packets are dumped  
-	* network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
-	* encode: same as network plus skip decoder config (used for hashing encoding results)  
+* no: no properties skipped  
+* noprop: all properties/info changes on pid are skipped, only packets are dumped  
+* network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
+* encode: same as network plus skip decoder config (used for hashing encoding results)  
   
   

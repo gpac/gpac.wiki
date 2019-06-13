@@ -16,8 +16,8 @@ __name__ (string, default: _dump.nhml_): set output name of files produced (need
 __nhmlonly__ (boolean, default: _false_): only dump NHML info, not media  
 __full__ (boolean, default: _false_):    full NHML dump  
 __chksum__ (enum, default: _none_):      insert frame checksum  
-	* none: no checksum  
-	* crc: CRC32 checksum  
-	* sha1: SHA1 checksum  
+* none: no checksum  
+* crc: CRC32 checksum  
+* sha1: SHA1 checksum  
   
   

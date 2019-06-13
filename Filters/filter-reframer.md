@@ -20,9 +20,9 @@ Example
   
 __exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
 __rt__ (enum, default: _off_):           real-time regulation mode of input  
-	* off: disables real-time regulation  
-	* on: enables real-time regulation, one clock per pid  
-	* sync: enables real-time regulation one clock for all pids  
+* off: disables real-time regulation  
+* on: enables real-time regulation, one clock per pid  
+* sync: enables real-time regulation one clock for all pids  
   
 __saps__ (uint list, no default, minmax: 0|1|2|3|4): drop non-SAP packets, off by default. The string contains the list (whitespace or comma-separated) of SAP types (0,1,2,3,4) to forward. Note that forwarding only sap 0 will break the decoding  
   

@@ -37,9 +37,9 @@ __sigdur__ (boolean, default: _true_):   signal duration
 __sigbo__ (boolean, default: _false_):   signal byte offset  
 __sigdts__ (boolean, default: _true_):   signal decoding timestamp  
 __dbg__ (enum, default: _no_):           set debug mode  
-	* no: disable debug  
-	* nodata: force packet size to 0  
-	* nopck: skip packet  
+* no: disable debug  
+* nodata: force packet size to 0  
+* nopck: skip packet  
   
 __key__ (data, no default):              encrypt packets using given key - see filter helps  
 __IV__ (data, no default):               set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  

@@ -68,8 +68,8 @@ __close__ (boolean, default: _true_):    close RTSP connection after each reques
 __loop__ (boolean, default: _true_):     loop all streams in session (not always possible depending on source type) - see filter help.  
 __dynurl__ (boolean, default: _false_):  allow dynamic service assembly - see filter help.  
 __mcast__ (enum, default: _off_):        control multicast setup of a session.  
-	* off: clients are never allowed to create a multicast  
-	* on: clients can create multicast sessions  
-	* mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session  
+* off: clients are never allowed to create a multicast  
+* on: clients can create multicast sessions  
+* mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session  
   
   

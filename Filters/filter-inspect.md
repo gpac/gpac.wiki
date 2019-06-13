@@ -8,35 +8,35 @@ Description: Inspect packets
 The inspector filter can be used to dump pid and packets. It may be used to also analys payload of the packets. The default options load only pid changes.  
 The packet inspector mode can be configured to dump specific properties of packets using the fmt option.  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by $TOKEN$ are printed use $, @ or % for TOKEN separator. TOKEN can be:  
-	* pn: packet (frame in framed mode) number  
-	* dts: decoding time stamp in stream timescale, N/A if not available  
-	* ddts: difference between current and previous packet's decoding time stamp in stream timescale, N/A if not available  
-	* cts: composition time stamp in stream timescale, N/A if not available  
-	* dcts: difference between current and previous packet's composition time stamp in stream timescale, N/A if not available  
-	* ctso: difference between composition time stamp and decoding time stamp in stream timescale, N/A if not available  
-	* dur: duration in stream timescale  
-	* frame: framing status: frame_full (complete AU), frame_start, , frame_end, frame_cont  
-	* sap or rap: SAP type of the frame  
-	* ilace: interlacing flag (0: progressive, 1: top field, 2: bottom field)  
-	* corr: corrupted packet flag  
-	* seek: seek flag  
-	* bo: byte offset in source, N/A if not available  
-	* roll: roll info  
-	* crypt: crypt flag  
-	* vers: carrousel version number  
-	* size: size of packet  
-	* crc: 32 bit CRC of packet  
-	* lf: insert linefeed  
-	* cr: insert carriage return  
-	* data: hex dump of packet - WARNING, THIS IS BIG !!  
-	* lp: leading picture flag  
-	* depo: depends on other packet flag  
-	* depf: is depended on other packet flag  
-	* red: redundant coding flag  
-	* ck: clock type (used for PCR discontinuities)  
+* pn: packet (frame in framed mode) number  
+* dts: decoding time stamp in stream timescale, N/A if not available  
+* ddts: difference between current and previous packet's decoding time stamp in stream timescale, N/A if not available  
+* cts: composition time stamp in stream timescale, N/A if not available  
+* dcts: difference between current and previous packet's composition time stamp in stream timescale, N/A if not available  
+* ctso: difference between composition time stamp and decoding time stamp in stream timescale, N/A if not available  
+* dur: duration in stream timescale  
+* frame: framing status: frame_full (complete AU), frame_start, , frame_end, frame_cont  
+* sap or rap: SAP type of the frame  
+* ilace: interlacing flag (0: progressive, 1: top field, 2: bottom field)  
+* corr: corrupted packet flag  
+* seek: seek flag  
+* bo: byte offset in source, N/A if not available  
+* roll: roll info  
+* crypt: crypt flag  
+* vers: carrousel version number  
+* size: size of packet  
+* crc: 32 bit CRC of packet  
+* lf: insert linefeed  
+* cr: insert carriage return  
+* data: hex dump of packet - WARNING, THIS IS BIG !!  
+* lp: leading picture flag  
+* depo: depends on other packet flag  
+* depf: is depended on other packet flag  
+* red: redundant coding flag  
+* ck: clock type (used for PCR discontinuities)  
 - Property name or 4cc.  
-	* pid.P4CC: PID property 4CC  
-	* pid.PropName: PID property name  
+* pid.P4CC: PID property 4CC  
+* pid.PropName: PID property name  
   
 Example
 ```
@@ -54,10 +54,10 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
   
 __log__ (string, default: _stderr_, minmax: fileName or stderr or stdout): set inspect log filename  
 __mode__ (enum, default: _pck_):         dump mode  
-	* pck: dumps full packet  
-	* blk: dumps packets before reconstruction  
-	* frame: force reframer  
-	* raw: dumps source packets without demuxing  
+* pck: dumps full packet  
+* blk: dumps packets before reconstruction  
+* frame: force reframer  
+* raw: dumps source packets without demuxing  
   
 __interleave__ (boolean, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
 __deep__ (boolean, default: _false_):    dump packets along with PID state change - implied when fmt is set  
@@ -74,9 +74,9 @@ __dur__ (fraction, default: _0/0_):      set inspect duration
 __analyze__ (boolean, default: _false_): analyse sample content (NALU, OBU). This will force XML formatting  
 __xml__ (boolean, default: _false_):     use xml formatting. This disables any custom format set through fmt option  
 __test__ (enum, default: _no_):          skip some properties  
-	* no: no properties skipped  
-	* noprop: all properties/info changes on pid are skipped, only packets are dumped  
-	* network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
-	* encode: same as network plus skip decoder config (used for hashing encoding results)  
+* no: no properties skipped  
+* noprop: all properties/info changes on pid are skipped, only packets are dumped  
+* network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
+* encode: same as network plus skip decoder config (used for hashing encoding results)  
   
   

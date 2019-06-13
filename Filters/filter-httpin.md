@@ -16,10 +16,10 @@ Unless disabled at session level (see `-h core`), mime and file extensions are u
 __src__ (string, no default):            location of source content  
 __block_size__ (unsigned int, default: _1000000_): block size used to read file  
 __cache__ (enum, default: _disk_):       set cache mode  
-	* disk: cache to disk,  discard once session is no longer used  
-	* disk: cache to disk and keep  
-	* mem: stores to memory, discard once session is no longer used  
-	* none: no cache  
+* disk: cache to disk,  discard once session is no longer used  
+* disk: cache to disk and keep  
+* mem: stores to memory, discard once session is no longer used  
+* none: no cache  
   
 __range__ (64-bit fraction, default: _0-0_): set byte range, as fraction  
 __ext__ (string, no default):            override file extension  

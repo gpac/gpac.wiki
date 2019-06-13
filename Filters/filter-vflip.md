@@ -11,9 +11,9 @@ Filter used to flip video frames vertically, horizontally, in both directions or
 # Options    
   
 __mode__ (enum, default: _vert_, updatable): flip mode  
-	* off: no flipping (passthrough)  
-	* vert: vertical flip  
-	* horiz: horizontal flip  
-	* both: horizontal and vertical flip  
+* off: no flipping (passthrough)  
+* vert: vertical flip  
+* horiz: horizontal flip  
+* both: horizontal and vertical flip  
   
   

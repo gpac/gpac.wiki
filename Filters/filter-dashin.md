@@ -12,26 +12,26 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only) manifests and pr
   
 __auto_switch__ (unsigned int, default: _0_): switch quality every N segments, disabled if 0  
 __store__ (enum, default: _mem_):        enable file caching  
-	* mem: all files are stored in memory, no disk IO  
-	* file: files are stored to disk but discarded once played  
-	* cache: all files are stored to disk and kept  
+* mem: all files are stored in memory, no disk IO  
+* file: files are stored to disk but discarded once played  
+* cache: all files are stored to disk and kept  
   
 __algo__ (enum, default: _gbuf_):        adaptation algorithm to use  
-	* none: no adaptation logic  
-	* grate: GAPC legacy algo based on available rate  
-	* gbuf: GAPC legacy algo based on buffer occupancy  
-	* bba0: BBA-0  
-	* bolaf: BOLA Finite  
-	* bolab: BOLA Basic  
-	* bolau: BOLA-U  
-	* bolao: BOLA-O  
+* none: no adaptation logic  
+* grate: GAPC legacy algo based on available rate  
+* gbuf: GAPC legacy algo based on buffer occupancy  
+* bba0: BBA-0  
+* bolaf: BOLA Finite  
+* bolab: BOLA Basic  
+* bolau: BOLA-U  
+* bolao: BOLA-O  
   
 __start_with__ (enum, default: _max_bw_): initial selection criteria  
-	* min_q: start with lowest quality  
-	* max_q: start with highest quality  
-	* min_bw: start with lowest bitrate  
-	* max_bw: start with highest bitrate; for tiles are used, all low priority tiles will have the lower (below max) bandwidth selected  
-	* max_bw_tiles: start with highest bitrate; for tiles all low priority tiles will have their lowest bandwidth selected  
+* min_q: start with lowest quality  
+* max_q: start with highest quality  
+* min_bw: start with lowest bitrate  
+* max_bw: start with highest bitrate; for tiles are used, all low priority tiles will have the lower (below max) bandwidth selected  
+* max_bw_tiles: start with highest bitrate; for tiles all low priority tiles will have their lowest bandwidth selected  
   
 __max_res__ (boolean, default: _true_):  use max media resolution to configure display  
 __immediate__ (boolean, default: _false_): when interactive switching is requested and immediate is set, the buffer segments are trashed  
@@ -43,15 +43,15 @@ __server_utc__ (boolean, default: _yes_): use ServerUTC: or Date: http headers i
 __screen_res__ (boolean, default: _yes_): use screen resolution in selection phase  
 __timeshift__ (unsigned int, default: _0_): set initial timshift in ms (if >0) or in %% of timeshift buffer (if <0)  
 __tile_mode__ (enum, default: _none_):   tile adaptation mode  
-	* none: bitrate is shared equaly accross all tiles  
-	* rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  
-	* rrows: bitrate decreases for each row of tiles starting from the bottom, same rate for each tile on the row  
-	* mrows: bitrate decreased for top and bottom rows only, same rate for each tile on the row  
-	* cols: bitrate decreases for each columns of tiles starting from the left, same rate for each tile on the columns  
-	* rcols: bitrate decreases for each columns of tiles starting from the right, same rate for each tile on the columns  
-	* mcols: bitrate decreased for left and right columns only, same rate for each tile on the columns  
-	* center: bitrate decreased for all tiles on the edge of the picture  
-	* edges: bitrate decreased for all tiles on the center of the picture  
+* none: bitrate is shared equaly accross all tiles  
+* rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  
+* rrows: bitrate decreases for each row of tiles starting from the bottom, same rate for each tile on the row  
+* mrows: bitrate decreased for top and bottom rows only, same rate for each tile on the row  
+* cols: bitrate decreases for each columns of tiles starting from the left, same rate for each tile on the columns  
+* rcols: bitrate decreases for each columns of tiles starting from the right, same rate for each tile on the columns  
+* mcols: bitrate decreased for left and right columns only, same rate for each tile on the columns  
+* center: bitrate decreased for all tiles on the edge of the picture  
+* edges: bitrate decreased for all tiles on the center of the picture  
   
 __tiles_rate__ (unsigned int, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media.  
 __delay40X__ (unsigned int, default: _500_): delay in millisconds to wait between two 40X on the same segment  

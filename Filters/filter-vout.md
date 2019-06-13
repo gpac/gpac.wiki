@@ -22,10 +22,10 @@ __drv__ (string, no default):            video driver name
 __vsync__ (boolean, default: _true_):    enable video screen sync  
 __drop__ (boolean, default: _false_):    enable droping late frames  
 __disp__ (enum, default: _gl_):          display mode  
-	* gl: OpenGL  
-	* pbo: OpenGL with PBO  
-	* blit: 2D hardware blit  
-	* soft: software blit  
+* gl: OpenGL  
+* pbo: OpenGL with PBO  
+* blit: 2D hardware blit  
+* soft: software blit  
   
 __start__ (number, default: _0.0_):      set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
 __dur__ (fraction, default: _0_):        only play the specified duration  
