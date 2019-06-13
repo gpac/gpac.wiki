@@ -110,9 +110,9 @@ Example
 The command `gpac list f1 f2 f3` expands to `gpac inspect src=f2 src=f3 f1`  
 Example
 ```
--alias="plist aout vout flist:in=@{-:N}"
+-alias="plist aout vout flist:srcs=@{-:N}"
 ```  
-The command `gpac plist f1 f2 f3` expands to `gpac aout vout plist:in="f1,f2,f3"`    
+The command `gpac plist f1 f2 f3` expands to `gpac aout vout plist:srcs="f1,f2,f3"`    
   
 Alias documentation can be set using `gpac -aliasdoc="NAME VALUE"`, with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  

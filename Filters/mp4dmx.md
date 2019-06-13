@@ -5,7 +5,7 @@
   
 Registry name used to load filter: __mp4dmx__  
   
-When scalable tracks are present in a file, the reader can operate in 3 modes using smode option:  
+When scalable tracks are present in a file, the reader can operate in 3 modes using [smode](#smode) option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  
 In this mode, there is no enhancement decoder config, only a base one resulting from the merge of the configs  
 * smode=split: all extractors are removed and every track of the scalable set is declared. In this mode, each enhancement track has no base decoder config  

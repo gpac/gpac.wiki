@@ -10,18 +10,17 @@ Registry name used to load filter: __dasher__
   
 
 ## Template strings  
-The segmenter uses template strings to derive output file names, regardless of the DASH mode (even when templates are not used)  
-The default template is $File$_dash for ondemand and single file modes, and $File$_$Number$ for seperate segment files  
+The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is $File$_dash for ondemand and single file modes, and $File$_$Number$ for seperate segment files  
 Example
 ```
 template=Great_$File$_$Width$_$Number$
 ```  
-If source is foo.mp4 with 640x360 video, this will resolve in Great_foo_640_$Number$ for the DASH template  
+If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640_$Number$ for the DASH template  
 Example
 ```
 template=Great_$File$_$Width$
 ```  
-If source is foo.mp4 with 640x360 video, this will resolve in Great_foo_640.mp4 for onDemand case  
+If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640.mp4 for onDemand case  
   
 Standard DASH replacement strings  
 * $Number[%%0Nd]$: replaced by the segment number, possibly prefixed with 0  
@@ -34,7 +33,7 @@ Additionnal replacement strings (not DASH, not generic GPAC replacements but may
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
-* $DS$ (Dash Suffix): replaced by "_trackN" in case the source is an AV multiplex, or kept empty otherwise  
+* $DS$ (Dash Suffix): replaced by "_trackN" in case the input is an AV multiplex, or kept empty otherwise  
   
 
 ## PID assignment  
@@ -47,8 +46,8 @@ _Note: When both positive and negative values are found, the by-order periods (n
 _Note: If multiple streams in source, only the first stream will have an AS ID assigned_  
 * xlink: for remote periods, only checked for null pid  
 * Role, PDesc, ASDesc, ASCDesc, RDesc: various descriptors to set for period, AS or representation  
-* BUrl: base URLs to use for the pid (per representation)  
-* Template: overrides dasher template for this PID  
+* BUrl: overrides dasher [-base](per representation/#base)  
+* Template: overrides dasher [template](#template) for this PID  
 * DashDur: overrides dasher segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced. These properties are used to setup each representation and can be overriden on input PIDs using the general PID property settings (cf global help).  
@@ -56,7 +55,7 @@ Example
 ```
 src=test.mp4:#Bitrate=1M dst=test.mpd
 ```  
-This will force declaring a bitrate of 1M for the representation, regardless of actual source bitrate  
+This will force declaring a bitrate of 1M for the representation, regardless of actual input bitrate  
 Example
 ```
 src=muxav.mp4 dst=test.mpd
@@ -76,7 +75,7 @@ Example
 ```
 src=m1.mp4:#BUrl=http://foo/bar dst=test.mpd
 ```  
-This will assign a base URL to src m1.mp4  
+This will assign a baseURL to src m1.mp4  
 Example
 ```
 src=m1.mp4:#ASCDesc=<ElemName val="attval">text</ElemName> dst=test.mpd
@@ -112,7 +111,7 @@ The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of th
   
 
 ## Cue-driven segmentation  
-The segmenter can take a list of cues to use for the segmentation process, in which case only these cues are used to derive segment boundaries.  
+The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
 Cues are given in an XML file with a root element called <DASHCues>, with currently no attribute specified. The children are <Stream> elements, with attributes:  
 * id: integer for stream/track/pid ID  
 - timescale:integer giving the units of following timestamps  
@@ -122,7 +121,7 @@ The children of <Stream> are <Cue> elements, with attributes:
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
 * cts: long integer giving the composition / presentation time stamp of a sample at which spliting shall happen  
 
-__Warning: cues shall be listed in decoding order. Cue files can be specified for the entire dasher, or per PID using DashCue property.__  
+__Warning: Cues shall be listed in decoding order. Cue files can be specified for the entire dasher, or per PID using DashCue property.__  
   
   
 
@@ -228,7 +227,7 @@ The dasher will add the following properties to the output PIDs:
 <a id="subdur">__subdur__</a> (number, default: _0_): maximum duration of the input file to be segmentated. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
 <a id="ast">__ast__</a> (string, no default): set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
 <a id="state">__state__</a> (string, no default): path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
-<a id="loop">__loop__</a> (boolean, default: _false_): loop source file when dashing with subdur and state. If not set, a new period is created once the source is over  
+<a id="loop">__loop__</a> (boolean, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
 <a id="split">__split__</a> (boolean, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
 <a id="hlsc">__hlsc__</a> (boolean, default: _false_): insert clock reference in variant playlist in live HLS  
 <a id="cues">__cues__</a> (string, no default): set cue file - see filter help  

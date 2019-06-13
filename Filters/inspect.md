@@ -5,8 +5,8 @@
   
 Registry name used to load filter: __inspect__  
   
-The inspector filter can be used to dump pid and packets. It may be used to also analyze payload of the packets. The default options inspect only pid changes.  
-The packet inspector mode can be configured to dump specific properties of packets using [fmt](#fmt).  
+The inspector filter can be used to dump pid and packets. It may be used to also check parts of payload of the packets. The default options inspect only pid changes.  
+The packet inspector can be configured to dump specific properties of packets using [fmt](#fmt).  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by `$TOKEN$` are printed. You may use '$', '@' or '%' for `TOKEN` separator. `TOKEN` can be:  
 * pn: packet (frame in framed mode) number  
 * dts: decoding time stamp in stream timescale, N/A if not available  
@@ -46,7 +46,7 @@ This dumps packet number, cts and dts as follows: `"PID 1 packet 10 DTS 100 CTS 
     
 An unrecognized keywork or missing property will resolve to an empty string.  
   
-_Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original  sequence order since the inspector fetches one packet at a time on each PID_  
+_Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original  sequence order since the inspector fetches one packet at a time on each PID._  
   
   
 
@@ -60,20 +60,20 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * raw: dumps source packets without demuxing  
   
 <a id="interleave">__interleave__</a> (boolean, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
-<a id="deep">__deep__</a> (boolean, default: _false_): dump packets along with PID state change - implied when fmt is set  
-<a id="props">__props__</a> (boolean, default: _true_): dump packet properties - ignored when fmt is set, see filter help  
-<a id="dump_data">__dump_data__</a> (boolean, default: _false_, updatable): enable full data dump, WARNING heavy - ignored when fmt is set, see filter help  
+<a id="deep">__deep__</a> (boolean, default: _false_): dump packets along with PID state change - implied when [fmt](#fmt) is set  
+<a id="props">__props__</a> (boolean, default: _true_): dump packet properties - ignored when  [fmt](#fmt) is set, see filter help  
+<a id="dump_data">__dump_data__</a> (boolean, default: _false_, updatable): enable full data dump, WARNING heavy - ignored when  [fmt](#fmt) is set, see filter help  
 <a id="fmt">__fmt__</a> (string, no default, updatable): set packet dump format - see filter help  
 <a id="hdr">__hdr__</a> (boolean, default: _true_): print a header corresponding to fmt string without '$ 'or "pid."  
-<a id="all">__all__</a> (boolean, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
+<a id="allp">__allp__</a> (boolean, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
 <a id="info">__info__</a> (boolean, default: _false_): monitor PID info changes  
 <a id="pcr">__pcr__</a> (boolean, default: _false_): dump M2TS PCR info  
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (number, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="dur">__dur__</a> (fraction, default: _0/0_): set inspect duration  
-<a id="analyze">__analyze__</a> (boolean, default: _false_): analyse sample content (NALU, OBU). This will force XML formatting  
+<a id="analyze">__analyze__</a> (boolean, default: _false_): analyze sample content (NALU, OBU). This will force XML formatting  
 <a id="xml">__xml__</a> (boolean, default: _false_): use xml formatting. This disables any custom format set through fmt option  
-<a id="test">__test__</a> (enum, default: _no_): skip some properties  
+<a id="test">__test__</a> (enum, default: _no_): skip predefined stes of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  

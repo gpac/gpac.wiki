@@ -20,7 +20,7 @@ Example
 ```
 gpac -i source dst=rtsp://myip/sessionname
 ```  
-In this mode, only one session is possible. It is possible to loop the input source(s) by specifying [loop](#loop).  
+In this mode, only one session is possible. It is possible to [loop](#loop) the input source(s).  
   
 The filter can work as a regular RTSP server by specifying the [mounts](#mounts) option to indicate paths of media file to be served:  
 Example

@@ -5,9 +5,9 @@
   
 Registry name used to load filter: __ffsws__  
   
-For bicubic, to tune the shape of the basis function, p1 tunes f(1) and p2 f´(1)  
-For gauss p1 tunes the exponent and thus cutoff frequency  
-For lanczos p1 tunes the width of the window function  
+For bicubic, to tune the shape of the basis function, [p1](#p1) tunes f(1) and [p2](#p2) f´(1)  
+For gauss [p1](#p1) tunes the exponent and thus cutoff frequency  
+For lanczos [p1](#p1) tunes the width of the window function  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on rescaler options  
   
 

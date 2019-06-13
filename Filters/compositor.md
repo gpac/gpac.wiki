@@ -7,17 +7,17 @@ Registry name used to load filter: __compositor__
   
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
 The filter is explicit only and is never loaded during link resolution.  
-The compositor operates either in player or non-player mode.  
+The compositor operates either in media-client or filter-only mode.  
   
-In player mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
+In media-client mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
 The video frames are dispatched to the output video pid in the form of frame pointers requiring later GPU read if used.  
 The audio part acts as a regular filter.  
   
-In non-player mode, the compositor acts as a regular filter generating frames based on the scene loaded.  
+In filter-only mode, the compositor acts as a regular filter generating frames based on the scene loaded.  
 It will generate its outputs based on the input video frames.  
 If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
 It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
-In non-player mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
+In media-client mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a pid is associated to a Background2D node in BIFS, the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
 The output size and pixel format will be set to the input size and pixel format, unless specified otherwise in the filter options.  
@@ -178,7 +178,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="dpi">__dpi__</a> (vec2d int, default: _96x96_, updatable): default dpi if not indicated by video output  
 <a id="dbgpvr">__dbgpvr__</a> (float, default: _0_, updatable): debug scene used by PVR addon  
 <a id="player">__player__</a> (boolean, default: _false_): set compositor in player mode, see filter help  
-<a id="opfmt">__opfmt__</a> (pixel format, default: _none_): pixel format to use for output. Ignored in player mode  
+<a id="opfmt">__opfmt__</a> (pixel format, default: _none_): pixel format to use for output. Ignored in [player](#player) mode  
 <a id="drv">__drv__</a> (enum, default: _auto_): indicate if graphics driver should be used. Ignored in player mode  
 * no: never loads a graphics driver (software blitting used, no 3D possible)  
 * yes: always loads a graphics driver. Output pixel format will be RGB  
