@@ -10,7 +10,7 @@ Input pipes cannot seek
 The associated protocol scheme is pipe:// when loaded as a generic input (eg, -i pipe://URL where URL is a relative or absolute pipe name)  
 It can be set to run forever (until the session is closed), ignoring any potential pipe close on the writing side  
 Data format of the pipe should be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
-Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), MIME and file extensions are usually ignored and format probing is done on the first data block.  
+_Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
 On Windows hosts, the default pipe prefix is "\\.\pipe\gpac\" if no prefix is set   
 Example
