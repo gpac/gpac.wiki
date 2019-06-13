@@ -3,7 +3,7 @@
 
 # NHML parser  
   
-Registry name used to load filter: nhmlr  
+Registry name used to load filter: __nhmlr__  
   
 This filter reads NHML files/data to produce a media PID and frames.  
   

@@ -3,7 +3,7 @@
 
 # TTXT/TX3G decoder  
   
-Registry name used to load filter: ttxtdec  
+Registry name used to load filter: __ttxtdec__  
   
 This filter decodes TTXT/TX3G streams directly into the scene graph of the compositor. It cannot be used to dump TTXT/TX3G content.  
   

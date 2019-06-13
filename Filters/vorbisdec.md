@@ -3,7 +3,7 @@
 
 # Vorbis decoder  
   
-Registry name used to load filter: vorbisdec  
+Registry name used to load filter: __vorbisdec__  
   
 This filter decodes Vorbis streams through libvorbis library.  
   

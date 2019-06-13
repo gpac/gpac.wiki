@@ -3,7 +3,7 @@
 
 # QCP writer  
   
-Registry name used to load filter: writeqcp  
+Registry name used to load filter: __writeqcp__  
   
 This filter converts a single stream to a QCP output file.  
   

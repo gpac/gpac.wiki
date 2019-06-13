@@ -3,7 +3,7 @@
 
 # ISOBMFF/QT demuxer  
   
-Registry name used to load filter: mp4dmx  
+Registry name used to load filter: __mp4dmx__  
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using smode option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  

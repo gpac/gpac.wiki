@@ -3,7 +3,7 @@
 
 # Probe source  
   
-Registry name used to load filter: probe  
+Registry name used to load filter: __probe__  
   
 The Probe filter is used by applications (typically `MP4Box`) to query demuxed pids available in a source chain.  
 The filter does not produce any output nor feedback, it is up to the app developper to query input pids of the prober and take appropriated decisions.  

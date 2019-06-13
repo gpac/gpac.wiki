@@ -3,7 +3,7 @@
 
 # File input  
   
-Registry name used to load filter: fin  
+Registry name used to load filter: __fin__  
   
 This filter dispatch raw blocks from input file into a filter chain.  
 Block size can be adjusted using `block_size` option.  

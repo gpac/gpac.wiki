@@ -3,12 +3,10 @@
 
 # GSF Demuxer  
   
-Registry name used to load filter: gsfd  
+Registry name used to load filter: __gsfd__  
   
-
-# GPAC Super/Simple/Serialized/Stream/State Format demultiplexer  
-  
-This filter deserializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs.  
+Theis filter provides GPAC Super/Simple/Serialized/Stream/State Format demultiplexing.  
+It deserializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs.  
 This allows either reading a session saved to file, or receiving the state/data of streams from another instance of GPAC  
 using either pipes or sockets  
   

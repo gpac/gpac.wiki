@@ -3,7 +3,7 @@
 
 # pipe input  
   
-Registry name used to load filter: pin  
+Registry name used to load filter: __pin__  
   
 This filter handles generic input pipes (mono-directionnal) in blocking or non blocking mode.  
 Input pipes cannot seek  

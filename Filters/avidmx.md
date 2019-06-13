@@ -3,7 +3,7 @@
 
 # AVI demuxer  
   
-Registry name used to load filter: avidmx  
+Registry name used to load filter: __avidmx__  
   
 This filter demultiplexes AVI files/data to produce media PIDs and frames.  
   

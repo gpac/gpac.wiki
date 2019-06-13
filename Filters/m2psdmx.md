@@ -3,7 +3,7 @@
 
 # MPEG PS demuxer  
   
-Registry name used to load filter: m2psdmx  
+Registry name used to load filter: __m2psdmx__  
   
 This filter demultiplexes MPEG-2 program stream files/data to produce media PIDs and frames.  
   

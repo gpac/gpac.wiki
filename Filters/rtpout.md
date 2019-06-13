@@ -3,7 +3,7 @@
 
 # RTP Streamer  
   
-Registry name used to load filter: rtpout  
+Registry name used to load filter: __rtpout__  
   
 The RTP streamer outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated port.  
 The RTP packets produced have a maximum payload set by the mtu option (IP packet will be mtu + 40 bytes of IP+UDP+RTP headers)  

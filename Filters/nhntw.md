@@ -3,7 +3,7 @@
 
 # NHNT writer  
   
-Registry name used to load filter: nhntw  
+Registry name used to load filter: __nhntw__  
   
 This filter converts a single stream to an NHNT output file.  
   

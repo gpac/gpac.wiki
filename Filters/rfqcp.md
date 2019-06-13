@@ -3,7 +3,7 @@
 
 # QCP reframer  
   
-Registry name used to load filter: rfqcp  
+Registry name used to load filter: __rfqcp__  
   
 This filter parses QCP files/data and outputs corresponding audio PID and frames.  
   

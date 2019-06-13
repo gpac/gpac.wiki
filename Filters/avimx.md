@@ -3,7 +3,7 @@
 
 # AVI muxer  
   
-Registry name used to load filter: avimx  
+Registry name used to load filter: __avimx__  
   
 This filter multiplexes raw or compressed audio and video to produce an AVI output.  
   

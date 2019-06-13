@@ -3,7 +3,7 @@
 
 # OpenJPEG2000 decoder  
   
-Registry name used to load filter: j2kdec  
+Registry name used to load filter: __j2kdec__  
   
 This filter decodes JPEG2000 streams through OpenJPEG2000 library.  
   

@@ -3,7 +3,7 @@
 
 # NHNT reader  
   
-Registry name used to load filter: nhntr  
+Registry name used to load filter: __nhntr__  
   
 This filter reads NHNT files/data to produce a media PID and frames.  
   

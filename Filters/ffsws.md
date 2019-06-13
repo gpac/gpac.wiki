@@ -3,7 +3,7 @@
 
 # FFMPEG video rescaler  
   
-Registry name used to load filter: ffsws  
+Registry name used to load filter: __ffsws__  
   
 For bicubic, to tune the shape of the basis function, p1 tunes f(1) and p2 f´(1)  
 For gauss p1 tunes the exponent and thus cutoff frequency  

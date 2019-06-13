@@ -3,7 +3,7 @@
 
 # File output  
   
-Registry name used to load filter: fout  
+Registry name used to load filter: __fout__  
   
 The file output filter can work as a null sink when its destination is "null", dropping all input packets. In this case it accepts ANY type of input pid, not just file ones.  
 In regular mode, the filter will dump to file incomming packets (stream type file), starting a new file for each packet having a start block set, unless operating in cat mode.  

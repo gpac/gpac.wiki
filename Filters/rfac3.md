@@ -3,7 +3,7 @@
 
 # AC3 reframer  
   
-Registry name used to load filter: rfac3  
+Registry name used to load filter: __rfac3__  
   
 This filter parses AC3 and E-AC3 files/data and outputs corresponding audio PID and frames.  
   

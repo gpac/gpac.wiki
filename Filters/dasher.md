@@ -3,7 +3,7 @@
 
 # DASH and HLS segmenter  
   
-Registry name used to load filter: dasher  
+Registry name used to load filter: __dasher__  
   
 
 # GPAC DASH and HLS segmenter  

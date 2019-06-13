@@ -3,7 +3,7 @@
 
 # Audio output  
   
-Registry name used to load filter: aout  
+Registry name used to load filter: __aout__  
   
 This filter outputs a single uncompressed audio PID to a soundcard.  
   

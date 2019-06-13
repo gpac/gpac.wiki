@@ -3,7 +3,7 @@
 
 # JPG/J2K/PNG/BMP reframer  
   
-Registry name used to load filter: rfimg  
+Registry name used to load filter: __rfimg__  
   
 This filter parses JPG/J2K/PNG/BMP files/data and outputs corresponding visual PID and frames.  
   

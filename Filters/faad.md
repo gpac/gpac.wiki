@@ -3,7 +3,7 @@
 
 # FAAD decoder  
   
-Registry name used to load filter: faad  
+Registry name used to load filter: __faad__  
   
 This filter decodes AAC streams through faad library.  
   

@@ -3,7 +3,7 @@
 
 # VobSub demuxer  
   
-Registry name used to load filter: vobsubdmx  
+Registry name used to load filter: __vobsubdmx__  
   
 This filter demultiplexes VobSub files/data to produce media PIDs and frames.  
   

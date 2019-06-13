@@ -3,7 +3,7 @@
 
 # HTTP input  
   
-Registry name used to load filter: httpin  
+Registry name used to load filter: __httpin__  
   
 This filter dispatch raw blocks from input file into a filter chain.  
 Block size can be adjusted using `block_size` option, and disk caching policies can be adjusted.  

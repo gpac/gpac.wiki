@@ -3,7 +3,7 @@
 
 # PCM reframer  
   
-Registry name used to load filter: rfpcm  
+Registry name used to load filter: __rfpcm__  
   
 This filter parses raw PCM file/data and outputs corresponding raw audio PID and frames.  
   

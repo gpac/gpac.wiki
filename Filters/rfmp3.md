@@ -3,7 +3,7 @@
 
 # MP3 reframer  
   
-Registry name used to load filter: rfmp3  
+Registry name used to load filter: __rfmp3__  
   
 This filter parses MPEG-1/2 audio files/data and outputs corresponding audio PID and frames.  
   

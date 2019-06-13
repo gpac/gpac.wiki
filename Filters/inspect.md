@@ -3,7 +3,7 @@
 
 # Inspect packets  
   
-Registry name used to load filter: inspect  
+Registry name used to load filter: __inspect__  
   
 The inspector filter can be used to dump pid and packets. It may be used to also analys payload of the packets. The default options load only pid changes.  
 The packet inspector mode can be configured to dump specific properties of packets using the fmt option.  

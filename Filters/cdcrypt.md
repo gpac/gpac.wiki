@@ -3,7 +3,7 @@
 
 # CENC decryptor  
   
-Registry name used to load filter: cdcrypt  
+Registry name used to load filter: __cdcrypt__  
   
 The CENC decryptor supports decrypting CENC, ISMA and Adobe streams. It uses a configuration file for retrieving keys. The syntax is available at:  
 https://gpac.wp.imt.fr/mp4box/encryption/common-encryption/  

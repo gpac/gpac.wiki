@@ -3,7 +3,7 @@
 
 # Subtitle loader  
   
-Registry name used to load filter: txtin  
+Registry name used to load filter: __txtin__  
   
 This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and frames.  
   

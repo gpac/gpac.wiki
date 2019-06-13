@@ -3,7 +3,7 @@
 
 # WebVTT decoder  
   
-Registry name used to load filter: vttdec  
+Registry name used to load filter: __vttdec__  
   
 This filter decodes WebVTT streams directly into a javascript context of the compositor. It cannot be used to dump WebVTT content.  
   

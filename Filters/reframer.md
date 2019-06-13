@@ -3,7 +3,7 @@
 
 # Media Reframer  
   
-Registry name used to load filter: reframer  
+Registry name used to load filter: __reframer__  
   
 Passthrough filter ensuring reframing, and optionnally decoding, of inputs  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  

@@ -3,7 +3,7 @@
 
 # JPG encoder  
   
-Registry name used to load filter: jpgenc  
+Registry name used to load filter: __jpgenc__  
   
 This filter encodes a single uncompressed video PID to JPEG using libjpeg.  
   

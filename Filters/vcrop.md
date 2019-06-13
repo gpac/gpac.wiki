@@ -3,7 +3,7 @@
 
 # Video crop  
   
-Registry name used to load filter: vcrop  
+Registry name used to load filter: __vcrop__  
   
 This filter is used to crop raw video data.  
   

@@ -3,7 +3,7 @@
 
 # NHML writer  
   
-Registry name used to load filter: nhmlw  
+Registry name used to load filter: __nhmlw__  
   
 This filter converts a single stream to an NHML output file.  
   
