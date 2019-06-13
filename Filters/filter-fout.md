@@ -12,12 +12,12 @@ The ouput file name can use gpac templating mechanism, see gpac help.
 
 # Options    
   
-__dst__ (string, no default):            location of destination file - see filter help   
-__append__ (boolean, default: _false_):  open in append mode  
-__dynext__ (boolean, default: _false_):  indicate the file extension is set by filter chain, not dst  
-__start__ (number, default: _0.0_):      set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
-__speed__ (number, default: _1.0_):      set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
-__fext__ (string, no default):           set extension for graph resolution, regardless of file extension  
-__cat__ (boolean, default: _false_):     cat each file of input pid rather than creating one file per filename  
-__ow__ (boolean, default: _true_):       overwrite output if existing  
+<a id="dst">__dst__</a> (string, no default): location of destination file - see filter help   
+<a id="append">__append__</a> (boolean, default: _false_): open in append mode  
+<a id="dynext">__dynext__</a> (boolean, default: _false_): indicate the file extension is set by filter chain, not dst  
+<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
+<a id="speed">__speed__</a> (number, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
+<a id="fext">__fext__</a> (string, no default): set extension for graph resolution, regardless of file extension  
+<a id="cat">__cat__</a> (boolean, default: _false_): cat each file of input pid rather than creating one file per filename  
+<a id="ow">__ow__</a> (boolean, default: _true_): overwrite output if existing  
   

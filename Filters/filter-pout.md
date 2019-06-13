@@ -28,12 +28,12 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 
 # Options    
   
-__dst__ (string, no default):            location of destination file  
-__ext__ (string, no default):            indicate file extension of pipe data  
-__mime__ (string, no default):           indicate mime type of pipe data  
-__dynext__ (boolean, default: _false_):  indicate the file extension is set by filter chain, not dst  
-__start__ (number, default: _0.0_):      set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
-__speed__ (number, default: _1.0_):      set playback speed. If speed is negative and start is 0, start is set to -1  
-__mkp__ (boolean, default: _false_):     create pipe if not found - see filter help  
-__block_size__ (unsigned int, default: _5000_): buffer size used to write to pipe, windows only  
+<a id="dst">__dst__</a> (string, no default): location of destination file  
+<a id="ext">__ext__</a> (string, no default): indicate file extension of pipe data  
+<a id="mime">__mime__</a> (string, no default): indicate mime type of pipe data  
+<a id="dynext">__dynext__</a> (boolean, default: _false_): indicate the file extension is set by filter chain, not dst  
+<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
+<a id="speed">__speed__</a> (number, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
+<a id="mkp">__mkp__</a> (boolean, default: _false_): create pipe if not found - see filter help  
+<a id="block_size">__block_size__</a> (unsigned int, default: _5000_): buffer size used to write to pipe, windows only  
   

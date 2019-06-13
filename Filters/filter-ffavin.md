@@ -17,16 +17,16 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 
 # Options    
   
-__src__ (string, no default):            url of device, `video://`, `audio://` or `av://`  
-__fmt__ (string, no default):            name of device class - see filter help. If not set, defaults to first device class  
-__dev__ (string, default: _0_):          name of device or index of device - see filter help  
-__copy__ (enum, default: _A_):           set copy mode of raw frames  
+<a id="src">__src__</a> (string, no default): url of device, `video://`, `audio://` or `av://`  
+<a id="fmt">__fmt__</a> (string, no default): name of device class - see filter help. If not set, defaults to first device class  
+<a id="dev">__dev__</a> (string, default: _0_): name of device or index of device - see filter help  
+<a id="copy">__copy__</a> (enum, default: _A_): set copy mode of raw frames  
 * N: frames are only forwarded (shared memory, no copy)  
 * A: audio frames are copied, video frames are forwarded  
 * V: video frames are copied, audio frames are forwarded  
 * AV: all frames are copied  
   
-__sclock__ (boolean, default: _false_):  use system clock (us) instead of device timestamp (for buggy devices)  
-__probes__ (unsigned int, default: _10_, minmax: 0-100): probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
-__*__ (string, no default, meta):        any possible args defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
+<a id="sclock">__sclock__</a> (boolean, default: _false_): use system clock (us) instead of device timestamp (for buggy devices)  
+<a id="probes">__probes__</a> (unsigned int, default: _10_, minmax: 0-100): probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
+<a id="*">__*__</a> (string, no default, meta): any possible args defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
   

@@ -10,16 +10,16 @@ This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and 
 
 # Options    
   
-__webvtt__ (boolean, default: _false_):  force WebVTT import of SRT files  
-__nodefbox__ (boolean, default: _false_): skip default text box  
-__noflush__ (boolean, default: _false_): skip final sample flush for srt  
-__fontname__ (string, no default):       default font to use  
-__fontsize__ (unsigned int, default: _18_): default font size  
-__lang__ (string, no default):           default language to use  
-__width__ (unsigned int, default: _0_):  default width of text area, set to 0 to resolve against visual PIDs  
-__height__ (unsigned int, default: _0_): default height of text area, set to 0 to resolve against visual PIDs  
-__x__ (unsigned int, default: _0_):      default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  
-__y__ (unsigned int, default: _0_):      default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
-__zorder__ (int, default: _0_):          default z-order of the PID  
-__timescale__ (unsigned int, default: _1000_): default timescale of the PID  
+<a id="webvtt">__webvtt__</a> (boolean, default: _false_): force WebVTT import of SRT files  
+<a id="nodefbox">__nodefbox__</a> (boolean, default: _false_): skip default text box  
+<a id="noflush">__noflush__</a> (boolean, default: _false_): skip final sample flush for srt  
+<a id="fontname">__fontname__</a> (string, no default): default font to use  
+<a id="fontsize">__fontsize__</a> (unsigned int, default: _18_): default font size  
+<a id="lang">__lang__</a> (string, no default): default language to use  
+<a id="width">__width__</a> (unsigned int, default: _0_): default width of text area, set to 0 to resolve against visual PIDs  
+<a id="height">__height__</a> (unsigned int, default: _0_): default height of text area, set to 0 to resolve against visual PIDs  
+<a id="x">__x__</a> (unsigned int, default: _0_): default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  
+<a id="y">__y__</a> (unsigned int, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
+<a id="zorder">__zorder__</a> (int, default: _0_): default z-order of the PID  
+<a id="timescale">__timescale__</a> (unsigned int, default: _1000_): default timescale of the PID  
   

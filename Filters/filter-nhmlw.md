@@ -10,12 +10,12 @@ This filter converts a single stream to an NHML output file.
 
 # Options    
   
-__exporter__ (boolean, default: _false_): compatibility with old exporter, displays export results  
-__dims__ (boolean, default: _false_):    use DIMS mode  
-__name__ (string, default: _dump.nhml_): set output name of files produced (needed media/info files refered to from XML  
-__nhmlonly__ (boolean, default: _false_): only dump NHML info, not media  
-__full__ (boolean, default: _false_):    full NHML dump  
-__chksum__ (enum, default: _none_):      insert frame checksum  
+<a id="exporter">__exporter__</a> (boolean, default: _false_): compatibility with old exporter, displays export results  
+<a id="dims">__dims__</a> (boolean, default: _false_): use DIMS mode  
+<a id="name">__name__</a> (string, default: _dump.nhml_): set output name of files produced (needed media/info files refered to from XML  
+<a id="nhmlonly">__nhmlonly__</a> (boolean, default: _false_): only dump NHML info, not media  
+<a id="full">__full__</a> (boolean, default: _false_): full NHML dump  
+<a id="chksum">__chksum__</a> (enum, default: _none_): insert frame checksum  
 * none: no checksum  
 * crc: CRC32 checksum  
 * sha1: SHA1 checksum  

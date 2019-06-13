@@ -13,9 +13,9 @@ Unless disabled at session level (see `-h core`), mime and file extensions are u
 
 # Options    
   
-__src__ (string, no default):            location of source content  
-__block_size__ (unsigned int, default: _5000_): block size used to read file  
-__range__ (64-bit fraction, default: _0-0_): byte range  
-__ext__ (string, no default):            override file extension  
-__mime__ (string, no default):           set file mime type  
+<a id="src">__src__</a> (string, no default): location of source content  
+<a id="block_size">__block_size__</a> (unsigned int, default: _5000_): block size used to read file  
+<a id="range">__range__</a> (64-bit fraction, default: _0-0_): byte range  
+<a id="ext">__ext__</a> (string, no default): override file extension  
+<a id="mime">__mime__</a> (string, no default): set file mime type  
   
