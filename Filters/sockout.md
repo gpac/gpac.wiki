@@ -35,19 +35,34 @@ This reverts the send order of one random packet in each 100 packet window
 
 # Options    
   
-<a id="dst">__dst__</a> (string, no default): location of destination file  
-<a id="sockbuf">__sockbuf__</a> (unsigned int, default: _65536_): block size used to read file  
-<a id="port">__port__</a> (unsigned int, default: _1234_): default port if not specified  
-<a id="ifce">__ifce__</a> (string, no default): default multicast interface  
-<a id="ext">__ext__</a> (string, no default): file extension of pipe data - see filter help  
-<a id="mime">__mime__</a> (string, no default): mime type of pipe data - see filter help  
-<a id="listen">__listen__</a> (boolean, default: _false_): indicate the output socket works in server mode  
-<a id="maxc">__maxc__</a> (unsigned int, default: _+I_): max number of concurrent connections  
-<a id="ka">__ka__</a> (boolean, default: _false_): keep socket alive if no more connections  
-<a id="kp">__kp__</a> (boolean, default: _true_): keep packets in queue if no more clients  
-<a id="start">__start__</a> (number, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
-<a id="speed">__speed__</a> (number, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
-<a id="rate">__rate__</a> (unsigned int, default: _0_): set send rate in bps, disabled by default (as fast as possible)  
-<a id="pckr">__pckr__</a> (fraction, default: _0/0_): reverse packet every N - see filter help  
-<a id="pckd">__pckd__</a> (fraction, default: _0/0_): drop packet every N - see filter help  
+<a id="dst">__dst__</a> (string, no default
+): location of destination file  
+<a id="sockbuf">__sockbuf__</a> (unsigned int, default: _65536_
+): block size used to read file  
+<a id="port">__port__</a> (unsigned int, default: _1234_
+): default port if not specified  
+<a id="ifce">__ifce__</a> (string, no default
+): default multicast interface  
+<a id="ext">__ext__</a> (string, no default
+): file extension of pipe data - see filter help  
+<a id="mime">__mime__</a> (string, no default
+): mime type of pipe data - see filter help  
+<a id="listen">__listen__</a> (boolean, default: _false_
+): indicate the output socket works in server mode  
+<a id="maxc">__maxc__</a> (unsigned int, default: _+I_
+): max number of concurrent connections  
+<a id="ka">__ka__</a> (boolean, default: _false_
+): keep socket alive if no more connections  
+<a id="kp">__kp__</a> (boolean, default: _true_
+): keep packets in queue if no more clients  
+<a id="start">__start__</a> (number, default: _0.0_
+): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="speed">__speed__</a> (number, default: _1.0_
+): set playback speed. If speed is negative and start is 0, start is set to -1  
+<a id="rate">__rate__</a> (unsigned int, default: _0_
+): set send rate in bps, disabled by default (as fast as possible)  
+<a id="pckr">__pckr__</a> (fraction, default: _0/0_
+): reverse packet every N - see filter help  
+<a id="pckd">__pckd__</a> (fraction, default: _0/0_
+): drop packet every N - see filter help  
   

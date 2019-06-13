@@ -10,16 +10,22 @@ This filter parses AAC files/data and outputs corresponding audio PID and frames
 
 # Options    
   
-<a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): size of AAC frame in audio samples  
-<a id="index_dur">__index_dur__</a> (number, default: _1.0_): indexing window length  
-<a id="mpeg4">__mpeg4__</a> (boolean, default: _false_): force signaling as MPEG-4 AAC  
-<a id="ovsbr">__ovsbr__</a> (boolean, default: _false_): force oversampling SBR (does not multiply timescales by 2)  
-<a id="sbr">__sbr__</a> (enum, default: _no_): set SBR signaling  
+<a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_
+): size of AAC frame in audio samples  
+<a id="index_dur">__index_dur__</a> (number, default: _1.0_
+): indexing window length  
+<a id="mpeg4">__mpeg4__</a> (boolean, default: _false_
+): force signaling as MPEG-4 AAC  
+<a id="ovsbr">__ovsbr__</a> (boolean, default: _false_
+): force oversampling SBR (does not multiply timescales by 2)  
+<a id="sbr">__sbr__</a> (enum, default: _no_
+): set SBR signaling  
 * no: no SBR signaling at all  
 * imp: backward-compatible SBR signaling (audio signaled as AAC-LC)  
 * exp: explicit SBR signaling (audio signaled as AAC-SBR)  
   
-<a id="ps">__ps__</a> (enum, default: _no_): set PS signaling  
+<a id="ps">__ps__</a> (enum, default: _no_
+): set PS signaling  
 * no: no PS signaling at all  
 * imp: backward-compatible PS signaling (audio signaled as AAC-LC)  
 * exp: explicit PS signaling (audio signaled as AAC-PS)  

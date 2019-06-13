@@ -32,21 +32,34 @@ This will remove properties of type 4CC1 and properties (built-in or not) of nam
 
 # Options    
   
-<a id="sigsn">__sigsn__</a> (boolean, default: _false_): signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN  
-<a id="sigdur">__sigdur__</a> (boolean, default: _true_): signal duration  
-<a id="sigbo">__sigbo__</a> (boolean, default: _false_): signal byte offset  
-<a id="sigdts">__sigdts__</a> (boolean, default: _true_): signal decoding timestamp  
-<a id="dbg">__dbg__</a> (enum, default: _no_): set debug mode  
+<a id="sigsn">__sigsn__</a> (boolean, default: _false_
+): signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN  
+<a id="sigdur">__sigdur__</a> (boolean, default: _true_
+): signal duration  
+<a id="sigbo">__sigbo__</a> (boolean, default: _false_
+): signal byte offset  
+<a id="sigdts">__sigdts__</a> (boolean, default: _true_
+): signal decoding timestamp  
+<a id="dbg">__dbg__</a> (enum, default: _no_
+): set debug mode  
 * no: disable debug  
 * nodata: force packet size to 0  
 * nopck: skip packet  
   
-<a id="key">__key__</a> (data, no default): encrypt packets using given key - see filter helps  
-<a id="IV">__IV__</a> (data, no default): set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  
-<a id="pattern">__pattern__</a> (fraction, default: _1/0_): set nb crypt / nb_skip block pattern. default is all encrypted  
-<a id="mpck">__mpck__</a> (unsigned int, default: _0_): set max packet size. 0 means no fragmentation (each AU is sent in one packet)  
-<a id="magic">__magic__</a> (string, no default): magic string to append in setup packet  
-<a id="skp">__skp__</a> (string, no default): comma separated list of pid property names to skip - see filter help  
-<a id="minp">__minp__</a> (boolean, default: _false_): include only the minimum set of properties required for stream processing - see filter help  
-<a id="crate">__crate__</a> (number, default: _0_): carousel period for tune-in info in seconds - see filter help  
+<a id="key">__key__</a> (data, no default
+): encrypt packets using given key - see filter helps  
+<a id="IV">__IV__</a> (data, no default
+): set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  
+<a id="pattern">__pattern__</a> (fraction, default: _1/0_
+): set nb crypt / nb_skip block pattern. default is all encrypted  
+<a id="mpck">__mpck__</a> (unsigned int, default: _0_
+): set max packet size. 0 means no fragmentation (each AU is sent in one packet)  
+<a id="magic">__magic__</a> (string, no default
+): magic string to append in setup packet  
+<a id="skp">__skp__</a> (string, no default
+): comma separated list of pid property names to skip - see filter help  
+<a id="minp">__minp__</a> (boolean, default: _false_
+): include only the minimum set of properties required for stream processing - see filter help  
+<a id="crate">__crate__</a> (number, default: _0_
+): carousel period for tune-in info in seconds - see filter help  
   

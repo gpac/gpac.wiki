@@ -10,11 +10,14 @@ This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband p
 
 # Options    
   
-<a id="rcfg">__rcfg__</a> (boolean, default: _true_): force repeating decoder config at each I-frame  
-<a id="extract">__extract__</a> (enum, default: _all_): layer extraction mode  
+<a id="rcfg">__rcfg__</a> (boolean, default: _true_
+): force repeating decoder config at each I-frame  
+<a id="extract">__extract__</a> (enum, default: _all_
+): layer extraction mode  
 * full: extracts all layers  
 * base: extract base layer only  
 * layer: extract non-base layer(s) only  
   
-<a id="delim">__delim__</a> (boolean, default: _true_): insert AU Delimiter NAL  
+<a id="delim">__delim__</a> (boolean, default: _true_
+): insert AU Delimiter NAL  
   

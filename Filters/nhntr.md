@@ -10,6 +10,8 @@ This filter reads NHNT files/data to produce a media PID and frames.
 
 # Options    
   
-<a id="reframe">__reframe__</a> (boolean, default: _false_): force reparsing of referenced content  
-<a id="index_dur">__index_dur__</a> (number, default: _1.0_): indexing window length  
+<a id="reframe">__reframe__</a> (boolean, default: _false_
+): force reparsing of referenced content  
+<a id="index_dur">__index_dur__</a> (number, default: _1.0_
+): indexing window length  
   

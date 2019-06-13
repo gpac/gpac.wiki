@@ -10,5 +10,6 @@ This filter converts MPEG-4 part 2 visual streams into dumpable format (reinsert
 
 # Options    
   
-<a id="rcfg">__rcfg__</a> (boolean, default: _true_): force repeating decoder config at each I-frame  
+<a id="rcfg">__rcfg__</a> (boolean, default: _true_
+): force repeating decoder config at each I-frame  
   
