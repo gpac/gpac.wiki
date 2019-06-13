@@ -5,68 +5,43 @@ Usage: gpac [options] FILTER [LINK] FILTER [...]
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
 boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except `-i`, `-src`, `-o`, `-dst` and `-h` options.  
   
-<a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
-<a id="ltf">__-ltf__</a> (boolean):      load test-unit filters (used for for unit tests only)  
-<a id="loop">__-loop__</a> (int):        loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
-<a id="runfor">__-runfor__</a> (int):    run for the given amount of milliseconds  
-<a id="stats">__-stats__</a> (boolean):  print stats after execution  
-<a id="graph">__-graph__</a> (boolean):  print graph after execution  
-<a id="k">__-k__</a> (boolean):          enable keyboard interaction from command line  
-<a id="r">__-r__</a> (boolean):          enable reports  
-<a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to seperate various arguments  
-- the first char is used to seperate argument names  
-- the second char, if present, is used to seperate names and values  
-- the third char, if present, is used to seperate fragments for pid sources  
-- the fourth char, if present, is used for list separators (sourceIDs, gfreg, ...)  
-- the fifth char, if present, is used for boolean negation  
-- the sixth char, if present, is used for LINK directives (cf -h doc)  
+<a id="mem-track">__-mem-track__</a> (boolean)  
+<a id="mem-track-stack">__-mem-track-stack__</a> (boolean)  
+<a id="ltf">__-ltf__</a> (boolean)  
+<a id="loop">__-loop__</a> (int)  
+<a id="runfor">__-runfor__</a> (int)  
+<a id="stats">__-stats__</a> (boolean)  
+<a id="graph">__-graph__</a> (boolean)  
+<a id="k">__-k__</a> (boolean)  
+<a id="r">__-r__</a> (boolean)  
+<a id="seps">__-seps__</a> (string, default: __:=#,!@__)  
   
-<a id="i">__-i__</a> __-src__ (string):  specify an input file - see filters help [-h](gpac_general/#h) `doc`  
+<a id="i">__-i__</a> __-src__ (string)  
   
-<a id="o">__-o__</a> __-dst__ (string):  specify an output file - see filters help  [-h](gpac_general/#h) `doc`  
+<a id="o">__-o__</a> __-dst__ (string)  
   
-<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
-* empty: prints command line options help  
-* doc: prints the general filter info  
-* alias: prints the gpac alias syntax  
-* log: prints the log system help  
-* core: prints the supported libgpac core options. Use -ha/-hx/-hh for advanced/expert options  
-* cfg: prints the GPAC configuration help  
-* modules: prints available modules  
-* filters: prints name of all available filters  
-* filters:*: prints name of all available filters, including meta filters  
-* codecs: prints the supported builtin codecs  
-* props: prints the supported builtin pid properties  
-* links: prints possible connections between each supported filters.  
-* links FNAME: prints sources and sinks for filter `FNAME`  
-* FNAME: prints filter FNAME info (multiple FNAME can be given). For meta-filters, use FNAME:INST, eg ffavin:avfoundation. Use * to print info on all filters (warning, big output!), *:* to print info on all filters including meta filter instances (warning, big big output!). By default only basic filter options and description are shown. Use -ha to show advanced options and filter IO capabilities, -hx for expert options, -hh for all options and filter capbilities  
+<a id="h">__-h__</a> __-help__ -ha -hx -hh (string)  
   
-<a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
-<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [-h](gpac_general/#h) `alias`  
-<a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optionnal). Can be specified several times  
-<a id="uncache">__-uncache__</a> (boolean): revert all items in GPAC cache directory to their original name and server path  
-<a id="wc">__-wc__</a> (boolean):        write all core options in the config file unless already set  
-<a id="we">__-we__</a> (boolean):        write all file extensions in the config file unless already set (usefull to change some default file extensions)  
-<a id="wf">__-wf__</a> (boolean):        write all filter options in the config file unless already set  
-<a id="wfx">__-wfx__</a> (boolean):      write all filter options and all meta filter arguments in the config file unless already set (large config file !)  
-<a id="dbg-edges">__-dbg-edges__</a> (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
-<a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
-<a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
-<a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode. Possible modes are:  
-* free: lock-free queues except for task list (default)  
-* lock: mutexes for queues when several threads  
-* freex: lock-free queues including for task lists (experimental)  
-* flock: mutexes for queues even when no thread (debug mode)  
-* direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
+<a id="p">__-p__</a> (string)  
+<a id="alias">__-alias__</a> (string)  
+<a id="aliasdoc">__-aliasdoc__</a> (string)  
+<a id="uncache">__-uncache__</a> (boolean)  
+<a id="wc">__-wc__</a> (boolean)  
+<a id="we">__-we__</a> (boolean)  
+<a id="wf">__-wf__</a> (boolean)  
+<a id="wfx">__-wfx__</a> (boolean)  
+<a id="dbg-edges">__-dbg-edges__</a> (boolean)  
+<a id="no-block">__-no-block__</a> (boolean)  
+<a id="no-reg">__-no-reg__</a> (boolean)  
+<a id="no-reassign">__-no-reassign__</a> (boolean)  
+<a id="sched">__-sched__</a> (Enum, default: __free__)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
-<a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
-<a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
-<a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
-<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
-<a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__)  
+<a id="max-sleep">__-max-sleep__</a> (int, default: __50__)  
+<a id="threads">__-threads__</a> (int)  
+<a id="no-probe">__-no-probe__</a> (boolean)  
+<a id="blacklist">__-blacklist__</a> (string)  
+<a id="no-graph-cache">__-no-graph-cache__</a> (boolean)  
 # Using Aliases
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
   
