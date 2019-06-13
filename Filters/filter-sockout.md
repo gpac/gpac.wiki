@@ -45,7 +45,7 @@ This reverts the send order of one random packet in each 100 packet window
 <a id="maxc">__maxc__</a> (unsigned int, default: _+I_): max number of concurrent connections  
 <a id="ka">__ka__</a> (boolean, default: _false_): keep socket alive if no more connections  
 <a id="kp">__kp__</a> (boolean, default: _true_): keep packets in queue if no more clients  
-<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
+<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, `1, 0] means percent of media dur, eg -1 == dur`  
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
 <a id="rate">__rate__</a> (unsigned int, default: _0_): set send rate in bps, disabled by default (as fast as possible)  
 <a id="pckr">__pckr__</a> (fraction, default: _0/0_): reverse packet every N - see filter help  

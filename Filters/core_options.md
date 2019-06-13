@@ -44,7 +44,7 @@ libgpac core options:
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux [-> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links.Default value covers for ([in ->] demux -> reframe -> decode -> encode -> reframe -> mux `> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually`  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  

@@ -27,7 +27,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 * blit: 2D hardware blit  
 * soft: software blit  
   
-<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, [-1, 0] means percent of media dur, eg -1 == dur  
+<a id="start">__start__</a> (number, default: _0.0_): set playback start offset, `1, 0] means percent of media dur, eg -1 == dur`  
 <a id="dur">__dur__</a> (fraction, default: _0_): only play the specified duration  
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
 <a id="hold">__hold__</a> (number, default: _1.0_): number of seconds to hold display for single-frame streams. A negative value force a hold on last frame for single or multi-frames streams  
