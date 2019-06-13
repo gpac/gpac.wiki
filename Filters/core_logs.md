@@ -2,10 +2,10 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Log System
 libgpac logs options:  
-__-log-file__ __-lf__ (string):          set output log file  
-__-log-clock__ __-lc__ (boolean):        log time in micro sec since start time of GPAC before each log line  
-__-log-utc__ __-lu__ (boolean):          log UTC time in ms before each log line  
-__-logs__ (string):                      set log tools and levels.    
+<a id="log-file">__-log-file__</a> __-lf__ (string): set output log file  
+<a id="log-clock">__-log-clock__</a> __-lc__ (boolean): log time in micro sec since start time of GPAC before each log line  
+<a id="log-utc">__-log-utc__</a> __-lu__ (boolean): log UTC time in ms before each log line  
+<a id="logs">__-logs__</a> (string):     set log tools and levels.    
     
 You can independently log different tools involved in a session.  
 log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`  
@@ -50,5 +50,5 @@ Example
 ```  
 This moves all log to info level, dash to debug level and disable color logs  
   
-__-noprog__ (boolean):                   disable progress messages  
-__-quiet__ (boolean):                    disable all messages, including errors  
+<a id="noprog">__-noprog__</a> (boolean): disable progress messages  
+<a id="quiet">__-quiet__</a> (boolean):  disable all messages, including errors  
