@@ -5,9 +5,9 @@
   
 Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A pid is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output pid may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
 _Note: When a pid cannot be connected to any filter, a warning is thrown and all packets dispatched on this pid will be destroyed. The session may however still run._  
-Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filter_properties) ), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filters_properties) ), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting pids.  
-Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](core_options/#seps) to change them.  
+Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
 
 # Property format  
   
@@ -32,29 +32,29 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
 Filters are listed by name, with options appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
 * boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
 * enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
-When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.  
+When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.    
 Example
 ```
 filter:ARG=http://foo/bar?yes:gpac:opt=VAL
 ```  
-This will properly extract the URL  
+This will properly extract the URL.  
 Example
 ```
 filter:ARG=http://foo/bar?yes:opt=VAL
 ```  
-This will fail to extract it and keep `:opt=VAL` as part of the URL  
+This will fail to extract it and keep `:opt=VAL` as part of the URL.  
 The escape mechanism is not needed for local source, for which file existence is probed during argument parsing. It is also not needed for builtin procotol handlers (`avin://`, `video://`, `audio://`, `pipe://`)  
 For `tcp://` and `udp://` protocols, the escape is not needed if a trailing `/` is appended after the port number.  
 Example
 ```
 -i tcp://127.0.0.1:1234:OPT
 ```  
-This will fail to extract the URL and options  
+This will fail to extract the URL and options/  
 Example
 ```
 -i tcp://127.0.0.1:1234/:OPT
 ```  
-This will extract the URL and options  
+This will extract the URL and options.  
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
 
 ## Source and Sink filters  
@@ -87,7 +87,7 @@ By default filters chain will be resolved without any decoding/encoding if the d
 * c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
 * b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
 * g=UINT, gop=UINT: indicates the GOP size in frames  
-* pfmt=NAME: indicates the target pixel format name (see [-h](gpac_general/#h) `props`) of the source, if supported by codec  
+* pfmt=NAME: indicates the target pixel format name (see [properties (-h props)](filters_properties) ) of the source, if supported by codec  
 * all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
 Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
 Example
@@ -321,6 +321,5 @@ This will mux the streams in `dump.ts`, using `ServiceID` 4 for pids from `v1.mp
 
 # External filters  
   
-GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named _gf_*_ and shall export a single function  
-returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
+GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named _gf_*_ and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
   

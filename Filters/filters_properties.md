@@ -111,7 +111,7 @@ DecryptInfo | EDRI | string | yes | no | URL (local file only) of crypt info fil
 SenderNTP | NTPS | unsigned long int | yes | yes | Sender NTP time    
 Encrypted | EPCK | boolean | no | no | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through pid_set_info (no reconfigure)    
 OMAPreview | ODPR | unsigned long int | no | no | OMA Preview range     
-CENC_PSSH | PSSH | data | no | no | PSSH blob for CENC, formatted as (u32)NbSystems [(bin128)SystemID(u32)version(u32)KID_count[(bin128)keyID](u32)priv_size(char*priv_size)priv_data]    
+CENC_PSSH | PSSH | data | no | no | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data]    
 CENC_SAI | SAIS | data | no | yes | CENC SAI for the packet, formated as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes]    
 KID | SKID | data | no | no | Key ID for packets of the PID - changes are signaled through pid_set_info (no reconfigure)    
 IVSize | SAIV | unsigned int | no | no | IV size for packets of the PID    
