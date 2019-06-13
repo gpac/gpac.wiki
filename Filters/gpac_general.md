@@ -20,11 +20,11 @@ boolean values don't need any value specified. Other types shall be formatted as
 - the third char, if present, is used to seperate fragments for pid sources  
 - the fourth char, if present, is used for list separators (_sourceIDs_, _gfreg_, ...)  
 - the fifth char, if present, is used for boolean negation  
-- the sixth char, if present, is used for LINK directives (see [gpac -h doc](filters_general))  
+- the sixth char, if present, is used for LINK directives (see [filters help (-h doc)](filters_general))  
   
-<a id="i">__-i__</a> __-src__ (string):  specify an input file - see filters help [-h](gpac_general/#h) `doc`  
+<a id="i">__-i__</a> __-src__ (string):  specify an input file - see [filters help (-h doc)](filters_general)  
   
-<a id="o">__-o__</a> __-dst__ (string):  specify an output file - see filters help  [-h](gpac_general/#h) `doc`  
+<a id="o">__-o__</a> __-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
   
 <a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: prints command line options help  
@@ -43,7 +43,7 @@ boolean values don't need any value specified. Other types shall be formatted as
 * FNAME: prints filter FNAME info (multiple FNAME can be given). For meta-filters, use FNAME:INST, eg ffavin:avfoundation. Use * to print info on all filters (warning, big output!), *:* to print info on all filters including meta filter instances (warning, big big output!). By default only basic filter options and description are shown. Use -ha to show advanced options and filter IO capabilities, -hx for expert options, -hh for all options and filter capbilities  
   
 <a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
-<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [-h](gpac_general/#h) `alias`  
+<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optionnal). Can be specified several times  
 <a id="uncache">__-uncache__</a> (boolean): revert all items in GPAC cache directory to their original name and server path  
 <a id="wc">__-wc__</a> (boolean):        write all core options in the config file unless already set  
@@ -70,7 +70,7 @@ boolean values don't need any value specified. Other types shall be formatted as
 # Using Aliases
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
   
-To assign an alias, use the syntax 'gpac -alias="NAME VALUE"'.  
+To assign an alias, use the syntax `gpac -alias="NAME VALUE"`.  
 * `NAME`: shall be a single string, with no space.  
 * `VALUE`: the list of argument this alias replaces. If not set, the alias is destroyed  
   
@@ -79,7 +79,7 @@ Example
 ```
 gpac -alias="output aout vout"
 ```  
-This allows later playback using 'gpac -i src.mp4 output'  
+This allows later playback using `gpac -i src.mp4 output`  
   
 Aliases can use arguments from the command line. The allowed syntaxes are:  
 * `@{a}`: replaced by the value of the argument with index `a` after the alias  
@@ -89,7 +89,7 @@ Aliases can use arguments from the command line. The allowed syntaxes are:
   
 The specified index can be:  
 * forward index: a strictly positive integer, 1 being the first argument after the alias  
-* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by -x to rewind arguments (eg @{n-1} is the before last argument)  
+* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by -x to rewind arguments (eg `@{n-1}` is the before last argument)  
   
 Arguments not used by any aliases are kept on the command line, other ones are removed  
   
@@ -114,6 +114,6 @@ Example
 ```  
 The command 'gpac plist f1 f2 f3' expands to 'gpac aout vout plist:in="f1,f2,f3"'    
   
-Alias documentation can be set using 'gpac -aliasdoc="NAME VALUE"', with `NAME` the alias name and `VALUE` the documentation.  
+Alias documentation can be set using `gpac -aliasdoc="NAME VALUE"`, with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  
   
