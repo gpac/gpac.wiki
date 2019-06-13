@@ -5,7 +5,7 @@
   
 Registry name used to load filter: __gsfd__  
   
-Theis filter provides GPAC Super/Simple/Serialized/Stream/State Format demultiplexing.  
+Theis filter provides GSF (_GPAC Super/Simple/Serialized/Stream/State Format_) demultiplexing.  
 It deserializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs.  
 This allows either reading a session saved to file, or receiving the state/data of streams from another instance of GPAC  
 using either pipes or sockets  

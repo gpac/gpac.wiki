@@ -5,7 +5,7 @@
   
 Registry name used to load filter: __gsfm__  
   
-This filter provides GPAC Super/Simple/Serialized/Stream/State Format multiplexing.  
+This filter provides GSF (_GPAC Super/Simple/Serialized/Stream/State Format_) multiplexing.  
 It serializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs. This allows either saving to file a session, or forwarding the state/data of streams to another instance of GPAC using either pipes or sockets. Upstream events are not serialized.  
   
 The default behaviour does not insert sequence numbers. When running over general protocols not ensuring packet order, this should be inserted.  
