@@ -10,7 +10,7 @@ This filter converts AAC streams into ADTS encapsulated data.
 
 # Options    
   
-<a id="mpeg2">__mpeg2__</a> (enum, default: _auto_
+<a id="mpeg2">__mpeg2__</a> (enum, default: _auto_  
 ): signal as MPEG2 AAC  
 * auto: selects based on AAC profile  
 * no: always signals as MPEG-4 AAC  

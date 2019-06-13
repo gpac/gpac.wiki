@@ -12,16 +12,16 @@ _Note: if no codec is explicited through ffc option and no pixel format is given
 
 # Options    
   
-<a id="c">__c__</a> (string, no default
+<a id="c">__c__</a> (string, no default  
 ): codec identifier. Can be any supported GPAC ID or ffmpeg ID or filter subclass name  
-<a id="pfmt">__pfmt__</a> (pixel format, default: _none_
+<a id="pfmt">__pfmt__</a> (pixel format, default: _none_  
 ): pixel format for input video. When not set, input format is used  
-<a id="all_intra">__all_intra__</a> (boolean, default: _false_, updatable
+<a id="all_intra">__all_intra__</a> (boolean, default: _false_, updatable  
 ): only produce intra frames  
-<a id="ls">__ls__</a> (boolean, default: _false_
+<a id="ls">__ls__</a> (boolean, default: _false_  
 ): output log  
-<a id="ffc">__ffc__</a> (string, no default
+<a id="ffc">__ffc__</a> (string, no default  
 ): ffmpeg codec name. This allows enforcing a given codec if multiple codecs support the codec ID set (eg aac vs vo_aacenc)  
-<a id="*">__*__</a> (string, no default, meta
+<a id="*">__*__</a> (string, no default, meta  
 ): any possible args defined for AVCodecContext and sub-classes. see `gpac -hx ffenc` and `gpac -hx ffenc:*`  
   

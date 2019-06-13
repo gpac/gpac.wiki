@@ -10,6 +10,6 @@ This filter converts a single stream to a QCP output file.
 
 # Options    
   
-<a id="exporter">__exporter__</a> (boolean, default: _false_
+<a id="exporter">__exporter__</a> (boolean, default: _false_  
 ): compatibility with old exporter, displays export results  
   

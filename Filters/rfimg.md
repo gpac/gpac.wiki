@@ -10,8 +10,8 @@ This filter parses JPG/J2K/PNG/BMP files/data and outputs corresponding visual P
 
 # Options    
   
-<a id="timescale">__timescale__</a> (unsigned int, default: _1000_
+<a id="timescale">__timescale__</a> (unsigned int, default: _1000_  
 ): timescale for media timestamps when loading from file not stream  
-<a id="dur">__dur__</a> (unsigned int, default: _1000_
+<a id="dur">__dur__</a> (unsigned int, default: _1000_  
 ): duration of image when loading from file not stream  
   
