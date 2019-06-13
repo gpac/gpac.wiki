@@ -2,14 +2,10 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Log System
 libgpac logs options:  
-<a id="log-file">__-log-file__</a> __-lf__ (string)  
-Set output log file.  
-<a id="log-clock">__-log-clock__</a> __-lc__ (boolean)  
-Log time in micro sec since start time of GPAC before each log line.  
-<a id="log-utc">__-log-utc__</a> __-lu__ (boolean)  
-Log UTC time in ms before each log line.  
-<a id="logs">__-logs__</a> (string)  
-Set   log tools and levels.    
+<a id="log-file">__-log-file__</a> __-lf__ (string): set output log file  
+<a id="log-clock">__-log-clock__</a> __-lc__ (boolean): log time in micro sec since start time of GPAC before each log line  
+<a id="log-utc">__-log-utc__</a> __-lu__ (boolean): log UTC time in ms before each log line  
+<a id="logs">__-logs__</a> (string):     set log tools and levels.    
     
 You can independently log different tools involved in a session.  
 log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`  
@@ -52,9 +48,7 @@ Example
 ```
 -logs all@info:dash@debug:ncl
 ```  
-This moves all log to info level, dash to debug level and disable color logs.  
+This moves all log to info level, dash to debug level and disable color logs  
   
-<a id="noprog">__-noprog__</a> (boolean)  
-Disable progress messages.  
-<a id="quiet">__-quiet__</a> (boolean)  
-Disable all messages, including errors.  
+<a id="noprog">__-noprog__</a> (boolean): disable progress messages  
+<a id="quiet">__-quiet__</a> (boolean):  disable all messages, including errors  

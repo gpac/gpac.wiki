@@ -10,12 +10,8 @@ This filter decodes MPEG-2, H263, AVC|H264 and HEVC streams through VideoToolBox
 
 # Options    
   
-<a id="reorder">__reorder__</a> (unsigned int, default: _6_  
-): number of frames to wait for temporal re-ordering  
-<a id="no_copy">__no_copy__</a> (boolean, default: _true_  
-): dispatch VTB frames into filter chain (no copy)  
-<a id="ofmt">__ofmt__</a> (pixel format, default: _nv12_  
-): set default pixel format for decoded video. If not matched default to nv12  
-<a id="disable_hw">__disable_hw__</a> (boolean, default: _false_  
-): disable hardware decoding  
+<a id="reorder">__reorder__</a> (unsigned int, default: _6_): number of frames to wait for temporal re-ordering  
+<a id="no_copy">__no_copy__</a> (boolean, default: _true_): dispatch VTB frames into filter chain (no copy)  
+<a id="ofmt">__ofmt__</a> (pixel format, default: _nv12_): set default pixel format for decoded video. If not matched default to nv12  
+<a id="disable_hw">__disable_hw__</a> (boolean, default: _false_): disable hardware decoding  
   

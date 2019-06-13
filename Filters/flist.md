@@ -34,14 +34,9 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 
 # Options    
   
-<a id="loop">__loop__</a> (boolean, default: _false_  
-): continuously loop playlist/list of files - see filter help  
-<a id="in">__in__</a> (string list, no default  
-): list of files to play - see filter help  
-<a id="dur">__dur__</a> (fraction, default: _1/25_  
-): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
-<a id="revert">__revert__</a> (boolean, default: _false_  
-): revert list of files (not playlist)  
-<a id="timescale">__timescale__</a> (unsigned int, default: _0_  
-): force output timescale on all pids. 0 uses the timescale of the first pid found  
+<a id="loop">__loop__</a> (boolean, default: _false_): continuously loop playlist/list of files - see filter help  
+<a id="in">__in__</a> (string list, no default): list of files to play - see filter help  
+<a id="dur">__dur__</a> (fraction, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
+<a id="revert">__revert__</a> (boolean, default: _false_): revert list of files (not playlist)  
+<a id="timescale">__timescale__</a> (unsigned int, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  
   
