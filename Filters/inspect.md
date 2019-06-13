@@ -5,9 +5,9 @@
   
 Registry name used to load filter: __inspect__  
   
-The inspector filter can be used to dump pid and packets. It may be used to also analys payload of the packets. The default options load only pid changes.  
+The inspector filter can be used to dump pid and packets. It may be used to also analyze payload of the packets. The default options inspect only pid changes.  
 The packet inspector mode can be configured to dump specific properties of packets using [fmt](#fmt).  
-When the option is not present, all properties are dumped. Otherwise, only properties identified by $TOKEN$ are printed use $, @ or % for TOKEN separator. TOKEN can be:  
+When the option is not present, all properties are dumped. Otherwise, only properties identified by `$TOKEN$` are printed. You may use '$', '@' or '%' for `TOKEN` separator. `TOKEN` can be:  
 * pn: packet (frame in framed mode) number  
 * dts: decoding time stamp in stream timescale, N/A if not available  
 * ddts: difference between current and previous packets decoding time stamp in stream timescale, N/A if not available  
@@ -15,7 +15,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * dcts: difference between current and previous packets composition time stamp in stream timescale, N/A if not available  
 * ctso: difference between composition time stamp and decoding time stamp in stream timescale, N/A if not available  
 * dur: duration in stream timescale  
-* frame: framing status: frame_full (complete AU), frame_start, , frame_end, frame_cont  
+* frame: framing status: frame_full (complete AU), frame_start, frame_end, frame_cont  
 * sap or rap: SAP type of the frame  
 * ilace: interlacing flag (0: progressive, 1: top field, 2: bottom field)  
 * corr: corrupted packet flag  
@@ -42,9 +42,9 @@ Example
 ```
 fmt="PID $pid.ID$ packet $pn$ DTS $dts$ CTS $cts$ $lf$"
 ```  
-This dumps packet number, cts and dts, eg "PID 1 packet 10 DTS 100 CTS 108 \n"   
-  
-An unrecognized keywork or missing property will resolve to an empty string  
+This dumps packet number, cts and dts as follows: `"PID 1 packet 10 DTS 100 CTS 108 \n"`  
+    
+An unrecognized keywork or missing property will resolve to an empty string.  
   
 _Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original  sequence order since the inspector fetches one packet at a time on each PID_  
   
