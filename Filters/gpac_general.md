@@ -3,7 +3,7 @@
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
-boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), [-src](#src), [-o](#o), [-dst](#dst) and [-h](#h) options.  
+boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
   
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
@@ -18,9 +18,9 @@ boolean values don't need any value specified. Other types shall be formatted as
 - the first char is used to seperate argument names  
 - the second char, if present, is used to seperate names and values  
 - the third char, if present, is used to seperate fragments for pid sources  
-- the fourth char, if present, is used for list separators (sourceIDs, gfreg, ...)  
+- the fourth char, if present, is used for list separators (_sourceIDs_, _gfreg_, ...)  
 - the fifth char, if present, is used for boolean negation  
-- the sixth char, if present, is used for LINK directives (cf -h doc)  
+- the sixth char, if present, is used for LINK directives (see [gpac -h doc](filters_general))  
   
 <a id="i">__-i__</a> __-src__ (string):  specify an input file - see filters help [-h](gpac_general/#h) `doc`  
   
