@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**Filters**](Filters) » Built-in Properties
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Built-in properties
-Built-in properties for PIDs and packets, pixel formats and audio formats. See gsfm filter help for more info on dropable.  
+Built-in properties for PIDs and packets, pixel formats and audio formats. See [GSF mux](gsfm) filter help for more info on dropable.  
     
   Name | 4CC | type | Dropable | Packet| Description    
 --- | --- | --- | --- | --- | ---    

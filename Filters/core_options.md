@@ -37,7 +37,7 @@ libgpac core options:
 <a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
-<a id="sched">__-sched__</a> (string, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
+<a id="sched">__-sched__</a> (int, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
 * freex: lock-free queues including for task lists (experimental)  

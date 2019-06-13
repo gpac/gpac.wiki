@@ -22,11 +22,11 @@ boolean values don't need any value specified. Other types shall be formatted as
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (cf -h doc)  
   
-<a id="i">__-i__</a> __-src__ (string):  specify an input file - see filters help -h doc  
+<a id="i">__-i__</a> __-src__ (string):  specify an input file - see filters help [-h](gpac_general/#h) `doc`  
   
-<a id="o">__-o__</a> __-dst__ (string):  specify an output file - see filters help -h doc  
+<a id="o">__-o__</a> __-dst__ (string):  specify an output file - see filters help  [-h](gpac_general/#h) `doc`  
   
-<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use help/-h for basic options, -ha for advanced options, -hx for expert options and -hh for all. String parameter can be:  
+<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: prints command line options help  
 * doc: prints the general filter info  
 * alias: prints the gpac alias syntax  
@@ -43,7 +43,7 @@ boolean values don't need any value specified. Other types shall be formatted as
 * FNAME: prints filter FNAME info (multiple FNAME can be given). For meta-filters, use FNAME:INST, eg ffavin:avfoundation. Use * to print info on all filters (warning, big output!), *:* to print info on all filters including meta filter instances (warning, big big output!). By default only basic filter options and description are shown. Use -ha to show advanced options and filter IO capabilities, -hx for expert options, -hh for all options and filter capbilities  
   
 <a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
-<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See gpac -h alias  
+<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [-h](gpac_general/#h) `alias`  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optionnal). Can be specified several times  
 <a id="uncache">__-uncache__</a> (boolean): revert all items in GPAC cache directory to their original name and server path  
 <a id="wc">__-wc__</a> (boolean):        write all core options in the config file unless already set  
@@ -54,7 +54,7 @@ boolean values don't need any value specified. Other types shall be formatted as
 <a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
-<a id="sched">__-sched__</a> (string, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
+<a id="sched">__-sched__</a> (int, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
 * freex: lock-free queues including for task lists (experimental)  

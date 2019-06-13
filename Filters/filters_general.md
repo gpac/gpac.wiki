@@ -5,9 +5,9 @@
   
 Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A pid is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output pid may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
 _Note: When a pid cannot be connected to any filter, a warning is thrown and all packets dispatched on this pid will be destroyed. The session may however still run._  
-Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see `gpac -h props`), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [-h](gpac_general/#h) `props`), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting pids.  
-Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use `gpac -seps` to change them.  
+Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](core_options/#seps) to change them.  
 
 # Property format  
   
@@ -87,7 +87,7 @@ By default filters chain will be resolved without any decoding/encoding if the d
 * c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
 * b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
 * g=UINT, gop=UINT: indicates the GOP size in frames  
-* pfmt=NAME: indicates the target pixel format name (see `gpac -h props`) of the source, if supported by codec  
+* pfmt=NAME: indicates the target pixel format name (see [-h](gpac_general/#h) `props`) of the source, if supported by codec  
 * all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
 Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
 Example
@@ -231,7 +231,7 @@ This will force dst to accept only from reframer, a muxer will be loaded to solv
 
 # Arguments inheriting  
   
-Unless explicitly disabled (see `-max-chain` option), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
+Unless explicitly disabled (see [-max-chain](core_options/#max-chain)), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
 Example
 ```
 src=file.mp4:OPT dst=file.aac dst=file.264
