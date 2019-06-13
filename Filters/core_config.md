@@ -4,7 +4,12 @@
 # Configuration file  
   
 GPAC uses a configuration file to modify default options of libgpac and filters. This configuration file is located in `$HOME/.gpac/GPAC.cfg`.  
-Applications in GPAC can also specify a different configuration file through the `-p` option to indicate a profile, see [-p](gpac_general/#p). This allows different configurations for different usages and simplifies command line typing.  
+Applications in GPAC can also specify a different configuration file through the [-p](gpac_general/#p) option to indicate a profile. This allows different configurations for different usages and simplifies command line typing.  
+Example
+```
+gpac -p=foo []
+```  
+This will load configuration from $HOME/.gpac/foo/GPAC.cfg, creating it if needed.  
 By default the configuration file only holds a few system specific options and directories. It is possbible to serialize the entire set of options to the configuration file, using [-wc](gpac_general/#wc) [-wf](gpac_general/#wf). This should be avoided as the resulting configuration file size will be quite large, hence larger memory usage for the applications.  
 The options specified in the configuration file may be overriden by the values in _restrict.cfg_ file located in GPAC share directory, if present; this allows enforcing system-wide configuration values.  
 _Note: The methods describe in this section apply to any application in GPAC transferring their arguments to libgpac. This is the case for _gpac_, _MP4Box_, _MP4Client/Osmo4_._  
@@ -14,8 +19,9 @@ _Note: The methods describe in this section apply to any application in GPAC tra
 The options from libgpac core can also be assigned though the config file from section _core_ using option name __without initial dash__ as key name.  
 Example
 ```
-[core]threads=2Setting this in the config file is equivalent to using `-threads=2`
+[core]threads=2
 ```  
+Setting this in the config file is equivalent to using `-threads=2`.  
 The options specified at prompt overrides the value of the config file.  
 
 # Filter options in configuration  
@@ -36,12 +42,12 @@ Example
 ```
 --buffer=100 -i file vout aout
 ```  
-This is equivalent as specifying `vout:buffer=100 aout:buffer=100`  
+This is equivalent to specifying `vout:buffer=100 aout:buffer=100`.  
 Example
 ```
 --buffer=100 -i file vout aout:buffer=10
 ```  
-This is equivalent as specifying `vout:buffer=100 aout:buffer=10`  
+This is equivalent to specifying `vout:buffer=100 aout:buffer=10`.  
 
 __Warning: This syntax only applies to regular filter options. It cannot be used with builtin shortcuts (gfreg, enc, ...).__  
   
@@ -50,4 +56,4 @@ Example
 ```
 -+vprofile=Baseline -i file.cmp -o dump.264
 ```  
-This is equivalent as specifying `-o dump.264:vprofile=Baseline`  
+This is equivalent to specifying `-o dump.264:vprofile=Baseline`.  
