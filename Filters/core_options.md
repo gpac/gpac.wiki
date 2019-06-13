@@ -32,7 +32,7 @@ libgpac core options:
 <a id="user-agent">__-user-agent__</a> __-ua__ (string): set user agent name for HTTP/RTSP  
 <a id="user-profileid">__-user-profileid__</a> __-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
 <a id="user-profile">__-user-profile__</a> __-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
-<a id="query-string">__-query-string__</a> (string): insert query string (without ?) to URL on requests  
+<a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
 <a id="dbg-edges">__-dbg-edges__</a> (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
@@ -44,7 +44,7 @@ libgpac core options:
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for [ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
@@ -59,7 +59,7 @@ libgpac core options:
 <a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set prefered YUV 4CC for overlays (used by DirectX only)  
 <a id="offscreen-yuv">__-offscreen-yuv__</a> (boolean): indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
-<a id="gl-offscreen">__-gl-offscreen__</a> (Enum): openGL mode for offscreen rendering.  
+<a id="gl-offscreen">__-gl-offscreen__</a> (Enum, default: __Window__): openGL mode for offscreen rendering (will soon be deprecated).  
 * Window: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work  
 * VisibleWindow: a visible window is used to perform offscreen rendering. This can be usefull while debugging  
 * Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
@@ -78,7 +78,7 @@ libgpac core options:
 <a id="font-reader">__-font-reader__</a> (string): indicate name of font reader module  
 <a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
 <a id="rescan-fonts">__-rescan-fonts__</a> (boolean): indicate the font directory must be rescanned  
-<a id="rmt">__-rmt__</a> (boolean):      enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in /usr/share/gpac/vis or Program Files/GPAC/vis  
+<a id="rmt">__-rmt__</a> (boolean):      enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
 <a id="rmt-port">__-rmt-port__</a> (int, default: __17815__): set remotery port  
 <a id="rmt-reuse">__-rmt-reuse__</a> (boolean): allow remotery to reuse port  
 <a id="rmt-localhost">__-rmt-localhost__</a> (boolean): make remotery only accepts localhost connection  
