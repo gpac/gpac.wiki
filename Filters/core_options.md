@@ -37,7 +37,7 @@ libgpac core options:
 <a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
-<a id="sched">__-sched__</a> (int, default: __free__, values: _free|lock|flock|freex|direct_): set scheduler mode. Possible modes are:  
+<a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode. Possible modes are:  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
 * freex: lock-free queues including for task lists (experimental)  
@@ -51,7 +51,7 @@ libgpac core options:
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
 <a id="switch-vres">__-switch-vres__</a> (boolean): select smallest video resolution larger than scene size, otherwise use current video resolution  
-<a id="hwvmem">__-hwvmem__</a> (int, default: __auto__, values: _auto|always|never_): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed. Possible values are:  
+<a id="hwvmem">__-hwvmem__</a> (Enum, default: __auto__): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed. Possible values are:  
 * always: always on hardware  
 * never: always on system memory  
 * auto: selected by GPAC based on content type (graphics or video)  
@@ -59,7 +59,7 @@ libgpac core options:
 <a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set prefered YUV 4CC for overlays (used by DirectX only)  
 <a id="offscreen-yuv">__-offscreen-yuv__</a> (boolean): indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
-<a id="gl-offscreen">__-gl-offscreen__</a> (string, values: _Window|VisibleWindow|Pixmap|PBuffer_): openGL mode for offscreen rendering.  
+<a id="gl-offscreen">__-gl-offscreen__</a> (Enum): openGL mode for offscreen rendering.  
 * Window: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work  
 * VisibleWindow: a visible window is used to perform offscreen rendering. This can be usefull while debugging  
 * Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
