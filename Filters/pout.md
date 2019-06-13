@@ -6,7 +6,7 @@
 Registry name used to load filter: __pout__  
   
 This filter handles generic output pipes (mono-directionnal) in blocking mode only.  
-Output pipes don't currently support non blocking mode  
+Output pipes do not currently support non blocking mode  
 The assoicated protocol scheme is pipe:// when loaded as a generic output (eg, -o pipe://URL where URL is a relative or absolute pipe name)  
 Data format of the pipe must currently be specified using extension (either in filename or through ext option) or mime type  
 The pipe name indicated in dst can use template mechanisms from gpac, e.g. dst=pipe_$ServiceID$  

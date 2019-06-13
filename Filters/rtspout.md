@@ -8,10 +8,10 @@ Registry name used to load filter: __rtspout__
 The RTSP server partially implements RTSP 1.0, with support for OPTIONS, DESCRIBE, SETUP, PLAY, PAUSE and TEARDOWN.  
 Multiple PLAY ranges are not supported, PLAY range end is not supported, PAUSE range is not supported.  
 Only aggregated control is supported for PLAY and PAUSE, PAUSE/PLAY on single stream is not supported.  
-The server only runs on TCP, and handles request in sequence (won't probe for commands until previous response was sent).  
+The server only runs on TCP, and handles request in sequence (will not probe for commands until previous response was sent).  
 The server supports both RTP over UDP delivery and RTP interleaved over RTSP delivery.  
   
-The filter can work as a simple output filter by specifying the 'dst' option:  
+The filter can work as a simple output filter by specifying the [dst](#dst) option:  
 Example
 ```
 gpac -i source -o rtsp://myip/sessionname
@@ -28,17 +28,17 @@ Example
 gpac rtspout:mounts=mydir1,mydir2
 ```  
 In server mode, it is possible to load any source supported by gpac by setting the option [dynurl](#dynurl).  
-The expected syntax of the dynamic RTSP URLs is 'rtsp://servername/?URL1[&URLN]' or 'rtsp://servername/@URL1[@URLN]'   
+The expected syntax of the dynamic RTSP URLs is `rtsp://servername/?URL1[&URLN]` or `rtsp://servername/@URL1[@URLN]`   
 Each URL can be absolute or local, in which case it is resolved against the mount point(s).  
 Example
 ```
-'gpac -i rtsp://localhost/?pipe://mynamepipe&myfile.mp4 [dst filters]'
+gpac -i rtsp://localhost/?pipe://mynamepipe&myfile.mp4 [dst filters]
 ```  
 The server will resolve this URL in a new session containing streams from myfile.mp4 and streams from pipe mynamepipe.  
-When setting the 'runfor' in server mode, the server will exit at the end of the last session being closed.  
+When setting [runfor](#runfor) in server mode, the server will exit at the end of the last session being closed.  
   
 In both modes, clients can setup multicast if the [mcast](#mcast) option is `on` or `mirror`.  
-In 'mirror' mode, any DESCRIBE command on a resource already delivered through a multicast session will use that multicast.  
+When [mcast](#mcast) is set to `mirror` mode, any DESCRIBE command on a resource already delivered through a multicast session will use that multicast.  
 Consequently, only DESCRIBE methods are processed for such sessions, other methods will return Unauthorized.  
   
 The scheduling algorithm and RTP options are the same as the RTP output filter, see [gpac -h rtpout](rtpout)  

@@ -27,7 +27,7 @@ On OSX with VM packet replay you will need to force multicast routing, eg: route
 <a id="listen">__listen__</a> (boolean, default: _false_): indicate the input socket works in server mode  
 <a id="ka">__ka__</a> (boolean, default: _false_): keep socket alive if no more connections  
 <a id="maxc">__maxc__</a> (unsigned int, default: _+I_): max number of concurrent connections  
-<a id="tsprobe">__tsprobe__</a> (boolean, default: _true_): probe for MPEG-2 TS data, either RTP or raw UDP. Disabled if mime or ext are given and don't match MPEG-2 TS mimes/extensions  
+<a id="tsprobe">__tsprobe__</a> (boolean, default: _true_): probe for MPEG-2 TS data, either RTP or raw UDP. Disabled if mime or ext are given and do not match MPEG-2 TS mimes/extensions  
 <a id="ext">__ext__</a> (string, no default): indicate file extension of udp data  
 <a id="mime">__mime__</a> (string, no default): indicate mime type of udp data  
 <a id="block">__block__</a> (boolean, default: _false_): set blocking mode for socket(s)  

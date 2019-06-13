@@ -17,7 +17,7 @@ In non-player mode, the compositor acts as a regular filter generating frames ba
 It will generate its outputs based on the input video frames.  
 If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
 It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
-In non-player mode, the special URL 'gpid://' is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
+In non-player mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a pid is associated to a Background2D node in BIFS, the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
 The output size and pixel format will be set to the input size and pixel format, unless specified otherwise in the filter options.  
@@ -60,7 +60,7 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 <a id="drop">__drop__</a> (boolean, default: _false_, updatable): drop late frame when drawing. By default frames are not droped until a heavy desync of 1 sec is observed  
 <a id="sclock">__sclock__</a> (boolean, default: _false_, updatable): force synchronizing all streams on a single clock  
 <a id="sgaze">__sgaze__</a> (boolean, default: _false_, updatable): simulate gaze events through mouse  
-<a id="ckey">__ckey__</a> (unsigned int, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently doesn't support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of GPAC's output, if supported.  
+<a id="ckey">__ckey__</a> (unsigned int, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported.  
 <a id="timeout">__timeout__</a> (unsigned int, default: _10000_, updatable): timeout in ms after which a source is considered dead  
 <a id="fps">__fps__</a> (fraction, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
 <a id="timescale">__timescale__</a> (unsigned int, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
@@ -74,7 +74,7 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 * debug: only renders changed areas, reseting other areas  
 Whether the setting is applied or not depends on the graphics module and player mode.  
   
-<a id="amc">__amc__</a> (boolean, default: _true_): audio multichannel support; if disabled always downmix to stereo. usefull if the multichannel output doesn't work properly  
+<a id="amc">__amc__</a> (boolean, default: _true_): audio multichannel support; if disabled always downmix to stereo. usefull if the multichannel output does not work properly  
 <a id="asr">__asr__</a> (unsigned int, default: _0_): force output sample rate - 0 for auto  
 <a id="ach">__ach__</a> (unsigned int, default: _0_): force output channels - 0 for auto  
 <a id="alayout">__alayout__</a> (unsigned int, default: _0_): force output channel layout - 0 for auto  
@@ -90,7 +90,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="nojs">__nojs__</a> (boolean, default: _false_): disable javascript  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
 * auto: automatically decides betwwen on, off and hybrid based on content.  
-* off: disables OpenGL - 3D won't be rendered.  
+* off: disables OpenGL - 3D will not be rendered.  
 * on: uses OpenGL for all graphics - this will involve polygon tesselation and 2D graphics will not look as nice as 2D mode.  
 * hybrid: the compositor performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all 2D objects with textures and 3D objects.  
   
@@ -126,7 +126,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * face: one normal per face drawn  
 * vertex: one normal per vertex drawn  
   
-<a id="glus">__glus__</a> (boolean, default: _true_, updatable): use GLU scale, which may be slower but nicer than GPAC's software stretch routines.  
+<a id="glus">__glus__</a> (boolean, default: _true_, updatable): use GLU scale, which may be slower but nicer than GPAC software stretch routines.  
 <a id="rext">__rext__</a> (boolean, default: _true_, updatable): use non power of two (rectangular) texture GL extension  
 <a id="cull">__cull__</a> (boolean, default: _true_, updatable): use aabb culling: large objects are rendered in multiple calls when not fully in viewport  
 <a id="yuvgl">__yuvgl__</a> (boolean, default: _true_, updatable): enable YUV open GL pixel format support if hardware supports it. If not supported and shaders are available, YUV to RGB will be done on GPU  
@@ -137,14 +137,14 @@ Whether the setting is applied or not depends on the graphics module and player 
 * strip: same as point but thins point set  
   
 <a id="views">__views__</a> (unsigned int, default: _0_, updatable): number of views to use in stereo mode  
-<a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only 'top' and 'side' modes will be available.  
+<a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available.  
 * side: images are displayed side by side from left to right.  
 * top: images are displayed from top (laft view) to bottom (right view).  
 * hmd: same as side except that view aspect ratio is not changed.  
 * ana: standard color anaglyph (red for left view, green and blue for right view) is used (forces views=2).  
 * cols: images are interleaved by columns, left view on even columns and left view on odd columns (forces views=2).  
 * rows: images are interleaved by columns, left view on even rows and left view on odd rows (forces views=2).  
-* spv5: images are interleaved by for SpatialView 19'' 5 views display, fullscreen mode (forces views=5).  
+* spv5: images are interleaved by for SpatialView 5 views display, fullscreen mode (forces views=5).  
 * alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8).  
 * custom: images are interleaved according to the shader file indicated in [mvshader](#mvshader). The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
   

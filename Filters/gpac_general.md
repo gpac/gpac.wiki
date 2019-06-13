@@ -3,7 +3,7 @@
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
-boolean values don't need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
+boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
   
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
@@ -89,7 +89,7 @@ Aliases can use arguments from the command line. The allowed syntaxes are:
   
 The specified index can be:  
 * forward index: a strictly positive integer, 1 being the first argument after the alias  
-* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by -x to rewind arguments (eg `@{n-1}` is the before last argument)  
+* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by `-x` to rewind arguments (eg `@{n-1}` is the before last argument)  
   
 Arguments not used by any aliases are kept on the command line, other ones are removed  
   
@@ -97,22 +97,22 @@ Example
 ```
 -alias="foo src=@{N} dst=test.mp4"
 ```  
-The command 'gpac foo f1 f2' expands to 'gpac src=f2 dst=test.mp4 f1'  
+The command `gpac foo f1 f2` expands to `gpac src=f2 dst=test.mp4 f1`  
 Example
 ```
 -alias="list: inspect src=@{+:N}"
 ```  
-The command 'gpac list f1 f2 f3' expands to 'gpac inspect src=f1 src=f2 src=f3'  
+The command `gpac list f1 f2 f3` expands to `gpac inspect src=f1 src=f2 src=f3`  
 Example
 ```
--alias="list inspect src=@{+2:N}'"
+-alias="list inspect src=@{+2:N}"
 ```  
-The command 'gpac list f1 f2 f3' expands to 'gpac inspect src=f2 src=f3 f1'  
+The command `gpac list f1 f2 f3` expands to `gpac inspect src=f2 src=f3 f1`  
 Example
 ```
--alias="plist aout vout flist:in=@{-:N}'"
+-alias="plist aout vout flist:in=@{-:N}"
 ```  
-The command 'gpac plist f1 f2 f3' expands to 'gpac aout vout plist:in="f1,f2,f3"'    
+The command `gpac plist f1 f2 f3` expands to `gpac aout vout plist:in="f1,f2,f3"`    
   
 Alias documentation can be set using `gpac -aliasdoc="NAME VALUE"`, with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  

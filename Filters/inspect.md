@@ -10,9 +10,9 @@ The packet inspector mode can be configured to dump specific properties of packe
 When the option is not present, all properties are dumped. Otherwise, only properties identified by $TOKEN$ are printed use $, @ or % for TOKEN separator. TOKEN can be:  
 * pn: packet (frame in framed mode) number  
 * dts: decoding time stamp in stream timescale, N/A if not available  
-* ddts: difference between current and previous packet's decoding time stamp in stream timescale, N/A if not available  
+* ddts: difference between current and previous packets decoding time stamp in stream timescale, N/A if not available  
 * cts: composition time stamp in stream timescale, N/A if not available  
-* dcts: difference between current and previous packet's composition time stamp in stream timescale, N/A if not available  
+* dcts: difference between current and previous packets composition time stamp in stream timescale, N/A if not available  
 * ctso: difference between composition time stamp and decoding time stamp in stream timescale, N/A if not available  
 * dur: duration in stream timescale  
 * frame: framing status: frame_full (complete AU), frame_start, , frame_end, frame_cont  

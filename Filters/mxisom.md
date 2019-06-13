@@ -32,7 +32,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="dref">__dref__</a> (boolean, default: _false_): only references data from source file - not compatible with all media sources  
 <a id="ctmode">__ctmode__</a> (enum, default: _edit_): set composition offset mode for video tracks.  
 * edit: uses edit lists to shift first frame to presentation time 0  
-* noedit: doesn't shift timeline  
+* noedit: ignore edit lists and does not shift timeline  
 * negctts: uses ctts v1 with possibly negative offsets and no edit lists  
   
 <a id="idur">__idur__</a> (fraction, default: _0_): only import the specified duration  
