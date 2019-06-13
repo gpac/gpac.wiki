@@ -6,11 +6,8 @@
 Registry name used to load filter: __rtpout__  
   
 The RTP streamer outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated port.  
-The RTP packets produced have a maximum payload set by the [mtu](#mtu) option (IP packet will be mtu + 40 bytes of IP+UDP+RTP headers)  
-.The real-time scheduling algorithm first initializes the clock by computing the smallest timestamp for all input pids and mapping this media time to the system clock  
-It then determines the earliest packet to send next on each input pid, potentially adding delay if set in the filter options.  
-It then compares the packet mapped timestamp TS to the system clock SC. When TS-SC is less than tt, the RTP packets for the source packet are sent  
-.  
+The RTP packets produced have a maximum payload set by the [mtu](#mtu) option (IP packet will be mtu + 40 bytes of IP+UDP+RTP headers).  
+The real-time scheduling algorithm first initializes the clock by computing the smallest timestamp for all input pids and mapping this media time to the system clock. It then determines the earliest packet to send next on each input pid, potentially adding delay if set in the filter options. It finally compares the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent.  
   
 
 # Options    
