@@ -4,7 +4,7 @@
 **Configuration**
 
 [MP4Client/Osmo4](mp4client)
-[Configuration File](Old-Arch-Config)
+[Configuration File](Player-Config)
 
 **Misc**
 

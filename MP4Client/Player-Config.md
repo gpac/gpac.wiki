@@ -2,8 +2,82 @@
 
 # Foreword
 
-This configuration file is deprecated in the new filters architecture of GPAC. The documentation is kept for historical purposes. For the new architecture, please look at the [general configuration documentation](core_config) and at the [general filters documentation](filters_general).
-# Overview
+This **configuration file is deprecated in the new filters architecture** of GPAC. Most of the documentation here is kept for historical purposes. 
+
+# Configuration file syntax
+
+The GPAC configuration file is ordered by sections and keys, storing key/value pairs.
+
+A section is declared as **_SectionName_**.
+
+A key is declared as **_keyName_**\=_value_. The key value is not interpreted and always handled as ASCII text. It may contain spaces and other `=`characters.
+
+Example:
+```
+[mysection]
+keyname=keyval
+```
+Key names shall not contain `=` characters and shall be on a single line.
+
+It is possible to store a `keyval`on multiple lines using `@`character at the begining of the key value.
+
+Example:
+```
+[mysection]
+keyname=@some noce string
+on two
+and three lines !
+```
+The configuration file is created by default when using a GPAC application.
+
+# New Architecture Configuration
+
+Please look at the [general configuration](core_config) , the  [core options](core_options) and at the [general filters](filters_general) documentations.
+
+Other than the core section and filters sections, the following sections are still defined in the new achitecture:
+
+
+## Section "General"
+
+The **General** section of the config file holds player and application specific options.
+
+**StartupFile** \[value: _filename_\]
+
+Specifies file to load upon startup of Osmo4/MP4Client. It is by default set to the GUI file when creating the configuration file.
+
+
+**ForceGUI** \[value: _"yes", "no"_\]
+
+Specifies if the gui shall be loaded when launching the player with an argument. This avoids specifying [-gui](mp4client) when launching the player.
+
+**NoMIMETypeFetch** \[value: _"yes", "no"_\]
+
+Specifies if the player has to check for mime type when following hyperlinks, or only follow links of known extensions.
+
+**RTIRefreshPeriod** \[value: _positive integer_\]
+
+Specifies the rate in ms at which MP4Client refreshes run-time information (CPU, Mem, ;..) for display. The default value is 200 ms.
+
+**LastWorkingDir** \[value: _path to directory_\]
+
+Specifies location of last working directory. Used by GUI only.
+
+**iOSDocumentsDir** \[value: _path to directory_\]
+
+Specifies location of iOS document directory of the client. Used by GUI only.
+
+**DeviceType** \[value: _"iOS", "Android", "Desktop"_\]
+Specifies the underlying OS type. Used by GUI only.
+
+**LastWidth** \[value: _positive integer_\]
+Used by GUI to save/restore output window width.
+
+**LastHeight** \[value: _positive integer_\]
+Used by GUI to save/restore output window height.
+
+
+
+# Old Architecture Configuration
 
 Some applications in the GPAC framework use a configuration file shared among modules and reloadable at run time. Modules may use the configuration file as well (to avoid multiple config files). This doc attempts to provide explanations for the different options.
 
@@ -40,9 +114,6 @@ A section is declared as **_SectionName_**. Defined sections are:
 * **[RAWVideo](#Section-RAW)**
 * **[NVDec](#Section-NVDec)**
 
-
-
-A key is declared as **_keyName_**\=_value_. The key value is not interpreted and always handled as ASCII text.
 
 
 *   On Windows plateforms, this config file is called "GPAC.cfg" and is _usually_ located in C:\\\\Program Files\\\\GPAC. Note that Osmo4 will always create a config file in its own directory when none is found.
