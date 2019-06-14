@@ -1,7 +1,9 @@
 [**HOME**](Home) » MP4Client Configuration
 
+# Foreword
 
-### Overview
+This configuration file is deprecated in the new filters architecture of GPAC. The documentation is kept for historical purposes. For the new architecture, please look at the [general configuration documentation](core_config) and at the [general filters documentation](filters_general).
+# Overview
 
 Some applications in the GPAC framework use a configuration file shared among modules and reloadable at run time. Modules may use the configuration file as well (to avoid multiple config files). This doc attempts to provide explanations for the different options.
 
