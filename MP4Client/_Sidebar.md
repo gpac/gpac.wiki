@@ -3,8 +3,8 @@
 
 **Configuration**
 
-[[MP4Client/Osmo4]]((mp4client))
-[[Configuration File]]((Old-Arch-Config))
+[MP4Client/Osmo4](mp4client)
+[Configuration File](Old-Arch-Config)
 
 **Misc**
 
