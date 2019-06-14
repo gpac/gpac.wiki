@@ -3,7 +3,7 @@
 
 # MPEG-2 TS muxer  
   
-Registry name used to load filter: __mxts__  
+Registry name used to load filter: __m2tsmx__  
   
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  

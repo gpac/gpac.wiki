@@ -3,7 +3,7 @@
 
 # ISOBMFF/QT muxer  
   
-Registry name used to load filter: __mxisom__  
+Registry name used to load filter: __mp4mx__  
   
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
   

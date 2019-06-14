@@ -3,7 +3,7 @@
 
 # GSF Muxer  
   
-Registry name used to load filter: __gsfm__  
+Registry name used to load filter: __gsfmx__  
   
 This filter provides GSF (_GPAC Super/Simple/Serialized/Stream/State Format_) multiplexing.  
 It serializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs. This allows either saving to file a session, or forwarding the state/data of streams to another instance of GPAC using either pipes or sockets. Upstream events are not serialized.  
