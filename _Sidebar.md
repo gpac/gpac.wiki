@@ -2,5 +2,5 @@
 
 [Build](Build-Introduction)  
 [MP4Box](MP4Box-Introduction)  
-[MP4Client](MP4Client-Configuration)  
+[MP4Client/Osmo4](mp4client)  
 [Filters](Filters)  
