@@ -1,4 +1,4 @@
-[**HOME**](Home) » Filters Introduction
+[**HOME**](Home) » Filters
 
 # Overview
 
