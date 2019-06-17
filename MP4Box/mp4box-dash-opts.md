@@ -1,157 +1,137 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » Media DASH Options<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
+[**HOME**](Home) » [**MP4Box**](MP4Box) » Media DASH<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
 
-# Importing Options  
+# DASH Options  
   
-
-# File importing  
-  
-Syntax is [add](#add) / [cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
-This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [new](#new).  
-The supported input media types depend on your installation, check [filters documentation)[Filters] for more info.  
-    
-To select a desired media track, the following syntax is used:  
-* `-add inputFile#video`: adds the first video track in `inputFile`. DOES NOT WORK for IsoMedia nor MPEG-2 TS files.  
-* `-add inputFile#audio`: adds the first audio track in `inputFile`. DOES NOT WORK for IsoMedia nor MPEG-2 TS files.  
-* `-add inputFile#trackID=ID` or `-add inputFile#ID`: adds the specified track. For IsoMedia files, ID is the track ID. For other media files, ID is the value indicated by `MP4Box -info inputFile`.  
-    
-MP4Box can import a desired amount of the input file rather than the whole file. To do this, use the syntax `-add inputFileN`, where N is the number of seconds you wish to import from input. MP4Box cannot start importing from a random point in the input, it always import from the begining.  
-_Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likelly not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). Check [TTXT doc](Subtitling-with-GPAC) for more details._  
-    
-When importing several tracks/sources in one pass, all options will be applied if relevant to each source. These options are set for all imported streams. If you need to specify these options par stream, set per-file options using the syntax `-add stream[:opt1:...:optN]`.  
-    
-Allowed per-file options:  
-* #video, #audio: base import for most AV files  
-* #trackID=ID: track import for IsoMedia and other files  
-* #pid=ID: stream import from MPEG-2 TS  
-* :dur=D: import only the first D seconds  
-* :lang=LAN: set imported media language code  
-* :delay=delay_ms: set imported media initial delay in ms  
-* :par=PAR: set visual pixel aspect ratio (see [par](#par) )  
-* :clap=CLAP: set visual clean aperture (see [clap](#clap) )  
-* :mx=MX: sets track matrix (see [mx](#mx) )  
-* :name=NAME: set track handler name  
-* :ext=EXT: override file extension when importing  
-* :hdlr=code: set track handler type to the given code point (4CC)  
-* :disable: imported track(s) will be disabled  
-* :group=G: add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked.  
-* :fps=VAL: same as [fps](#fps)  
-* :rap: import only RAP samples  
-* :refs: import only reference pictures  
-* :trailing: keep trailing 0-bytes in AVC/HEVC samples  
-* :agg=VAL: same as [agg](#agg)  
-* :dref: same as [dref](#dref)  
-* :keep_refs: keeps track reference when importing a single track  
-* :nodrop: same as [nodrop](#nodrop)  
-* :packed: same as [packed](#packed)  
-* :sbr: same as [sbr](#sbr)  
-* :sbrx: same as [sbrx](#sbrx)  
-* :ovsbr: same as [ovsbr](#ovsbr)  
-* :ps: same as [ps](#ps)  
-* :psx: same as [psx](#psx)  
-* :asemode=MODE: set the mode to create the AudioSampleEntry - v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
- * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
- * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
- * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2)  
-* :audio_roll=N: add a roll sample group with roll_distance `N`  
-* :mpeg4: same as [mpeg4](#mpeg4) option  
-* :nosei: discard all SEI messages during import  
-* :svc: import SVC/LHVC with explicit signaling (no AVC base compatibility)  
-* :nosvc: discard SVC/LHVC data when importing  
-* :svcmode=MODE: set SVC/LHVC import mode  
- * split: each layer is in its own track  
- * merge: all layers are merged in a single track  
- * splitbase: all layers are merged in a track, and the AVC base in another  
- * splitnox: each layer is in its own track, and no extractors are written  
- * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
-* :subsamples: add SubSample information for AVC+SVC  
-* :deps: import sample dependency information for AVC and HEVC  
-* :ccst: add default HEIF ccst box to visual sample entry  
-* :forcesync: force non IDR samples with I slices to be marked as sync points (AVC GDR)  
-
-__Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players- :xps_inband: set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)__  
-  
-* :au_delim: keep AU delimiter NAL units in the imported file  
-* :max_lid=N: set HEVC max layer ID to be imported to `N` (by default imports all layers).  
-* :max_tid=N: set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
-* :tiles: add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks.  
-* :split_tiles: split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track.  
-* :negctts: use negative CTS-DTS offsets (ISO4 brand)  
-* :stype=A4CC: force the sample description type to `A4CC`  
-
-__Warning: THIS MAY BREAK THE FILE WRITING !!__  
-  
-* :chap: specify the track is a chapter track  
-* :chapter=NAME: add a single chapter (old nero format) with given name lasting the entire file- :chapfile=file: adds a chapter file (old nero format)- :layout=WxHxXxY: specify the track layout  
- - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
- - if Y=-1, the layout is moved to the bottom of the track area  
- - X and Y can be omitted (:layout=WxH)  
-* :rescale=TS: force media timescale to TS !! changes the media duration  
-* :timescale=TS: set imported media timescale to TS.  
-* :moovts=TS: set movie timescale to TS. A negative value picks the media timescale of the first track imported.  
-* :noedit: do not set edit list when importing B-frames video tracks  
-* :rvc=FILENAME: set RVC configuration for the media  
-* :fmt=FORMAT: override format detection with given format (cf BT/XMTA doc)  
-* :profile=INT: override AVC profile  
-* :level=INT: override AVC level  
-* :novpsext: remove VPS extensions from HEVC VPS  
-* :keepav1t: keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
-* :font=name: specify font name for text import (default `Serif`)  
-* :size=s: specify font size for text import (default `18`)  
-* :text_layout=WxHxXxY: specify the track text layout  
- - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
- - if Y=-1, the layout is moved to the bottom of the track area  
- - X and Y can be omitted (:layout=WxH)  
-* :swf-global: all SWF defines are placed in first scene replace rather than when needed  
-* :swf-no-ctrl: use a single stream for movie control and dictionary (this will disable ActionScript)  
-* :swf-no-text: remove all SWF text  
-* :swf-no-font: remove all embedded SWF Fonts (local playback host fonts used)  
-* :swf-no-line: remove all lines from SWF shapes  
-* :swf-no-grad: remove all gradients from SWF shapes  
-* :swf-quad: use quadratic bezier curves instead of cubic ones  
-* :swf-xlp: support for lines transparency and scalability  
-* :swf-ic2d: use indexed curve 2D hardcoded proto  
-* :swf-same-app: appearance nodes are reused  
-* :swf-flatten=ang: complementary angle below which 2 lines are merged, `0` means no flattening  
-* :kind=schemeURI=value: set kind for the track  
-* :txtflags=flags: set display flags (hexa number) of text track  
-* :txtflags+=flags: add display flags (hexa number) to text track  
-* :txtflags-=flags: remove display flags (hexa number) from text track  
-* :rate=VAL: force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
-* :stz2: use compact size table (for low-bitrates)  
-* :fstat: print filter session stats after import  
-* :fgraph: print filter session graph after import  
-* :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-* :dopt:[OPTS]: set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
+Also see:  
+- the [dasher `gpac -h dash`](dasher) filter documentation  
+- [[online DASH Intro doc|DASH Introduction]].  
+- [[online MP4Box DASH support doc|DASH Support in MP4Box]].  
   
 
-# Global import options  
+# Specifying input files  
   
-<a id="add">__-add__</a> (string):       add given file tracks to file. Multiple inputs can be specified using `+`(eg `-add url1+url2)`  
-<a id="cat">__-cat__</a> (string):       concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`(eg `-cat url1+url2).`  
-_Note: Note: This aligns initial timestamp of the file to be concatenated_  
-<a id="catx">__-catx__</a> (string):     same as [cat](#cat) but new tracks can be imported before concatenation by specifying `+ADD_COMMAND` where `ADD_COMMAND` is a regular [add](#add) syntax  
-<a id="catpl">__-catpl__</a> (string):   concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).  
-_Note: Each listed file is concatenated as if called with -cat_  
-<a id="unalign-cat">__-unalign-cat__</a> (string): do not attempt to align timestamps of samples inbetween tracks  
-<a id="force-cat">__-force-cat__</a> (string): skip media configuration check when concatenating file.  
+Input media files to dash can use the following modifiers  
+* #trackID=N: only use the track ID N from the source file  
+* #N: only use the track ID N from the source file  
+* #video: only use the first video track from the source file  
+* #audio: only use the first audio track from the source file  
+* :id=NAME: set the representation ID to NAME  
+* :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
+* :period=NAME: set the representation's period to NAME. Multiple periods may be used period appear in the MPD in the same order as specified with this option  
+* :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
 
-__Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__  
+__Warning: This does not modify generated files location (see segment template).__  
   
-<a id="keep-sys">__-keep-sys__</a> (boolean): keep all MPEG-4 Systems info when using [add](#add) and [cat](#cat) (only used when adding IsoMedia files)  
-<a id="dref">__-dref__</a> (boolean):    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.  
-_Note: Data referencing may fail on some files because it requires the framed data (eg an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
-<a id="no-drop">__-no-drop__</a> (boolean): force constant FPS when importing AVI video  
-<a id="packed">__-packed__</a> (boolean): force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  
-<a id="sbr">__-sbr__</a> (boolean):      backward compatible signaling of AAC-SBR  
-<a id="sbrx">__-sbrx__</a> (boolean):    non-backward compatible signaling of AAC-SBR  
-<a id="ps">__-ps__</a> (boolean):        backward compatible signaling of AAC-PS  
-<a id="psx">__-psx__</a> (boolean):      non-backward compatible signaling of AAC-PS  
-<a id="ovsbr">__-ovsbr__</a> (boolean):  oversample SBR import (SBR AAC, PS AAC and oversampled SBR cannot be detected at import time)  
-<a id="fps">__-fps__</a> (string, default: __25__): force frame rate for video and SUB subtitles import to the given value, expressed as a number or as `timescale-increment`.  
-_Note: For raw H263 import, default FPS is `15`, otherwise `25`_  
+* :bandwidth=VALUE: set the representation's bandwidth to a given value  
+* :period_duration=VALUE: increase the duration of this period by the given duration in seconds. This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:duration=Y`  
+* :duration=VALUE: override target DASH segment duration for this input  
+* :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
+* :role=VALUE: set the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  
+* :desc_p=VALUE: add a descriptor at the Period level. Value must be a properly formatted XML element.  
+* :desc_as=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Two input files with different values will be in different AdaptationSet elements.  
+* :desc_as_c=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
+* :desc_rep=VALUE: add a descriptor at the Representation level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
+* :sscale: force movie timescale to match media timescale of the first track in the segment.  
+  
 
-__Warning: THIS IS IGNORED FOR IsoMedia IMPORT__  
+# Options  
   
-<a id="mpeg4">__-mpeg4__</a> (boolean):  force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
-<a id="agg">__-agg__</a> (int):          aggregate N audio frames in 1 sample (3GP media only).  
-_Note: Maximum value is 15_  
+<a id="mpd">__-mpd__</a> (string):       convert given HLS or smooth manifest (local or remote http) to MPD.  
+
+__Warning: This is not compatible with other DASH options and does not convert associated segments__  
+  
+<a id="dash">__-dash__</a> __--dash-strict__ (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  
+<a id="dash-live[=F]">__-dash-live[=F]__</a> (number): generate a live DASH session using the given segment duration in ms, optionally writing live context to `F`. MP4Box will run the live session until `q` is pressed or a fatal error occurs  
+<a id="ddbg-live[=F]">__-ddbg-live[=F]__</a> (number): same as [dash-live](#dash-live) without time regulation for debug purposes  
+<a id="frag">__-frag__</a> (number):     specify the fragment duration in ms. If not set, this is the DASH duration (one fragment per segment)  
+<a id="out">__-out__</a> (string):       specify the output MPD file name  
+<a id="tmp">__-tmp__</a> (string):       specify directory for temporary file creation  
+<a id="profile">__-profile__</a> (string, values: _onDemand|live|main|simple|full|hbbtv1.5:live|dashavc264:live|dashavc264:onDemand_): specify the target DASH profile, and set default options to ensure conformance to the desired profile. Default profile is `full` in static mode, `live` in dynamic mode  
+<a id="profile-ext">__-profile-ext__</a> (string): specify a list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
+<a id="rap">__-rap__</a> (boolean):      ensure that segments begin with random access points, segment durations might vary depending on the source encoding  
+<a id="frag-rap">__-frag-rap__</a> (boolean): ensure that all fragments begin with random access points (duration might vary depending on the source encoding)  
+<a id="segment-name">__-segment-name__</a> (string): set the segment name for generated segments. If not set (default), segments are concatenated in output file except in `live` profile where `dash_%%s`. Supported replacement strings are:  
+- $Number[%%0Nd]$ is replaced by the segment number, possibly prefixed with 0.  
+- $RepresentationID$ is replaced by representation name.  
+- $Time$ is replaced by segment start time.  
+- $Bandwidth$ is replaced by representation bandwidth.  
+- $Init=NAME$ is replaced by NAME for init segment, ignored otherwise. May occur multiple times.  
+- $Index=NAME$ is replaced by NAME for index segments, ignored otherwise. May occur multiple times.  
+- $Path=PATH$ is replaced by PATH when creating segments, ignored otherwise. May occur multiple times.  
+- $Segment=NAME$ is replaced by NAME for media segments, ignored for init segments. May occur multiple times  
+  
+<a id="segment-ext">__-segment-ext__</a> (string, default: __m4s__): set the segment extension, `null` means no extension  
+<a id="init-segment-ext">__-init-segment-ext__</a> (string, default: __mp4__): set the segment extension for init, index and bitstream switching segments, `null` means no extension  
+  
+<a id="segment-timeline">__-segment-timeline__</a> (boolean): use `SegmentTimeline` when generating segments  
+<a id="segment-marker">__-segment-marker__</a>  `MARK` (string): add a box of type `MARK` (4CC) at the end of each DASH segment  
+<a id="insert-utc">__-insert-utc__</a> (boolean): insert UTC clock at the beginning of each ISOBMF segment  
+<a id="base-url">__-base-url__</a> (string): set Base url at MPD level. Can be used several times.  
+
+__Warning: this does not  modify generated files location__  
+  
+<a id="mpd-title">__-mpd-title__</a> (string): set MPD title  
+<a id="mpd-source">__-mpd-source__</a> (string): set MPD source  
+<a id="mpd-info-url">__-mpd-info-url__</a> (string): set MPD info url  
+<a id="cprt">__-cprt__</a> (string):     add copyright string to MPD  
+<a id="dash-ctx">__-dash-ctx__</a> (string): store/restore DASH timing from indicated file  
+<a id="dynamic">__-dynamic__</a> (boolean): use dynamic MPD type instead of static  
+<a id="last-dynamic">__-last-dynamic__</a> (string): same as [dynamic](#dynamic) but close the period (insert lmsg brand if needed and update duration)  
+<a id="mpd-duration">__-mpd-duration__</a> (number, default: __0__): set the duration in second of a live session (if `0`, you must use [mpd-refresh](#mpd-refresh))  
+<a id="mpd-refresh">__-mpd-refresh__</a> (number): specify MPD update time in seconds  
+<a id="time-shift">__-time-shift__</a> (number): specify MPD time shift buffer depth in seconds, `-1` to keep all files)  
+<a id="subdur">__-subdur__</a> (int):    specify maximum duration in ms of the input file to be dashed in LIVE or context mode. This does not change the segment duration, but stops dashing once segments produced exceeded the duration. If there is not enough samples to finish a segment, data is looped unless [no-loop](#no-loop) is used which triggers a period end  
+<a id="run-for">__-run-for__</a> (int):  run for given ms  the dash-live session then exits  
+<a id="min-buffer">__-min-buffer__</a> (int): specify MPD min buffer time in ms  
+<a id="ast-offset">__-ast-offset__</a> (int, default: __0__): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
+<a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [dash](#dash) and [frag](#frag) are expressed in given timexale (units per seconds)  
+<a id="mem-frags">__-mem-frags__</a> (boolean): fragmentation happens in memory rather than on disk before flushing to disk  
+<a id="pssh">__-pssh__</a> (Enum):       set pssh store mode.  
+* v: initial movie  
+* f: movie fragments  
+* m: MPD  
+* mv, vm: in initial movie and MPD  
+* mf, fm: in movie fragments and MPD  
+  
+<a id="sample-groups-traf">__-sample-groups-traf__</a> (boolean): store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
+<a id="mvex-after-traks">__-mvex-after-traks__</a> (boolean): store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
+<a id="no-cache">__-no-cache__</a> (boolean): disable file cache for dash inputs  
+<a id="no-loop">__-no-loop__</a> (boolean): disable looping content in live mode and uses period switch instead  
+<a id="hlsc">__-hlsc__</a> (boolean):    insert UTC in variant playlists for live HLS  
+<a id="bound">__-bound__</a> (boolean):  enable video segmentation with same method as audio (i.e.: always try to split before or at the segment boundary - not after)  
+  
+<a id="closest">__-closest__</a> (boolean): enable video segmentation closest to the segment boundary (before or after)  
+<a id="subsegs-per-sidx">__-subsegs-per-sidx__</a> (int): set the number of subsegments to be written in each SIDX box  
+* 0: a single SIDX box is used per segment  
+* -1: no SIDX box is used  
+  
+<a id="ssix">__-ssix__</a> (boolean):    enable SubsegmentIndexBox describing 2 ranges, first one from moof to end of first I-frame, second one unmapped. This does not work with daisy chaining mode enabled  
+<a id="url-template">__-url-template__</a> (boolean): use SegmentTemplate instead of explicit sources in segments. Ignored if segments are stored in the output file  
+<a id="daisy-chain">__-daisy-chain__</a> (boolean): use daisy-chain SIDX instead of hierarchical. Ignored if frags/sidx is 0  
+<a id="single-segment">__-single-segment__</a> (boolean): use a single segment for the whole file (OnDemand profile)  
+<a id="single-file">__-single-file__</a> (boolean, default: __yes__): use a single file for the whole file (default)  
+<a id="bs-switching">__-bs-switching__</a> (string, default: __inband__, values: _inband|merge|multi|no|single_): set bitstream switching mode  
+* inband: use inband param set and a single init segment  
+* merge: try to merge param sets in a single sample description, fallback to `no`  
+* multi: use several sample description, one per quality  
+* no: use one init segment per quality  
+* single: to test with single input  
+  
+<a id="moof-sn">__-moof-sn__</a> (int):  set sequence number of first moof to given value  
+<a id="tfdt">__-tfdt__</a> (int):        set TFDT of first traf to given value in SCALE units (cf -dash-scale)  
+<a id="no-frags-default">__-no-frags-default__</a> (boolean): disable default fragments flags in trex (required by some dash-if profiles and CMAF/smooth streaming compatibility)  
+<a id="single-traf">__-single-traf__</a> (boolean): use a single track fragment per moof (smooth streaming and derived specs may require this)  
+<a id="tfdt-traf">__-tfdt-traf__</a> (boolean): use a tfdt per track fragment (when -single-traf is used)  
+<a id="dash-ts-prog">__-dash-ts-prog__</a> (int): program_number to be considered in case of an MPTS input file  
+<a id="frag-rt">__-frag-rt__</a> (boolean): when using fragments in live mode, flush fragments according to their timing  
+<a id="cp-location">__-cp-location__</a> (string, values: _as|repoth_): set ContentProtection element location  
+* as: sets ContentProtection in AdaptationSet element  
+* rep: sets ContentProtection in Representation element  
+* both: sets ContentProtection in both elements  
+  
+<a id="start-date">__-start-date__</a> (string): for live mode, set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ). Default is current UTC  
+
+__Warning: Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size__  
+  
+<a id="cues">__-cues__</a> (string):     ignore dash duration and segment according to cue times in given XML file (tests/media/dash_cues for examples)  
+<a id="strict-cues">__-strict-cues__</a> (boolean): throw error if something is wrong while parsing cues or applying cue-based segmentation  
