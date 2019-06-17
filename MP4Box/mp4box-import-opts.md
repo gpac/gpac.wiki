@@ -5,8 +5,8 @@
 
 # File importing  
   
-Syntax is [add](#add) / [cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
-This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [new](#new).  
+Syntax is [-add](#add) / [-cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
+This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](#new).  
 The supported input media types depend on your installation, check [filters documentation)[Filters] for more info.  
     
 To select a desired media track, the following syntax is used:  
@@ -26,34 +26,34 @@ Allowed per-file options:
 * :dur=D: import only the first D seconds  
 * :lang=LAN: set imported media language code  
 * :delay=delay_ms: set imported media initial delay in ms  
-* :par=PAR: set visual pixel aspect ratio (see [par](#par) )  
-* :clap=CLAP: set visual clean aperture (see [clap](#clap) )  
-* :mx=MX: sets track matrix (see [mx](#mx) )  
+* :par=PAR: set visual pixel aspect ratio (see [-par](#par) )  
+* :clap=CLAP: set visual clean aperture (see [-clap](#clap) )  
+* :mx=MX: sets track matrix (see [-mx](#mx) )  
 * :name=NAME: set track handler name  
 * :ext=EXT: override file extension when importing  
 * :hdlr=code: set track handler type to the given code point (4CC)  
 * :disable: imported track(s) will be disabled  
 * :group=G: add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked.  
-* :fps=VAL: same as [fps](#fps)  
+* :fps=VAL: same as [-fps](#fps)  
 * :rap: import only RAP samples  
 * :refs: import only reference pictures  
 * :trailing: keep trailing 0-bytes in AVC/HEVC samples  
-* :agg=VAL: same as [agg](#agg)  
-* :dref: same as [dref](#dref)  
+* :agg=VAL: same as [-agg](#agg)  
+* :dref: same as [-dref](#dref)  
 * :keep_refs: keeps track reference when importing a single track  
-* :nodrop: same as [nodrop](#nodrop)  
-* :packed: same as [packed](#packed)  
-* :sbr: same as [sbr](#sbr)  
-* :sbrx: same as [sbrx](#sbrx)  
-* :ovsbr: same as [ovsbr](#ovsbr)  
-* :ps: same as [ps](#ps)  
-* :psx: same as [psx](#psx)  
+* :nodrop: same as [-nodrop](#nodrop)  
+* :packed: same as [-packed](#packed)  
+* :sbr: same as [-sbr](#sbr)  
+* :sbrx: same as [-sbrx](#sbrx)  
+* :ovsbr: same as [-ovsbr](#ovsbr)  
+* :ps: same as [-ps](#ps)  
+* :psx: same as [-psx](#psx)  
 * :asemode=MODE: set the mode to create the AudioSampleEntry - v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
  * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
  * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
  * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2)  
 * :audio_roll=N: add a roll sample group with roll_distance `N`  
-* :mpeg4: same as [mpeg4](#mpeg4) option  
+* :mpeg4: same as [-mpeg4](#mpeg4) option  
 * :nosei: discard all SEI messages during import  
 * :svc: import SVC/LHVC with explicit signaling (no AVC base compatibility)  
 * :nosvc: discard SVC/LHVC data when importing  
