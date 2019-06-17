@@ -4,6 +4,8 @@
 
 The multimedia packager available in GPAC is called MP4Box. It can be used for performing many manipulations on multimedia files like AVI, MPG, TS, but mostly on ISO media files (e.g. MP4, 3GP).
 
+For detailed information on MP4Box options, check the _Command-line usage_ section
+
 In short, MP4Box can be used:
 
 *   for manipulating ISO files like MP4, 3GP: adding, removing, multiplexing audio, video and presentation data (including subtitles) from different sources and in different formats,
