@@ -4,7 +4,9 @@
 **General**
 
 [[Overview|MP4Box Introduction]]  
-[[Usage|MP4Box General Usage]]  
+[[General Usage|mp4box-gen-opts]]  
+[[Media Import Usage|mp4box-import-opts]]  
+[[DASH Packaging|mp4box-dash-opts]]  
 [[Language tagging|Language tagging in GPAC]]  
 [[Dump TS streams|Use MP4Box to dump and analyze broadcast TS streams]]  
 
