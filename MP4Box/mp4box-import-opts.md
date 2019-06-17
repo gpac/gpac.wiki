@@ -6,7 +6,7 @@
 # File importing  
   
 Syntax is [-add](#add) / [-cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
-This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](#new).  
+This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](mp4box-gen-opts/#new).  
 The supported input media types depend on your installation, check [filters documentation)[Filters] for more info.  
     
 To select a desired media track, the following syntax is used:  
@@ -26,9 +26,9 @@ Allowed per-file options:
 * :dur=D: import only the first D seconds  
 * :lang=LAN: set imported media language code  
 * :delay=delay_ms: set imported media initial delay in ms  
-* :par=PAR: set visual pixel aspect ratio (see [-par](#par) )  
-* :clap=CLAP: set visual clean aperture (see [-clap](#clap) )  
-* :mx=MX: sets track matrix (see [-mx](#mx) )  
+* :par=PAR: set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
+* :clap=CLAP: set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
+* :mx=MX: sets track matrix (see [-mx](mp4box-gen-opts/#mx) )  
 * :name=NAME: set track handler name  
 * :ext=EXT: override file extension when importing  
 * :hdlr=code: set track handler type to the given code point (4CC)  

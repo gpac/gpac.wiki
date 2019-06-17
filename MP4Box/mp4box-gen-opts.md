@@ -58,8 +58,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
   
 <a id="mx">__-mx__</a>  `ID=MX` (string): set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
 <a id="name">__-name__</a>  `ID=NAME` (string): set track handler name to NAME (UTF-8 string)  
-<a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file - see [tag-list](#tag-list)  
-  
+<a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [tag-list](#tag-list)  
 <a id="tag-list">__-tag-list__</a> (boolean): print the set of supported iTunes tags  
 <a id="split">__-split__</a> (string):   split in files of given max duration, starting each file at RAP  
 <a id="split-size">__-split-size__</a> __-splits__ (string): split in files of given max size (in kb)  
