@@ -71,6 +71,8 @@ Each access unit is then described with a `NHNTSample` element.
 
 As of 0.5.1, it is possible to describe bit sequences when importing NHML. Both NHNTStream and NHNTSample may have child bitstream constructors, called `BS.` These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription. For an NHNTStream element, the BS elements shall be encapsulated in an DecoderSpecificInfo element. The content of the DecoderSpecificInfo element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
 
+This method can also be used in the `drm_file` used by encryption tools in GPAC.
+
 ### Syntax
 
 ```xml
