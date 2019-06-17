@@ -9,7 +9,7 @@ Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)
 Version: # Options    
     
   
-0.9.0-ALPHA-rev3408-g2dc1ff364-buildbot-filters  
+0.9.0-ALPHA-rev3409-gb31ddeb4b-buildbot-filters  
 For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)    
     
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
@@ -29,9 +29,9 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)
 <a id="service">__-service__</a> (int):  auto-tune to given service ID in a multiplex  
 <a id="no-save">__-no-save__</a> (boolean): do not save configuration file on exit  
 <a id="no-addon">__-no-addon__</a> (boolean): disable automatic loading of media addons declared in source URL  
-<a id="gui">__-gui__</a> (boolean):      start in GUI mode. The GUI is indicated in the [configuration](CFG) file _[General]StartupFile_  
+<a id="gui">__-gui__</a> (boolean):      start in GUI mode. The GUI is indicated in the [configuration](core_config) file _[General]StartupFile_  
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock of the given amount of milliseconds  
-<a id="p">__-p__</a> (string):           user-defined profile, either a name or path to an existing [GPAC configuration file](CFG)  
+<a id="p">__-p__</a> (string):           user-defined profile, either a name or path to an existing [GPAC configuration file](core_config)  
 <a id="stats">__-stats__</a> (boolean):  dump filter session stats after playback  
 <a id="graph">__-graph__</a> (boolean):  dump filter session graph after playback  
 <a id="nk">__-nk__</a> (boolean):        disable keyboard interaction  
