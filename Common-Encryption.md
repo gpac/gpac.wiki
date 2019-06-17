@@ -199,4 +199,6 @@ In this example, `metadata` is a string used by the DRM client to retrieve decry
 
 # Playing an encrypted file with GPAC Player
 
-GPAC Player can play protected files which use the GPAC SystemID, in which keys are carried in an unencrypted PSSH box  :) If you want to play with the sample decryption module to add your own CENC system, have a look at [gpac/modules/ismacryp/isma\_ea.c](https://github.com/gpac/gpac/blob/master/modules/ismacryp/isma_ea.c)
+GPAC Player can play protected files which use the GPAC SystemID, in which keys are carried in an unencrypted PSSH box  :) If you want to play with the sample decryption module to add your own CENC system, have a look at:
+- new arch: [gpac/src/filters/decrypt\_cenc\_isma.c]()
+- old arch: [gpac/modules/ismacryp/isma\_ea.c](https://github.com/gpac/gpac/blob/master/modules/ismacryp/isma_ea.c)
