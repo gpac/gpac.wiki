@@ -2,7 +2,7 @@
 
 # Extracting Options  
   
-MP4Box can be used to extract media tracks from MP4 files. If you need to convert these tracks however, please check the [filterd doc](Filters).  
+MP4Box can be used to extract media tracks from MP4 files. If you need to convert these tracks however, please check the [filters doc](Filters).  
     
 Options:  
 <a id="raw">__-raw__</a> (string):       extract given track in raw format when supported. Use `ID:output=FileName` to set output file name  

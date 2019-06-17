@@ -16,7 +16,7 @@ MP4Box can split IsoMedia files by size, duration or extract a given part of the
 _Note: The input file must have enough random access points in order to be split. This may not be the case with some video files where only the very first sample of the video track is a key frame (many 3GP files with H263 video are recorded that way). In order to split such files you will have to use a real video editor and re-encode the content._  
 _Note: You can add media to a file and split it in the same pass. In this case, the destination file (the one which would be obtained without spliting) will not be stored._  
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
-<a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker with stack dumping  
+<a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
 <a id="old-inter">__-old-inter__</a> (number): same as [inter](#inter) but wihout drift correction  
 <a id="tight">__-tight__</a> (number):   tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  
@@ -27,7 +27,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
 <a id="co64">__-co64__</a> (boolean):    force usage of 64-bit chunk offsets for ISOBMF files  
 <a id="write-buffer">__-write-buffer__</a> (int): specify write buffer in bytes for ISOBMF files to reduce disk IO  
 <a id="new">__-new__</a> (boolean):      force creation of a new destination file  
-<a id="no-sys">__-no-sys__</a> (boolean): remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when using [add](#add) and [cat](#cat)  
+<a id="no-sys">__-no-sys__</a> (boolean): remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when creating regular AV content  
 <a id="no-sys">__-no-sys__</a> (boolean): remove MPEG-4 InitialObjectDescriptor from file  
 <a id="mfra">__-mfra__</a> (boolean):    insert movie fragment random offset when fragmenting file (ignored in dash mode)  
 <a id="isma">__-isma__</a> (boolean):    rewrite the file as an ISMA 1.0 file  
@@ -60,6 +60,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
 <a id="name">__-name__</a>  `ID=NAME` (string): set track handler name to NAME (UTF-8 string)  
 <a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file - see [tag-list](#tag-list)  
   
+<a id="tag-list">__-tag-list__</a> (boolean): print the set of supported iTunes tags  
 <a id="split">__-split__</a> (string):   split in files of given max duration, starting each file at RAP  
 <a id="split-size">__-split-size__</a> __-splits__ (string): split in files of given max size (in kb)  
 <a id="split-rap">__-split-rap__</a> __-splitr__ (string): split in files at each new RAP  

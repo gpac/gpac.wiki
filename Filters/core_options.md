@@ -2,88 +2,84 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # GPAC Core Options
 libgpac core options:  
-<a id="noprog">__-noprog__</a> (boolean): disable progress messages  
-<a id="quiet">__-quiet__</a> (boolean):  disable all messages, including errors  
-<a id="strict-error">__-strict-error__</a> __-se__ (boolean): exit after the first error is reported  
-<a id="store-dir">__-store-dir__</a> (string): set storage directory  
-<a id="mod-dirs">__-mod-dirs__</a> (string list): set module directories  
-<a id="ifce">__-ifce__</a> (string):     set default multicast interface through interface IP address  
-<a id="lang">__-lang__</a> (string):     set preferred language  
-<a id="cfg">__-cfg__</a> __-opt__ (string): set configuration file value. The string parameter can be formatted as:  
-* `section:key=val`: set the key to a new value  
-* `section:key=null`, `section:key`: remove the key  
-* `section:*=null`: remove the section  
-  
-<a id="no-save">__-no-save__</a> (boolean): discard any changes made to the config file upon exit  
-<a id="mod-reload">__-mod-reload__</a> (boolean): unload / reload module shared libs when no longer used  
-<a id="for-test">__-for-test__</a> (boolean): disable all creation/modif dates and GPAC versions in files  
-<a id="cache">__-cache__</a> (string):   cache directory location  
-<a id="proxy-on">__-proxy-on__</a> (boolean): enable HTTP proxy  
-<a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
-<a id="proxy-port">__-proxy-port__</a> (int, default: __80__): set HTTP proxy port  
-<a id="maxrate">__-maxrate__</a> (int):  set max HTTP download rate in bits per sec. 0 means unlimited  
-<a id="no-cache">__-no-cache__</a> (boolean): disable HTTP caching  
-<a id="offline-cache">__-offline-cache__</a> (boolean): enable offline HTTP caching (no revalidation of existing resource in cache)  
-<a id="clean-cache">__-clean-cache__</a> (string): indicate if HTTP cache should be clean upon launch/exit  
-<a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
-<a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
-<a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
-<a id="broken-cert">__-broken-cert__</a> (boolean): enable accepting broken SSL certificates  
-<a id="user-agent">__-user-agent__</a> __-ua__ (string): set user agent name for HTTP/RTSP  
-<a id="user-profileid">__-user-profileid__</a> __-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
-<a id="user-profile">__-user-profile__</a> __-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
-<a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
-<a id="dbg-edges">__-dbg-edges__</a> (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
-<a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
-<a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
-<a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
-* free: lock-free queues except for task list (default)  
-* lock: mutexes for queues when several threads  
-* freex: lock-free queues including for task lists (experimental)  
-* flock: mutexes for queues even when no thread (debug mode)  
-* direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
-  
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
-<a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
-<a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
-<a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
-<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
-<a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
-<a id="switch-vres">__-switch-vres__</a> (boolean): select smallest video resolution larger than scene size, otherwise use current video resolution  
-<a id="hwvmem">__-hwvmem__</a> (Enum, default: __auto__): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed.  
-* always: always on hardware  
-* never: always on system memory  
-* auto: selected by GPAC based on content type (graphics or video)  
-  
-<a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set prefered YUV 4CC for overlays (used by DirectX only)  
-<a id="offscreen-yuv">__-offscreen-yuv__</a> (boolean): indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
-<a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
-<a id="gl-offscreen">__-gl-offscreen__</a> (Enum, default: __Window__): openGL mode for offscreen rendering (will soon be deprecated).  
-* Window: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work  
-* VisibleWindow: a visible window is used to perform offscreen rendering. This can be usefull while debugging  
-* Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
-* PBuffer: use opengl PBuffers for drawing, not always supported  
-  
-<a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in openGL  
-<a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in openGL  
-<a id="gl-doublebuf">__-gl-doublebuf__</a> (boolean, default: __yes__): enable openGL double buffering  
-<a id="sdl-defer">__-sdl-defer__</a> (boolean): use defer rendering for SDL  
-<a id="no-colorkey">__-no-colorkey__</a> (boolean): disable color keying at the video output level  
-<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use  
-<a id="audio-output">__-audio-output__</a> (string): indicate the name of the audio output module to use  
-<a id="alsa-devname">__-alsa-devname__</a> (string): set ALSA dev name  
-<a id="force-alsarate">__-force-alsarate__</a> (int): force ALSA and OSS output sample rate  
-<a id="ds-disable-notif">__-ds-disable-notif__</a> (boolean): disable DirectSound audio buffer notifications when supported  
-<a id="font-reader">__-font-reader__</a> (string): indicate name of font reader module  
-<a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
-<a id="rescan-fonts">__-rescan-fonts__</a> (boolean): indicate the font directory must be rescanned  
-<a id="rmt">__-rmt__</a> (boolean):      enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
-<a id="rmt-port">__-rmt-port__</a> (int, default: __17815__): set remotery port  
-<a id="rmt-reuse">__-rmt-reuse__</a> (boolean): allow remotery to reuse port  
-<a id="rmt-localhost">__-rmt-localhost__</a> (boolean): make remotery only accepts localhost connection  
-<a id="rmt-sleep">__-rmt-sleep__</a> (int, default: __10__): set remotery sleep (ms) between server updates  
-<a id="rmt-nmsg">__-rmt-nmsg__</a> (int, default: __10__): set remotery number of messages per update  
-<a id="rmt-qsize">__-rmt-qsize__</a> (int, default: __131072__): set remotery message queue size in bytes  
-<a id="rmt-log">__-rmt-log__</a> (boolean): redirect logs to remotery (experimental, usually not well handled by browser)  
-<a id="rmt-ogl">__-rmt-ogl__</a> (boolean): make remotery sample opengl calls  
+[32m-noprog[0m (boolean):                       disable progress messages
+[32m-quiet[0m (boolean):                        disable all messages, including errors
+[32m-strict-error[0m [32m-se[0m (boolean):             exit after the first error is reported
+[32m-store-dir[0m (string):                     set storage directory
+[32m-mod-dirs[0m (string list):                 set module directories
+[32m-ifce[0m (string):                          set default multicast interface through interface IP address
+[32m-lang[0m (string):                          set preferred language
+[32m-cfg[0m [32m-opt[0m (string):                      set configuration file value. The string parameter can be formatted as:
+	* [33m`section:key=val`[0m: set the key to a new value
+	* [33m`section:key=null`, `section:key`[0m: remove the key
+	* [33m`section:*=null`[0m: remove the section
+[32m-no-save[0m (boolean):                      discard any changes made to the config file upon exit
+[32m-mod-reload[0m (boolean):                   unload / reload module shared libs when no longer used
+[32m-for-test[0m (boolean):                     disable all creation/modif dates and GPAC versions in files
+[32m-cache[0m (string):                         cache directory location
+[32m-proxy-on[0m (boolean):                     enable HTTP proxy
+[32m-proxy-name[0m (string):                    set HTTP proxy address
+[32m-proxy-port[0m (int, default: [1m80[0m):          set HTTP proxy port
+[32m-maxrate[0m (int):                          set max HTTP download rate in bits per sec. 0 means unlimited
+[32m-no-cache[0m (boolean):                     disable HTTP caching
+[32m-offline-cache[0m (boolean):                enable offline HTTP caching (no revalidation of existing resource in cache)
+[32m-clean-cache[0m (string):                   indicate if HTTP cache should be clean upon launch/exit
+[32m-cache-size[0m (int, default: [1m100M[0m):        specify cache size in bytes
+[32m-head-timeout[0m (int, default: [1m5000[0m):      set HTTP head request timeout in milliseconds
+[32m-req-timeout[0m (int, default: [1m20000[0m):      set HTTP/RTSP request timeout in milliseconds
+[32m-broken-cert[0m (boolean):                  enable accepting broken SSL certificates
+[32m-user-agent[0m [32m-ua[0m (string):                set user agent name for HTTP/RTSP
+[32m-user-profileid[0m [32m-upid[0m (string):          set user profile ID (through [1mX-UserProfileID[0m entity header)
+[32m-user-profile[0m [32m-up[0m (string):              set user profile filename. Content of file is appended as body to HEAD/GET requests
+[32m-query-string[0m (string):                  insert query string (without [33m[3m?[0m) to URL on requests
+[32m-dbg-edges[0m (boolean):                    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)
+[32m-no-block[0m (boolean):                     disable blocking mode of filters
+[32m-no-reg[0m (boolean):                       disable regulation (no sleep) in session
+[32m-no-reassign[0m (boolean):                  disable source filter reassignment in pid graph resolution
+[32m-sched[0m (Enum, default: [1mfree[0m):            set scheduler mode
+	* [33mfree[0m: lock-free queues except for task list (default)
+	* [33mlock[0m: mutexes for queues when several threads
+	* [33mfreex[0m: lock-free queues including for task lists (experimental)
+	* [33mflock[0m: mutexes for queues even when no thread (debug mode)
+	* [33mdirect[0m: no threads and direct dispatch of tasks whenever possible (debug mode)
+[32m-max-chain[0m (int, default: [1m6[0m):            set maximum chain length when resolving filter links. Default value covers for [3m[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out][0m. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually
+[32m-max-sleep[0m (int, default: [1m50[0m):           set maximum sleep time slot in milliseconds when regulation is enabled
+[32m-threads[0m (int):                          set N extra thread for the session. -1 means use all available cores
+[32m-no-probe[0m (boolean):                     disable data probing on sources and relies on extension (faster load but more error-prone)
+[32m-blacklist[0m (string):                     blacklist the filters listed in the given string (comma-seperated list)
+[32m-no-graph-cache[0m (boolean):               disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)
+[32m-switch-vres[0m (boolean):                  select smallest video resolution larger than scene size, otherwise use current video resolution
+[32m-hwvmem[0m (Enum, default: [1mauto[0m):           specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed.
+	* [33malways[0m: always on hardware
+	* [33mnever[0m: always on system memory
+	* [33mauto[0m: selected by GPAC based on content type (graphics or video)
+[32m-pref-yuv4cc[0m (string):                   set prefered YUV 4CC for overlays (used by DirectX only)
+[32m-offscreen-yuv[0m (boolean):                indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling
+[32m-overlay-color-key[0m (string):             color to use for overlay keying, hex format
+[32m-gl-offscreen[0m (Enum, default: [1mWindow[0m):   openGL mode for offscreen rendering (will soon be deprecated).
+	* [33mWindow[0m: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work
+	* [33mVisibleWindow[0m: a visible window is used to perform offscreen rendering. This can be usefull while debugging
+	* [33mPixmap[0m: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player
+	* [33mPBuffer[0m: use opengl PBuffers for drawing, not always supported
+[32m-gl-bits-comp[0m (int, default: [1m8[0m):         number of bits per color component in openGL
+[32m-gl-bits-depth[0m (int, default: [1m16[0m):       number of bits for depth buffer in openGL
+[32m-gl-doublebuf[0m (boolean, default: [1myes[0m):   enable openGL double buffering
+[32m-sdl-defer[0m (boolean):                    use defer rendering for SDL
+[32m-no-colorkey[0m (boolean):                  disable color keying at the video output level
+[32m-video-output[0m (string):                  indicate the name of the video output module to use
+[32m-audio-output[0m (string):                  indicate the name of the audio output module to use
+[32m-alsa-devname[0m (string):                  set ALSA dev name
+[32m-force-alsarate[0m (int):                   force ALSA and OSS output sample rate
+[32m-ds-disable-notif[0m (boolean):             disable DirectSound audio buffer notifications when supported
+[32m-font-reader[0m (string):                   indicate name of font reader module
+[32m-font-dirs[0m (string):                     indicate comma-separated list of directories to scan for fonts
+[32m-rescan-fonts[0m (boolean):                 indicate the font directory must be rescanned
+[32m-rmt[0m (boolean):                          enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in [3m/usr/share/gpac/vis[0m or [3mProgram Files/GPAC/vis[0m
+[32m-rmt-port[0m (int, default: [1m17815[0m):         set remotery port
+[32m-rmt-reuse[0m (boolean):                    allow remotery to reuse port
+[32m-rmt-localhost[0m (boolean):                make remotery only accepts localhost connection
+[32m-rmt-sleep[0m (int, default: [1m10[0m):           set remotery sleep (ms) between server updates
+[32m-rmt-nmsg[0m (int, default: [1m10[0m):            set remotery number of messages per update
+[32m-rmt-qsize[0m (int, default: [1m131072[0m):       set remotery message queue size in bytes
+[32m-rmt-log[0m (boolean):                      redirect logs to remotery (experimental, usually not well handled by browser)
+[32m-rmt-ogl[0m (boolean):                      make remotery sample opengl calls

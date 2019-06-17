@@ -6,6 +6,8 @@
 Registry name used to load filter: __nhmlr__  
   
 This filter reads NHML files/data to produce a media PID and frames.  
+NHML documentation is available at https://github.com/gpac/gpac/wiki/NHML-Format  
+  
   
 
 # Options    

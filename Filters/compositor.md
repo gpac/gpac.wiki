@@ -11,14 +11,14 @@ The compositor operates either in media-client or filter-only mode.
   
 In media-client mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
 The video frames are dispatched to the output video pid in the form of frame pointers requiring later GPU read if used.  
-The audio part acts as a regular filter.  
+The audio part acts as a regular filter, potentially mixing and resampling the audio inputs to generate its output.  
   
-In filter-only mode, the compositor acts as a regular filter generating frames based on the scene loaded.  
+In filter-only mode, the compositor acts as a regular filter generating frames based on the loaded scene.  
 It will generate its outputs based on the input video frames.  
 If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
 It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
 In media-client mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
-When such a pid is associated to a Background2D node in BIFS, the compositor operates in passthrough mode.  
+When such a pid is associated to a `Background2D` node in BIFS (no SVG mapping yet), the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
 The output size and pixel format will be set to the input size and pixel format, unless specified otherwise in the filter options.  
   
@@ -26,6 +26,12 @@ If only 2D graphics are used and display driver is not forced, 2D rasterizer wil
 In this case, inplace processing (rasterizing over the input frame data) will be used whenever allowed by input data.  
   
 If 3D graphics are used or display driver is forced, OpenGL will be used on offscreen surface and the output packet will be an OpenGL texture.  
+  
+
+# Specific URL syntaxes  
+  
+The compositor accpets any URL type supported by GPAC. It also accepts the following syntaxes for URLs:  
+* views: creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.- mosaic: creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
   
   
 
@@ -136,7 +142,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * point: compute point cloud from pixel+depth  
 * strip: same as point but thins point set  
   
-<a id="views">__views__</a> (unsigned int, default: _0_, updatable): number of views to use in stereo mode  
+<a id="nbviews">__nbviews__</a> (unsigned int, default: _0_, updatable): number of views to use in stereo mode  
 <a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available.  
 * side: images are displayed side by side from left to right.  
 * top: images are displayed from top (laft view) to bottom (right view).  

@@ -6,6 +6,8 @@
 Registry name used to load filter: __nhntr__  
   
 This filter reads NHNT files/data to produce a media PID and frames.  
+NHNT documentation is available at https://github.com/gpac/gpac/wiki/NHNT-Format  
+  
   
 
 # Options    

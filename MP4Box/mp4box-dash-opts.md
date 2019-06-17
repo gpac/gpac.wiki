@@ -41,8 +41,8 @@ __Warning: This does not modify generated files location (see segment template).
 __Warning: This is not compatible with other DASH options and does not convert associated segments__  
   
 <a id="dash">__-dash__</a> __--dash-strict__ (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  
-<a id="dash-live[=F]">__-dash-live[=F]__</a> (number): generate a live DASH session using the given segment duration in ms, optionally writing live context to `F`. MP4Box will run the live session until `q` is pressed or a fatal error occurs  
-<a id="ddbg-live[=F]">__-ddbg-live[=F]__</a> (number): same as [dash-live](#dash-live) without time regulation for debug purposes  
+<a id="dash-live">__-dash-live__</a> (number): generate a live DASH session using the given segment duration in ms; using `-dash-live=F`will also write the live context to `F`. MP4Box will run the live session until `q` is pressed or a fatal error occurs  
+<a id="ddbg-live">__-ddbg-live__</a> (number): same as [dash-live](#dash-live) without time regulation for debug purposes  
 <a id="frag">__-frag__</a> (number):     specify the fragment duration in ms. If not set, this is the DASH duration (one fragment per segment)  
 <a id="out">__-out__</a> (string):       specify the output MPD file name  
 <a id="tmp">__-tmp__</a> (string):       specify directory for temporary file creation  
