@@ -15,6 +15,8 @@ _Note: Track operations identify tracks through their ID, not their order_
 MP4Box can split IsoMedia files by size, duration or extract a given part of the file to new IsoMedia file(s). This process requires that at most one track in the input file has non random-access points (typically one video track at most). This process will also ignore all MPEG-4 Systems tracks and hint tracks, but will try to split private media tracks.  
 _Note: The input file must have enough random access points in order to be split. This may not be the case with some video files where only the very first sample of the video track is a key frame (many 3GP files with H263 video are recorded that way). In order to split such files you will have to use a real video editor and re-encode the content._  
 _Note: You can add media to a file and split it in the same pass. In this case, the destination file (the one which would be obtained without spliting) will not be stored._  
+    
+Options:  
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
