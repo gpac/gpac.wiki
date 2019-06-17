@@ -1,25 +1,5 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Meta and HEIF/IFF<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
 
-# Extracting Options  
-  
-MP4Box can be used to extract media tracks from MP4 files. If you need to convert these tracks however, please check the [filters doc](Filters).  
-    
-Options:  
-<a id="raw">__-raw__</a> (string):       extract given track in raw format when supported. Use `ID:output=FileName` to set output file name  
-<a id="raws">__-raws__</a> (string):     extract each sample of the given track to a file. Use `ID:N`to extract the Nth sample  
-<a id="nhnt">__-nhnt__</a> (int):        extract given track to [NHNT](nhntr) format  
-<a id="nhml">__-nhml__</a> (string):     extract given track to [NHML](nhmlr) format. Use `ID:full` for full NHML dump  
-<a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `ID:embedded` to include media data in the WebVTT file  
-<a id="single">__-single__</a> (int):    extract given track to a new mp4 file  
-<a id="six">__-six__</a> (int):          extract given track as raw media in __experimental__ XML streaming instructions  
-<a id="avi">__-avi__</a> (int):          extract given track to an avi file  
-<a id="avi">__-avi__</a> (int):          same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
-<a id="aviraw">__-aviraw__</a> (string, values: _video|audio_): extract AVI track in raw format; parameter can be `video`, `audio`or `audioN`  
-<a id="saf">__-saf__</a> (boolean):      remux file to SAF multiplex  
-<a id="dvbhdemux">__-dvbhdemux__</a> (boolean): demux DVB-H file into IP Datagrams sent on the network  
-<a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
-<a id="diod">__-diod__</a> (boolean):    extract file IOD in raw format  
-
 # Meta and HEIF Options  
   
 IsoMedia files can be used as generic meta-data containers, for examples storing XML information and sample images for a movie. The resulting file may not always contain a movie as is the case with some HEIF files or MPEG-21 files.  

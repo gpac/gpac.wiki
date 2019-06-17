@@ -25,11 +25,15 @@ Options:
 <a id="idx">__-idx__</a> (boolean):      signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
 <a id="iod">__-iod__</a> (boolean):      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  
 
-# ATSC 3.0 reader Options  
+# ATSC 3.0 Grabber Options  
   
+MP4Box can be used to grab files from an ATSC 3.0 ROUTE session and records them to disk.  
     
-On OSX with VM packet replay you will need to force mcast routing, eg:  
-route add -net 239.255.1.4/32 -interface vboxnet0  
+_Note: On OSX with VM packet replay you will need to force mcast routing_  
+Example
+```
+route add -net 239.255.1.4/32 -interface vboxnet0
+```  
     
 Options  
 <a id="atsc">__-atsc__</a> (boolean):    enable ATSC 3.O reader  
