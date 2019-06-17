@@ -18,7 +18,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
 <a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
-<a id="old-inter">__-old-inter__</a> (number): same as [inter](#inter) but wihout drift correction  
+<a id="old-inter">__-old-inter__</a> (number): same as [-inter](#inter) but wihout drift correction  
 <a id="tight">__-tight__</a> (number):   tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  
 <a id="flat">__-flat__</a> (boolean):    store file with all media data first, non-interleaved. This speeds up writing time when creating new files  
 <a id="frag">__-frag__</a> (number):     fragment file, producing track fragments of given duration in ms. This disables interleaving  
@@ -31,7 +31,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
 <a id="no-sys">__-no-sys__</a> (boolean): remove MPEG-4 InitialObjectDescriptor from file  
 <a id="mfra">__-mfra__</a> (boolean):    insert movie fragment random offset when fragmenting file (ignored in dash mode)  
 <a id="isma">__-isma__</a> (boolean):    rewrite the file as an ISMA 1.0 file  
-<a id="ismax">__-ismax__</a> (boolean):  same as [isma](#isma) and remove all clock references  
+<a id="ismax">__-ismax__</a> (boolean):  same as [-isma](#isma) and remove all clock references  
 <a id="3gp">__-3gp__</a> (boolean):      rewrite as 3GPP(2) file (no more MPEG-4 Systems Info), always enabled if destination file extension is `.3gp`, `.3g2` or `.3gpp`. Some tracks may be removed in the process  
 <a id="ipod">__-ipod__</a> (boolean):    rewrite the file for iPod/old iTunes  
 <a id="psp">__-psp__</a> (boolean):      rewrite the file for PSP devices  
@@ -58,7 +58,7 @@ _Note: You can add media to a file and split it in the same pass. In this case, 
   
 <a id="mx">__-mx__</a>  `ID=MX` (string): set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
 <a id="name">__-name__</a>  `ID=NAME` (string): set track handler name to NAME (UTF-8 string)  
-<a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [tag-list](#tag-list)  
+<a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [-tag-list](#tag-list)  
 <a id="tag-list">__-tag-list__</a> (boolean): print the set of supported iTunes tags  
 <a id="split">__-split__</a> (string):   split in files of given max duration, starting each file at RAP  
 <a id="split-size">__-split-size__</a> __-splits__ (string): split in files of given max size (in kb)  

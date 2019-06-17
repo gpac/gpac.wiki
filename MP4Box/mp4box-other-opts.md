@@ -23,7 +23,7 @@ Options:
 <a id="ts">__-ts__</a> (boolean):        signal AU Time Stamps in RTP packets (MPEG-4 Systems)  
 <a id="size">__-size__</a> (boolean):    signal AU size in RTP packets (MPEG-4 Systems)  
 <a id="idx">__-idx__</a> (boolean):      signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
-<a id="iod">__-iod__</a> (boolean):      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [isma](#isma)  
+<a id="iod">__-iod__</a> (boolean):      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  
 
 # ATSC 3.0 reader Options  
   

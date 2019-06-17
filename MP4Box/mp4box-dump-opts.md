@@ -13,11 +13,11 @@ Options:
 <a id="single">__-single__</a> (int):    extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int):          extract given track as raw media in __experimental__ XML streaming instructions  
 <a id="avi">__-avi__</a> (int):          extract given track to an avi file  
-<a id="avi">__-avi__</a> (int):          same as [raw](#raw) but defaults to QCP file for EVRC/SMV  
+<a id="avi">__-avi__</a> (int):          same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
 <a id="aviraw">__-aviraw__</a> (string, values: _video|audio_): extract AVI track in raw format; parameter can be `video`, `audio`or `audioN`  
 <a id="saf">__-saf__</a> (boolean):      remux file to SAF multiplex  
 <a id="dvbhdemux">__-dvbhdemux__</a> (boolean): demux DVB-H file into IP Datagrams sent on the network  
-<a id="raw-layer">__-raw-layer__</a> (int): same as [raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
+<a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
 <a id="diod">__-diod__</a> (boolean):    extract file IOD in raw format  
 
 # File Dumping  
@@ -39,19 +39,19 @@ Options:
 <a id="lsr">__-lsr__</a> (boolean):      dump scene to LASeR XML (XSR) format  
 <a id="drtp">__-drtp__</a> (boolean):    dump rtp hint samples structure to XML output  
 <a id="dts">__-dts__</a> (boolean):      print sample timing, size and position in file to text output  
-<a id="dtsx">__-dtsx__</a> (boolean):    same as [dts](#dts) but does not print offset  
-<a id="dtsc">__-dtsc__</a> (boolean):    same as [dts](#dts) but analyse each sample for duplicated dts/cts - slow !  
+<a id="dtsx">__-dtsx__</a> (boolean):    same as [-dts](#dts) but does not print offset  
+<a id="dtsc">__-dtsc__</a> (boolean):    same as [-dts](#dts) but analyse each sample for duplicated dts/cts - slow !  
   
-<a id="dtsxc">__-dtsxc__</a> (boolean):  same as [dtsc](#dtsc) but does not print offset - slow !  
+<a id="dtsxc">__-dtsxc__</a> (boolean):  same as [-dtsc](#dtsc) but does not print offset - slow !  
   
 <a id="dnal">__-dnal__</a> (int):        print NAL sample info of given track  
 <a id="dnalc">__-dnalc__</a> (int):      print NAL sample info of given track, adding CRC for each nal  
 <a id="sdp">__-sdp__</a> (boolean):      dump SDP description of hinted file  
 <a id="dsap">__-dsap__</a> (int):        dump DASH SAP cues (see -cues) for a given track  
-<a id="dsaps">__-dsaps__</a> (int):      same as [dsap](#dsap) but only print sample number  
-<a id="dsapc">__-dsapc__</a> (int):      same as [dsap](#dsap) but only print CTS  
-<a id="dsapd">__-dsapd__</a> (int):      same as [dsap](#dsap) but only print DTS, `-dsapp` to only print presentation time  
-<a id="dsapp">__-dsapp__</a> (int):      same as [dsap](#dsap) but only print presentation time  
+<a id="dsaps">__-dsaps__</a> (int):      same as [-dsap](#dsap) but only print sample number  
+<a id="dsapc">__-dsapc__</a> (int):      same as [-dsap](#dsap) but only print CTS  
+<a id="dsapd">__-dsapd__</a> (int):      same as [-dsap](#dsap) but only print DTS, `-dsapp` to only print presentation time  
+<a id="dsapp">__-dsapp__</a> (int):      same as [-dsap](#dsap) but only print presentation time  
 <a id="dcr">__-dcr__</a> (boolean):      dump ISMACryp samples structure to XML output  
 <a id="dump-cover">__-dump-cover__</a> (boolean): extract cover art  
 <a id="dump-chap">__-dump-chap__</a> (boolean): extract chapter file  

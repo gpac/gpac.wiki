@@ -13,11 +13,11 @@ Options:
 <a id="single">__-single__</a> (int):    extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int):          extract given track as raw media in __experimental__ XML streaming instructions  
 <a id="avi">__-avi__</a> (int):          extract given track to an avi file  
-<a id="avi">__-avi__</a> (int):          same as [raw](#raw) but defaults to QCP file for EVRC/SMV  
+<a id="avi">__-avi__</a> (int):          same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
 <a id="aviraw">__-aviraw__</a> (string, values: _video|audio_): extract AVI track in raw format; parameter can be `video`, `audio`or `audioN`  
 <a id="saf">__-saf__</a> (boolean):      remux file to SAF multiplex  
 <a id="dvbhdemux">__-dvbhdemux__</a> (boolean): demux DVB-H file into IP Datagrams sent on the network  
-<a id="raw-layer">__-raw-layer__</a> (int): same as [raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
+<a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
 <a id="diod">__-diod__</a> (boolean):    extract file IOD in raw format  
 
 # Meta and HEIF Options  
@@ -39,10 +39,10 @@ These information can be stored at the file root level, as is the case for MPEG-
 * id=ID: item ID  
 * ref=4cc,id: reference of type 4cc to an other item  
   
-<a id="add-image">__-add-image__</a> (string): add the given file (with parameters) as HEIF image item. Same syntax as [add-item](#add-item)  
-* name=str: see [add-item](#add-item)  
-* id=id: see [add-item](#add-item)  
-* ref=4cc, id: see [add-item](#add-item)  
+<a id="add-image">__-add-image__</a> (string): add the given file (with parameters) as HEIF image item. Same syntax as [-add-item](#add-item)  
+* name=str: see [-add-item](#add-item)  
+* id=id: see [-add-item](#add-item)  
+* ref=4cc, id: see [-add-item](#add-item)  
 * primary: indicate that this item should be the primary item.  
 * time=t: use the next sync sample after time t (float, in sec, default 0)  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  

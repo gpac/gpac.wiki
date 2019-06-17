@@ -42,7 +42,7 @@ __Warning: This is not compatible with other DASH options and does not convert a
   
 <a id="dash">__-dash__</a> __--dash-strict__ (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  
 <a id="dash-live">__-dash-live__</a> (number): generate a live DASH session using the given segment duration in ms; using `-dash-live=F`will also write the live context to `F`. MP4Box will run the live session until `q` is pressed or a fatal error occurs  
-<a id="ddbg-live">__-ddbg-live__</a> (number): same as [dash-live](#dash-live) without time regulation for debug purposes  
+<a id="ddbg-live">__-ddbg-live__</a> (number): same as [-dash-live](#dash-live) without time regulation for debug purposes  
 <a id="frag">__-frag__</a> (number):     specify the fragment duration in ms. If not set, this is the DASH duration (one fragment per segment)  
 <a id="out">__-out__</a> (string):       specify the output MPD file name  
 <a id="tmp">__-tmp__</a> (string):       specify directory for temporary file creation  
@@ -76,15 +76,15 @@ __Warning: this does not  modify generated files location__
 <a id="cprt">__-cprt__</a> (string):     add copyright string to MPD  
 <a id="dash-ctx">__-dash-ctx__</a> (string): store/restore DASH timing from indicated file  
 <a id="dynamic">__-dynamic__</a> (boolean): use dynamic MPD type instead of static  
-<a id="last-dynamic">__-last-dynamic__</a> (string): same as [dynamic](#dynamic) but close the period (insert lmsg brand if needed and update duration)  
-<a id="mpd-duration">__-mpd-duration__</a> (number, default: __0__): set the duration in second of a live session (if `0`, you must use [mpd-refresh](#mpd-refresh))  
+<a id="last-dynamic">__-last-dynamic__</a> (string): same as [-dynamic](#dynamic) but close the period (insert lmsg brand if needed and update duration)  
+<a id="mpd-duration">__-mpd-duration__</a> (number, default: __0__): set the duration in second of a live session (if `0`, you must use [-mpd-refresh](#mpd-refresh))  
 <a id="mpd-refresh">__-mpd-refresh__</a> (number): specify MPD update time in seconds  
 <a id="time-shift">__-time-shift__</a> (number): specify MPD time shift buffer depth in seconds, `-1` to keep all files)  
-<a id="subdur">__-subdur__</a> (int):    specify maximum duration in ms of the input file to be dashed in LIVE or context mode. This does not change the segment duration, but stops dashing once segments produced exceeded the duration. If there is not enough samples to finish a segment, data is looped unless [no-loop](#no-loop) is used which triggers a period end  
+<a id="subdur">__-subdur__</a> (int):    specify maximum duration in ms of the input file to be dashed in LIVE or context mode. This does not change the segment duration, but stops dashing once segments produced exceeded the duration. If there is not enough samples to finish a segment, data is looped unless [-no-loop](#no-loop) is used which triggers a period end  
 <a id="run-for">__-run-for__</a> (int):  run for given ms  the dash-live session then exits  
 <a id="min-buffer">__-min-buffer__</a> (int): specify MPD min buffer time in ms  
 <a id="ast-offset">__-ast-offset__</a> (int, default: __0__): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
-<a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [dash](#dash) and [frag](#frag) are expressed in given timexale (units per seconds)  
+<a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash) and [-frag](#frag) are expressed in given timexale (units per seconds)  
 <a id="mem-frags">__-mem-frags__</a> (boolean): fragmentation happens in memory rather than on disk before flushing to disk  
 <a id="pssh">__-pssh__</a> (Enum):       set pssh store mode.  
 * v: initial movie  

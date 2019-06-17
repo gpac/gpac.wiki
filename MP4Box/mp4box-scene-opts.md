@@ -19,9 +19,9 @@ Options:
 <a id="mp4">__-mp4__</a> (boolean):      specify input file is for encoding  
 <a id="def">__-def__</a> (boolean):      encode DEF names in BIFS  
 <a id="sync">__-sync__</a> (int):        force BIFS sync sample generation every given time in ms.  
-_Note: cannot be used with [shadow](#shadow)_  
+_Note: cannot be used with [-shadow](#shadow)_  
 <a id="shadow">__-shadow__</a> (int):    force BIFS sync shadow sample generation every given time in ms.  
-_Note: cannot be used with [sync](#sync)_  
+_Note: cannot be used with [-sync](#sync)_  
 <a id="log">__-log__</a> (boolean):      generate scene codec log file if available  
 <a id="ms">__-ms__</a> (string):         import tracks from the given file  
 <a id="ctx-in">__-ctx-in__</a> (string): specify initial context (MP4/BT/XMT) file for chunk processing. Input file must be a commands-only file  
