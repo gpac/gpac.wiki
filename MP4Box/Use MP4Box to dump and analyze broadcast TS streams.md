@@ -1,8 +1,21 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » TS Dumping
 
-MP4Box can manipulate MP4 files, but it has also capabilities regarding broadcast streams.
+
+## Foreword
+
+This feature is deprecated in MP4Box. You can grab input streams using [gpac](gpac_general):
+```
+gpac -i udp://ip_adress:port -o dump.ts
+```
+
+```
+gpac -i udp://ip_adress:port --ifce ip_address -o dump.ts
+```
+
 
 ### Dump a broadcast TS in a file
+
+MP4Box can manipulate MP4 files, but it has also capabilities regarding broadcast streams.
 
 Command syntax:
 

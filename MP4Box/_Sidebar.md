@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box-Introduction)
 
 
-**General**
+**Command-line Help**
 
-[[Overview|MP4Box Introduction]]  
+- [[Overview|MP4Box Introduction]]  
 - [[General Usage|mp4box-gen-opts]]  
 - [[Media Import|mp4box-import-opts]]  
 - [[Media Export and dump|mp4box-dump-opts]]  
@@ -11,9 +11,6 @@
 - [[Meta and IFF/HEIF|mp4box-meta-opts]]  
 - [[Scene Description|mp4box-scene-opts]]  
 - [[Other Features|mp4box-other-opts]]  
-
-[[Language tagging|Language tagging in GPAC]]  
-[[Dump TS streams|Use MP4Box to dump and analyze broadcast TS streams]]  
 
 **DASH**
 
@@ -57,3 +54,5 @@
 [[SVC|SVC Support in MP4Box]]  
 [[HEVC|MPEG-HEVC Support in GPAC]]  
 [[HEIF|GPAC support for HEIF]]  
+[[Language tagging|Language tagging in GPAC]]  
+[[Dump TS streams|Use MP4Box to dump and analyze broadcast TS streams]]  
