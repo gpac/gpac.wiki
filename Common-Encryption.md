@@ -54,7 +54,8 @@ The file is an XML with the following syntax:
 *   `first_IV` : is the first Initialization Vector used for this track. If the scheme type uses constant IV and `constant_IV` attribute is not present, this will be used as constant IV.
 *   `selectiveType` : specifies how selective encryption is to be used. The possible values are:
     *   **None** : no selective encryption, all samples encrypted (this is the default behavior).
-    *   **Clear**: samples are not encrypted but track is signaled as using encryption.
+    *   **Clear**: samples are not encrypted but track is signaled as using encryption and sample group seig is used.
+    *   **ForceClear[=N]**: samples are not encrypted, track is signaled as using encryption but no sample groups are used. If `N` is set, only leaves the first N samples in the clear and switch to regular encryption after. 
     *   **RAP** : only Random Access Samples (key frames) will be encrypted. If all media samples are RAPs, this defaults to `None`.
     *   **Non-RAP** : only non-Random Access Samples (non-key frames) will be encrypted. If all media samples are RAPs, this defaults to `None`.
     *   **Rand** : random selection of samples to encrypt is performed.
