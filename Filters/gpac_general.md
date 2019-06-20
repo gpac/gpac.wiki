@@ -68,7 +68,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="no-argchk">__-no-argchk__</a> (boolean): disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
-<a id="no-reservoir">__-no-reservoir__</a> (boolean): disable memory recycling for packets and properties.This uses much less memory but stresses the system memory allocator much more  
+<a id="no-reservoir">__-no-reservoir__</a> (boolean): disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
 # Using Aliases
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
   

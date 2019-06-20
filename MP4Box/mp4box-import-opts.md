@@ -123,7 +123,7 @@ __Warning: THIS MAY BREAK THE FILE WRITING !!__
 * :rate=VAL: force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
 * :stz2: use compact size table (for low-bitrates)  
 * :bitdepth=VAL: set bit depth to VAL for imported video content (default is 24)  
-* :clr=OPT: set color profile for imported video content (see ISO/IEC 23001-8). `OPT` is formatted as:  
+* :colr=OPT: set color profile for imported video content (see ISO/IEC 23001-8). `OPT` is formatted as:  
  * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
  * nclx,p,t,m,r: same as `nclx` with r full range flag  
  * prof,path: with path indicating the file containing the ICC color profile  
