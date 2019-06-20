@@ -52,7 +52,9 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 * frag: fragments the file using cdur duration  
 * sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
   
-<a id="cdur">__cdur__</a> (number, default: _1.0_): chunk duration for interleaving and fragmentation modes  
+<a id="cdur">__cdur__</a> (number, default: _-1.0_): chunk duration for interleaving and fragmentation modes  
+* 0: no specific interleaving but moov first  
+* negative: defaults to 1.0 unless overriden by storage profile  
 <a id="moovts">__moovts__</a> (int, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  
 <a id="moof_first">__moof_first__</a> (boolean, default: _true_): generate fragments starting with moof then mdat  
 <a id="abs_offset">__abs_offset__</a> (boolean, default: _false_): use absolute file offset in fragments rather than offsets from moof  
@@ -99,5 +101,6 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
   
 <a id="ssix">__ssix__</a> (boolean, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
 <a id="ccst">__ccst__</a> (boolean, default: _false_): insert coding constraint box for video tracks  
+<a id="maxchunk">__maxchunk__</a> (unsigned int, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
   

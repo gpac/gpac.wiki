@@ -73,14 +73,3 @@ Options:
 <a id="quad">__-quad__</a> (boolean):    use quadratic bezier curves instead of cubic ones  
 <a id="xlp">__-xlp__</a> (boolean):      support for lines transparency and scalability  
 <a id="flatten">__-flatten__</a> (number): complementary angle below which 2 lines are merged, value `0`means no flattening  
-<a id="atsc">__-atsc__</a> (boolean):    enable ATSC 3.O reader  
-<a id="ifce">__-ifce__</a> (string):     IP address of network interface to use  
-<a id="dir">__-dir__</a> (string):       local filesystem path to which the files are written. If not set, nothing is written to disk  
-<a id="service">__-service__</a> (int):  ID of the service to grab  
-* not set or -1: all services are dumped  
-* 0: no services are dumped  
-* -2: the first service found is used  
-* positive: tunes to given service ID  
-  
-<a id="nb-segs">__-nb-segs__</a> (int, default: __-1__): set max segments to keep on disk per stream, `-1` keeps all  
-<a id="atsc-stats">__-atsc-stats__</a> (int): print stats every N seconds  

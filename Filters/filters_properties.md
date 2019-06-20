@@ -134,6 +134,9 @@ MaxCTSOffset | MCTO | unsigned int | yes | no | Maximum absolute CTS offset (iso
 ConstantDuration | SCTD | unsigned int | yes | no | Constant duration of samples, 0 means variable duration (isobmff only, static property)    
 TrackTemplate | ITKT | data | yes | no | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to reinject specific boxes of input ISOBMFF track    
 MovieUserData | IMUD | data | yes | no | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF moov    
+TrackHandler | IHDL | string | yes | no | ISOBMFF track handler name    
+TrackFlags | ITKF | unsigned int | yes | no | ISOBMFF track header flags    
+TrackMatrix | ITKM | uint list | yes | no | ISOBMFF track header matrix    
 Period | PEID | string | yes | no | ID of DASH period    
 PStart | PEST | number | yes | no | DASH Period start - cf dasher help    
 PDur | PEDU | number | yes | no | DASH Period duration - cf dasher help    

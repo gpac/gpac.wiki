@@ -63,6 +63,10 @@ Allowed per-file options:
  * splitbase: all layers are merged in a track, and the AVC base in another  
  * splitnox: each layer is in its own track, and no extractors are written  
  * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
+* :temporal: set HEVC/LHVC temporal sublayer import mode  
+ * split: each sublayer is in its own track  
+ * splitbase: all sublayers are merged in a track, and the HEVC base in another  
+ * splitnox: each layer is in its own track, and no extractors are written  
 * :subsamples: add SubSample information for AVC+SVC  
 * :deps: import sample dependency information for AVC and HEVC  
 * :ccst: add default HEIF ccst box to visual sample entry  
@@ -118,6 +122,12 @@ __Warning: THIS MAY BREAK THE FILE WRITING !!__
 * :txtflags-=flags: remove display flags (hexa number) from text track  
 * :rate=VAL: force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
 * :stz2: use compact size table (for low-bitrates)  
+* :bitdepth=VAL: set bit depth to VAL for imported video content (default is 24)  
+* :clr=OPT: set color profile for imported video content (see ISO/IEC 23001-8). `OPT` is formatted as:  
+ * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
+ * nclx,p,t,m,r: same as `nclx` with r full range flag  
+ * prof,path: with path indicating the file containing the ICC color profile  
+ * rICC,path: with path indicating the file containing the restricted ICC color profile  
 * :fstat: print filter session stats after import  
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
