@@ -53,6 +53,7 @@
 <a id="no-argchk">__-no-argchk__</a> (boolean): disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
+<a id="no-reservoir">__-no-reservoir__</a> (boolean): disable memory recycling for packets and properties.This uses much less memory but stresses the system memory allocator much more  
 <a id="switch-vres">__-switch-vres__</a> (boolean): select smallest video resolution larger than scene size, otherwise use current video resolution  
 <a id="hwvmem">__-hwvmem__</a> (Enum, default: __auto__): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed.  
 * always: always on hardware  
