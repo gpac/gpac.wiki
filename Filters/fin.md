@@ -9,12 +9,16 @@ This filter dispatch raw blocks from input file into a filter chain.
 Block size can be adjusted using [block_size](#block_size).  
 Content format can be forced through [mime](#mime) and file extension can be changed through [ext](#ext).  
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
+The special file name "null" is used for creating a file with no data, needed by some filters such as [dasher](dasher).  
+The special file name "rand" is used to generate random data.  
+The special file name "randsc" is used to generate random data with fake startcodes (0x000001).  
+  
   
 
 # Options    
   
 <a id="src">__src__</a> (string, no default): location of source content  
-<a id="block_size">__block_size__</a> (unsigned int, default: _5000_): block size used to read file  
+<a id="block_size">__block_size__</a> (unsigned int, default: _0_): block size used to read file. 0 means 5000 if file less than 500m, 1M otherwise.  
 <a id="range">__range__</a> (64-bit fraction, default: _0-0_): byte range  
 <a id="ext">__ext__</a> (string, no default): override file extension  
 <a id="mime">__mime__</a> (string, no default): set file mime type  

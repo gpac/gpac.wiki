@@ -13,7 +13,11 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="stats">__-stats__</a> (boolean):  print stats after execution  
 <a id="graph">__-graph__</a> (boolean):  print graph after execution  
 <a id="k">__-k__</a> (boolean):          enable keyboard interaction from command line  
-<a id="r">__-r__</a> (boolean):          enable reports  
+<a id="r">__-r__</a> (string):           enable reporting  
+* r: runtime reporting  
+* r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx`for ISOBMFF muxer only  
+* r=: only print final report  
+  
 <a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to seperate various arguments  
 - the first char is used to seperate argument names  
 - the second char, if present, is used to seperate names and values  

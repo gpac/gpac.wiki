@@ -17,7 +17,7 @@ The ouput file name can use gpac templating mechanism, see gpac help.
 <a id="dynext">__dynext__</a> (boolean, default: _false_): indicate the file extension is set by filter chain, not dst  
 <a id="start">__start__</a> (number, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
-<a id="fext">__fext__</a> (string, no default): set extension for graph resolution, regardless of file extension  
+<a id="ext">__ext__</a> (string, no default): set extension for graph resolution, regardless of file extension  
 <a id="cat">__cat__</a> (boolean, default: _false_): cat each file of input pid rather than creating one file per filename  
 <a id="ow">__ow__</a> (boolean, default: _true_): overwrite output if existing  
   

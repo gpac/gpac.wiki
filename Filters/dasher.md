@@ -185,7 +185,7 @@ The dasher will add the following properties to the output PIDs:
 <a id="av1p">__av1p__</a> (string, no default): profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
 <a id="vpxp">__vpxp__</a> (string, no default): profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
 <a id="template">__template__</a> (string, no default): template string to use to generate segment name - see filter help  
-<a id="ext">__ext__</a> (string, default: _m4s_): file extension to use for segments  
+<a id="segext">__segext__</a> (string, default: _m4s_): file extension to use for segments  
 <a id="asto">__asto__</a> (unsigned int, default: _0_): availabilityStartTimeOffset to use. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
 <a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
 * auto: turns profile to live for dynamic and full for non-dynamic  
