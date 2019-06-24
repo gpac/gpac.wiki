@@ -137,6 +137,7 @@ MaxTSDelta | unsigned int | D | Maximum DTS delta between frames (isobmff only, 
 MaxCTSOffset | unsigned int | D | Maximum absolute CTS offset (isobmff only, static property) | MCTO    
 ConstantDuration | unsigned int | D | Constant duration of samples, 0 means variable duration (isobmff only, static property) | SCTD    
 TrackTemplate | data | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to reinject specific boxes of input ISOBMFF track | ITKT    
+STSDTemplate | data | D | ISOBMFF serialized stsd box for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF track | ISTD    
 MovieUserData | data | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF moov | IMUD    
 TrackHandler | string | D | ISOBMFF track handler name | IHDL    
 TrackFlags | unsigned int | D | ISOBMFF track header flags | ITKF    
@@ -164,6 +165,10 @@ DCue | string | D | Name of a cue list file for this pid - see dasher help | DCU
 SingleScale | boolean | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | boolean | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | boolean | D | Indicates this is a primary item in isobmf | PITM    
+ColorPrimaries | unsigned int | D | Indicate color primaries for a visual pid (see ISO/IEC 23001-8) | CPRM    
+ColorTransfer | unsigned int | D | Indicate color transfer characteristics for a visual pid (see ISO/IEC 23001-8) | CTRC    
+ColorMatrixCoef | unsigned int | D | Indicate color matrix coeficient for a visual pid (see ISO/IEC 23001-8) | CMXC    
+FullRange | unsigned int | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8) | CFRA    
 
 # Pixel formats  
   

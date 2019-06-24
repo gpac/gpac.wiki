@@ -46,7 +46,7 @@ _Note: When both positive and negative values are found, the by-order periods (n
 _Note: If multiple streams in source, only the first stream will have an AS ID assigned_  
 * xlink: for remote periods, only checked for null pid  
 * Role, PDesc, ASDesc, ASCDesc, RDesc: various descriptors to set for period, AS or representation  
-* BUrl: overrides dasher [-base](per representation/#base)  
+* BUrl: overrides dasher [-base] with a set of BaseURLs to use for the pid (per representation)  
 * Template: overrides dasher [template](#template) for this PID  
 * DashDur: overrides dasher segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  

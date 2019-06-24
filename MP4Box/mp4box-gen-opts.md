@@ -52,7 +52,7 @@ Options:
 <a id="timescale">__-timescale__</a> (int, default: __600__): set movie timescale to given value (ticks per second)  
 <a id="lang">__-lang__</a>  `[ID=]LAN` (string): set language. LAN is the BCP-47 code (eng, en-UK, ...). If no track ID is given, sets language to all tracks  
 <a id="delay">__-delay__</a>  `ID=TIME` (string): set track start delay in ms  
-<a id="par">__-par__</a>  `ID=PAR` (string): set visual track pixel aspect ratio. PAR is `N:D` or `none`  
+<a id="par">__-par__</a>  `ID=PAR` (string): set visual track pixel aspect ratio. PAR is `N:D` or `none` or `force` to write anyway  
 <a id="clap">__-clap__</a>  `ID=CLAP` (string): set visual track clean aperture. CLAP is `Wn:Wd:Hn:Hd:HOn:HOd:VOn:VOd` or `none`  
 * n, d: numerator, denominator  
 * W, H, HO, VO: clap width, clap height, clap horizontal offset, clap vertical offset  
