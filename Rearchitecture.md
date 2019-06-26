@@ -104,8 +104,18 @@ This is equivalent to
 
 All other functionalities of MP4Box are not available through a filter sessions. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
- 
 # MP4Client
+MP4Client (and the GF_Terminal API) are now a wrapper to a filter session running in multithreaded mode by default, and using the compositor filter as a sink filter for video. All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management gpac application  
+
+```MP4Client -avi test.bt```
+
+This can now be achieved using
+
+```gpac -i test.bt compositor @ -o test.avi```
+
+See [compositor filter](compositor) for options such as fps, duration, etc.
+
+The player mode of MP4Client is still here obviously and cannot be completely emulated by the gpac application due to its handling of user events (navigation, hyperlinks, etc).
 
 # MP42TS
 
@@ -126,7 +136,7 @@ For live production:
 
 This is now achieved using  
 
-```gpac -i source1.mp4 -o udp://127.0.0.1:1234:ext=ts```  
+```gpac -i source1.mp4 -o udp://127.0.0.1:1234/:ext=ts```  
 
 MP42TS was limited to RTP and MP4 input. This is no longer the case with gpac, you can use any source you want to build your TS, including pipes.
 
