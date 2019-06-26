@@ -83,9 +83,9 @@ Consequently:
 
 The default internal format used for frame payload usually follow the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.  
 
-The payload of a compressed frame __never__ contains any decoder configuration data such as AVC|H264 or HEVC parameterSets. This configuration data shall be set as a property of the PID, and will trigger reconfiguration of the filter whenever a packet with the new configuration is processed.
+The payload of a compressed frame __never__ contains any decoder configuration data such as AVC|H264 or HEVC parameter sets. This configuration data shall be set as a property of the PID, and will trigger reconfiguration of the filter whenever a packet with the new configuration is processed.
 
-Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame is carried as a property since in most applications it will never be present.
+Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in most applications they will never be present.
 
 # MP4Box
 Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file.  
