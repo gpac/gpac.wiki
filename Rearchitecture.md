@@ -35,7 +35,7 @@ A filter object follows the following principles:
 - may accept (consume) any number of media stream (named `PID` in this design)
 - may produce any number of media stream (named `PID` in this design)
 - can have its input PIDs reconfigured at run time or even removed
-- takes solely the decision of dropping input packets and created new ones, and transferring source packet properties to output ones
+- takes solely the decision of dropping input packets and creating new ones, and transferring source packet properties to output ones
 - only executed by a single thread at any time, although executing threads may change
 - can be configured through options, some of which may be changed at runtime. Options are typed, using the same types as PID properties (see below) 
 - carries its documentation (general help and options)
