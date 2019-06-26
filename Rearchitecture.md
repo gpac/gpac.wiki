@@ -78,7 +78,7 @@ In order to be able to exchange media stream data between filters, a unified dat
  - if the frame payload does not follow the default internal format for that codec, the media stream is explicitly marked as `unframed`
 
 Consequently:
-  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a reframer filter
+  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a reframer filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
   - if `framed` data has to be processed by a filter accepting only `unframed` data (eg a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a rewriter filter.
 
 The default internal format use for frame payload usually follow the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.
