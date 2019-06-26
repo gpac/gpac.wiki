@@ -18,10 +18,10 @@ This was a long process (almost 2 years) resulting in
 - moving MP4Client compositor and most of the GF_Terminal internals to a filter
 - addition of a new application [gpac](gpac_general) whose only purpose is to create filter chains
 - additions of a bunch of filters, including:
- --  __encoders__ through [FFMPEG](https://ffmpeg.org/)
- - generic pipe and socket input and output
- - raw audio and video reframers
- - HEVC tile spliting and merging filters
+  -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
+  - generic pipe and socket input and output
+  - raw audio and video reframers
+  - HEVC tile spliting and merging filters
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in on day. 
 - profile system allowing to override through a static file default options of both filters and libgpac core configuration
