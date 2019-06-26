@@ -24,6 +24,8 @@ This was a long process (almost 2 years) resulting in
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in on day. 
 - profile system allowing to override through a static file default options of both filters and libgpac core configuration
+- an ad-hoc stream format called GSF to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains
+
 
 The following are the core principles of the re-architecture. Read [this](filters_general) for a deeper understanding of how all this connects together.
 
@@ -83,22 +85,58 @@ Packets carrying frames come with a set of built-in properties to express timing
 
 # MP4Box
 Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file.  
-Example  
+
 ```MP4Box -add source.avc -new test.mp4```
   
-This is equivalent to using  
+This is equivalent to  
+  
 ```gpac -i source.avc -o test.mp4```
 
+However, adding to an existing file will require using MP4Box.
 
 DASH segmentation has been replaced by running a filter session to segment a given set of files.  
+
 ```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```  
-This is equivalent to using  
+
+This is equivalent to  
+
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```  
 
 All other functionalities of MP4Box are not available through a filter sessions. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
  
-# MP4Box
+# MP4Client
 
+# MP42TS
+
+MP42TS has been deprecated, replaced by the generic filter management gpac application. 
+
+For file production:
+
+```MP42TS -src source.mp4 -dst-file test.ts```
+
+This is now achieved using  
+
+```gpac -i source1.mp4 -o test.ts```  
+
+
+For live production:
+
+```MP42TS -src source.mp4 -dst-udp 127.0.0.1:1234```
+
+This is now achieved using  
+
+```gpac -i source1.mp4 -o udp://127.0.0.1:1234:ext=ts```  
+
+MP42TS was limited to RTP and MP4 input. This is no longer the case with gpac, you can use any source you want to build your TS, including pipes.
+
+# DashCast
+
+DashCast has been deprecated, replaced by the generic filter management gpac application. 
+
+For example, this will produce a dash session using a single source and two qualities/rates encoding
+```gpac -i source.avc:FID=1 ffsws:osize=512x512:SID=1 @ enc:c=avc:fintra=1:FID=EV1 ffsws:osize=256x256:SID=1 @ enc:c=avc:fintra=1:FID=EV2 -o file.mpd:profile=live:SID=EV1,EV2```
+
+You can also use a live audio/video grabber using the filter [ffavin](ffavin).
 
    
