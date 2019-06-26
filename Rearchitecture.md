@@ -63,7 +63,9 @@ The filter session main features are:
 
 A PID object (in charge of transmitting data) such as a media stream usually has a bunch of information associated such as width, height, ... Since these properties will likely differ from one media type to another, and since the PID itself might carry anything but our usual media type, this information is expressed as a set of dynamic properties assigned to a PID by the filter in charge of emitting the packets, rather than struct/class members.
  
-Common properties for media streams are built in [libgpac](filters_properties), but any filter can also use custom properties just like defining a new property, without having to modify the filter core engine. These properties can be used to restrict the set of possible connections, or used to generate file names based on template mechanism. 
+Common properties for media streams are built in [libgpac](filters_properties), but any filter can also use custom properties, without having to modify the filter core engine.  
+
+These properties can be used to restrict the set of possible connections, or used to generate file names based on template mechanism. 
 
 # Media Streams internal representation
 
