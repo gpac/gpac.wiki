@@ -137,7 +137,7 @@ MaxTSDelta | unsigned int | D | Maximum DTS delta between frames (isobmff only, 
 MaxCTSOffset | unsigned int | D | Maximum absolute CTS offset (isobmff only, static property) | MCTO    
 ConstantDuration | unsigned int | D | Constant duration of samples, 0 means variable duration (isobmff only, static property) | SCTD    
 TrackTemplate | data | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to reinject specific boxes of input ISOBMFF track | ITKT    
-STSDTemplate | data | D | ISOBMFF serialized stsd box for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF track | ISTD    
+STSDTemplate | data | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF track | ISTD    
 MovieUserData | data | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF moov | IMUD    
 TrackHandler | string | D | ISOBMFF track handler name | IHDL    
 TrackFlags | unsigned int | D | ISOBMFF track header flags | ITKF    
