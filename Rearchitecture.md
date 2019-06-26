@@ -15,14 +15,13 @@ This was a long process (almost 2 years) resulting in
 - moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
 - moving DASH/HLS segmenter to a filter
 - moving MP4Client compositor to a filter
-- removal of MP42TS and DashCast apps
 - addition of a new application [gpac](gpac_general) whose only purpose is to create filter chains
-- removal of MP42TS and DashCast apps
 - additions of a bunch of filters, including:
  -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
  - generic pipe and socket input and output
  - raw audio and video reframers
  - HEVC tile spliting and merging filters
+- removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in on day. 
 - profile system allowing to override through a static file default options of both filters and libgpac core configuration
 
@@ -82,7 +81,22 @@ The payload of a compressed frame __never__ contains any decoder configuration d
 
 Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame is carried as a property since in most applications it will never be present.
 
+# MP4Box
+Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file. 
+Example
+```MP4Box -add source.avc -new test.mp4```
+This is equivalent to using
+```gpac -i source.avc -o test.mp4```
 
+DASH segmentation has been replaced by running a filter session to segment a given set of files. 
+```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```
+This is equivalent to using
+```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```
+
+All other functionalities of MP4Box are not available through a filter sessions. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
+
+ 
+# MP4Box
 
 
    
