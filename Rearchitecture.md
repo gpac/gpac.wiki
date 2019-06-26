@@ -82,11 +82,13 @@ The payload of a compressed frame __never__ contains any decoder configuration d
 Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame is carried as a property since in most applications it will never be present.
 
 # MP4Box
-Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file. 
-Example
+Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file.  
+Example  
 ```MP4Box -add source.avc -new test.mp4```
-This is equivalent to using
+
+This is equivalent to using  
 ```gpac -i source.avc -o test.mp4```
+
 
 DASH segmentation has been replaced by running a filter session to segment a given set of files. 
 ```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```
