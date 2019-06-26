@@ -27,9 +27,9 @@ A filter object follows the following principles:
 - can have its input PIDs reconfigured at run time or even removed
 - takes solely the decision of dropping input packets and created new ones, and transferring source packet properties to output ones
 - only executed by a single thread at any time, although executing threads may change
-- can be configured through options, some of which may be changed at runtime
+- can be configured through options, some of which may be changed at runtime. Options are typed, using the same types as PID properties (see below) 
 - carries its documentation (general help and options)
-- describes possible input and output connections
+- describes possible input and output connections, using property values (see below)
 - can load input filters (e.g. DASH/HLS source or playlist filters) and can load output filters (e.g. dash muxer)
 - can send and receive events up/down the filter chain
 
@@ -38,6 +38,20 @@ All filters in GPAC follow the same design, and there is no conceptual differenc
 A filter may process anything, be it a media stream, a file, a binary blob, etc. For example, GPAC unit test filters have no notion of what is a file or what is a media stream.
 
 # Filter Session Design Principles 
+The filter session main features are: 
+- provide automatic link resolution between filters (based on Dijkstra)
+- run in mono or multi-threaded mode
+- use as few locks as possible, all packets exchanged being done using lock-free queues
+- handle data packets and properties (see below) through reference counting
+- real-time scheduling of filters requiring it (audio/video input/output, network input/output)
+- recycle memory as much as possible
+- manage blocking mode of the chain (avoids having a filter dispatching too many packets)
+- reconfigure filters whenever required, potentially replacing a sub-chain with another one
+- handle filters capability negotiation (usually inserting a filter chain to match the desired format)
+
+# PID description
+
+A PID object (in charge of transmitting data) such as a media stream usually has a bunch of information associated such as width, height, ... Since these properties will likely differ from one media type to another, and since the PID itself might carry anything but our usual media type, this information is expressed as a set of dynamic properties assigned to a PID by the filter in charge of emitting the packets. Common properties for media streams are built in libgpac, but any filter can also use custom properties just like defining a new property, without having to modify the filter core engine. These properties can be used to restrict the set of possible connections, or used to generate filenames based on templating mechanism. 
 
 # Media Streams internal representation
 
@@ -55,6 +69,9 @@ Consequently:
 
 The default internal format use for frame payload usually follow the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.
 The payload of a compressed frame __never__ contains any decoder configuration data such as AVC|H264 or HEVC parameterSets. This configuration data shall be set as a property of the PID, and will trigger reconfiguration of the filter whenever a packet with the new configuration is processed.
+
+Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame is carried as a property since in most applications it will never be present.
+
 
 
 
