@@ -3,7 +3,7 @@
 
 # HEVC Tile merger  
   
-Registry name used to load filter: __hevccombine__  
+Registry name used to load filter: __hevcmerge__  
   
 This filter merges a set of HEVC PIDs into a single motion-constrained tiled HEVC PID.  
 The filter creates a tiling grid with a single row and as many columns as needed.  
