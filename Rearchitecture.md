@@ -3,7 +3,7 @@
 For version 0.9.0, GPAC has undergone a major rearchitecture of its core, the first one in 15 years !
 The rearchitecture was done with the following goals:
 - keep [MP4Client](MP4Client) and [MP4Box](MP4Box-Introduction) unchanged: old command line will behave the same
-- keep MP4Box outputs unchanged: old command line will provide the same binary output when activating the `-for-test` option.
+- keep MP4Box outputs unchanged: old command line will provide the same binary output (provided that `-for-test` option is set).
 - get rid of all duplicated functionalities in MP4Box and MP4Client (code duplication of most MP4Box importers / MP4Client input plugin)
 - be generic enough so that new applications can be build directly from command line rather than developing new applications using libgpac.
 - better handling of the documentation, which was not unified between MP4Client and MP4Box  
@@ -31,6 +31,7 @@ A filter object follows the following principles:
 - carries its documentation (general help and options)
 - describes possible input and output connections
 - can load input filters (e.g. DASH/HLS source or playlist filters) and can load output filters (e.g. dash muxer)
+- can send and receive events up/down the filter chain
 
 All filters in GPAC follow the same design, and there is no conceptual difference between a source, a sink, a raw audio/video filter, a demuxer or a muxer. What differs is the set of possible input and/or output a filter can handle.
 
@@ -38,6 +39,22 @@ A filter may process anything, be it a media stream, a file, a binary blob, etc.
 
 # Filter Session Design Principles 
 
+# Media Streams internal representation
+
+In order to be able to exchange media stream data between filters, a unified data format had to be set, as follows:
+- a frame is defined as a single-time block of data (Access Unit in MPEG terminology), but can be transfered in multiple packets
+- frames are always transferred in processing order (e.g. decoding order for MPEG video) 
+- multiplexed media data is identified as `file` data, where a frame is a complete file.
+- unmultiplexed media data is identified as `audio`, `video`, ... data, with a given codec identifier (including uncompressed media). 
+ - if the frame payload is follows the default format, the media stream is implicitly marked as `framed`
+ - if the frame payload does not follow said format, the media stream is explicitly marked as `unframed`
+
+Consequently:
+  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a reframer filter
+  - if `framed` data has to be processed by a filter accepting only `unframed` data (eg a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a rewriter filter.
+
+The default internal format use for frame payload usually follow the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.
+The payload of a compressed frame __never__ contains any decoder configuration data such as AVC|H264 or HEVC parameterSets. This configuration data shall be set as a property of the PID, and will trigger reconfiguration of the filter whenever a packet with the new configuration is processed.
 
 
 
