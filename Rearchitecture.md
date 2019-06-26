@@ -25,7 +25,7 @@ This was a long process (almost 2 years) resulting in
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in one day. 
 - profile system allowing to override through a static file default options of both filters and libgpac core configuration
-- an ad-hoc stream format called GSF to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains
+- an ad-hoc stream format called [GSF](gsfmx) to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains
 
 
 The following are the core principles of the re-architecture. Read [this](filters_general) for a deeper understanding of how all this connects together.
