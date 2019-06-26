@@ -13,10 +13,16 @@ Our long history of interacting with MP4Box users has shown us that people alway
 This was a long process (almost 2 years) resulting in 
 - addition of a filter-base architecture, used by MP4Client and MP4Box.
 - moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
+- moving DASH/HLS segmenter to a filter
+- moving MP4Client compositor to a filter
 - removal of MP42TS and DashCast apps
 - addition of a new application [gpac](gpac_general) whose only purpose is to create filter chains
 - removal of MP42TS and DashCast apps
-- additions of a bunch of filters, __including encoders !__
+- additions of a bunch of filters, including:
+ -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
+ - generic pipe and socket input and output
+ - raw audio and video reframers
+ - HEVC tile spliting and merging filters
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in on day. 
 - profile system allowing to override through a static file default options of both filters and libgpac core configuration
 
