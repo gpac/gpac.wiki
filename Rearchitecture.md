@@ -1,7 +1,7 @@
 # Foreword
 
-For version 0.9.0, GPAC has undergone a major rearchitecture of its core, the first one in 15 years !
-The rearchitecture was done with the following goals:
+For version 0.9.0, GPAC has undergone a major re-architecture of its core, the first one in 15 years !
+The re-architecture was done with the following goals:
 - keep [MP4Client](MP4Client) and [MP4Box](MP4Box-Introduction) unchanged: old command line will behave the same
 - keep MP4Box outputs unchanged: old command line will provide the same binary output (provided that `-for-test` option is set).
 - get rid of all duplicated functionalities in MP4Box and MP4Client (code duplication of most MP4Box importers / MP4Client input plugin)
@@ -18,7 +18,9 @@ This was a long process (almost 2 years) resulting in
 - removal of MP42TS and DashCast apps
 - additions of a bunch of filters, __including encoders !__
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in on day. 
+- profile system allowing to override through a static file default options of both filters and libgpac core configuration
 
+The following are the core principles of the re-architecture. Read [this](filters_general) for a deeper understanding of how all this connects together.
 
 # Filter Design Principles 
 A filter object follows the following principles:
@@ -45,13 +47,15 @@ The filter session main features are:
 - handle data packets and properties (see below) through reference counting
 - real-time scheduling of filters requiring it (audio/video input/output, network input/output)
 - recycle memory as much as possible
-- manage blocking mode of the chain (avoids having a filter dispatching too many packets)
+- manage blocking mode of the chain to avoid having a filter dispatching too many packets
 - reconfigure filters whenever required, potentially replacing a sub-chain with another one
-- handle filters capability negotiation (usually inserting a filter chain to match the desired format)
+- handle filters capability negotiation, usually inserting a filter chain to match the desired format
 
 # PID description
 
-A PID object (in charge of transmitting data) such as a media stream usually has a bunch of information associated such as width, height, ... Since these properties will likely differ from one media type to another, and since the PID itself might carry anything but our usual media type, this information is expressed as a set of dynamic properties assigned to a PID by the filter in charge of emitting the packets. Common properties for media streams are built in libgpac, but any filter can also use custom properties just like defining a new property, without having to modify the filter core engine. These properties can be used to restrict the set of possible connections, or used to generate filenames based on templating mechanism. 
+A PID object (in charge of transmitting data) such as a media stream usually has a bunch of information associated such as width, height, ... Since these properties will likely differ from one media type to another, and since the PID itself might carry anything but our usual media type, this information is expressed as a set of dynamic properties assigned to a PID by the filter in charge of emitting the packets, rather than struct/class members.
+ 
+Common properties for media streams are built in [libgpac](filters_properties), but any filter can also use custom properties just like defining a new property, without having to modify the filter core engine. These properties can be used to restrict the set of possible connections, or used to generate file names based on template mechanism. 
 
 # Media Streams internal representation
 
