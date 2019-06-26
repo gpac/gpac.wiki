@@ -134,9 +134,11 @@ MP42TS was limited to RTP and MP4 input. This is no longer the case with gpac, y
 
 DashCast has been deprecated, replaced by the generic filter management gpac application. 
 
-For example, this will produce a dash session using a single source and two qualities/rates encoding
+For example, this will produce a dash session using a single source and two qualities/rates encoding  
+
 ```gpac -i source.avc:FID=1 ffsws:osize=512x512:SID=1 @ enc:c=avc:fintra=1:FID=EV1 ffsws:osize=256x256:SID=1 @ enc:c=avc:fintra=1:FID=EV2 -o file.mpd:profile=live:SID=EV1,EV2```
 
+  
 You can also use a live audio/video grabber using the filter [ffavin](ffavin).
 
    
