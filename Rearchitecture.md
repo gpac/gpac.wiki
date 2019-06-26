@@ -74,8 +74,8 @@ In order to be able to exchange media stream data between filters, a unified dat
 - frames are always transferred in processing order (e.g. decoding order for MPEG video) 
 - multiplexed media data is identified as `file` data, where a frame is a complete file.
 - unmultiplexed media data is identified as `audio`, `video`, ... data, with a given codec identifier (including uncompressed media). 
- - if the frame payload is follows the default format, the media stream is implicitly marked as `framed`
- - if the frame payload does not follow said format, the media stream is explicitly marked as `unframed`
+ - if the frame payload follows the default internal format for that codec, the media stream is implicitly marked as `framed`
+ - if the frame payload does not follow the default internal format for that codec, the media stream is explicitly marked as `unframed`
 
 Consequently:
   - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a reframer filter
