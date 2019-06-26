@@ -32,10 +32,10 @@ The following lists the core principles of the re-architecture. Read [this](filt
 
 # Filter Design Principles 
 A filter object follows the following principles:
-- may accept (consume) any number of media stream (named `PID` in this design)
-- may produce any number of media stream (named `PID` in this design)
+- may accept (consume) any number of data stream (named `PID` in this design)
+- may produce any number of PIDs
 - can have its input PIDs reconfigured at run time or even removed
-- takes solely the decision of dropping input packets and creating new ones, and transferring source packet properties to output ones
+- decide when to drop input packets and create new ones, and which source packet properties to transfer to output packets
 - only executed by a single thread at any time, although executing threads may change
 - can be configured through options, some of which may be changed at runtime. Options are typed, using the same types as PID properties (see below) 
 - carries its documentation (general help and options)
@@ -50,14 +50,19 @@ A filter may process anything, be it a media stream, a file, a binary blob, etc.
 # Filter Session Design Principles 
 The filter session main features are: 
 - provide automatic link resolution between filters (based on Dijkstra)
+- execute filters whenever input packets are available for a filter
 - run in mono or multi-threaded mode
 - use as few locks as possible, all packets exchanged being done using lock-free queues
 - handle data packets and properties (see below) through reference counting
-- real-time scheduling of filters requiring it (audio/video input/output, network input/output)
 - recycle memory as much as possible
+- real-time scheduling of filters requiring it (audio/video input/output, network input/output)
 - manage blocking mode of the chain to avoid having a filter dispatching too many packets
 - reconfigure filters whenever required, potentially replacing a sub-chain with another one
 - handle filters capability negotiation, usually inserting a filter chain to match the desired format
+
+The filter session operates a semi-blocking mode:
+- it prevents filters in blocking mode (output PIDs buffers full) to operate
+- it will not prevent a running filter to dispatch a packet; this greatly simplifies demuxers writing
 
 # PID description
 
@@ -70,16 +75,16 @@ These properties can be used to restrict the set of possible connections, or use
 # Media Streams internal representation
 
 In order to be able to exchange media stream data between filters, a unified data format had to be set, as follows:
-- a frame is defined as a single-time block of data (Access Unit in MPEG terminology), but can be transfered in multiple packets
-- frames are always transferred in processing order (e.g. decoding order for MPEG video) 
+- a frame is defined as a single-time block of data (Access Unit in MPEG terminology), but can be transferred in multiple packets
+- frames or fragments of frames are always transferred in processing order (e.g. decoding order for MPEG video) 
 - multiplexed media data is identified as `file` data, where a frame is a complete file.
-- unmultiplexed media data is identified as `audio`, `video`, ... data, with a given codec identifier (including uncompressed media). 
+- un-multiplexed media data is identified as `audio`, `video`, ... data, with a given codec identifier (including uncompressed media). 
  - if the frame payload follows the default internal format for that codec, the media stream is implicitly marked as `framed`
  - if the frame payload does not follow the default internal format for that codec, the media stream is explicitly marked as `unframed`
 
 Consequently:
-  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a reframer filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
-  - if `framed` data has to be processed by a filter accepting only `unframed` data (eg a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a rewriter filter.
+  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a _reframer_ filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
+  - if `framed` data has to be processed by a filter accepting only `unframed` data (eg a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a _rewriter_ filter.
 
 The default internal format used for frame payload usually follow the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.  
 
@@ -88,7 +93,7 @@ The payload of a compressed frame __never__ contains any decoder configuration d
 Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in most applications they will never be present.
 
 # MP4Box
-Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file.  
+Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISBMFF muxer or export to a given file.  
 
 ```MP4Box -add source.avc -new test.mp4```
   
@@ -98,7 +103,7 @@ This is equivalent to
 
 However, adding to an existing file will require using MP4Box.
 
-DASH segmentation has been replaced by running a filter session to segment a given set of files.  
+DASH segmentation has been replaced by a filter session used to segment a given set of files.  
 
 ```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```  
 
@@ -109,7 +114,7 @@ This is equivalent to
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
 # MP4Client
-MP4Client (and the GF_Terminal API) are now a wrapper to a filter session running in multithreaded mode by default, and using the compositor filter as a sink filter for video. All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management gpac application  
+MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the compositor filter as a sink filter for video. All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management gpac application  
 
 ```MP4Client -avi test.bt```
 
