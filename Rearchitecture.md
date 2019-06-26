@@ -85,15 +85,15 @@ Packets carrying frames come with a set of built-in properties to express timing
 Media importers and exporters in MP4Box have been replaced by running a filter session to import to ISBMFF muxer or export to a given file.  
 Example  
 ```MP4Box -add source.avc -new test.mp4```
-
+  
 This is equivalent to using  
 ```gpac -i source.avc -o test.mp4```
 
 
-DASH segmentation has been replaced by running a filter session to segment a given set of files. 
-```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```
-This is equivalent to using
-```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```
+DASH segmentation has been replaced by running a filter session to segment a given set of files.  
+```MP4Box -dash 1000 -out test.mpd source1.mp4 source2.mp4```  
+This is equivalent to using  
+```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```  
 
 All other functionalities of MP4Box are not available through a filter sessions. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
