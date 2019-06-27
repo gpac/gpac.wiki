@@ -73,7 +73,7 @@ The above command will dump the audio content from `source.mp4` into a 16-bit li
 
 ## Extracting and resampling raw audio from a file
 
-```gpac -i source.mp4 reqmaple:sr=44100:ch=2 @ -o test.pcm```
+```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm```
 
 The above command will dump the audio content from `source.mp4` into a 16-bit little endian PCM at   `test.pcm` using 44100 Hz sample rate and two channels.   
 
@@ -83,8 +83,15 @@ The above command will dump the audio content from `source.mp4` into a 16-bit li
 The above command will load a raw  16-bit little endian PCM  file using 44100 Hz sample rate, and play it using the [audio output](aout) filter. The default channel count is 2, as indicated in [the raw audio reframer](rfpcm).
 
 # RAW Audio and Video
-
+## Direct extraction
 
 ```gpac -i source.mp4 -o test.pcm -o test.yuv```
 
 The above command will do a one pass raw extraction of audio and video content from `source.mp4`.   
+
+## Extraction with processing of raw data
+
+```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws=osize=128x128 @ -o test.yuv```
+
+The above command will do a one pass raw extraction of audio and video content from `source.mp4`, performing audio resampling to 44100 Hz stereo and video resizing to 128x128 pixels.   
+
