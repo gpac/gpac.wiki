@@ -12,7 +12,12 @@ We discuss here how to work with RAW, uncompressed audio and video data in GPAC.
 
 ```gpac -i source.mp4 -o test.yuv```
 
-_=>_ The above command will dump the video content from `source.mp4` into a YUV420 test.yuv.  
+The above command will dump the video content from `source.mp4` into a YUV420 `test.yuv`.
+__Discussion__  
+In GPAC, file extension are used to infer the type of data being produced. Note that unless data probing is disabled, this is not the case for input files. 
+For most supported media types, this association is given by the [writegen](writegen) filter, in charge of forwarding media streams of type `audio`, `video`, ... into data streams of type `file`. For more information on codec <-> file extension associations, check the writegen filter capabilities using `gpac -hh writegen`.
+
+For raw formats, the writegen filter performs a pid capability negotiation to enforce a pixel format (or an audio format) to match the type indicated by the file extension. The association betwwen pixel format (or audio format) and file extension is [given here](filters_properties).    
 
 
 
