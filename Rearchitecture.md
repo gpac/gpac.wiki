@@ -118,7 +118,7 @@ Setting the dash duration to something else than the default 1 second can be don
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:dur=2.5```  
 
-All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
+All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidates for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
 # MP4Client
 MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the compositor filter as a sink filter for video. 
