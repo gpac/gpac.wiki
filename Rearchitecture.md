@@ -111,6 +111,10 @@ This is equivalent to
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```  
 
+Setting the dash duration to something else than the default 1 second can be done by passing it as an option of the [dasher](dasher) filter: 
+
+```gpac -i source1.mp4 -i source2.mp4 dasher:dur=2.5 -o test.mpd```  
+
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
 # MP4Client
