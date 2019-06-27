@@ -11,7 +11,7 @@ Additional resources not on this wiki:
 _Note: It is by no means exhaustive and might contain some errors or outdated information. Please raise any issue about the wiki, or GPAC in general, in the [GPAC issue tracker](https://github.com/gpac/gpac/issues)._
 
 
-| [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] |
-|:-------------:|:-------------:|:-----:|:-----:|
-| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](mp4client) | [Filters](Filters) |
-|Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Introducing a new architecture|
+| [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
+|:-------------:|:-------------:|:-----:|:-----:|:-----:|
+| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](mp4client) | [Filters](Filters) | [Howto](Howtos) |
+|Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Introducing a new architecture|Cookbook|
