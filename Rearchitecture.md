@@ -1,18 +1,18 @@
 # Foreword
 
-For version 0.9.0, GPAC has undergone a major re-architecture of its core, the first one in 15 years !
+For version 0.9.0, GPAC has undergone a major re-architecture of its core, the first one in 15 years!
 The re-architecture was done with the following goals:
-- keep [MP4Client](MP4Client) and [MP4Box](MP4Box-Introduction) unchanged: old command line will behave the same
+- keep [MP4Client](MP4Client) and [MP4Box](MP4Box-Introduction) unchanged: old command lines will behave the same
 - keep MP4Box outputs unchanged: old command line will provide the same binary output (provided that `-for-test` option is set).
 - get rid of all duplicated functionalities in MP4Box and MP4Client (code duplication of most MP4Box importers / MP4Client input plugin)
 - be generic enough so that new applications can be build directly from command line rather than developing new applications using libgpac.
 - better handling of the documentation, which was not unified between MP4Client and MP4Box  
 
 Our long history of interacting with MP4Box users has shown us that people always find unexpected ways to use MP4Box, and sometimes cannot achieve their goal only because of some hardcoded code path in GPAC. You can also add to this the complexity of maintaining the hundreds of options of MP4Box.  
-From this observation, we decided to move to a filter-base architecture and give users the possibility to build filter chains using _any of the filters_ in GPAC: we no longer want to provide you with out-of-the box applications for a given set of tasks, but rather give you all the tools to assemble your own application.
+From this observation, we decided to move to a filter-based architecture and give users the possibility to build filter chains using _any of the filters_ in GPAC: we no longer want to provide you with out-of-the box applications for a given set of tasks, but rather give you all the tools to assemble your own application.
 
 This was a long process (almost 2 years) resulting in 
-- addition of a filter-base architecture, used by MP4Client and MP4Box.
+- addition of a filter-based architecture, used by MP4Client and MP4Box.
 - moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
 - moving DASH/HLS segmenter to a filter
 - moving MP4Client compositor and most of the GF_Terminal internals to a filter
@@ -93,7 +93,7 @@ The payload of a compressed frame __never__ contains any decoder configuration d
 Packets carrying frames come with a set of built-in properties to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in most applications they will never be present.
 
 # MP4Box
-Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISBMFF muxer or export to a given file.  
+Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISOBMFF muxer or export to a given file.  
 
 ```MP4Box -add source.avc -new test.mp4```
   
@@ -114,11 +114,13 @@ This is equivalent to
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidate for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
 # MP4Client
-MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the compositor filter as a sink filter for video. All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management gpac application  
+MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the compositor filter as a sink filter for video. 
+
+All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management [gpac](gpac_general) application. e.g:
 
 ```MP4Client -avi test.bt```
 
-This can now be achieved using
+can now be achieved using
 
 ```gpac -i test.bt compositor @ -o test.avi```
 
@@ -158,6 +160,6 @@ For example, this will produce a dash session using a single source and two qual
 ```gpac -i source.avc:FID=1 ffsws:osize=512x512:SID=1 @ enc:c=avc:fintra=1:FID=EV1 ffsws:osize=256x256:SID=1 @ enc:c=avc:fintra=1:FID=EV2 -o file.mpd:profile=live:SID=EV1,EV2```
 
   
-You can also use a live audio/video grabber using the filter [ffavin](ffavin), or any other filter you want !
+You can also use a live audio/video grabber using the filter [ffavin](ffavin), or any other filter you want!
 
  
