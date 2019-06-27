@@ -28,7 +28,7 @@ This was a long process (almost 2 years) resulting in
 - an ad-hoc stream format called [GSF](gsfmx) to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains
 
 
-The following lists the core principles of the re-architecture. Read [this](filters_general) for a deeper understanding of how all this connects together.
+The following lists the core principles of the re-architecture. Read the [general filter documentation](filters_general) for a deeper understanding of how all of this connects together.
 
 # Filter Design Principles 
 A filter object follows the following principles:
