@@ -12,7 +12,8 @@ We discuss here how to work with RAW, uncompressed audio and video data in GPAC.
 
 ```gpac -i source.mp4 -o test.yuv```
 
-The above command will dump the video content from `source.mp4` into a YUV420 8-bits `test.yuv`.
+The above command will dump the video content from `source.mp4` into a YUV420 8-bits `test.yuv`.   
+
 __Discussion__  
 In GPAC, file extension are used to infer the type of data being produced. Note that unless data probing is disabled, this is not the case for input files. 
 For most supported media types, this association is given by the [writegen](writegen) filter, in charge of forwarding media streams of type `audio`, `video`, ... into data streams of type `file`. For more information on codec <-> file extension associations, check the writegen filter capabilities using `gpac -hh writegen`.
@@ -37,3 +38,26 @@ gpac -i source.mp4 -o udp://127.0.0.1:1234:ext=yuv
 
 Note that in case of pipes or socket, the `ext` option shall be set to the desired format to solve the chain. See [pipes](pipes) and [sockets](sockets).
  
+## Extracting and resizing raw video from a file
+
+```gpac -i source.mp4 ffsws=osize=128x128 @ -o test.yuv```
+
+The above command will dump the video content from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`.   
+
+__Discussion__  
+The link directive `@`is used here tp prevent the decoded YUV/RGB data to resolve against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
+
+The simplest way to resize the video is to use the ffmpeg-based [rescaler](ffsws) available in GPAC.
+
+## Extracting multiple raw videos from a file
+
+```gpac -i source.mp4 -o dump_$ID$.yuv```
+
+The above command will dump each video track from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`, thanks to [URL templating](filters_general#url-templating).
+
+
+## Using raw video input
+```gpac -i source.yuv:size=128x128 vout```
+
+The above command will load a raw YUV420 planar 8-bits file using a resolution of 128x128 pixels, and display it using the [video output](vout) filter. The default frame rate is 25, as indicated in [the raw video reframer](rfrawvid).
+
