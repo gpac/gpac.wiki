@@ -60,7 +60,7 @@ The filter session main features are:
 - reconfigure filters whenever required, potentially replacing a sub-chain with another one
 - handle filters capability negotiation, usually inserting a filter chain to match the desired format
 
-The filter session operates a semi-blocking mode:
+The filter session operates in a semi-blocking mode:
 - it prevents filters in blocking mode (output PIDs buffers full) to operate
 - it will not prevent a running filter to dispatch a packet; this greatly simplifies demuxers writing
 
