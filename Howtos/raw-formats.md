@@ -13,6 +13,7 @@ We discuss here how to work with RAW, uncompressed audio and video data in GPAC.
 ```gpac -i source.mp4 -o test.yuv```
 
 The above command will dump the video content from `source.mp4` into a YUV420 8-bits `test.yuv`.   
+If the source contains other tracks such as audio or text, they will be ignored as [described here](filters_general#general).  
 
 __Discussion__  
 In GPAC, file extension are used to infer the type of data being produced. Note that unless data probing is disabled, this is not the case for input files. 
@@ -45,15 +46,15 @@ Note that in case of pipes or socket, the `ext` option shall be set to the desir
 The above command will dump the video content from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`.   
 
 __Discussion__  
-The link directive `@`is used here tp prevent the decoded YUV/RGB data to resolve against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
+The link directive `@`is used here tu prevent the decoded YUV/RGB data PID to link against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
 
-The simplest way to resize the video is to use the ffmpeg-based [rescaler](ffsws) available in GPAC.
+The simplest way to resize a video in GPAC at the current time is to use the ffmpeg-based [rescaler](ffsws).
 
 ## Extracting multiple raw videos from a file
 
-```gpac -i source.mp4 -o dump_$ID$.yuv```
+```gpac -i source.mp4 -o dump_$ID$.yuv:clone```
 
-The above command will dump each video track from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`, thanks to [URL templating](filters_general#url-templating).
+The above command will dump each video track from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`, thanks to [URL templating](filters_general#url-templating). The `clone`directive is needed to instantiate 2 output filters, as [explained here](filters_general#cloning-filters).
 
 
 ## Using raw video input
@@ -61,3 +62,29 @@ The above command will dump each video track from `source.mp4` into a YUV420 8-b
 
 The above command will load a raw YUV420 planar 8-bits file using a resolution of 128x128 pixels, and display it using the [video output](vout) filter. The default frame rate is 25, as indicated in [the raw video reframer](rfrawvid).
 
+# RAW Audio
+This is very similar to raw video.
+
+## Extracting raw audio from a file
+
+```gpac -i source.mp4 -o test.pcm```
+
+The above command will dump the audio content from `source.mp4` into a 16-bit little endian PCM  `test.pcm` using sample rate and number of channels of source media.   
+
+## Extracting and resampling raw audio from a file
+
+```gpac -i source.mp4 reqmaple:sr=44100:ch=2 @ -o test.pcm```
+
+The above command will dump the audio content from `source.mp4` into a 16-bit little endian PCM at   `test.pcm` using 44100 Hz sample rate and two channels.   
+
+## Using raw audio input
+```gpac -i source.pcm:sr=44100 aout```
+
+The above command will load a raw  16-bit little endian PCM  file using 44100 Hz sample rate, and play it using the [audio output](aout) filter. The default channel count is 2, as indicated in [the raw audio reframer](rfpcm).
+
+# RAW Audio and Video
+
+
+```gpac -i source.mp4 -o test.pcm -o test.yuv```
+
+The above command will do a one pass raw extraction of audio and video content from `source.mp4`.   
