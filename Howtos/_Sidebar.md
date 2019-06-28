@@ -4,5 +4,6 @@
 [Encoding](encoding)  
 [Using data pipes](pipes)  
 [Using sockets](sockets)  
+[Overlay & Composition](compositor)  
 
 
