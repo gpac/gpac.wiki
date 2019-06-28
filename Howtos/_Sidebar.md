@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**How To**](Howtos)
 
-[Playing with RAW formats](raw-formats)
-
+[Using RAW formats](raw-formats)
+[Encoding](encoding)
 
