@@ -26,8 +26,8 @@ The  `ext` option is used to indicate the input format of the data carried on th
 
 ## Advanced reception of data
 Assume you want gpac to grab from a pipe some  AVC|H264 content which could be sent sequentially by sender(s). typically, an encoder processing a playlist and sending each result to a pipe. Having the encoder create the pipe will result in closing the pipe at each file, which is not the goal. We need to
-- create the pipe, either manually or by asking the [pipe](pin) input to create it for us using [-mkp](pin) option
-- tell the pipe input to keep the session alive even when broken pipe messages are received, using [-ka](pin) option
+- create the pipe, either manually or by asking the [pipe](pin) input to create it for us using [mkp](pin) option
+- tell the pipe input to keep the session alive even when broken pipe messages are received, using [ka](pin) option
 
 
 ```gpac -i pipe://myavcpipe:ext=avc:mkp:ka -o test.mp4```

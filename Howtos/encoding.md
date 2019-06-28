@@ -33,7 +33,7 @@ You can directly call your prefered encoder rather than letting the link resolve
 
 This will explicetly load the FFMPEG encoder to do the job.
 
-Note that for `ffenc`, since the filter provides all encoders supported by your FFMPEG build, you may have several choices within FFMPEG itself. To specify the true desired codec rather than the format, use the [-ffc](ffenc) option:
+Note that for `ffenc`, since the filter provides all encoders supported by your FFMPEG build, you may have several choices within FFMPEG itself. To specify the true desired codec rather than the format, use the [ffc](ffenc) option:
 
 ```
 gpac -i source.yuv:size=1280x720 ffenc:ffc=libx264 @ -o test.mp4
@@ -59,7 +59,7 @@ The above command will encode the video track in  `source.mp4`  into AVC|H264 at
 
 ```gpac -i source.mp4 ffenc:c=avc:fintra=2:b=500k @ -o test.avc```
 
-The above command will encode the video track in  `source.mp4`  into AVC|H264 at 500 kbps and enforce intra frames using [-fintra](ffenc) every 2 seconds. This doesn't prevent the encoder to produce intra frames within this period (eg scene cut), but ensures you always have IDRs at the right period. This is obviously designed for HTTP Adaptive Streaming.
+The above command will encode the video track in  `source.mp4`  into AVC|H264 at 500 kbps and enforce intra frames using [fintra](ffenc) every 2 seconds. This doesn't prevent the encoder to produce intra frames within this period (eg scene cut), but ensures you always have IDRs at the right period. This is obviously designed for HTTP Adaptive Streaming.
 
 
 ```gpac -i source.mp4 ffenc:c=avc::x264-params=no-mbtree:sync-lookahead=0::profile=baseline @ -o test.avc```
@@ -81,7 +81,7 @@ The above command will encode the video track in  `source.mp4`  into AVC|H264, c
 __Discussion__  
 FFMPEG usually comes with several variations of the same coding type, with diffferent pixel format supported. For example, AVC|H264 encoding can use both `libx264` and `libx264_rgb` encoders. If the source data is decoded into RGB by the decoder, the `ffenc` filter will match the `libx264_rgb` encoder as supporting RGB input and AVC format. The resulting file may be in a profile not supported by most devices !  
 
-Setting the pixel format using [-pfmt](ffenc) will make sure you encode in YUV format; alternatively, you can also enforce the encoder used by setting `ffc=libx264`. 
+Setting the pixel format using [pfmt](ffenc) will make sure you encode in YUV format; alternatively, you can also enforce the encoder used by setting `ffc=libx264`. 
 
 _Note: The `pfmt` option is a generic option of all present and future encoders in GPAC, while `ffc` option is specific to FFMPEG encoder._
    

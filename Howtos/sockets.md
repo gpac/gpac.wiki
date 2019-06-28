@@ -35,8 +35,8 @@ gpac -i udp://127.0.0.1:1234:gpac:ext=avc -o test.mp4
  
 ## Advanced reception of data
 Assume you want gpac to grab from a TCP socket some  AVC|H264 content which could be sent sequentially by sender(s). typically, an encoder processing a playlist and sending each result to a socket. Having the encoder create the socket will result in closing the socket at each file, hence colsing gpac after the first file, which is not the goal. We need to
-- create the socket by asking the [socket](sockin) input to create it for us using [-listen](sockin) option
-- tell the socket input to keep the session alive even when socket connection close messages are received, using [-ka](sockin) option
+- create the socket by asking the [socket](sockin) input to create it for us using [listen](sockin) option
+- tell the socket input to keep the session alive even when socket connection close messages are received, using [ka](sockin) option
 
 
 ```gpac -i tcp://127.0.0.1:1234/:ext=avc:listen:ka -o test.mp4```
