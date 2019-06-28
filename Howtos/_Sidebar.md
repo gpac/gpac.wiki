@@ -4,6 +4,6 @@
 [Encoding](encoding)  
 [Using data pipes](pipes)  
 [Using sockets](sockets)  
-[Overlay & Composition](compositor)  
+[Overlay & Composition](olay-composition.md)  
 
 

@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » Compositor
+[**HOME**](Home) » [**Howtos**](howtos) » Overlays and Composition
 
 
 # Overview
