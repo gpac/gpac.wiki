@@ -116,7 +116,7 @@ This is equivalent to
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd```  
 
-Setting the dash duration to something else than the default 1 second can be done by passing it as an option of the [dasher](dasher) filter, usually passed through arguments inheriting (see [general filter documentation](filters_general) ): 
+Setting the dash duration to something else than the default 1 second can be done by passing it as an option of the [dasher](dasher) filter, usually passed through arguments inheriting (see [general filter documentation](filters_general)): 
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:dur=2.5```  
 
