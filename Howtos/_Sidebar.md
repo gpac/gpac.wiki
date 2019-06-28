@@ -2,5 +2,7 @@
 
 [Using RAW formats](raw-formats)  
 [Encoding](encoding)  
+[Using data pipes](pipes)  
+[Using sockets](sockets)  
 
 
