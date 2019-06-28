@@ -46,7 +46,7 @@ Note that in case of pipes or socket, the `ext` option shall be set to the desir
 The above command will dump the video content from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`.   
 
 __Discussion__  
-The link directive `@`is used here tu prevent the decoded YUV/RGB data PID to link against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
+The link directive `@` is used to prevent the decoded YUV/RGB data PID to link against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
 
 The simplest way to resize a video in GPAC at the current time is to use the ffmpeg-based [rescaler](ffsws).
 
