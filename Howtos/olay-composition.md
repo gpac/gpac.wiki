@@ -19,7 +19,7 @@ gpac -i $SOURCE reframer:raw @ -o dump.pcm @1 -o dump.yuv
 ```
 
 __Discussion__  
-The  `@1`  link argument indicates here that the following filter (file dump.yuv) only accepts input from the previous mnus one declared filter, here reframer, as [documented here](filters_general#quick-links).
+The  `@1`  link argument indicates here that the following filter (file dump.yuv) only accepts input from the previous minus one declared filter, here reframer, as [documented here](filters_general#quick-links).
 
 If you need to perform say resampling and resizing:
 
