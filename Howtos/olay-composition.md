@@ -31,7 +31,7 @@ If you need to perform say resampling and resizing:
 
 # Complex AV scene
 
-The [compositor](compositor) filter is a quite large piece of software in charge of 2D+3D rasterization of natural and synthetic content and audio mixing, in a timed fashion. It is the core of MP4Client interactive rendering, but it can also be used in non-interactive mode to compose scenes in a filter chain. The compositor currently uses BIFS/BT/XMT, SVG/LASeR or VRML/X3D to describe multimedia scenes, scriptable through JavaScript.
+The [compositor](compositor) filter is a quite large piece of software in charge of 2D+3D rasterization of natural and synthetic content and audio mixing, in a timed fashion. It is the core of [MP4Client](MP4Client) interactive rendering, but it can also be used in non-interactive mode to compose scenes in a filter chain. The compositor currently uses BIFS/BT/XMT, SVG/LASeR or VRML/X3D to describe multimedia scenes, scriptable through JavaScript.
 
 ## Overlaying 
 
