@@ -309,7 +309,7 @@ In this case, each new `ServiceID` value found when connecting PIDs to the desti
 
 # Assigning PID properties  
   
-It is possible to define properties on output pids that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg #Name=Value. This sets output pids property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be delared as string.  
+It is possible to define properties on output pids that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg #Name=Value. This sets output pids property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be declared as string.  
 
 __Warning: Properties are not filtered and override the source props, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
   

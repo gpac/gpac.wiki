@@ -3,7 +3,7 @@
 
 # RTP/RTSP/SDP input  
   
-Registry name used to load filter: __rtpin__  
+Register name used to load filter: __rtpin__  
   
 This filter handles SDP file reading, rtp direct url and RTSP session and produces media PIDs and frames.  
   

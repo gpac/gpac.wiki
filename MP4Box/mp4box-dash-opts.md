@@ -12,7 +12,7 @@ Also see:
   
 Input media files to dash can use the following modifiers  
 * #trackID=N: only use the track ID N from the source file  
-* #N: only use the track ID N from the source file  
+* #N: only use the track ID N from the source file - mapped to [-tkid](mp4dmx/#tkid)  
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
 * :id=NAME: set the representation ID to NAME  
@@ -32,6 +32,7 @@ __Warning: This does not modify generated files location (see segment template).
 * :desc_as_c=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
 * :desc_rep=VALUE: add a descriptor at the Representation level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
 * :sscale: force movie timescale to match media timescale of the first track in the segment.  
+* :trackID=N: only use the track ID N from the source file  
   
 
 # Options  

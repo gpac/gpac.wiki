@@ -3,7 +3,7 @@
 
 # MPEG-DASH and HLS client  
   
-Registry name used to load filter: __dashin__  
+Register name used to load filter: __dashin__  
   
 This filter reads MPEG-DASH, HLS and MS Smooth (on demand only) manifests and produces media PIDs and frames.  
   

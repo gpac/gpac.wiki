@@ -3,7 +3,7 @@
 
 # Video flip  
   
-Registry name used to load filter: __vflip__  
+Register name used to load filter: __vflip__  
   
 Filter used to flip video frames vertically, horizontally, in both directions or no flip  
   

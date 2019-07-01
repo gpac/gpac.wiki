@@ -3,7 +3,7 @@
 
 # ADTS writer  
   
-Registry name used to load filter: __ufadts__  
+Register name used to load filter: __ufadts__  
   
 This filter converts AAC streams into ADTS encapsulated data.  
   

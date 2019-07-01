@@ -3,7 +3,7 @@
 
 # AVC/HEVC to AnnexB writer  
   
-Registry name used to load filter: __ufnalu__  
+Register name used to load filter: __ufnalu__  
   
 This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband parameter sets and start codes.  
   

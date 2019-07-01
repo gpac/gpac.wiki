@@ -3,7 +3,7 @@
 
 # FFMPEG demuxer  
   
-Registry name used to load filter: __ffdmx__  
+Register name used to load filter: __ffdmx__  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on demuxers options  
   

@@ -3,7 +3,7 @@
 
 # OpenHEVC decoder  
   
-Registry name used to load filter: __ohevcdec__  
+Register name used to load filter: __ohevcdec__  
   
 This filter decodes HEVC and LHVC (HEVC scalable extensions) from one or more PIDs through the OpenHEVC library  
   

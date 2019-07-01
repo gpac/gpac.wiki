@@ -23,13 +23,14 @@ These information can be stored at the file root level, as is the case for MPEG-
 * name=str: see [-add-item](#add-item)  
 * id=id: see [-add-item](#add-item)  
 * ref=4cc, id: see [-add-item](#add-item)  
-* primary: indicate that this item should be the primary item.  
-* time=t: use the next sync sample after time t (float, in sec, default 0)  
+* primary: indicate that this item should be the primary item  
+* time=t: use the next sync sample after time t (float, in sec, default 0). A negative time imports ALL frames as items  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  
-* rotation=a: set the rotation angle for this image to 90*a degrees anti-clockwise.  
-* hidden: indicate that this image item should be hidden.  
-* icc_path: path to icc to add as colr.  
+* rotation=a: set the rotation angle for this image to 90*a degrees anti-clockwise  
+* hidden: indicate that this image item should be hidden  
+* icc_path: path to icc to add as colr  
 * alpha: indicate that the image is an alpha image (should use ref=auxl also)  
+- any other option will be passed as options to the media importer, see [-add](#add)  
   
 <a id="rem-item">__-rem-item__</a>  `item_ID[:tk=ID]` (string): remove resource from meta  
 <a id="set-primary">__-set-primary__</a>  `item_ID[:tk=ID]` (string): set item as primary for meta  

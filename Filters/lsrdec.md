@@ -3,7 +3,7 @@
 
 # MPEG-4 LASeR decoder  
   
-Registry name used to load filter: __lsrdec__  
+Register name used to load filter: __lsrdec__  
   
 This filter decodes MPEG-4 LASeR frames directly into the scene graph of the compositor. It cannot be used to dump LASeR content.  
   

@@ -3,7 +3,7 @@
 
 # Video output  
   
-Registry name used to load filter: __vout__  
+Register name used to load filter: __vout__  
   
 This filter displays a single visual pid in a window.  
 The window is created unless a window handle (HWND, xWindow, etc) is indicated in the config file ( [Temp]OSWnd=ptr).  

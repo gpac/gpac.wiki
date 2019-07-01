@@ -3,7 +3,7 @@
 
 # ISOBMFF/QT muxer  
   
-Registry name used to load filter: __mp4mx__  
+Register name used to load filter: __mp4mx__  
   
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
   
@@ -42,6 +42,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for AVC/HEVC/...  
 * no: paramater sets are not inband, several sample descriptions might be created  
 * all: paramater sets are inband, no param sets in sample description  
+* both: paramater sets are inband, signaled as inband, and also first set is kept in sample descripton  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
   
 <a id="store">__store__</a> (enum, default: _inter_): file storage mode  
@@ -92,6 +93,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="tkid">__tkid__</a> (unsigned int, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
 <a id="fdur">__fdur__</a> (boolean, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
 <a id="btrt">__btrt__</a> (boolean, default: _true_): set btrt box in sample description  
+<a id="styp">__styp__</a> (string, no default): set segment styp major brand to the given 4CC[.version]  
 <a id="mediats">__mediats__</a> (int, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  
 <a id="ase">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 * v0: use v0 signaling but channel count from stream, recommended for backward compatibility  

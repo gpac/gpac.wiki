@@ -3,7 +3,7 @@
 
 # Theora decoder  
   
-Registry name used to load filter: __theoradec__  
+Register name used to load filter: __theoradec__  
   
 This filter decodes Theora streams through libtheora library.  
   

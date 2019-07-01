@@ -3,7 +3,7 @@
 
 # M4V writer  
   
-Registry name used to load filter: __ufm4v__  
+Register name used to load filter: __ufm4v__  
   
 This filter converts MPEG-4 part 2 visual streams into dumpable format (reinsert decoder config).  
   

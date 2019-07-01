@@ -3,7 +3,7 @@
 
 # SVG loader  
   
-Registry name used to load filter: __svgplay__  
+Register name used to load filter: __svgplay__  
   
 This filter parses SVG files directly into the scene graph of the compositor. It cannot be used to dump content.  
   

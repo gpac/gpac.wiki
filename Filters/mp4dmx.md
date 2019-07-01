@@ -3,7 +3,7 @@
 
 # ISOBMFF/QT demuxer  
   
-Registry name used to load filter: __mp4dmx__  
+Register name used to load filter: __mp4dmx__  
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using [smode](#smode) option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  
@@ -34,5 +34,9 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="alltk">__alltk__</a> (boolean, default: _false_): declare all tracks even disabled ones  
 <a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
 <a id="expart">__expart__</a> (boolean, default: _true_): expose cover art as a dedicated video pid  
+<a id="tkid">__tkid__</a> (string, no default): declare only track based on given param- integer value: declares track with the given ID  
+* audio: declares first audio track  
+* video: declares first video track  
+* 4CC: declares first track with matching 4CC for handler type  
 <a id="stsd">__stsd__</a> (unsigned int, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
   

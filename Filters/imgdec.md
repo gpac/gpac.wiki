@@ -3,7 +3,7 @@
 
 # PNG/JPG decoder  
   
-Registry name used to load filter: __imgdec__  
+Register name used to load filter: __imgdec__  
   
 This filter decodes JPEG and PNG images.  
   

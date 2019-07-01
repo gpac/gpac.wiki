@@ -3,7 +3,7 @@
 
 # AMR/EVRC reframer  
   
-Registry name used to load filter: __rfamr__  
+Register name used to load filter: __rfamr__  
   
 This filter parses AMR, AMR Wideband, EVRC and SMV files/data and outputs corresponding audio PID and frames.  
   

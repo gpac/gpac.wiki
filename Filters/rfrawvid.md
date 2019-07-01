@@ -3,7 +3,7 @@
 
 # RAW video reframer  
   
-Registry name used to load filter: __rfrawvid__  
+Register name used to load filter: __rfrawvid__  
   
 This filter parses raw YUV and RGB files/data and outputs corresponding raw video PID and frames.  
   

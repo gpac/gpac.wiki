@@ -3,7 +3,7 @@
 
 # MAD decoder  
   
-Registry name used to load filter: __maddec__  
+Register name used to load filter: __maddec__  
   
 This filter decodes MPEG 1/2 audio streams through libmad library.  
   

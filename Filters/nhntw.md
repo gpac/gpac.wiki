@@ -3,7 +3,7 @@
 
 # NHNT writer  
   
-Registry name used to load filter: __nhntw__  
+Register name used to load filter: __nhntw__  
   
 This filter converts a single stream to an NHNT output file.  
 NHNT documentation is available at https://github.com/gpac/gpac/wiki/NHNT-Format  

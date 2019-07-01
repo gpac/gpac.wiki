@@ -3,7 +3,7 @@
 
 # A52 decoder  
   
-Registry name used to load filter: __a52dec__  
+Register name used to load filter: __a52dec__  
   
 This filter decodes AC3 streams through a52dec library.  
   

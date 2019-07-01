@@ -3,7 +3,7 @@
 
 # BT/XMT/X3D loader  
   
-Registry name used to load filter: __btplay__  
+Register name used to load filter: __btplay__  
   
 This filter parses MPEG-4 BIFS (BT and XMT), VRML97 and X3D (wrl and XML) files directly into the scene graph of the compositor. It cannot be used to dump content.  
   

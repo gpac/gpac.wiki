@@ -3,7 +3,7 @@
 
 # PNG encoder  
   
-Registry name used to load filter: __pngenc__  
+Register name used to load filter: __pngenc__  
   
 This filter encodes a single uncompressed video PID to PNG using libpng.  
   

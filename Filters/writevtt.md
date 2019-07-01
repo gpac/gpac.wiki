@@ -3,7 +3,7 @@
 
 # WebVTT writer  
   
-Registry name used to load filter: __writevtt__  
+Register name used to load filter: __writevtt__  
   
 This filter converts a single stream to a WebVTT output file.  
   

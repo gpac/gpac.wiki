@@ -3,7 +3,7 @@
 
 # pipe output  
   
-Registry name used to load filter: __pout__  
+Register name used to load filter: __pout__  
   
 This filter handles generic output pipes (mono-directionnal) in blocking mode only.  
 Output pipes do not currently support non blocking mode  

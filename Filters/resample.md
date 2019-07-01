@@ -3,7 +3,7 @@
 
 # Audio resampler  
   
-Registry name used to load filter: __resample__  
+Register name used to load filter: __resample__  
   
 This filter resamples raw audio to a target sample rate, number of channels or audio format.  
   

@@ -3,7 +3,7 @@
 
 # Raw AAC to LATM writer  
   
-Registry name used to load filter: __uflatm__  
+Register name used to load filter: __uflatm__  
   
 This filter converts AAC streams into LATM encapsulated data.  
   

@@ -3,7 +3,7 @@
 
 # FFMPEG AV Capture  
   
-Registry name used to load filter: __ffavin__  
+Register name used to load filter: __ffavin__  
   
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
   

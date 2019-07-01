@@ -74,16 +74,13 @@ Allowed per-file options:
 
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players- :xps_inband: set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)__  
   
+* :xps_inbandx: same as xps_inband and also keep first xPS in sample desciption  
 * :au_delim: keep AU delimiter NAL units in the imported file  
 * :max_lid=N: set HEVC max layer ID to be imported to `N` (by default imports all layers).  
 * :max_tid=N: set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
 * :tiles: add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks.  
 * :split_tiles: split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track.  
 * :negctts: use negative CTS-DTS offsets (ISO4 brand)  
-* :stype=A4CC: force the sample description type to `A4CC`  
-
-__Warning: THIS MAY BREAK THE FILE WRITING !!__  
-  
 * :chap: specify the track is a chapter track  
 * :chapter=NAME: add a single chapter (old nero format) with given name lasting the entire file- :chapfile=file: adds a chapter file (old nero format)- :layout=WxHxXxY: specify the track layout  
  - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
@@ -132,6 +129,7 @@ __Warning: THIS MAY BREAK THE FILE WRITING !!__
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 * :dopt:[OPTS]: set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
+* @@f1[[:args]@@fN[/args]]: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any ID specified  
   
 
 # Global import options  

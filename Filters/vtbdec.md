@@ -3,7 +3,7 @@
 
 # VideoToolBox decoder  
   
-Registry name used to load filter: __vtbdec__  
+Register name used to load filter: __vtbdec__  
   
 This filter decodes MPEG-2, H263, AVC|H264 and HEVC streams through VideoToolBox. It allows GPU frame dispatch or direct frame copy.  
   

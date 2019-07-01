@@ -3,7 +3,7 @@
 
 # MPEG-4 BIFS decoder  
   
-Registry name used to load filter: __bifsdec__  
+Register name used to load filter: __bifsdec__  
   
 This filter decodes MPEG-4 BIFS frames directly into the scene graph of the compositor. It cannot be used to dump BIFS content.  
   

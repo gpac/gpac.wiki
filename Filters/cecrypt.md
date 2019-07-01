@@ -3,7 +3,7 @@
 
 # CENC  encryptor  
   
-Registry name used to load filter: __cecrypt__  
+Register name used to load filter: __cecrypt__  
   
 The CENC encryptor supports CENC, ISAM and Adobe encryption. It uses a configuration file for declaring keys.  
 The syntax is available at https://github.com/gpac/gpac/wiki/Common-Encryption  

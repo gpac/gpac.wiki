@@ -3,7 +3,7 @@
 
 # ADTS reframer  
   
-Registry name used to load filter: __rfadts__  
+Register name used to load filter: __rfadts__  
   
 This filter parses AAC files/data and outputs corresponding audio PID and frames.  
   

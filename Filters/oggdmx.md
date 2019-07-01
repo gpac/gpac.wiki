@@ -3,7 +3,7 @@
 
 # OGG demuxer  
   
-Registry name used to load filter: __oggdmx__  
+Register name used to load filter: __oggdmx__  
   
 This filter demultiplexes OGG files/data into a set of media PIDs and frames.  
   

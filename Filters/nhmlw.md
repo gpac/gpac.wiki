@@ -3,7 +3,7 @@
 
 # NHML writer  
   
-Registry name used to load filter: __nhmlw__  
+Register name used to load filter: __nhmlw__  
   
 This filter converts a single stream to an NHML output file.  
 NHML documentation is available at https://github.com/gpac/gpac/wiki/NHML-Format  
