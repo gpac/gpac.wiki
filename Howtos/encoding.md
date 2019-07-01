@@ -39,7 +39,7 @@ Note that for `ffenc`, since the filter provides all encoders supported by your 
 gpac -i source.yuv:size=1280x720 ffenc:ffc=libx264 @ -o test.mp4
 gpac -i source.yuv:size=1280x720 ffenc:ffc=libx264RGB @ -o test.mp4
 ```
-_*_Warning: Hardware encoders of FFMPEG have not been tested yet!_*_
+_ _Warning: Hardware encoders of FFMPEG have not been tested yet!_ _
  
 ## Transcoding from a non raw video file
 
