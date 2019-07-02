@@ -6,7 +6,7 @@
 We discuss here how to use the [inspect](inspect) filter to get information on sources in GPAC.  
 
 
-# Simple check of source
+# Media Streams inspection
  
 ```
 gpac -i source.mp4 inspect
@@ -26,8 +26,12 @@ As usual with GPAC, any source can be used, and any number of sources can also b
 gpac -i source1.h264 -i source2.aac inspect
 ```
 
- 
-# Full check of source
+And any filter chain can be inspected. For example, the following inspects the decoded output of a source: 
+```
+gpac -i source1.h264 reframer:raw @ inspect
+```
+
+# Packet inspection
 
 ```
 gpac -i source.mp4 inspect:deep
@@ -44,6 +48,7 @@ gpac -i source.mp4 inspect:deep:interleave=false
 
 # Filtering the inspection
 
+There are many cases where all the information of each packet is not really usefull to understant a file. You can filter the packet properties you want to dump using the [fmt](inspect#fmt) option. 
 ```
 gpac -i source.mp4 inspect:interleave=false:fmt=%num%-%dts%-%cts%-%sap%-%size%%lf%:log=dump.txt
 ```
@@ -81,4 +86,4 @@ The above command will open the given `source.mp4` file and create an XML dump o
 - MPEG1/2/4 video
 - MPEG1/2 audio
 
-This is still a work in progress, more media types need to be added and deeper analysys of the packets should be done. It however helps you check consistency of systems layer information (SAP, dependency information) with frame properties.
+This is still a work in progress, more media types need to be added and deeper analysys of the packets should be done. It however helps you check consistency of systems layer information (timing, SAP, dependency information) with frame properties.

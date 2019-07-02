@@ -16,6 +16,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * ctso: difference between composition time stamp and decoding time stamp in stream timescale, N/A if not available  
 * dur: duration in stream timescale  
 * frame: framing status  
+ * interface: complete AU, interface object (no size info). Typically a GL texture  
  * frame_full: complete AU  
  * frame_start: begining of frame  
  * frame_end: end of frame  
