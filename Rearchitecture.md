@@ -120,6 +120,22 @@ Setting the dash duration to something else than the default 1 second can be don
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:dur=2.5```  
 
+
+Encryption and decryption have been replaced by a filter session used to en/de-crypt a single file.
+
+```
+MP4Box -crypt DRM.xml source.mp4 -out protected.mp4
+MP4Box -decrypt DRM.xml protected.mp4 -out unprotected.mp4
+```  
+
+This is equivalent to  
+
+```
+gpac -i source.mp4 cecrypt:cfile=DRM.xml @ -o protected.mp4
+gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4
+```  
+
+
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidates for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
 # MP4Client
