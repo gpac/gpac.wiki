@@ -13,16 +13,16 @@ The filter does not produce any output nor feedback, it is up to the app develop
   
 <a id="log">__log__</a> (string, default: _stderr_, minmax: fileName or stderr or stdout): set inspect log filename  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
-* pck: dumps full packet  
-* blk: dumps packets before reconstruction  
+* pck: dump full packet  
+* blk: dump packets before reconstruction  
 * frame: force reframer  
-* raw: dumps source packets without demuxing  
+* raw: dump source packets without demuxing  
   
 <a id="interleave">__interleave__</a> (boolean, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
-<a id="deep">__deep__</a> (boolean, default: _false_): dump packets along with PID state change - implied when [fmt](#fmt) is set  
-<a id="props">__props__</a> (boolean, default: _true_): dump packet properties - ignored when  [fmt](#fmt) is set, see filter help  
-<a id="dump_data">__dump_data__</a> (boolean, default: _false_, updatable): enable full data dump, WARNING heavy - ignored when  [fmt](#fmt) is set, see filter help  
-<a id="fmt">__fmt__</a> (string, no default, updatable): set packet dump format - see filter help  
+<a id="deep">__deep__</a> (boolean, default: _false_): dump packets along with PID state change, implied when [fmt](#fmt) is set  
+<a id="props">__props__</a> (boolean, default: _true_): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
+<a id="dump_data">__dump_data__</a> (boolean, default: _false_, updatable): enable full data dump (_WARNING_ heavy!), ignored when [fmt](#fmt) is set (see filter help)  
+<a id="fmt">__fmt__</a> (string, no default, updatable): set packet dump format (see filter help)  
 <a id="hdr">__hdr__</a> (boolean, default: _true_): print a header corresponding to fmt string without '$ 'or "pid."  
 <a id="allp">__allp__</a> (boolean, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
 <a id="info">__info__</a> (boolean, default: _false_): monitor PID info changes  
@@ -30,9 +30,9 @@ The filter does not produce any output nor feedback, it is up to the app develop
 <a id="speed">__speed__</a> (number, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (number, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="dur">__dur__</a> (fraction, default: _0/0_): set inspect duration  
-<a id="analyze">__analyze__</a> (boolean, default: _false_): analyze sample content (NALU, OBU). This will force XML formatting  
-<a id="xml">__xml__</a> (boolean, default: _false_): use xml formatting. This disables any custom format set through fmt option  
-<a id="test">__test__</a> (enum, default: _no_): skip predefined stes of properties, used for test mode  
+<a id="analyze">__analyze__</a> (boolean, default: _false_): analyze sample content (NALU, OBU)  
+<a id="xml">__xml__</a> (boolean, default: _false_): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
+<a id="test">__test__</a> (enum, default: _no_): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
