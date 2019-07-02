@@ -5,6 +5,6 @@
 [Using data pipes](pipes)  
 [Using sockets](sockets)  
 [Overlay & Composition](olay-composition)  
-[File Inspection](inspect)  
+[File Inspection](inspecting)  
 
 
