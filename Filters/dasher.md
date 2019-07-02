@@ -232,7 +232,10 @@ The dasher will add the following properties to the output PIDs:
 <a id="hlsc">__hlsc__</a> (boolean, default: _false_): insert clock reference in variant playlist in live HLS  
 <a id="cues">__cues__</a> (string, no default): set cue file - see filter help  
 <a id="strict_cues">__strict_cues__</a> (boolean, default: _false_): strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
-<a id="strict_sap">__strict_sap__</a> (boolean, default: _false_): strict mode for sap, complains if any PID uses SAP 3 or 4 but dasher not in FULL profile. If not set, only complains for video PIDs  
+<a id="strict_sap">__strict_sap__</a> (enum, default: _off_): strict mode for sap- off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
+* sig: same as [off](#off) but keep _startsWithSAP_ to the true SAP value  
+* on: warn if any PID uses SAP 3 or 4 and switch to FULL profile  
+  
 <a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
 <a id="cmpd">__cmpd__</a> (boolean, default: _false_): skip line feed and spaces in MPD XML for more compacity  
 <a id="styp">__styp__</a> (string, no default): indicate the 4CC to use for styp boxes when using ISOBMFF output  
