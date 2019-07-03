@@ -25,7 +25,7 @@ MP4Box -add source.264:sopt:blocksize=20k:dopt:maxchunk=1M -new file.mp4
 
 The above command will instruct the [source](fin) to use a block size of 20k and the [destination](mp4mx) to limit the chunk size of the imported track to 1M.
 
-__Discussion__
+__Discussion__   
 Any option for sources can be used, see the general [filter documentation](filters_general). The importer works by using the [mp4 muxer](mp4mx) filter in sink mode using the file specified as output for MP4Box.
 The filter graph can be seen by using the `fgraph` option:
 
@@ -66,7 +66,7 @@ MP4Box -add source.yuv:sopt:size=320x240:fps=30000/1001:@@enc:c=avc:fintra=2 -ne
 ```
 The above command will load the source file as a YUV 420 8 bits 320x240 @ 29.97 Hz.
 
-__Discussion__
+__Discussion__   
 You may ask yourself whether using MP4Box or gpac is more efficient for such an operation:
 -  When you add a single track using MP4Box to a new file, gpac and MP4Box are strictly equivalent. 
 - If you need to add the track to an existing file, you must use MP4Box for that.
@@ -94,7 +94,7 @@ MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds, followed by an encryption driven by the file `drm.xml`.
 
 
-__Discussion__
+__Discussion__   
 The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use complex chains (eg encoding or encrypting) and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be processed (encoded, encrypted) multiple times, at least up to the current DASH time. 
 
 You may ask yourself whether using MP4Box or gpac is more efficient for such an operation. If  you don't use `-add` options, MP4Box and gpac are strictly equivalent, a single filter session is used by both to dash the content.
