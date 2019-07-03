@@ -131,6 +131,7 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :dopt:[OPTS]: set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 * @@f1[[:args]@@fN[/args]]: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any ID specified  
   
+_Note: `sopt`, `dopt` and `@@f` must be placed after all other options._  
 
 # Global import options  
   

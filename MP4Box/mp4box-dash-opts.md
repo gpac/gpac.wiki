@@ -33,6 +33,9 @@ __Warning: This does not modify generated files location (see segment template).
 * :desc_rep=VALUE: add a descriptor at the Representation level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
 * :sscale: force movie timescale to match media timescale of the first track in the segment.  
 * :trackID=N: only use the track ID N from the source file  
+* @@f1[[:args]@@fN[/args]]: set a filter chain to insert between the source and the dasher. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order.  
+  
+_Note: `@@f` must be placed after all other options._  
   
 
 # Options  
