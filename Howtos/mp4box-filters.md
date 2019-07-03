@@ -78,16 +78,35 @@ You may ask yourself whether using MP4Box or gpac is more efficient for such an 
 
 It is possible to provide a filter chain to each source being DASHed with MP4Box.
 ```
-MP4Box -dash 1000 -profile live -out session.sdp source.mp4@@reframer:sap=1 source.mp4
+MP4Box -dash 1000 -profile live -out session.mpd source.mp4@@reframer:sap=1 source.mp4
 ```
 The above command will invoke an reframer filter filtering only IDR, allowing to create a trick mode representation and a regular representation.
 
  
 ```
-MP4Box -dash 2000 -profile live -out session.sdp source.mp4:@@enc:c=avc:fintra=2
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds.
 
+```
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2@@cecrypt:cfile=drm.xml
+```
+The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds, followed by an encryption driven by the file `drm.xml`.
+
 
 __Discussion__
-The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use encoding and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be encoded multiple times, at least up to the current DASH time. 
+The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use complex chains (eg encoding or encrypting) and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be processed (encoded, encrypted) multiple times, at least up to the current DASH time. 
+
+You may ask yourself whether using MP4Box or gpac is more efficient for such an operation. If  you don't use `-add` options, MP4Box and gpac are strictly equivalent, a single filter session is used by both to dash the content.
+
+Note: sources to MP4Box for dashing are no longer restricted to MP4 files. The dasher filter will enforce MP4 output but processes any source:
+
+```
+MP4Box -dash 2000 -profile live -out session.mpd source.264 source.aac
+```
+The above command will invoke create a DASH session from non packaged AVCH264 and AAC sources, using ISOBMFF as output format.
+
+```
+MP4Box -dash 2000 -profile live -out session.mpd:m2ts source.264 source.aac
+```
+The above command will invoke create a DASH session from non packaged AVCH264 and AAC sources, using MPEG-2 TS as output format.
