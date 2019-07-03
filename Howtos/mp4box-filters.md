@@ -11,7 +11,7 @@ As discussed [here](Rearchitecture), the following features of MP4Box are now us
 - DASHing
 - Encryption
 
-At the time being, Media exporting and Encryption are not configurable.
+At the time being, Media exporting (-raw) and encryption/decryption using -crypt / -decrypt are not configurable.
 
 # Media Importing
 
