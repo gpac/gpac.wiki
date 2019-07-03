@@ -1,0 +1,93 @@
+[**HOME**](Home) » [**Howtos**](howtos) » MP4Box and Filters
+
+
+# Overview
+
+We discuss here how to use the [MP4Box](MP4Box-introduction) together with filters in GPAC.
+
+As discussed [here](Rearchitecture), the following features of MP4Box are now using the GPAC filter engine:
+- Media importing
+- Media exporting
+- DASHing
+- Encryption
+
+At the time being, Media exporting and Encryption are not configurable.
+
+# Media Importing
+
+# Custumizing source parameters
+
+It is possible to provide additionnal parameters to both source and destination during an import operations. Most MP4Box parameters are mapped to the filter engine and they have roughly the same names, but the opposite is not true. 
+
+```
+MP4Box -add source.264:sopt:blocksize=20k:dopt:maxchunk=1M -new file.mp4
+```
+
+The above command will instruct the [source](fin) to use a block size of 20k and the [destination](mp4mx) to limit the chunk size of the imported track to 1M.
+
+__Discussion__
+Any option for sources can be used, see the general [filter documentation](filters_general). The importer works by using the [mp4 muxer](mp4mx) filter in sink mode using the file specified as output for MP4Box.
+The filter graph can be seen by using the `fgraph` option:
+
+```
+MP4Box -add source.264:fgraph -new file.mp4
+
+Filters connected:
+fin (src=source.aac:gpac:importer:index_dur=0:FID=1) (1)
+-(PID source.aac) rfadts (0x7fca97d0e430)
+--(PID source.aac) mp4mx (importer:file=0x7fca97e03cb0:SID=1#PID=1) (0x7fca97d080d0)
+```
+
+The filter stats can be seen by using the `fstat` option:
+
+```
+MP4Box -add source.aac:fstat -new file.mp4
+```
+
+# Inserting a filter chain
+ 
+It is possible to provide a filter chain to a source being imported in MP4Box.
+```
+MP4Box -add source.264@@reframer:sap=1 -new file.mp4
+```
+
+The above command will invoke the [reframer](reframer) filter with the [sap](reframer#sap) option. The filter will be inserted between the source and the destination. 
+
+You can als play with [encoding](encoding):
+ 
+```
+MP4Box -add source.264@@enc:c=avc:fintra=2 -new file.mp4
+```
+The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds. The filter will be inserted between the source and the destination. 
+ 
+If you source is YUV (or PCM), you will have to insert source parameters using the `sopt`option:
+```
+MP4Box -add source.yuv:sopt:size=320x240:fps=30000/1001:@@enc:c=avc:fintra=2 -new file.mp4
+```
+The above command will load the source file as a YUV 420 8 bits 320x240 @ 29.97 Hz.
+
+__Discussion__
+You may ask yourself whether using MP4Box or gpac is more efficient for such an operation:
+-  When you add a single track using MP4Box to a new file, gpac and MP4Box are strictly equivalent. 
+- If you need to add the track to an existing file, you must use MP4Box for that.
+- If you add several tracks in one shot in a new file, gpac will be more efficient as a single filter session will be used to import all tracks, whereas MP4Box uses one filter session per track to add.
+
+
+# DASHing
+
+
+It is possible to provide a filter chain to each source being DASHed with MP4Box.
+```
+MP4Box -dash 1000 -profile live -out session.sdp source.mp4@@reframer:sap=1 source.mp4
+```
+The above command will invoke an reframer filter filtering only IDR, allowing to create a trick mode representation and a regular representation.
+
+ 
+```
+MP4Box -dash 2000 -profile live -out session.sdp source.mp4:@@enc:c=avc:fintra=2
+```
+The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds.
+
+
+__Discussion__
+The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use encoding and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be encoded multiple times, at least up to the current DASH time. 
