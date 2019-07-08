@@ -15,7 +15,7 @@ At the time being, Media exporting (-raw) and encryption/decryption using -crypt
 
 # Media Importing
 
-# Custumizing source parameters
+# Customizing source parameters
 
 It is possible to provide additional parameters to both source and destination during an import operations. Most MP4Box parameters are mapped to the filter engine and they have roughly the same names, but the opposite is not true. 
 
