@@ -53,7 +53,7 @@ MP4Box -add source.264@@reframer:sap=1 -new file.mp4
 
 The above command will invoke the [reframer](reframer) filter with the [sap](reframer#sap) option. The filter will be inserted between the source and the destination. 
 
-You can als play with [encoding](encoding):
+You can also play with [encoding](encoding):
  
 ```
 MP4Box -add source.264@@enc:c=avc:fintra=2 -new file.mp4
