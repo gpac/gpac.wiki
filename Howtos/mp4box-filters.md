@@ -60,7 +60,7 @@ MP4Box -add source.264@@enc:c=avc:fintra=2 -new file.mp4
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds. The filter will be inserted between the source and the destination. 
  
-If you source is YUV (or PCM), you will have to insert source parameters using the `sopt`option:
+If your source is YUV (or PCM), you will have to insert source parameters using the `sopt`option:
 ```
 MP4Box -add source.yuv:sopt:size=320x240:fps=30000/1001:@@enc:c=avc:fintra=2 -new file.mp4
 ```
