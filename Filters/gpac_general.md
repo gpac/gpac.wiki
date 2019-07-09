@@ -30,21 +30,21 @@ boolean values do not need any value specified. Other types shall be formatted a
   
 <a id="o">__-o__</a> __-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
   
-<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
-* empty: prints command line options help  
-* doc: prints the general filter info  
-* alias: prints the gpac alias syntax  
-* log: prints the log system help  
-* core: prints the supported libgpac core options. Use -ha/-hx/-hh for advanced/expert options  
-* cfg: prints the GPAC configuration help  
-* modules: prints available modules  
-* filters: prints name of all available filters  
-* filters:*: prints name of all available filters, including meta filters  
-* codecs: prints the supported builtin codecs  
-* props: prints the supported builtin pid properties  
-* links: prints possible connections between each supported filters.  
-* links FNAME: prints sources and sinks for filter `FNAME`  
-* FNAME: prints filter FNAME info (multiple FNAME can be given). For meta-filters, use FNAME:INST, eg ffavin:avfoundation. Use * to print info on all filters (warning, big output!), *:* to print info on all filters including meta filter instances (warning, big big output!). By default only basic filter options and description are shown. Use -ha to show advanced options and filter IO capabilities, -hx for expert options, -hh for all options and filter capbilities  
+<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use ``help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:`  
+* empty: print command line options help  
+* doc: print the general filter info  
+* alias: print the gpac alias syntax  
+* log: print the log system help  
+* core: print the supported libgpac core options. Use -ha/-hx/-hh for advanced/expert options  
+* cfg: print the GPAC configuration help  
+* modules: print available modules  
+* filters: print name of all available filters  
+* filters:*: print name of all available filters, including meta filters  
+* codecs: print the supported builtin codecs  
+* props: print the supported builtin pid properties  
+* links: print possible connections between each supported filters.  
+* links FNAME: print sources and sinks for filter `FNAME`  
+* FNAME: print filter `FNAME` info (multiple FNAME can be given). For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`. Use `*` to print info on all filters (_warning, big output!_), `*:*` to print info on all filters including meta filter instances (_warning, big big output!_). By default only basic filter options and description are shown. Use `-ha` to show advanced options and filter IO capabilities, `-hx` for expert options, `-hh` for all options and filter capbilities  
   
 <a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
 <a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  

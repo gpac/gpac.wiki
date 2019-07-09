@@ -36,7 +36,7 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 ```  
     
 Options  
-<a id="atsc">__-atsc__</a> (boolean):    enable ATSC 3.O reader  
+<a id="atsc">__-atsc__</a> (boolean):    enable ATSC 3.0 reader  
 <a id="ifce">__-ifce__</a> (string):     IP address of network interface to use  
 <a id="dir">__-dir__</a> (string):       local filesystem path to which the files are written. If not set, nothing is written to disk  
 <a id="service">__-service__</a> (int):  ID of the service to grab  
