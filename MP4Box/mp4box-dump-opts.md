@@ -63,5 +63,5 @@ Options:
 <a id="stats">__-stats__</a> (boolean):  generate node/field statistics per Access Unit  
 <a id="statx">__-statx__</a> (boolean):  generate node/field statistics for scene after each AU  
 <a id="hash">__-hash__</a> (boolean):    generate SHA-1 Hash of the input file  
-<a id="-comp">__--comp__</a> (string):   replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
+<a id="comp">__-comp__</a> (string):     replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
 <a id="bin">__-bin__</a> (boolean):      convert input XML file using NHML bitstream syntax to binary  
