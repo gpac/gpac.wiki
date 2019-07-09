@@ -40,10 +40,8 @@ Options:
 <a id="drtp">__-drtp__</a> (boolean):    dump rtp hint samples structure to XML output  
 <a id="dts">__-dts__</a> (boolean):      print sample timing, size and position in file to text output  
 <a id="dtsx">__-dtsx__</a> (boolean):    same as [-dts](#dts) but does not print offset  
-<a id="dtsc">__-dtsc__</a> (boolean):    same as [-dts](#dts) but analyse each sample for duplicated dts/cts - slow !  
-  
-<a id="dtsxc">__-dtsxc__</a> (boolean):  same as [-dtsc](#dtsc) but does not print offset - slow !  
-  
+<a id="dtsc">__-dtsc__</a> (boolean):    same as [-dts](#dts) but analyse each sample for duplicated dts/cts (_slow !_)  
+<a id="dtsxc">__-dtsxc__</a> (boolean):  same as [-dtsc](#dtsc) but does not print offset (_slow !_)  
 <a id="dnal">__-dnal__</a> (int):        print NAL sample info of given track  
 <a id="dnalc">__-dnalc__</a> (int):      print NAL sample info of given track, adding CRC for each nal  
 <a id="sdp">__-sdp__</a> (boolean):      dump SDP description of hinted file  
