@@ -46,14 +46,14 @@ boolean values do not need any value specified. Other types shall be formatted a
 * links FNAME: print sources and sinks for filter `FNAME`  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given). For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`. Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_). By default only basic filter options and description are shown. Use `-ha` to show advanced options and filter IO capabilities, `-hx` for expert options, `-hh` for all options and filter capbilities  
   
-<a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, tries to load profile from that file. Otherwise, create a directory of the specified name and store new config there  
+<a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there  
 <a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optionnal). Can be specified several times  
 <a id="uncache">__-uncache__</a> (boolean): revert all items in GPAC cache directory to their original name and server path  
 <a id="wc">__-wc__</a> (boolean):        write all core options in the config file unless already set  
 <a id="we">__-we__</a> (boolean):        write all file extensions in the config file unless already set (usefull to change some default file extensions)  
 <a id="wf">__-wf__</a> (boolean):        write all filter options in the config file unless already set  
-<a id="wfx">__-wfx__</a> (boolean):      write all filter options and all meta filter arguments in the config file unless already set (large config file !)  
+<a id="wfx">__-wfx__</a> (boolean):      write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
 <a id="dbg-edges">__-dbg-edges__</a> (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
@@ -71,7 +71,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
 <a id="no-argchk">__-no-argchk__</a> (boolean): disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
-<a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (less memory ungry but slower)  
+<a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a> (boolean): disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
 # Using Aliases
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
