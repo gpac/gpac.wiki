@@ -12,7 +12,7 @@ Also see:
   
 Input media files to dash can use the following modifiers  
 * #trackID=N: only use the track ID N from the source file  
-* #N: only use the track ID N from the source file - mapped to [-tkid](mp4dmx/#tkid)  
+* #N: only use the track ID N from the source file (mapped to [-tkid](mp4dmx/#tkid))  
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
 * :id=NAME: set the representation ID to NAME  
