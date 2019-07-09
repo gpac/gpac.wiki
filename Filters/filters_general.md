@@ -269,7 +269,7 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 Templating can be usefull when encoding several qualities in one pass  
 Example
 ```
-src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264
+src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
 ```  
 This will create a croped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the croped version and `dump_0x0x640x360.264` for the non-croped one.  
 
@@ -291,12 +291,11 @@ In this case, the destination will be cloned for each item, and all will be expo
 
 # Templating filter chains  
   
-There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files.  
-It is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value.  
+There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accetp the input PIDs.  
+In such cases, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
 
 __Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
   
-In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
 Example
 ```
 src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*
