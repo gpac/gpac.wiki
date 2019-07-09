@@ -62,7 +62,7 @@ Options:
 <a id="name">__-name__</a>  `ID=NAME` (string): set track handler name to NAME (UTF-8 string)  
 <a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [-tag-list](#tag-list)  
 <a id="tag-list">__-tag-list__</a> (boolean): print the set of supported iTunes tags  
-<a id="split">__-split__</a> (string):   split in files of given max duration, starting each file at RAP  
+<a id="split">__-split__</a> (string):   split in files of given max duration. Set [-rap] to start each file at RAP  
 <a id="split-size">__-split-size__</a> __-splits__ (string): split in files of given max size (in kb)  
 <a id="split-rap">__-split-rap__</a> __-splitr__ (string): split in files at each new RAP  
 <a id="split-chunk">__-split-chunk__</a> __-splitx__  `S:E` (string): extract a new file from `S` (number of seconds) to `E` with `E` a number (in seconds), `end` or `end-N`, N being the desired number of seconds before the end  
@@ -95,6 +95,10 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 * src=base64,DATA: base64 encoded udta data (will be stored in a single box of type CODE)  
 _Note: If no source is set, UDTA of type CODE will be removed_  
   
+  
+<a id="patch">__-patch__</a> (string):   apply box patch in the given file  
+  
+<a id="bo">__-bo__</a> (boolean):        freeze the order of boxes in input file  
   
 
 # Encryption/Decryption Options  

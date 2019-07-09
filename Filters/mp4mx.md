@@ -88,7 +88,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 * yes: clones all extension boxes  
 * udta: only loads udta  
   
-<a id="tmpd">__tmpd__</a> (string, no default): set temp dire for intermediate file(s)  
+<a id="tmpd">__tmpd__</a> (string, no default): set temp directory for intermediate file(s)  
 <a id="mvex">__mvex__</a> (boolean, default: _false_): set mvex after tracks  
 <a id="tkid">__tkid__</a> (unsigned int, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
 <a id="fdur">__fdur__</a> (boolean, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
@@ -104,5 +104,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="ssix">__ssix__</a> (boolean, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
 <a id="ccst">__ccst__</a> (boolean, default: _false_): insert coding constraint box for video tracks  
 <a id="maxchunk">__maxchunk__</a> (unsigned int, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
+<a id="noroll">__noroll__</a> (boolean, default: _false_): disable roll sample grouping  
+<a id="saio32">__saio32__</a> (boolean, default: _false_): set single segment mode for dash  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
   
