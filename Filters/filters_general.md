@@ -292,7 +292,7 @@ In this case, the destination will be cloned for each item, and all will be expo
 # Templating filter chains  
   
 There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accetp the input PIDs.  
-In such cases, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
+To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
 
 __Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
   
