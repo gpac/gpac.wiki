@@ -7,7 +7,7 @@
   
 Syntax is [-add](#add) / [-cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
 This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](mp4box-gen-opts/#new).  
-The supported input media types depend on your installation, check [filters documentation)[Filters] for more info.  
+The supported input media types depend on your installation, check [filters documentation](Filters) for more info.  
     
 To select a desired media track, the following syntax is used:  
 * `-add inputFile#video`: adds the first video track in `inputFile`. DOES NOT WORK for IsoMedia nor MPEG-2 TS files.  
