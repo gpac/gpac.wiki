@@ -1,4 +1,6 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » General<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
+MP4Box [option] input [option] [input]  
+    
 
 # General Options  
   
@@ -110,3 +112,16 @@ Options:
 <a id="crypt">__-crypt__</a> (string):   encrypt the input file using the given CryptFile  
 <a id="decrypt">__-decrypt__</a>  `[drm_file]` (string): decrypt the input file, potentially using the given CryptFile. If not given, will fail if the key management system is not supported  
 <a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri`is used  
+# Help Options:
+<a id="nodes">__-nodes__</a> (boolean):  list supported MPEG4 nodes  
+<a id="node">__-node__</a> (string):     get given MPEG4 node syntax and QP infolist  
+<a id="xnodes">__-xnodes__</a> (boolean): list supported X3D nodes  
+<a id="xnode">__-xnode__</a> (string):   get given X3D node syntax  
+<a id="snodes">__-snodes__</a> (boolean): list supported SVG nodes  
+<a id="languages">__-languages__</a> (boolean): list supported ISO 639 languages  
+<a id="boxes">__-boxes__</a> (boolean):  list all supported ISOBMF boxes and their syntax  
+<a id="fstat">__-fstat__</a> (boolean):  print filter session statistics (import/export/encrypt/decrypt/dashing)  
+<a id="fgraph">__-fgraph__</a> (boolean): print filter session graph (import/export/encrypt/decrypt/dashing)  
+<a id="v">__-v__</a> (boolean):          verbose mode  
+<a id="version">__-version__</a> (boolean): get build version  
+<a id="--">__---__</a>  INPUT (boolean): escape option if INPUT starts with `-` character  
