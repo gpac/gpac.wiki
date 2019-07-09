@@ -1,4 +1,5 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » General<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
+# Syntax
 MP4Box [option] input [option] [input]  
     
 
@@ -112,7 +113,7 @@ Options:
 <a id="crypt">__-crypt__</a> (string):   encrypt the input file using the given CryptFile  
 <a id="decrypt">__-decrypt__</a>  `[drm_file]` (string): decrypt the input file, potentially using the given CryptFile. If not given, will fail if the key management system is not supported  
 <a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri`is used  
-# Help Options:
+# Help Options
 <a id="nodes">__-nodes__</a> (boolean):  list supported MPEG4 nodes  
 <a id="node">__-node__</a> (string):     get given MPEG4 node syntax and QP infolist  
 <a id="xnodes">__-xnodes__</a> (boolean): list supported X3D nodes  
