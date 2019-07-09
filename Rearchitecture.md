@@ -138,6 +138,11 @@ gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4
 
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidates for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
+__Note__ For operations using a filter session in MP4Box, it is possible to view some information about the filter session:
+- -fstat: this will print the statistics per filter and per pid of the session
+- -fgraph: this will print the connections betwwen the filters in the session
+
+
 # MP4Client
 MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the [compositor](compositor) filter as a sink filter for video. 
 
