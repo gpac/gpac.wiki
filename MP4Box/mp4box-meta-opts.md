@@ -4,7 +4,7 @@
   
 IsoMedia files can be used as generic meta-data containers, for examples storing XML information and sample images for a movie. The resulting file may not always contain a movie as is the case with some HEIF files or MPEG-21 files.  
     
-These information can be stored at the file root level, as is the case for MPEG-21 file format, or at the moovie or track level for a regular movie.<a id="set-meta">__-set-meta__</a>  `ABCD[:tk=ID]` (string): set meta box type, with `ABCD` the four char meta type (NULL or 0 to remove meta)  
+These information can be stored at the file root level, as is the case for HEIF/IFF and MPEG-21 file formats, or at the moovie or track level for a regular movie.<a id="set-meta">__-set-meta__</a>  `ABCD[:tk=ID]` (string): set meta box type, with `ABCD` the four char meta type (NULL or 0 to remove meta)  
 * tk not set: use root (file) meta  
 * ID == 0: use moov meta  
 * ID != 0: use meta of given track  
