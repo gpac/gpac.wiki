@@ -130,7 +130,7 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 * :dopt:[OPTS]: set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-* @@f1[:args][@@fN:args]: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any ID specified  
+* @@f1[:args][@@fN:args]: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any Filter ID specified  
   
 _Note: `sopt`, `dopt` and `@@f` must be placed after all other options._  
 
@@ -160,7 +160,7 @@ _Note: Data referencing may fail on some files because it requires the framed da
 <a id="fps">__-fps__</a> (string, default: __25__): force frame rate for video and SUB subtitles import to the given value, expressed as a number or as `timescale-increment`.  
 _Note: For raw H263 import, default FPS is `15`, otherwise `25`_  
 
-__Warning: THIS IS IGNORED FOR IsoMedia IMPORT__  
+__Warning: This is ignored for ISOBMFF import, use `:rescale` option for that__  
   
 <a id="mpeg4">__-mpeg4__</a> (boolean):  force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
 <a id="agg">__-agg__</a> (int):          aggregate N audio frames in 1 sample (3GP media only).  
