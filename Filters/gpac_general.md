@@ -21,7 +21,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to seperate various arguments  
 - the first char is used to seperate argument names  
 - the second char, if present, is used to seperate names and values  
-- the third char, if present, is used to seperate fragments for pid sources  
+- the third char, if present, is used to seperate fragments for PID sources  
 - the fourth char, if present, is used for list separators (_sourceIDs_, _gfreg_, ...)  
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (see [filters help (-h doc)](filters_general))  
@@ -41,7 +41,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs  
-* props: print the supported builtin pid properties  
+* props: print the supported builtin PID properties  
 * links: print possible connections between each supported filters.  
 * links FNAME: print sources and sinks for filter `FNAME`  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given). For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`. Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_). By default only basic filter options and description are shown. Use `-ha` to show advanced options and filter IO capabilities, `-hx` for expert options, `-hh` for all options and filter capbilities  

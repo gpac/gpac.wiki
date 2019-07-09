@@ -3,10 +3,10 @@
 
 # General  
   
-Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A pid is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output pid may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
-_Note: When a pid cannot be connected to any filter, a warning is thrown and all packets dispatched on this pid will be destroyed. The session may however still run._  
-Each output pid carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filters_properties) ), or user-defined (identified by a string). Each pid tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
-Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting pids.  
+Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A PID is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output PID may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
+_Note: When a PID cannot be connected to any filter, a warning is thrown and all packets dispatched on this PID will be destroyed. The session may however still run._  
+Each output PID carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filters_properties) ), or user-defined (identified by a string). Each PID tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting PIDs.  
 Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
 
 # Property format  
@@ -161,18 +161,18 @@ fA:FID=1 fB:FID=2 fC:SID=1 fD:SID=1,2
 This indicates that `fD` only accepts input from `fA` and `fB` and `fC` only from `fA`  
 _Note: A filter with sourceID set cannot get input from filters with no IDs._  
 A sourceID name can be further extended using fragment identifier (`#` by default):  
-* name#PIDNAME: accepts only pid(s) with name `PIDNAME`  
-* name#TYPE: accepts only pids of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
-* name#TYPEN: accepts only `N`th pid of matching type from source  
-* name#P4CC=VAL: accepts only pids with property matching `VAL`.  
+* name#PIDNAME: accepts only PID(s) with name `PIDNAME`  
+* name#TYPE: accepts only PIDs of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
+* name#TYPEN: accepts only `N`th PID of matching type from source  
+* name#P4CC=VAL: accepts only PIDs with property matching `VAL`.  
 * name#PName=VAL: same as above, using the builtin name corresponding to the property.  
 * name#AnyName=VAL: same as above, using the name of a non built-in property.  
-If the property is not defined on the pid, the property is matched. Otherwise, its value is checked against the given value.  
+If the property is not defined on the PID, the property is matched. Otherwise, its value is checked against the given value.  
   
 The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`)  
-* name#P4CC=!VAL: accepts only pids with property NOT matching `VAL`.  
-* name#P4CC-VAL: accepts only pids with property strictly less than `VAL` (only for 1-dimension number properties).  
-* name#P4CC+VAL: accepts only pids with property strictly greater than `VAL` (only for 1-dimension number properties).  
+* name#P4CC=!VAL: accepts only PIDs with property NOT matching `VAL`.  
+* name#P4CC-VAL: accepts only PIDs with property strictly less than `VAL` (only for 1-dimension number properties).  
+* name#P4CC+VAL: accepts only PIDs with property strictly greater than `VAL` (only for 1-dimension number properties).  
   
 A sourceID name can also use wildcard or be empty to match a property regardless of the source filter:  
 Example
@@ -191,43 +191,43 @@ Example
 ```
 src=img.heif @#ItemID=200 vout
 ```  
-This indicates to connect to `vout` only pids with `ItemID` property equal to `200`  
+This indicates to connect to `vout` only PIDs with `ItemID` property equal to `200`  
 Example
 ```
 src=vid.mp4 @#PID=1 vout
 ```  
-This indicates to connect to `vout` only pids with `ID` property equal to `1`  
+This indicates to connect to `vout` only PIDs with `ID` property equal to `1`  
 Example
 ```
 src=vid.mp4 @#Width=640 vout
 ```  
-This indicates to connect to `vout` only pids with `Width` property equal to `640`  
+This indicates to connect to `vout` only PIDs with `Width` property equal to `640`  
 Example
 ```
 src=vid.mp4 @#Width-640 vout
 ```  
-This indicates to connect to `vout` only pids with `Width` property less than `640`  
+This indicates to connect to `vout` only PIDs with `Width` property less than `640`  
   
-Multiple fragment can be specified to check for multiple pid properties  
+Multiple fragment can be specified to check for multiple PID properties  
 Example
 ```
 src=vid.mp4 @#Width=640#Height+380 vout
 ```  
-This indicates to connect to `vout` only pids with `Width` property equal to `640` and `Height` greater than `380`  
+This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`  
   
 
-__Warning: If a filter pid gets connected to a loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
+__Warning: If a filter PID gets connected to a loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
   
 Example
 ```
 src=file.mp4 @ reframer dst=dump.mp4
 ```  
-This will link src `file.mp4` pid (type _file_) to dst `dump.mp4`filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the pid is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
+This will link src `file.mp4` PID (type _file_) to dst `dump.mp4`filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
 Example
 ```
 src=file.mp4 reframer @ dst=dump.mp4
 ```  
-This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src pid will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remux of the source file.  
+This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remux of the source file.  
 
 # Arguments inheriting  
   
@@ -260,11 +260,11 @@ This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and 
 Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with N zeros if needed. `$$` is an escape for $  
 `KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
 * num: replaced by file number if defined, 0 otherwise  
-* PID: ID of the source pid  
+* PID: ID of the source PID  
 * URL: URL of source file  
 * File: path on disk for source file  
-* p4cc=ABCD: uses pid property with 4CC value `ABCD`  
-* pname=VAL: uses pid property with name `VAL`  
+* p4cc=ABCD: uses PID property with 4CC value `ABCD`  
+* pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
 Templating can be usefull when encoding several qualities in one pass  
 Example
@@ -281,7 +281,7 @@ Example
 src=img.heif dst=dump_$ItemID$.jpg
 ```  
 In this case, only one item (likely the first declared in the file) will connect to the destination.  
-Other items will not be connected since the destination only accepts one input pid.  
+Other items will not be connected since the destination only accepts one input PID.  
 There is a special option `clone` allowing destination filters (__and only them__) to be cloned with the same arguments:  
 Example
 ```
@@ -308,15 +308,15 @@ In this case, each new `ServiceID` value found when connecting PIDs to the desti
 
 # Assigning PID properties  
   
-It is possible to define properties on output pids that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg #Name=Value. This sets output pids property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be declared as string.  
+It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`. This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be declared as string.  
 
-__Warning: Properties are not filtered and override the source props, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
+__Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
   
 Example
 ```
 -i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
 ```  
-This will mux the streams in `dump.ts`, using `ServiceID` 4 for pids from `v1.mp4` and `ServiceID` 2 for pids from `v2.mp4`  
+This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`  
 
 # External filters  
   
