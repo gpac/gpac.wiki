@@ -20,7 +20,7 @@ The above command will open the given `source.ts` file and print properties of e
 
 
 __Discussion__  
-As usual with GPAC, any source can be used, and any number of sources can also be used with the inspect filter.
+As usual with ```gpac```, any source can be used, and any number of sources can also be used with the inspect filter.
 
 ```
 gpac -i source1.h264 -i source2.aac inspect
@@ -39,7 +39,7 @@ gpac -i source.mp4 inspect:deep
 
 The above command will open the given `source.mp4` file and print properties of each PID found in the source and properties of each packet of each PID. There is no guarantee of the order of packets, depending on source type, scheduling modes, etc.   
 
-To force seperate reporting per pid, use
+To force separate reporting per pid, use
 
 ```
 gpac -i source.mp4 inspect:deep:interleave=false
@@ -48,7 +48,7 @@ gpac -i source.mp4 inspect:deep:interleave=false
 
 # Filtering the inspection
 
-There are many cases where all the information of each packet is not really usefull to understant a file. You can filter the packet properties you want to dump using the [fmt](inspect#fmt) option. 
+There are many cases where all the information of each packet is not really useful to understand a file. You can filter the packet properties you want to dump using the [fmt](inspect#fmt) option. 
 ```
 gpac -i source.mp4 inspect:interleave=false:fmt=%num%-%dts%-%cts%-%sap%-%size%%lf%:log=dump.txt
 ```
@@ -65,7 +65,7 @@ The full list of options for the packet information log is given in the [inspect
 ```
 gpac -i source.mp4 inspect:interleave=false:fmt="PCK%num% DTS=%dts% CTS=%cts% SAP=%sap% size=%size%%lf%":log=dump.txt
 ```
-This is the same as above with some nicer formating of the output:
+This is the same as above with some nicer formatting of the output:
 ```
 PCK1 DTS=0 CTS=0 SAP=1 size=200
 PCK2 DTS=1 CTS=1 SAP=0 size=10
@@ -86,4 +86,4 @@ The above command will open the given `source.mp4` file and create an XML dump o
 - MPEG1/2/4 video
 - MPEG1/2 audio
 
-This is still a work in progress, more media types need to be added and deeper analysys of the packets should be done. It however helps you check consistency of systems layer information (timing, SAP, dependency information) with frame properties.
+This is still a work in progress, more media types need to be added and deeper analysis of the packets should be done. It however helps you check consistency of systems layer information (timing, SAP, dependency information) with frame properties.
