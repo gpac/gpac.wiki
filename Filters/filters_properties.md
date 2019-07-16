@@ -171,6 +171,10 @@ ColorPrimaries | unsigned int | D | Indicate color primaries for a visual pid (s
 ColorTransfer | unsigned int | D | Indicate color transfer characteristics for a visual pid (see ISO/IEC 23001-8) | CTRC    
 ColorMatrixCoef | unsigned int | D | Indicate color matrix coeficient for a visual pid (see ISO/IEC 23001-8) | CMXC    
 FullRange | unsigned int | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8) | CFRA    
+FragStart | unsigned int | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
+FragRange | 64-bit fraction | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
+SIDXRange | 64-bit fraction | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
+MoofTemplate | data | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionnally sidx) | MFTP    
 
 # Pixel formats  
   

@@ -34,6 +34,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="alltk">__alltk__</a> (boolean, default: _false_): declare all tracks even disabled ones  
 <a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
 <a id="expart">__expart__</a> (boolean, default: _true_): expose cover art as a dedicated video pid  
+<a id="sigfrag">__sigfrag__</a> (boolean, default: _false_): signal fragment and segment boundaries of source on output packets  
 <a id="tkid">__tkid__</a> (string, no default): declare only track based on given param- integer value: declares track with the given ID  
 * audio: declares first audio track  
 * video: declares first video track  

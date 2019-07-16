@@ -60,7 +60,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="moof_first">__moof_first__</a> (boolean, default: _true_): generate fragments starting with moof then mdat  
 <a id="abs_offset">__abs_offset__</a> (boolean, default: _false_): use absolute file offset in fragments rather than offsets from moof  
 <a id="fsap">__fsap__</a> (boolean, default: _true_): split truns in video fragments at SAPs to reduce file size  
-<a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx  
+<a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
 <a id="m4cc">__m4cc__</a> (string, no default): 4 character code of empty box to appen at the end of a segment  
 <a id="chain_sidx">__chain_sidx__</a> (boolean, default: _false_): use daisy-chaining of SIDX  
 <a id="msn">__msn__</a> (unsigned int, default: _1_): sequence number of first moof to N  

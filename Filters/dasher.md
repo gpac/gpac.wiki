@@ -125,14 +125,22 @@ __Warning: Cues shall be listed in decoding order. Cue files can be specified fo
   
   
 
+## Manifest Generation only mode  
+The segmenter can try to generate manifests from already fragmented ISOBMFF inputs using [sigfrag](#sigfrag).  
+In this case, segment boundaries are attached to each packet starting a segment and used to drive the segmentation.  
+This should only be used with single-track ISOBMFF sources. If onDemand [profile](#profile) is requested, sources have to be formatted as a DASH self-initializing media segment with the proper sidx.  
+This mode automatically disables templates and forces [sseg](#sseg) for all profiles except onDemand ones.  
+The manifest generation only mode supports both MPD and HLS generation.  
+  
+
 ## Muxer development considerations  
 Output muxers allowing segmented output must obey the following:  
 - add a "DashMode" capability to their input caps (value of the cap is ignored, only its presence is required)  
 - inspect packet properties  
- * FileNumber: gives the signal of a new DASH segment  
- * FileName: gives the optional file name (if not present, output shall be a single file). It is only set for packet carrying the "FileNumber" property, and only on one PID (usually the first) for multiplexed outputs  
+ * FileNumber: if set, indicate the start of a new DASH segment  
+ * FileName: if set, indicate the file name. If not present, output shall be a single file. It is only set for packet carrying the "FileNumber" property, and only on one PID (usually the first) for multiplexed outputs  
  * IDXName: gives the optional index name (if not present, index shall be in the same file as dash segment). Only used for MPEG-2 TS for now  
- * EODS: property is set on packets with no DATA, no TS to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
+ * EODS: property is set on packets with no payload and no timestamp to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  
 - for muxers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
 - the following filter options are passed to muxers, which should declare them as arguments:  
@@ -240,4 +248,5 @@ The dasher will add the following properties to the output PIDs:
 <a id="cmpd">__cmpd__</a> (boolean, default: _false_): skip line feed and spaces in MPD XML for more compacity  
 <a id="styp">__styp__</a> (string, no default): indicate the 4CC to use for styp boxes when using ISOBMFF output  
 <a id="dual">__dual__</a> (boolean, no default): indicate to produce both MPD and M3U files  
+<a id="sigfrag">__sigfrag__</a> (boolean, no default): use manifest generation only mode - see filter help  
   
