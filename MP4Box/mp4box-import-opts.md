@@ -122,15 +122,15 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :stz2: use compact size table (for low-bitrates)  
 * :bitdepth=VAL: set bit depth to VAL for imported video content (default is 24)  
 * :colr=OPT: set color profile for imported video content (see ISO/IEC 23001-8). `OPT` is formatted as:  
- * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
- * nclx,p,t,m,r: same as `nclx` with r full range flag  
- * prof,path: with path indicating the file containing the ICC color profile  
- * rICC,path: with path indicating the file containing the restricted ICC color profile  
+  * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
+  * nclx,p,t,m,r: same as `nclx` with r full range flag  
+  * prof,path: with path indicating the file containing the ICC color profile  
+  * rICC,path: with path indicating the file containing the restricted ICC color profile  
 * :tc=VAL: inject a single QT timecode. `VAL` is formated as:  
- * FPS,h,m,s,f: integer framerate, hours, minutes, seconds and frame number  
- * FPS_n/FPS_d,h,m,s,f: drop-frame framerate, hours, minutes, seconds and frame number  
- * FPS,frame: integer framerate, frame number (counter mode of timecode tracks)  
- * FPS_n/FPS_d,frame: drop-frame framerate, frame number (counter mode of timecode tracks)  
+  * FPS,h,m,s,f: integer framerate, hours, minutes, seconds and frame number  
+  * FPS_n/FPS_d,h,m,s,f: drop-frame framerate, hours, minutes, seconds and frame number  
+  * FPS,frame: integer framerate, frame number (counter mode of timecode tracks)  
+  * FPS_n/FPS_d,frame: drop-frame framerate, frame number (counter mode of timecode tracks)  
 * :fstat: print filter session stats after import  
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
