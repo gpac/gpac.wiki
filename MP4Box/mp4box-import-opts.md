@@ -48,10 +48,11 @@ Allowed per-file options:
 * :ovsbr: same as [-ovsbr](#ovsbr)  
 * :ps: same as [-ps](#ps)  
 * :psx: same as [-psx](#psx)  
-* :asemode=MODE: set the mode to create the AudioSampleEntry - v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
- * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
- * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
- * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2)  
+* :asemode=MODE: set the mode to create the AudioSampleEntry  
+  * v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
+  * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
+  * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
+  * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2)  
 * :audio_roll=N: add a roll sample group with roll_distance `N`  
 * :mpeg4: same as [-mpeg4](#mpeg4) option  
 * :nosei: discard all SEI messages during import  
