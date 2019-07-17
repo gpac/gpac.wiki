@@ -59,15 +59,15 @@ Allowed per-file options:
 * :svc: import SVC/LHVC with explicit signaling (no AVC base compatibility)  
 * :nosvc: discard SVC/LHVC data when importing  
 * :svcmode=MODE: set SVC/LHVC import mode  
- * split: each layer is in its own track  
- * merge: all layers are merged in a single track  
- * splitbase: all layers are merged in a track, and the AVC base in another  
- * splitnox: each layer is in its own track, and no extractors are written  
- * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
+  * split: each layer is in its own track  
+  * merge: all layers are merged in a single track  
+  * splitbase: all layers are merged in a track, and the AVC base in another  
+  * splitnox: each layer is in its own track, and no extractors are written  
+  * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
 * :temporal: set HEVC/LHVC temporal sublayer import mode  
- * split: each sublayer is in its own track  
- * splitbase: all sublayers are merged in a track, and the HEVC base in another  
- * splitnox: each layer is in its own track, and no extractors are written  
+  * split: each sublayer is in its own track  
+  * splitbase: all sublayers are merged in a track, and the HEVC base in another  
+  * splitnox: each layer is in its own track, and no extractors are written  
 * :subsamples: add SubSample information for AVC+SVC  
 * :deps: import sample dependency information for AVC and HEVC  
 * :ccst: add default HEIF ccst box to visual sample entry  
@@ -85,9 +85,9 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :negctts: use negative CTS-DTS offsets (ISO4 brand)  
 * :chap: specify the track is a chapter track  
 * :chapter=NAME: add a single chapter (old nero format) with given name lasting the entire file- :chapfile=file: adds a chapter file (old nero format)- :layout=WxHxXxY: specify the track layout  
- - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
- - if Y=-1, the layout is moved to the bottom of the track area  
- - X and Y can be omitted (:layout=WxH)  
+  - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
+  - if Y=-1, the layout is moved to the bottom of the track area  
+  - X and Y can be omitted (:layout=WxH)  
 * :rescale=TS: force media timescale to TS !! changes the media duration  
 * :timescale=TS: set imported media timescale to TS.  
 * :moovts=TS: set movie timescale to TS. A negative value picks the media timescale of the first track imported.  
@@ -101,9 +101,9 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :font=name: specify font name for text import (default `Serif`)  
 * :size=s: specify font size for text import (default `18`)  
 * :text_layout=WxHxXxY: specify the track text layout  
- - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
- - if Y=-1, the layout is moved to the bottom of the track area  
- - X and Y can be omitted (:layout=WxH)  
+  - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
+  - if Y=-1, the layout is moved to the bottom of the track area  
+  - X and Y can be omitted (:layout=WxH)  
 * :swf-global: all SWF defines are placed in first scene replace rather than when needed  
 * :swf-no-ctrl: use a single stream for movie control and dictionary (this will disable ActionScript)  
 * :swf-no-text: remove all SWF text  
