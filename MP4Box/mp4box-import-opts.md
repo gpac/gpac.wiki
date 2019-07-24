@@ -153,21 +153,21 @@ _Note: Each listed file is concatenated as if called with -cat_
 
 __Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__  
   
-<a id="keep-sys">__-keep-sys__</a> (boolean): keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
-<a id="dref">__-dref__</a> (boolean):    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.  
+<a id="keep-sys">__-keep-sys__</a>:      keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
+<a id="dref">__-dref__</a>:              keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.  
 _Note: Data referencing may fail on some files because it requires the framed data (eg an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
-<a id="no-drop">__-no-drop__</a> (boolean): force constant FPS when importing AVI video  
-<a id="packed">__-packed__</a> (boolean): force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  
-<a id="sbr">__-sbr__</a> (boolean):      backward compatible signaling of AAC-SBR  
-<a id="sbrx">__-sbrx__</a> (boolean):    non-backward compatible signaling of AAC-SBR  
-<a id="ps">__-ps__</a> (boolean):        backward compatible signaling of AAC-PS  
-<a id="psx">__-psx__</a> (boolean):      non-backward compatible signaling of AAC-PS  
-<a id="ovsbr">__-ovsbr__</a> (boolean):  oversample SBR import (SBR AAC, PS AAC and oversampled SBR cannot be detected at import time)  
+<a id="no-drop">__-no-drop__</a>:        force constant FPS when importing AVI video  
+<a id="packed">__-packed__</a>:          force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  
+<a id="sbr">__-sbr__</a>:                backward compatible signaling of AAC-SBR  
+<a id="sbrx">__-sbrx__</a>:              non-backward compatible signaling of AAC-SBR  
+<a id="ps">__-ps__</a>:                  backward compatible signaling of AAC-PS  
+<a id="psx">__-psx__</a>:                non-backward compatible signaling of AAC-PS  
+<a id="ovsbr">__-ovsbr__</a>:            oversample SBR import (SBR AAC, PS AAC and oversampled SBR cannot be detected at import time)  
 <a id="fps">__-fps__</a> (string, default: __25__): force frame rate for video and SUB subtitles import to the given value, expressed as a number or as `timescale-increment`.  
 _Note: For raw H263 import, default FPS is `15`, otherwise `25`_  
 
 __Warning: This is ignored for ISOBMFF import, use `:rescale` option for that__  
   
-<a id="mpeg4">__-mpeg4__</a> (boolean):  force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
+<a id="mpeg4">__-mpeg4__</a>:            force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
 <a id="agg">__-agg__</a> (int):          aggregate N audio frames in 1 sample (3GP media only).  
 _Note: Maximum value is 15_  

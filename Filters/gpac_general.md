@@ -5,14 +5,14 @@ Usage: gpac [options] FILTER [LINK] FILTER [...]
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
 boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
   
-<a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
-<a id="ltf">__-ltf__</a> (boolean):      load test-unit filters (used for for unit tests only)  
+<a id="mem-track">__-mem-track__</a>:    enable memory tracker  
+<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
+<a id="ltf">__-ltf__</a>:                load test-unit filters (used for for unit tests only)  
 <a id="loop">__-loop__</a> (int):        loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int):    run for the given amount of milliseconds  
-<a id="stats">__-stats__</a> (boolean):  print stats after execution  
-<a id="graph">__-graph__</a> (boolean):  print graph after execution  
-<a id="k">__-k__</a> (boolean):          enable keyboard interaction from command line  
+<a id="stats">__-stats__</a>:            print stats after execution  
+<a id="graph">__-graph__</a>:            print graph after execution  
+<a id="k">__-k__</a>:                    enable keyboard interaction from command line  
 <a id="r">__-r__</a> (string):           enable reporting  
 * r: runtime reporting  
 * r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx`for ISOBMFF muxer only  
@@ -48,16 +48,16 @@ boolean values do not need any value specified. Other types shall be formatted a
   
 <a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there  
 <a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
-<a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optionnal). Can be specified several times  
-<a id="uncache">__-uncache__</a> (boolean): revert all items in GPAC cache directory to their original name and server path  
-<a id="wc">__-wc__</a> (boolean):        write all core options in the config file unless already set  
-<a id="we">__-we__</a> (boolean):        write all file extensions in the config file unless already set (usefull to change some default file extensions)  
-<a id="wf">__-wf__</a> (boolean):        write all filter options in the config file unless already set  
-<a id="wfx">__-wfx__</a> (boolean):      write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
-<a id="dbg-edges">__-dbg-edges__</a> (boolean): log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="no-block">__-no-block__</a> (boolean): disable blocking mode of filters  
-<a id="no-reg">__-no-reg__</a> (boolean): disable regulation (no sleep) in session  
-<a id="no-reassign">__-no-reassign__</a> (boolean): disable source filter reassignment in pid graph resolution  
+<a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optional). Can be specified several times  
+<a id="uncache">__-uncache__</a>:        revert all items in GPAC cache directory to their original name and server path  
+<a id="wc">__-wc__</a>:                  write all core options in the config file unless already set  
+<a id="we">__-we__</a>:                  write all file extensions in the config file unless already set (usefull to change some default file extensions)  
+<a id="wf">__-wf__</a>:                  write all filter options in the config file unless already set  
+<a id="wfx">__-wfx__</a>:                write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
+<a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
+<a id="no-block">__-no-block__</a>:      disable blocking mode of filters  
+<a id="no-reg">__-no-reg__</a>:          disable regulation (no sleep) in session  
+<a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
@@ -68,11 +68,11 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
-<a id="no-probe">__-no-probe__</a> (boolean): disable data probing on sources and relies on extension (faster load but more error-prone)  
-<a id="no-argchk">__-no-argchk__</a> (boolean): disable tracking of argument usage (all arguments will be considered as used)  
+<a id="no-probe">__-no-probe__</a>:      disable data probing on sources and relies on extension (faster load but more error-prone)  
+<a id="no-argchk">__-no-argchk__</a>:    disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
-<a id="no-graph-cache">__-no-graph-cache__</a> (boolean): disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
-<a id="no-reservoir">__-no-reservoir__</a> (boolean): disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
+<a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
+<a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
 # Using Aliases
 The gpac command line can become quite complex when many sources or filters are used. In order to simplify this, an alias system is provided.  
   

@@ -52,8 +52,8 @@ __Warning: This is not compatible with other DASH options and does not convert a
 <a id="tmp">__-tmp__</a> (string):       specify directory for temporary file creation  
 <a id="profile">__-profile__</a> (string, values: _onDemand|live|main|simple|full|hbbtv1.5:live|dashavc264:live|dashavc264:onDemand_): specify the target DASH profile, and set default options to ensure conformance to the desired profile. Default profile is `full` in static mode, `live` in dynamic mode  
 <a id="profile-ext">__-profile-ext__</a> (string): specify a list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
-<a id="rap">__-rap__</a> (boolean):      ensure that segments begin with random access points, segment durations might vary depending on the source encoding  
-<a id="frag-rap">__-frag-rap__</a> (boolean): ensure that all fragments begin with random access points (duration might vary depending on the source encoding)  
+<a id="rap">__-rap__</a>:                ensure that segments begin with random access points, segment durations might vary depending on the source encoding  
+<a id="frag-rap">__-frag-rap__</a>:      ensure that all fragments begin with random access points (duration might vary depending on the source encoding)  
 <a id="segment-name">__-segment-name__</a> (string): set the segment name for generated segments. If not set (default), segments are concatenated in output file except in `live` profile where `dash_%%s`. Supported replacement strings are:  
 - $Number[%%0Nd]$ is replaced by the segment number, possibly prefixed with 0.  
 - $RepresentationID$ is replaced by representation name.  
@@ -67,9 +67,9 @@ __Warning: This is not compatible with other DASH options and does not convert a
 <a id="segment-ext">__-segment-ext__</a> (string, default: __m4s__): set the segment extension, `null` means no extension  
 <a id="init-segment-ext">__-init-segment-ext__</a> (string, default: __mp4__): set the segment extension for init, index and bitstream switching segments, `null` means no extension  
   
-<a id="segment-timeline">__-segment-timeline__</a> (boolean): use `SegmentTimeline` when generating segments  
+<a id="segment-timeline">__-segment-timeline__</a>: use `SegmentTimeline` when generating segments  
 <a id="segment-marker">__-segment-marker__</a>  `MARK` (string): add a box of type `MARK` (4CC) at the end of each DASH segment  
-<a id="insert-utc">__-insert-utc__</a> (boolean): insert UTC clock at the beginning of each ISOBMF segment  
+<a id="insert-utc">__-insert-utc__</a>:  insert UTC clock at the beginning of each ISOBMF segment  
 <a id="base-url">__-base-url__</a> (string): set Base url at MPD level. Can be used several times.  
 
 __Warning: this does not  modify generated files location__  
@@ -79,7 +79,7 @@ __Warning: this does not  modify generated files location__
 <a id="mpd-info-url">__-mpd-info-url__</a> (string): set MPD info url  
 <a id="cprt">__-cprt__</a> (string):     add copyright string to MPD  
 <a id="dash-ctx">__-dash-ctx__</a> (string): store/restore DASH timing from indicated file  
-<a id="dynamic">__-dynamic__</a> (boolean): use dynamic MPD type instead of static  
+<a id="dynamic">__-dynamic__</a>:        use dynamic MPD type instead of static  
 <a id="last-dynamic">__-last-dynamic__</a> (string): same as [-dynamic](#dynamic) but close the period (insert lmsg brand if needed and update duration)  
 <a id="mpd-duration">__-mpd-duration__</a> (number, default: __0__): set the duration in second of a live session (if `0`, you must use [-mpd-refresh](#mpd-refresh))  
 <a id="mpd-refresh">__-mpd-refresh__</a> (number): specify MPD update time in seconds  
@@ -89,7 +89,7 @@ __Warning: this does not  modify generated files location__
 <a id="min-buffer">__-min-buffer__</a> (int): specify MPD min buffer time in ms  
 <a id="ast-offset">__-ast-offset__</a> (int, default: __0__): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
 <a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash) and [-frag](#frag) are expressed in given timexale (units per seconds)  
-<a id="mem-frags">__-mem-frags__</a> (boolean): fragmentation happens in memory rather than on disk before flushing to disk  
+<a id="mem-frags">__-mem-frags__</a>:    fragmentation happens in memory rather than on disk before flushing to disk  
 <a id="pssh">__-pssh__</a> (Enum):       set pssh store mode.  
 * v: initial movie  
 * f: movie fragments  
@@ -97,23 +97,23 @@ __Warning: this does not  modify generated files location__
 * mv, vm: in initial movie and MPD  
 * mf, fm: in movie fragments and MPD  
   
-<a id="sample-groups-traf">__-sample-groups-traf__</a> (boolean): store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
-<a id="mvex-after-traks">__-mvex-after-traks__</a> (boolean): store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
-<a id="no-cache">__-no-cache__</a> (boolean): disable file cache for dash inputs  
-<a id="no-loop">__-no-loop__</a> (boolean): disable looping content in live mode and uses period switch instead  
-<a id="hlsc">__-hlsc__</a> (boolean):    insert UTC in variant playlists for live HLS  
-<a id="bound">__-bound__</a> (boolean):  enable video segmentation with same method as audio (i.e.: always try to split before or at the segment boundary - not after)  
+<a id="sample-groups-traf">__-sample-groups-traf__</a>: store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
+<a id="mvex-after-traks">__-mvex-after-traks__</a>: store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
+<a id="no-cache">__-no-cache__</a>:      disable file cache for dash inputs  
+<a id="no-loop">__-no-loop__</a>:        disable looping content in live mode and uses period switch instead  
+<a id="hlsc">__-hlsc__</a>:              insert UTC in variant playlists for live HLS  
+<a id="bound">__-bound__</a>:            enable video segmentation with same method as audio (i.e.: always try to split before or at the segment boundary - not after)  
   
-<a id="closest">__-closest__</a> (boolean): enable video segmentation closest to the segment boundary (before or after)  
+<a id="closest">__-closest__</a>:        enable video segmentation closest to the segment boundary (before or after)  
 <a id="subsegs-per-sidx">__-subsegs-per-sidx__</a> (int): set the number of subsegments to be written in each SIDX box  
 * 0: a single SIDX box is used per segment  
 * -1: no SIDX box is used  
   
-<a id="ssix">__-ssix__</a> (boolean):    enable SubsegmentIndexBox describing 2 ranges, first one from moof to end of first I-frame, second one unmapped. This does not work with daisy chaining mode enabled  
-<a id="url-template">__-url-template__</a> (boolean): use SegmentTemplate instead of explicit sources in segments. Ignored if segments are stored in the output file  
-<a id="daisy-chain">__-daisy-chain__</a> (boolean): use daisy-chain SIDX instead of hierarchical. Ignored if frags/sidx is 0  
-<a id="single-segment">__-single-segment__</a> (boolean): use a single segment for the whole file (OnDemand profile)  
-<a id="single-file">__-single-file__</a> (boolean, default: __yes__): use a single file for the whole file (default)  
+<a id="ssix">__-ssix__</a>:              enable SubsegmentIndexBox describing 2 ranges, first one from moof to end of first I-frame, second one unmapped. This does not work with daisy chaining mode enabled  
+<a id="url-template">__-url-template__</a>: use SegmentTemplate instead of explicit sources in segments. Ignored if segments are stored in the output file  
+<a id="daisy-chain">__-daisy-chain__</a>: use daisy-chain SIDX instead of hierarchical. Ignored if frags/sidx is 0  
+<a id="single-segment">__-single-segment__</a>: use a single segment for the whole file (OnDemand profile)  
+<a id="single-file">__-single-file__</a>: use a single file for the whole file (default)  
 <a id="bs-switching">__-bs-switching__</a> (string, default: __inband__, values: _inband|merge|multi|no|single_): set bitstream switching mode  
 * inband: use inband param set and a single init segment  
 * merge: try to merge param sets in a single sample description, fallback to `no`  
@@ -123,11 +123,11 @@ __Warning: this does not  modify generated files location__
   
 <a id="moof-sn">__-moof-sn__</a> (int):  set sequence number of first moof to given value  
 <a id="tfdt">__-tfdt__</a> (int):        set TFDT of first traf to given value in SCALE units (cf -dash-scale)  
-<a id="no-frags-default">__-no-frags-default__</a> (boolean): disable default fragments flags in trex (required by some dash-if profiles and CMAF/smooth streaming compatibility)  
-<a id="single-traf">__-single-traf__</a> (boolean): use a single track fragment per moof (smooth streaming and derived specs may require this)  
-<a id="tfdt-traf">__-tfdt-traf__</a> (boolean): use a tfdt per track fragment (when -single-traf is used)  
+<a id="no-frags-default">__-no-frags-default__</a>: disable default fragments flags in trex (required by some dash-if profiles and CMAF/smooth streaming compatibility)  
+<a id="single-traf">__-single-traf__</a>: use a single track fragment per moof (smooth streaming and derived specs may require this)  
+<a id="tfdt-traf">__-tfdt-traf__</a>:    use a tfdt per track fragment (when -single-traf is used)  
 <a id="dash-ts-prog">__-dash-ts-prog__</a> (int): program_number to be considered in case of an MPTS input file  
-<a id="frag-rt">__-frag-rt__</a> (boolean): when using fragments in live mode, flush fragments according to their timing  
+<a id="frag-rt">__-frag-rt__</a>:        when using fragments in live mode, flush fragments according to their timing  
 <a id="cp-location">__-cp-location__</a> (string, values: _as|repoth_): set ContentProtection element location  
 * as: sets ContentProtection in AdaptationSet element  
 * rep: sets ContentProtection in Representation element  
@@ -138,4 +138,4 @@ __Warning: this does not  modify generated files location__
 __Warning: Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size__  
   
 <a id="cues">__-cues__</a> (string):     ignore dash duration and segment according to cue times in given XML file (tests/media/dash_cues for examples)  
-<a id="strict-cues">__-strict-cues__</a> (boolean): throw error if something is wrong while parsing cues or applying cue-based segmentation  
+<a id="strict-cues">__-strict-cues__</a>: throw error if something is wrong while parsing cues or applying cue-based segmentation  

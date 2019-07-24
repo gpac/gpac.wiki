@@ -124,7 +124,7 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
   
 
 ## Quick links  
-Link between filters may be manually specified. The syntax is an `@` character optionnaly followed by an integer (0 if omitted). This indicates which previous (0-based) filters should be link to the next filter listed. Only the last link directive occuring before a filter is used to setup links for that filter.  
+Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates which previous (0-based) filters should be link to the next filter listed. Only the last link directive occuring before a filter is used to setup links for that filter.  
 Example
 ```
 fA fB @1 fC

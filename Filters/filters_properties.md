@@ -33,7 +33,7 @@ InitialObjectDescriptor | boolean |  | Indicates if pid is declared in the IOD f
 Unframed | boolean |  | Indicates that the media data is not framed, i.e. each packet is not a complete AU/frame or is not in internal format (eg annexB for avc/hevc, adts for aac) | PFRM    
 UnframedAU | boolean |  | Indicates that the unframed media still has correct AU boundaries: one packet is one full AU, but the packet format might not be the internal one (eg annexB for avc/hevc, adts for aac) | PFRF    
 LATM | boolean |  | Indicates media is unframed AAC in LATM format | LATM    
-Duration | fraction |  | Media duration | PDUR    
+Duration | 64-bit fraction |  | Media duration | PDUR    
 NumFrames | unsigned int | D | Number of frames in the stream | NFRM    
 ConstantFrameSize | unsigned int |  | Size of the frames for constant frame size streams | CFRS    
 TimeshiftDepth | fraction | D | Depth of the timeshift buffer | PTSD    
@@ -174,7 +174,7 @@ FullRange | unsigned int | D | Indicate color full range flag for a visual pid (
 FragStart | unsigned int | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | 64-bit fraction | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
 SIDXRange | 64-bit fraction | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
-MoofTemplate | data | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionnally sidx) | MFTP    
+MoofTemplate | data | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
 
 # Pixel formats  
   

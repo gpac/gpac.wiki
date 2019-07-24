@@ -5,20 +5,20 @@
 MP4Box can be used to extract media tracks from MP4 files. If you need to convert these tracks however, please check the [filters doc](Filters).  
     
 Options:  
-<a id="raw">__-raw__</a> (string):       extract given track in raw format when supported. Use `ID:output=FileName` to set output file name  
-<a id="raws">__-raws__</a> (string):     extract each sample of the given track to a file. Use `ID:N`to extract the Nth sample  
+<a id="raw">__-raw__</a> (string):       extract given track in raw format when supported. Use `tkID:output=FileName` to set output file name  
+<a id="raws">__-raws__</a> (string):     extract each sample of the given track to a file. Use `tkID:N`to extract the Nth sample  
 <a id="nhnt">__-nhnt__</a> (int):        extract given track to [NHNT](nhntr) format  
-<a id="nhml">__-nhml__</a> (string):     extract given track to [NHML](nhmlr) format. Use `ID:full` for full NHML dump  
-<a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `ID:embedded` to include media data in the WebVTT file  
+<a id="nhml">__-nhml__</a> (string):     extract given track to [NHML](nhmlr) format. Use `tkID:full` for full NHML dump  
+<a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `tkID:embedded` to include media data in the WebVTT file  
 <a id="single">__-single__</a> (int):    extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int):          extract given track as raw media in __experimental__ XML streaming instructions  
 <a id="avi">__-avi__</a> (int):          extract given track to an avi file  
 <a id="avi">__-avi__</a> (int):          same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
 <a id="aviraw">__-aviraw__</a> (string, values: _video|audio_): extract AVI track in raw format; parameter can be `video`, `audio`or `audioN`  
-<a id="saf">__-saf__</a> (boolean):      remux file to SAF multiplex  
-<a id="dvbhdemux">__-dvbhdemux__</a> (boolean): demux DVB-H file into IP Datagrams sent on the network  
+<a id="saf">__-saf__</a>:                remux file to SAF multiplex  
+<a id="dvbhdemux">__-dvbhdemux__</a>:    demux DVB-H file into IP Datagrams sent on the network  
 <a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
-<a id="diod">__-diod__</a> (boolean):    extract file IOD in raw format  
+<a id="diod">__-diod__</a>:              extract file IOD in raw format  
 
 # File Dumping  
   
@@ -26,42 +26,42 @@ Options:
 MP4Box has many dump functionalities, from simple track listing to more complete reporting of special tracks.  
     
 Options:  
-<a id="stdb">__-stdb__</a> (boolean):    dump/write to stdout and assume stdout is opened in binary mode  
-<a id="stdb">__-stdb__</a> (boolean):    dump/write to stdout  and try to reopen stdout in binary mode  
+<a id="stdb">__-stdb__</a>:              dump/write to stdout and assume stdout is opened in binary mode  
+<a id="stdb">__-stdb__</a>:              dump/write to stdout  and try to reopen stdout in binary mode  
 <a id="info">__-info__</a> (string):     print movie info (no parameter) or track info with specified ID  
-<a id="diso">__-diso__</a> (boolean):    dump IsoMedia file boxes in XML output  
-<a id="dxml">__-dxml__</a> (boolean):    dump IsoMedia file boxes and known track samples in XML output  
-<a id="bt">__-bt__</a> (boolean):        dump scene to BT format  
-<a id="xmt">__-xmt__</a> (boolean):      dump scene to XMT format  
-<a id="wrl">__-wrl__</a> (boolean):      dump scene to VRML format  
-<a id="x3d">__-x3d__</a> (boolean):      dump scene to X3D XML format  
-<a id="x3dc">__-x3dc__</a> (boolean):    dump scene to X3D VRML format  
-<a id="lsr">__-lsr__</a> (boolean):      dump scene to LASeR XML (XSR) format  
-<a id="drtp">__-drtp__</a> (boolean):    dump rtp hint samples structure to XML output  
-<a id="dts">__-dts__</a> (boolean):      print sample timing, size and position in file to text output  
-<a id="dtsx">__-dtsx__</a> (boolean):    same as [-dts](#dts) but does not print offset  
-<a id="dtsc">__-dtsc__</a> (boolean):    same as [-dts](#dts) but analyse each sample for duplicated dts/cts (_slow !_)  
-<a id="dtsxc">__-dtsxc__</a> (boolean):  same as [-dtsc](#dtsc) but does not print offset (_slow !_)  
+<a id="diso">__-diso__</a>:              dump IsoMedia file boxes in XML output  
+<a id="dxml">__-dxml__</a>:              dump IsoMedia file boxes and known track samples in XML output  
+<a id="bt">__-bt__</a>:                  dump scene to BT format  
+<a id="xmt">__-xmt__</a>:                dump scene to XMT format  
+<a id="wrl">__-wrl__</a>:                dump scene to VRML format  
+<a id="x3d">__-x3d__</a>:                dump scene to X3D XML format  
+<a id="x3dc">__-x3dc__</a>:              dump scene to X3D VRML format  
+<a id="lsr">__-lsr__</a>:                dump scene to LASeR XML (XSR) format  
+<a id="drtp">__-drtp__</a>:              dump rtp hint samples structure to XML output  
+<a id="dts">__-dts__</a>:                print sample timing, size and position in file to text output  
+<a id="dtsx">__-dtsx__</a>:              same as [-dts](#dts) but does not print offset  
+<a id="dtsc">__-dtsc__</a>:              same as [-dts](#dts) but analyse each sample for duplicated dts/cts (_slow !_)  
+<a id="dtsxc">__-dtsxc__</a>:            same as [-dtsc](#dtsc) but does not print offset (_slow !_)  
 <a id="dnal">__-dnal__</a> (int):        print NAL sample info of given track  
 <a id="dnalc">__-dnalc__</a> (int):      print NAL sample info of given track, adding CRC for each nal  
-<a id="sdp">__-sdp__</a> (boolean):      dump SDP description of hinted file  
+<a id="sdp">__-sdp__</a>:                dump SDP description of hinted file  
 <a id="dsap">__-dsap__</a> (int):        dump DASH SAP cues (see -cues) for a given track  
 <a id="dsaps">__-dsaps__</a> (int):      same as [-dsap](#dsap) but only print sample number  
 <a id="dsapc">__-dsapc__</a> (int):      same as [-dsap](#dsap) but only print CTS  
 <a id="dsapd">__-dsapd__</a> (int):      same as [-dsap](#dsap) but only print DTS, `-dsapp` to only print presentation time  
 <a id="dsapp">__-dsapp__</a> (int):      same as [-dsap](#dsap) but only print presentation time  
-<a id="dcr">__-dcr__</a> (boolean):      dump ISMACryp samples structure to XML output  
-<a id="dump-cover">__-dump-cover__</a> (boolean): extract cover art  
-<a id="dump-chap">__-dump-chap__</a> (boolean): extract chapter file  
-<a id="dump-chap-ogg">__-dump-chap-ogg__</a> (boolean): extract chapter file as OGG format  
-<a id="dump-udta">__-dump-udta__</a>  `[ID:]4cc` (string): extract udta for the given 4CC. If `ID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
-<a id="mergevtt">__-mergevtt__</a> (boolean): merge vtt cues while dumping  
+<a id="dcr">__-dcr__</a>:                dump ISMACryp samples structure to XML output  
+<a id="dump-cover">__-dump-cover__</a>:  extract cover art  
+<a id="dump-chap">__-dump-chap__</a>:    extract chapter file  
+<a id="dump-chap-ogg">__-dump-chap-ogg__</a>: extract chapter file as OGG format  
+<a id="dump-udta">__-dump-udta__</a>  `[tkID:]4cc` (string): extract udta for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
+<a id="mergevtt">__-mergevtt__</a>:      merge vtt cues while dumping  
 <a id="ttxt">__-ttxt__</a> (int):        convert input subtitle to GPAC TTXT format if no parameter. Otherwise, dump given text track to GPAC TTXT format  
-<a id="srt">__-srt__</a> (boolean):      convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
-<a id="rip-mpd">__-rip-mpd__</a> (boolean): download manifest and segments of an MPD. Does not work with live sessions  
-<a id="stat">__-stat__</a> (boolean):    generate node/field statistics for scene  
-<a id="stats">__-stats__</a> (boolean):  generate node/field statistics per Access Unit  
-<a id="statx">__-statx__</a> (boolean):  generate node/field statistics for scene after each AU  
-<a id="hash">__-hash__</a> (boolean):    generate SHA-1 Hash of the input file  
+<a id="srt">__-srt__</a>:                convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
+<a id="rip-mpd">__-rip-mpd__</a>:        download manifest and segments of an MPD. Does not work with live sessions  
+<a id="stat">__-stat__</a>:              generate node/field statistics for scene  
+<a id="stats">__-stats__</a>:            generate node/field statistics per Access Unit  
+<a id="statx">__-statx__</a>:            generate node/field statistics for scene after each AU  
+<a id="hash">__-hash__</a>:              generate SHA-1 Hash of the input file  
 <a id="comp">__-comp__</a> (string):     replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
-<a id="bin">__-bin__</a> (boolean):      convert input XML file using NHML bitstream syntax to binary  
+<a id="bin">__-bin__</a>:                convert input XML file using NHML bitstream syntax to binary  

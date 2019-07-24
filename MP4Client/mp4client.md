@@ -9,35 +9,35 @@ Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)
 Version: # Options    
     
   
-0.9.0-DEV-rev2567-g2fb6b79db-filters  
+0.9.0-DEV-rev2627-g334c99f53-filters  
 For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)    
     
-<a id="mem-track">__-mem-track__</a> (boolean): enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a> (boolean): enable memory tracker with stack dumping  
+<a id="mem-track">__-mem-track__</a>:    enable memory tracker  
+<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="rti">__-rti__</a> (string):       log run-time info (FPS, CPU, Mem usage) to given file  
 <a id="rtix">__-rtix__</a> (string):     same as -rti but driven by GPAC logs  
 <a id="size">__-size__</a> (string):     specifie visual size WxH? If not set, scene size or video size is used  
-<a id="no-thread">__-no-thread__</a> (boolean): disable thread usage (except for depending on driver audio)  
-<a id="no-audio">__-no-audio__</a> (boolean): disable audio  
-<a id="pause">__-pause__</a> (boolean):  pause at first frame  
+<a id="no-thread">__-no-thread__</a>:    disable thread usage (except for depending on driver audio)  
+<a id="no-audio">__-no-audio__</a>:      disable audio  
+<a id="pause">__-pause__</a>:            pause at first frame  
 <a id="play-from">__-play-from__</a> (number): start playback from given time in seconds in media  
 <a id="speed">__-speed__</a> (number):   start playback wit given speed  
-<a id="loop">__-loop__</a> (boolean):    loop playback  
-<a id="fs">__-fs__</a> (boolean):        start in fullscreen mode  
-<a id="exit">__-exit__</a> (boolean):    exit when presentation is over  
-<a id="run-for">__-run-for__</a> (boolean): run for indicated time in seconds and exits  
+<a id="loop">__-loop__</a>:              loop playback  
+<a id="fs">__-fs__</a>:                  start in fullscreen mode  
+<a id="exit">__-exit__</a>:              exit when presentation is over  
+<a id="run-for">__-run-for__</a>:        run for indicated time in seconds and exits  
 <a id="service">__-service__</a> (int):  auto-tune to given service ID in a multiplex  
-<a id="no-save">__-no-save__</a> (boolean): do not save configuration file on exit  
-<a id="no-addon">__-no-addon__</a> (boolean): disable automatic loading of media addons declared in source URL  
-<a id="gui">__-gui__</a> (boolean):      start in GUI mode. The GUI is indicated in the [configuration](core_config) file _[General]StartupFile_  
+<a id="no-save">__-no-save__</a>:        do not save configuration file on exit  
+<a id="no-addon">__-no-addon__</a>:      disable automatic loading of media addons declared in source URL  
+<a id="gui">__-gui__</a>:                start in GUI mode. The GUI is indicated in the [configuration](core_config) file _[General]StartupFile_  
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock of the given amount of milliseconds  
 <a id="p">__-p__</a> (string):           user-defined profile, either a name or path to an existing [GPAC configuration file](core_config)  
-<a id="stats">__-stats__</a> (boolean):  dump filter session stats after playback  
-<a id="graph">__-graph__</a> (boolean):  dump filter session graph after playback  
-<a id="nk">__-nk__</a> (boolean):        disable keyboard interaction  
-<a id="h">__-h__</a> __-help__ (boolean): show this help. Use `-hx` to show expert help  
-<a id="hc">__-hc__</a> (boolean):        show libgpac core options  
-<a id="hr">__-hr__</a> (boolean):        show runtime options when keybard interaction is enabled  
+<a id="stats">__-stats__</a>:            dump filter session stats after playback  
+<a id="graph">__-graph__</a>:            dump filter session graph after playback  
+<a id="nk">__-nk__</a>:                  disable keyboard interaction  
+<a id="h">__-h__</a> __-help__:          show this help. Use `-hx` to show expert help  
+<a id="hc">__-hc__</a>:                  show libgpac core options  
+<a id="hr">__-hr__</a>:                  show runtime options when keybard interaction is enabled  
 
 # MP4Client runtime commands  
   

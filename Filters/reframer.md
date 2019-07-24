@@ -5,7 +5,7 @@
   
 Register name used to load filter: __reframer__  
   
-Passthrough filter ensuring reframing, and optionnally decoding, of inputs  
+Passthrough filter ensuring reframing, and optionally decoding, of inputs  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  
 The filter can be used to filter out packets based on SAP types, for example to extract only the key frame (SAP 1,2,3) of a video.  
 The filter can be used to only keep specific [frames](#frames) of the source.  
