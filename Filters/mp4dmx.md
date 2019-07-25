@@ -22,7 +22,6 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
   
 <a id="src">__src__</a> (string, no default): location of source content  
 <a id="allt">__allt__</a> (boolean, default: _false_): load all tracks even if unknown  
-	  
 <a id="noedit">__noedit__</a> (boolean, default: _false_): do not use edit lists  
 <a id="itt">__itt__</a> (boolean, default: _false_): convert all items of root meta into a single PID  
 <a id="itemid">__itemid__</a> (boolean, default: _true_): keep item IDs in PID properties  

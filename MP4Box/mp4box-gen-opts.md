@@ -21,8 +21,6 @@ _Note: The input file must have enough random access points in order to be split
 _Note: You can add media to a file and split it in the same pass. In this case, the destination file (the one which would be obtained without spliting) will not be stored._  
     
 Options:  
-<a id="mem-track">__-mem-track__</a>:    enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
 <a id="old-inter">__-old-inter__</a> (number): same as [-inter](#inter) but wihout drift correction  
 <a id="tight">__-tight__</a> (number):   tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  

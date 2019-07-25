@@ -20,6 +20,8 @@ Example
 -i source.jpg:#ItemID=1 -o file.mp4
 ```  
     
+The `store` mode allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
+    
 The `cache` mode allows controling how DASH onDemand segments are generated:  
 -  When disabled, SIDX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX.  
 - When enabled, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
@@ -46,10 +48,10 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
   
 <a id="store">__store__</a> (enum, default: _inter_): file storage mode  
-* inter: uses cdur to interleave the file  
-* flat: writes a flat file, moov at end  
-* cap: flushes to disk as soon as samples are added  
-* tight:  uses per-sample interleaving of all tracks  
+* inter: perform precise interleave of the file using [cdur](#cdur) (requires temporary storage of all media)  
+* flat: write samples as they arrive and moov at end (fastest mode)  
+* fstart: write samples as they arrive and moov before mdat  
+* tight:  uses per-sample interleaving of all tracks (requires temporary storage of all media)  
 * frag: fragments the file using cdur duration  
 * sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
   
@@ -106,5 +108,6 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="maxchunk">__maxchunk__</a> (unsigned int, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (boolean, default: _false_): disable roll sample grouping  
 <a id="saio32">__saio32__</a> (boolean, default: _false_): set single segment mode for dash  
+<a id="fftmcd">__fftmcd__</a> (boolean, default: _false_): use ffmpeg-compatible timecode signaling rather than QT compliant one  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
   

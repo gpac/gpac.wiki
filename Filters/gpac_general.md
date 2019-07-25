@@ -5,8 +5,6 @@ Usage: gpac [options] FILTER [LINK] FILTER [...]
 gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
 boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
   
-<a id="mem-track">__-mem-track__</a>:    enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="ltf">__-ltf__</a>:                load test-unit filters (used for for unit tests only)  
 <a id="loop">__-loop__</a> (int):        loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int):    run for the given amount of milliseconds  

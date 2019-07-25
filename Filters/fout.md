@@ -20,4 +20,5 @@ The ouput file name can use gpac templating mechanism, see gpac help.
 <a id="ext">__ext__</a> (string, no default): set extension for graph resolution, regardless of file extension  
 <a id="cat">__cat__</a> (boolean, default: _false_): cat each file of input pid rather than creating one file per filename  
 <a id="ow">__ow__</a> (boolean, default: _true_): overwrite output if existing  
+<a id="mvbk">__mvbk__</a> (unsigned int, default: _8192_): block size used when moving parts of the file around in patch mode  
   
