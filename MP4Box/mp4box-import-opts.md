@@ -10,11 +10,17 @@ This process will create the destination file if not existing, and add the track
 The supported input media types depend on your installation, check [filters documentation](Filters) for more info.  
     
 To select a desired media track, the following syntax is used:  
-* `-add inputFile#video`: adds the first video track in `inputFile`. DOES NOT WORK for IsoMedia nor MPEG-2 TS files.  
-* `-add inputFile#audio`: adds the first audio track in `inputFile`. DOES NOT WORK for IsoMedia nor MPEG-2 TS files.  
+* `-add inputFile#video`: adds the first video track in `inputFile`.  
+* `-add inputFile#audio`: adds the first audio track in `inputFile`.  
 * `-add inputFile#trackID=ID` or `-add inputFile#ID`: adds the specified track. For IsoMedia files, ID is the track ID. For other media files, ID is the value indicated by `MP4Box -info inputFile`.  
     
-MP4Box can import a desired amount of the input file rather than the whole file. To do this, use the syntax `-add inputFileN`, where N is the number of seconds you wish to import from input. MP4Box cannot start importing from a random point in the input, it always import from the begining.  
+By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding input isobmf file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](#flat) option, but this disables media interleaving.  
+    
+If you wish to create an interleaved new file with no temporary storage, use the [-newfs](#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on muxer input scheduling (each execution might lead to a slightly different result).   
+ - Some muxing options (marked with `*` below) will be activated for all inputs (i.e. in this mode, it is not possible to import one AVC track with `xps_inband` and another without).  
+ - Some muxing options (marked as `!` below) cannot be used in this mode as they require temporary storage for file edition.  
+    
+MP4Box can import a desired amount of the input file rather than the whole file. To do this, use the syntax `-add inputFile:dur=N`, where N is the number of seconds you wish to import from input. MP4Box cannot start importing from a random point in the input, it always import from the begining.  
 _Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likelly not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). Check [TTXT doc](Subtitling-with-GPAC) for more details._  
     
 When importing several tracks/sources in one pass, all options will be applied if relevant to each source. These options are set for all imported streams. If you need to specify these options par stream, set per-file options using the syntax `-add stream[:opt1:...:optN]`.  
@@ -23,7 +29,7 @@ Allowed per-file options:
 * #video, #audio: base import for most AV files  
 * #trackID=ID: track import for IsoMedia and other files  
 * #pid=ID: stream import from MPEG-2 TS  
-* :dur=D: import only the first D seconds  
+* :dur=D: `*` import only the first D seconds  
 * :lang=LAN: set imported media language code  
 * :delay=delay_ms: set imported media initial delay in ms  
 * :par=PAR: set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
@@ -35,36 +41,36 @@ Allowed per-file options:
 * :disable: imported track(s) will be disabled  
 * :group=G: add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked.  
 * :fps=VAL: same as [-fps](#fps)  
-* :rap: import only RAP samples  
-* :refs: import only reference pictures  
+* :rap: `!` import only RAP samples  
+* :refs: `!` import only reference pictures  
 * :trailing: keep trailing 0-bytes in AVC/HEVC samples  
-* :agg=VAL: same as [-agg](#agg)  
-* :dref: same as [-dref](#dref)  
+* :agg=VAL: `*` same as [-agg](#agg)  
+* :dref: `*` same as [-dref](#dref)  
 * :keep_refs: keeps track reference when importing a single track  
 * :nodrop: same as [-nodrop](#nodrop)  
-* :packed: same as [-packed](#packed)  
+* :packed: `*` same as [-packed](#packed)  
 * :sbr: same as [-sbr](#sbr)  
 * :sbrx: same as [-sbrx](#sbrx)  
 * :ovsbr: same as [-ovsbr](#ovsbr)  
 * :ps: same as [-ps](#ps)  
 * :psx: same as [-psx](#psx)  
-* :asemode=MODE: set the mode to create the AudioSampleEntry  
+* :asemode=MODE: `*` set the mode to create the AudioSampleEntry  
   * v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
   * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
   * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
   * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2)  
 * :audio_roll=N: add a roll sample group with roll_distance `N`  
-* :mpeg4: same as [-mpeg4](#mpeg4) option  
+* :mpeg4: `*` same as [-mpeg4](#mpeg4) option  
 * :nosei: discard all SEI messages during import  
 * :svc: import SVC/LHVC with explicit signaling (no AVC base compatibility)  
 * :nosvc: discard SVC/LHVC data when importing  
-* :svcmode=MODE: set SVC/LHVC import mode  
+* :svcmode=MODE: `!` set SVC/LHVC import mode  
   * split: each layer is in its own track  
   * merge: all layers are merged in a single track  
   * splitbase: all layers are merged in a track, and the AVC base in another  
   * splitnox: each layer is in its own track, and no extractors are written  
   * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
-* :temporal: set HEVC/LHVC temporal sublayer import mode  
+* :temporal: `!` set HEVC/LHVC temporal sublayer import mode  
   * split: each sublayer is in its own track  
   * splitbase: all sublayers are merged in a track, and the HEVC base in another  
   * splitnox: each layer is in its own track, and no extractors are written  
@@ -75,23 +81,25 @@ Allowed per-file options:
 
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
   
-* :xps_inband: set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
-* :xps_inbandx: same as xps_inband and also keep first xPS in sample desciption  
+* :xps_inband: `*` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
+* :xps_inbandx: `*` same as xps_inband and also keep first xPS in sample desciption  
 * :au_delim: keep AU delimiter NAL units in the imported file  
-* :max_lid=N: set HEVC max layer ID to be imported to `N` (by default imports all layers).  
+* :max_lid=N: set HEVC max layer ID to be imported to `N` (by default imports all layers)  
 * :max_tid=N: set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
-* :tiles: add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks.  
-* :split_tiles: split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track.  
+* :tiles: add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks  
+* :split_tiles: `!` split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track.  
 * :negctts: use negative CTS-DTS offsets (ISO4 brand)  
 * :chap: specify the track is a chapter track  
-* :chapter=NAME: add a single chapter (old nero format) with given name lasting the entire file- :chapfile=file: adds a chapter file (old nero format)- :layout=WxHxXxY: specify the track layout  
-  - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
-  - if Y=-1, the layout is moved to the bottom of the track area  
-  - X and Y can be omitted (:layout=WxH)  
+* :chapter=NAME: add a single chapter (old nero format) with given name lasting the entire file  
+* :chapfile=file: adds a chapter file (old nero format)  
+* :layout=WxHxXxY: specify the track layout  
+  * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used  
+  * if Y=-1: the layout is moved to the bottom of the track area  
+  * X and Y can be omitted: `:layout=WxH`  
 * :rescale=TS: force media timescale to TS !! changes the media duration  
 * :timescale=TS: set imported media timescale to TS.  
 * :moovts=TS: set movie timescale to TS. A negative value picks the media timescale of the first track imported.  
-* :noedit: do not set edit list when importing B-frames video tracks  
+* :noedit: `*` do not set edit list when importing B-frames video tracks  
 * :rvc=FILENAME: set RVC configuration for the media  
 * :fmt=FORMAT: override format detection with given format (cf BT/XMTA doc)  
 * :profile=INT: override AVC profile  
@@ -101,9 +109,9 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
 * :font=name: specify font name for text import (default `Serif`)  
 * :size=s: specify font size for text import (default `18`)  
 * :text_layout=WxHxXxY: specify the track text layout  
-  - if W (resp H) = 0, the max width (resp height) of the tracks in the file are used.  
-  - if Y=-1, the layout is moved to the bottom of the track area  
-  - X and Y can be omitted (:layout=WxH)  
+  * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used.  
+  * if Y=-1: the layout is moved to the bottom of the track area  
+  * X and Y can be omitted: `:layout=WxH`  
 * :swf-global: all SWF defines are placed in first scene replace rather than when needed  
 * :swf-no-ctrl: use a single stream for movie control and dictionary (this will disable ActionScript)  
 * :swf-no-text: remove all SWF text  
@@ -128,14 +136,13 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
 * :tc=VAL: inject a single QT timecode. `VAL` can be preceeded with `f` to enable ffmpeg compatibility. `VAL` is formated as:  
-  * FPS,h,m,s,f: integer framerate, hours, minutes, seconds and frame number  
-  * FPS_n/FPS_d,h,m,s,f: drop-frame framerate, hours, minutes, seconds and frame number  
-  * FPS,frame: integer framerate, frame number (counter mode of timecode tracks)  
-  * FPS_n/FPS_d,frame: drop-frame framerate, frame number (counter mode of timecode tracks)  
+  * [d]FPS[/FPS_den],h,m,s,f: optionnal drop flag, framerate (integer or fractionnal), hours, minutes, seconds and frame number  
+  * [d]FPS[/FPS_den],frame: optionnal drop flag, framerate (integer or fractionnal), frame number (counter mode of timecode tracks)  
+  * : d is a drop flag used to indicate that the counter is in drop-frame format  
 * :fstat: print filter session stats after import  
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additionnal arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-* :dopt:[OPTS]: set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
+* :dopt:[OPTS]: `*` set `OPTS` as additionnal arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 * @@f1[:args][@@fN:args]: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any Filter ID specified  
   
 _Note: `sopt`, `dopt` and `@@f` must be placed after all other options._  
