@@ -74,7 +74,8 @@
 <a id="gl-doublebuf">__-gl-doublebuf__</a>: enable openGL double buffering  
 <a id="sdl-defer">__-sdl-defer__</a>:    use defer rendering for SDL  
 <a id="no-colorkey">__-no-colorkey__</a>: disable color keying at the video output level  
-<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use  
+<a id="glfbo-txid">__-glfbo-txid__</a> (int): set output texture ID when using `glfbo` output. The OpenGL context shall be initialized and gf_term_process shall be called with the OpenGL context active  
+<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the openGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the terminal  
 <a id="audio-output">__-audio-output__</a> (string): indicate the name of the audio output module to use  
 <a id="alsa-devname">__-alsa-devname__</a> (string): set ALSA dev name  
 <a id="force-alsarate">__-force-alsarate__</a> (int): force ALSA and OSS output sample rate  

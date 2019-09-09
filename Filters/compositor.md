@@ -17,7 +17,8 @@ In filter-only mode, the compositor acts as a regular filter generating frames b
 It will generate its outputs based on the input video frames.  
 If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
 It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
-In media-client mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
+If audio streams are loaded, an audio output pid is created.  
+In filter-only mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a pid is associated to a `Background2D` node in BIFS (no SVG mapping yet), the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
 The output size and pixel format will be set to the input size and pixel format, unless specified otherwise in the filter options.  
@@ -30,7 +31,7 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 
 # Specific URL syntaxes  
   
-The compositor accpets any URL type supported by GPAC. It also accepts the following syntaxes for URLs:  
+The compositor accepts any URL type supported by GPAC. It also accepts the following syntaxes for URLs:  
 * views: creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.- mosaic: creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
   
   

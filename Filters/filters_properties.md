@@ -176,6 +176,7 @@ FragStart | unsigned int | D | Indicate if packet is a fragment start (value 1) 
 FragRange | 64-bit fraction | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
 SIDXRange | 64-bit fraction | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
 MoofTemplate | data | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
+RawGrab | boolean | D | Indicate PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
 
 # Pixel formats  
   

@@ -9,7 +9,7 @@ Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)
 Version: # Options    
     
   
-0.9.0-DEV-rev2661-ge690f84de-filters  
+0.9.0-DEV-rev2743-g49299a5ad-filters  
 For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)    
     
 <a id="mem-track">__-mem-track__</a>:    enable memory tracker  
@@ -31,7 +31,7 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)
 <a id="no-addon">__-no-addon__</a>:      disable automatic loading of media addons declared in source URL  
 <a id="gui">__-gui__</a>:                start in GUI mode. The GUI is indicated in the [configuration](core_config) file _[General]StartupFile_  
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock of the given amount of milliseconds  
-<a id="p">__-p__</a> (string):           user-defined profile, either a name or path to an existing [GPAC configuration file](core_config)  
+<a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  
 <a id="stats">__-stats__</a>:            dump filter session stats after playback  
 <a id="graph">__-graph__</a>:            dump filter session graph after playback  
 <a id="nk">__-nk__</a>:                  disable keyboard interaction  
