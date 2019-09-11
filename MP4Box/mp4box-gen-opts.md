@@ -106,6 +106,8 @@ _Note: If no source is set, UDTA of type CODE will be removed_
   
 <a id="bo">__-bo__</a>:                  freeze the order of boxes in input file  
   
+<a id="init-seg">__-init-seg__</a> (string): use the given file as an init segment for dumping or for encryption  
+  
 
 # Encryption/Decryption Options  
   

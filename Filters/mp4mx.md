@@ -109,5 +109,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="noroll">__noroll__</a> (boolean, default: _false_): disable roll sample grouping  
 <a id="saio32">__saio32__</a> (boolean, default: _false_): set single segment mode for dash  
 <a id="fftmcd">__fftmcd__</a> (boolean, default: _false_): use ffmpeg-compatible timecode signaling rather than QT compliant one  
+<a id="ctrn">__ctrn__</a> (boolean, default: _false_): use compact track run (experimental)  
+<a id="ctrni">__ctrni__</a> (boolean, default: _false_): use inheritance in compact track run for HEVC tile tracks (highly experimental)  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
   
