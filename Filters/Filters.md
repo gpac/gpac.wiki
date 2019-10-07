@@ -2,4 +2,9 @@
 
 # Overview
 
-This part of the wiki describes general concepts of the GPAC filter architecture, available starting from GPAC 0.9.0. For more information on this rearchitecture, [look here](Rearchitecture).
+This part of the wiki describes general concepts of the GPAC filter architecture, available starting from GPAC 0.9.0.
+
+The new architectures allow describing media pipelines as a sequence of processing blocks called *filters*. Filters in gpac can be pretty much anything: file/pipe/network access objetcs, (de-)multiplexers, de/encoders, media segmenters (for HTTP Adaptive Streaming), RTSP server, playlist manager and of course raw domain effects.
+
+For more information on this rearchitecture, [look here](Rearchitecture).
+Historical applications of GPAC (MP4Box, MP4Client) typically provide a fix media pipeline (import or playback) based on a subset of GPAC filters; these pipelines may optionally be extended with custom filters, as illustrated for MP4Box [look here](mp4box-filters).
