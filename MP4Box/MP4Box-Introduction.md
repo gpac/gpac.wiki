@@ -17,6 +17,9 @@ In short, MP4Box can be used:
 
 It is widely used: by the [video community](http://www.doom9.org), by many cloud infrastructures for preparation of multimedia files for playback, especially for iTunes/iOS and PlayStation, and by academics.
 
+The command-line documentation available in this subsection is based on GPAC 0.9.0; this documentation is automatically generated from the source tree on a daily basis.
+ 
+
 # Content Packaging
 
 MP4Box can be used to repackage existing content to compliant ISO Media Files (MP4, 3GP, 3G2, OMA DCF). Note however that MP4Box does NOT re-encode audio, video and still image content, external tools shall be used for this purpose.
