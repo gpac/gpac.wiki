@@ -11,4 +11,5 @@ For more information on this rearchitecture, [look here](Rearchitecture).
 Historical applications of GPAC (MP4Box, MP4Client) typically provide a fix media pipeline (import or playback) based on a subset of GPAC filters; these pipelines may optionally be extended with custom filters, as illustrated for MP4Box [look here](mp4box-filters).
 
 These applications can however not create other media pipelines than their built-in ones; a new application, called *gpac*, has been added to GPAC to allow building completely custom media pipelines, as described [here](gpac_general).
-  
+ 
+In this section of the website, you will find the documentation of all options of libgpac, the gpac app and all filters currently built-in. As of 0.9.0, this documentation is automatically generated from the source tree on a daily basis.
