@@ -4,7 +4,7 @@
 
 This part of the wiki describes general concepts of the GPAC filter architecture, available starting from GPAC 0.9.0.
 
-The new architectures allow describing media pipelines as a sequence of processing blocks called *filters*. Filters in gpac can be pretty much anything: file/pipe/network access objetcs, (de-)multiplexers, de/encoders, media segmenters (for HTTP Adaptive Streaming), RTSP server, playlist manager and of course raw domain effects.
+The new architectures allow describing media pipelines as a sequence of processing blocks called *filters*. Filters in gpac can be pretty much anything: file/pipe/network access objects, (de-)multiplexers, de/encoders, media segmenters (for HTTP Adaptive Streaming), RTSP server, playlist manager and of course raw domain effects.
 
 For more information on this rearchitecture, [look here](Rearchitecture).
 
