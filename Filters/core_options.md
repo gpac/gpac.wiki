@@ -9,6 +9,8 @@
 <a id="strict-error">__-strict-error__</a> __-se__: exit after the first error is reported  
 <a id="store-dir">__-store-dir__</a> (string): set storage directory  
 <a id="mod-dirs">__-mod-dirs__</a> (string list): set module directories  
+<a id="js-dirs">__-js-dirs__</a> (string list): set javascript directories  
+<a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
 <a id="ifce">__-ifce__</a> (string):     set default multicast interface through interface IP address  
 <a id="lang">__-lang__</a> (string):     set preferred language  
 <a id="cfg">__-cfg__</a> __-opt__ (string): set configuration file value. The string parameter can be formatted as:  
@@ -35,6 +37,7 @@
 <a id="user-profileid">__-user-profileid__</a> __-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
 <a id="user-profile">__-user-profile__</a> __-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
+<a id="dm-threads">__-dm-threads__</a>:  force using threads for async download requests rather than session scheduler  
 <a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="no-block">__-no-block__</a>:      disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a>:          disable regulation (no sleep) in session  
@@ -83,6 +86,7 @@
 <a id="font-reader">__-font-reader__</a> (string): indicate name of font reader module  
 <a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
 <a id="rescan-fonts">__-rescan-fonts__</a>: indicate the font directory must be rescanned  
+<a id="wait-fonts">__-wait-fonts__</a>:  wait for SVG fonts to be loaded before displaying frames  
 <a id="rmt">__-rmt__</a>:                enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
 <a id="rmt-port">__-rmt-port__</a> (int, default: __17815__): set remotery port  
 <a id="rmt-reuse">__-rmt-reuse__</a>:    allow remotery to reuse port  

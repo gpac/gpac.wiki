@@ -7,6 +7,7 @@ Register name used to load filter: __hevcmerge__
   
 This filter merges a set of HEVC PIDs into a single motion-constrained tiled HEVC PID.  
 The filter creates a tiling grid with a single row and as many columns as needed.  
+If [mrows](#mrows) is set and tiles properly align on the final grid, multiple rows will be declared in the PPS.  
 Positioning of tiles can be automatic (implicit) or explicit.  
 The filter will check the SPS and PPS configurations of input PID and warn if they are not aligned but will still process them unless [strict](#strict) is set.  
 The filter assumes that all input PIDs are synchronized (frames share the same timestamp) and will reassemble frames with the same dts. If pids are of unequal duration, the filter will drop frames as soon as one pid is over.  
@@ -29,4 +30,5 @@ In this mode, it is the caller responsability to set coordinates so that all til
 # Options    
   
 <a id="strict">__strict__</a> (boolean, default: _false_): strict comparison of SPS and PPS of input pids - see filter help  
+<a id="mrows">__mrows__</a> (boolean, default: _false_): signal multiple rows in tile grid when possible  
   

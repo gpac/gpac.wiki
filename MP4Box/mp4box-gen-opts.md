@@ -36,7 +36,7 @@ Options:
 <a id="new">__-new__</a>:                force creation of a new destination file  
 <a id="newfs">__-newfs__</a>:            force creation of a new destination file without temp file but interleaving support  
 <a id="no-sys">__-no-sys__</a>:          remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when creating regular AV content  
-<a id="no-sys">__-no-sys__</a>:          remove MPEG-4 InitialObjectDescriptor from file  
+<a id="no-iod">__-no-iod__</a>:          remove MPEG-4 InitialObjectDescriptor from file  
 <a id="mfra">__-mfra__</a>:              insert movie fragment random offset when fragmenting file (ignored in dash mode)  
 <a id="isma">__-isma__</a>:              rewrite the file as an ISMA 1.0 file  
 <a id="ismax">__-ismax__</a>:            same as [-isma](#isma) and remove all clock references  
@@ -107,6 +107,8 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 <a id="bo">__-bo__</a>:                  freeze the order of boxes in input file  
   
 <a id="init-seg">__-init-seg__</a> (string): use the given file as an init segment for dumping or for encryption  
+  
+<a id="zmov">__-zmov__</a>:              compress movie box according to ISOBMFF box compression  
   
 
 # Encryption/Decryption Options  

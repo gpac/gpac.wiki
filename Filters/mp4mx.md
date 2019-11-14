@@ -108,8 +108,20 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="maxchunk">__maxchunk__</a> (unsigned int, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (boolean, default: _false_): disable roll sample grouping  
 <a id="saio32">__saio32__</a> (boolean, default: _false_): set single segment mode for dash  
-<a id="fftmcd">__fftmcd__</a> (boolean, default: _false_): use ffmpeg-compatible timecode signaling rather than QT compliant one  
 <a id="ctrn">__ctrn__</a> (boolean, default: _false_): use compact track run (experimental)  
 <a id="ctrni">__ctrni__</a> (boolean, default: _false_): use inheritance in compact track run for HEVC tile tracks (highly experimental)  
+<a id="compress">__compress__</a> (enum, default: _no_): set top-level box compression mode  
+* no: disable box compression  
+* moov: compress only moov box  
+* moof: compress only moof boxes  
+* sidx: compress moof and sidx boxes  
+* ssix: compress moof, sidx and ssix boxes  
+* all: compress moov, moof, sidx and ssix boxes  
+  
+<a id="trun_inter">__trun_inter__</a> (enum, default: _no_): interleave samples in trun based on the temporal level, the lowest level are stored first  
+* no: disable sample interleaving  
+* runs: create multiple track runs to reorder sample (vanilla ISOBMFF)  
+* merge: create a single track run with a sample reorder map - EXPERIMENTAL  
+  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
   

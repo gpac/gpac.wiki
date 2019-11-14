@@ -125,6 +125,7 @@ IVSize | unsigned int |  | IV size for packets of the PID | SAIV
 ConstantIV | data |  | Constant IV for packets of the PID | CBIV    
 CENCPattern | fraction |  | CENC crypt pattern, CENC pattern, skip as frac.num crypt as frac.den | CPTR    
 CENCStore | unsigned int |  | Storage location 4CC of SAI data | CSTR    
+CENCstsdMode | unsigned int |  | Mode for CENC sample description when using clear samples:  <br/>* 0: single sample description is used  <br/>* 1: a clear clone of the sample description is created, inserted before the CENC sample description  <br/>* 2: a clear clone of the sample description is created, inserted after the CENC sample description | CSTM    
 AMRModeSet | unsigned int |  | ModeSet for AMR and AMR-WideBand | AMST    
 SubSampleInfo | data |  | Binary blob describing N subsamples of the sample, formatted as N [(u32)flags(u32)size(u32)reserved(u8)priority(u8) discardable] | SUBS    
 NALUMaxSize | unsigned int |  | Max size of NAL units in stream - changes are signaled through pid_set_info (no reconfigure) | NALS    

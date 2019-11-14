@@ -108,4 +108,5 @@
 [[FFMPEG AV Capture (ffavin)|ffavin]]  
 [[FFMPEG video rescaler (ffsws)|ffsws]]  
 [[FFMPEG encoder (ffenc)|ffenc]]  
+[[JavaScript filter (jsf)|jsf]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  

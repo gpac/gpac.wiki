@@ -15,7 +15,7 @@ Input media files to dash can use the following modifiers
 * #N: only use the track ID N from the source file (mapped to [-tkid](mp4dmx/#tkid))  
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
-* :id=NAME: set the representation ID to NAME  
+* :id=NAME: set the representation ID to NAME. Reserved value `NULL` disales representation ID for multiplexed inputs  
 * :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
 * :period=NAME: set the representation's period to NAME. Multiple periods may be used period appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
@@ -26,6 +26,7 @@ __Warning: This does not modify generated files location (see segment template).
 * :period_duration=VALUE: increase the duration of this period by the given duration in seconds. This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:duration=Y`  
 * :duration=VALUE: override target DASH segment duration for this input  
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
+* :asID=VALUE: set the AdaptationSet ID to NAME  
 * :role=VALUE: set the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  
 * :desc_p=VALUE: add a descriptor at the Period level. Value must be a properly formatted XML element.  
 * :desc_as=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Two input files with different values will be in different AdaptationSet elements.  

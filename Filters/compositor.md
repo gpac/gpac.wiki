@@ -180,7 +180,6 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="dispdepth">__dispdepth__</a> (int, default: _-1_, updatable): display depth, negative value uses default screen height  
 <a id="dispdist">__dispdist__</a> (float, default: _50_, updatable): distance in cm between the camera and the zero-disparity plane. There is currently no automatic calibration of depth in GPAC  
 <a id="focdist">__focdist__</a> (float, default: _0_, updatable): distance of focus point  
-<a id="wfont">__wfont__</a> (float, default: _0_, updatable): wait for SVG fonts to be loaded before displaying frames  
 <a id="osize">__osize__</a> (vec2d int, default: _0x0_, updatable): force output size. If not set, size is derived from inputs  
 <a id="dpi">__dpi__</a> (vec2d int, default: _96x96_, updatable): default dpi if not indicated by video output  
 <a id="dbgpvr">__dbgpvr__</a> (float, default: _0_, updatable): debug scene used by PVR addon  
