@@ -28,7 +28,9 @@ MP4Box has many dump functionalities, from simple track listing to more complete
 Options:  
 <a id="stdb">__-stdb__</a>:              dump/write to stdout and assume stdout is opened in binary mode  
 <a id="stdb">__-stdb__</a>:              dump/write to stdout  and try to reopen stdout in binary mode  
+<a id="tracks">__-tracks__</a>:          return the number of tracks on stdout  
 <a id="info">__-info__</a> (string):     print movie info (no parameter) or track info with specified ID  
+<a id="infon">__-infon__</a> (string):   print track info for given track number, 1 being the first track in the file  
 <a id="diso">__-diso__</a>:              dump IsoMedia file boxes in XML output  
 <a id="dxml">__-dxml__</a>:              dump IsoMedia file boxes and known track samples in XML output  
 <a id="bt">__-bt__</a>:                  dump scene to BT format  
