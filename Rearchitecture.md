@@ -18,7 +18,7 @@ This was a long process (almost 2 years) resulting in
 - moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
 - moving DASH/HLS segmenter to a filter
 - moving MP4Client compositor and most of the GF_Terminal internals to a filter
-- addition of a new application [gpac](gpac_general) whose only purpose is to create filter chains
+- addition of a new application [gpac](gpac_general) whose only purpose is to create and run filter chains
 - additions of a bunch of filters, including:
   -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
   - generic pipe and socket input and output
@@ -33,8 +33,8 @@ This was a long process (almost 2 years) resulting in
 The following lists the core principles of the re-architecture. Read the [general filter documentation](filters_general) for a deeper understanding of how all of this connects together. You can also have a look at the [doxygen for filters](https://doxygen.gpac.io/group__filters__grp.html#details).
 
 # Filter Design Principles 
-A filter object follows the following principles:
-- may accept (consume) any number of data stream (named `PID` in this design)
+A filter object obeys the following principles:
+- may accept (consume) any number of data stream (named `PID` in this architecture)
 - may produce any number of PIDs
 - can have its input PIDs reconfigured at run time or even removed
 - decide when to drop input packets and create new ones, and which source packet properties to transfer to output packets
@@ -45,7 +45,7 @@ A filter object follows the following principles:
 - can load input filters (e.g. DASH/HLS source or playlist filters) and can load output filters (e.g. dash muxer)
 - can send and receive events up/down the filter chain
 
-All filters in GPAC follow the same design, and there is no conceptual difference between a source, a sink, a raw audio/video filter, a demuxer or a muxer. What differs is the set of possible input and/or output a filter can handle.
+All filters in GPAC follow the same design, and there is no conceptual difference between a source, a sink, a raw audio/video filter, a demuxer or a muxer. What differs is the set of possible input(s) and/or output(s) a filter can handle.
 
 A filter may process anything, be it a media stream, a file, a binary blob, etc. For example, GPAC unit test filters have no notion of what is a file or what is a media stream.
 
@@ -54,7 +54,7 @@ The filter session main features are:
 - provide automatic link resolution between filters (based on Dijkstra)
 - execute filters whenever input packets are available for a filter
 - run in mono or multi-threaded mode
-- use as few locks as possible, all packets exchanged being done using lock-free queues
+- use as few locks as possible, all packets exchanged being done using lock-free queues by default
 - handle data packets and properties (see below) through reference counting
 - recycle memory as much as possible
 - real-time scheduling of filters requiring it (audio/video input/output, network input/output)
@@ -70,7 +70,7 @@ The filter session operates in a semi-blocking mode:
 
 A PID object (in charge of transmitting data) such as a media stream usually has a bunch of information associated such as width, height, ... Since these properties will likely differ from one media type to another, and since the PID itself might carry anything but our usual media type, this information is expressed as a set of dynamic properties assigned to a PID by the filter in charge of emitting the packets, rather than struct/class members.  
 
-Common properties for media streams are built in [libgpac](filters_properties), but any filter can also use custom properties, without having to modify the filter core engine.  
+Common properties for media streams are built in [libgpac](filters_properties), but filters can also use custom properties, without having to modify the filter core engine.  
 
 These properties can be used to restrict the set of possible connections, or used to generate file names based on template mechanism. 
 
@@ -95,7 +95,7 @@ The default internal format used for frame payload usually follows the format de
 
 The payload of a compressed frame __never__ contains any decoder configuration data such as AVC|H264 or HEVC parameter sets. This configuration data shall be set as a property of the PID, and will trigger reconfiguration of the filter whenever a packet with the new configuration is processed.
 
-Packets carrying frames come with a set of built-in variables to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in most applications they will never be present.
+Packets carrying frames come with a set of built-in variables to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in many applications they will never be present.
 
 # MP4Box
 Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISOBMFF muxer or export to a given file.  
@@ -150,13 +150,13 @@ All avi/raw extraction functions from MP4Client have been deprecated, as they ar
 
 ```MP4Client -avi test.bt```
 
-can now be achieved using
+no longer works, but is now achieved using
 
 ```gpac -i test.bt compositor @ -o test.avi```
 
 See [compositor filter](compositor) for options such as fps, duration, etc.
 
-The player mode of MP4Client is still here obviously and cannot be completely emulated by the gpac application due to its handling of user events (navigation, hyperlinks, etc).
+The player mode of MP4Client is still here obviously and cannot be completely emulated by the gpac application due to its handling of user events (navigation/hyperlinks, command-line interactivity etc).
 
 # MP42TS
 
@@ -179,7 +179,7 @@ This is now achieved using
 
 ```gpac -i source1.mp4 -o udp://127.0.0.1:1234/:ext=ts```  
 
-MP42TS was limited to RTP and MP4 input. This is no longer the case with gpac, you can use any source you want to build your TS, including pipes.
+MP42TS was limited to RTP and MP4 input. This is no longer the case with gpac, you can use any source you want to build your TS (e.g. pipes, MPD session, ...).
 
 # DashCast
 
