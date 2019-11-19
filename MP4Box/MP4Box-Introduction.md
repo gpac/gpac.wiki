@@ -2,27 +2,29 @@
 
 # Overview
 
-The multimedia packager available in GPAC is called MP4Box. It can be used for performing many manipulations on multimedia files like AVI, MPG, TS, but mostly on ISO media files (e.g. MP4, 3GP).
+The multimedia packager available in GPAC is called MP4Box. It can be used for performing various manipulations on multimedia files like AVI, MPG, MPEG-2 TS, but mostly on ISO media files (e.g. MP4, 3GP).
 
 For detailed information on MP4Box options, check the _Command-line Help_ links.
 
-In short, MP4Box can be used:
+In short, MP4Box can be used for:
 
-*   for manipulating ISO files like MP4, 3GP: adding, removing, multiplexing audio, video and presentation data (including subtitles) from different sources and in different formats,
-*   for encoding/decoding presentation languages like MPEG-4 XMT or W3C SVG into/from binary formats like MPEG-4 BIFS or LASeR,
-*   for performing encryption of streams
-*   for attaching metadata to individual streams or to the whole ISO file to produce MPEG-21 compliant or hybrid MPEG-4/MPEG-21 files
-*   for preparation of [[HTTP Adaptive Streaming|DASH Introduction]] content,
-*   and packaging and tagging the result for streaming, download and playback on different devices (e.g. phones, tablets) or for different software (e.g. iTunes).
-
-It is widely used: by the [video community](http://www.doom9.org), by many cloud infrastructures for preparation of multimedia files for playback, especially for iTunes/iOS and PlayStation, and by academics.
+*   manipulating ISO files like MP4, 3GP: adding, removing, multiplexing audio, video and presentation data (including subtitles) from different sources and in different formats,
+*   encoding/decoding presentation languages like MPEG-4 XMT or W3C SVG into/from binary formats like MPEG-4 BIFS or LASeR,
+*   performing encryption of streams
+*   attaching metadata to individual streams or to the whole ISO file to produce MPEG-21 compliant or hybrid MPEG-4/MPEG-21 files
+*   editing/packaging of HEIF image files
+*   preparation of [[HTTP Adaptive Streaming|DASH Introduction]] content,
+*   packaging and tagging the result for streaming, download and playback on different devices (e.g. phones, tablets) or for different software (e.g. iTunes).
 
 The command-line documentation available in this subsection is based on GPAC 0.9.0; this documentation is automatically generated from the source tree on a daily basis.
- 
+
+This page only lists very basic but common usage of MP4Box. For more information, check:
+* the command-line documentation
+* the GPAC [test suite](https://github.com/gpac/testsuite)
 
 # Content Packaging
 
-MP4Box can be used to repackage existing content to compliant ISO Media Files (MP4, 3GP, 3G2, OMA DCF). Note however that MP4Box does NOT re-encode audio, video and still image content, external tools shall be used for this purpose.
+MP4Box can be used to repackage existing content to compliant ISO Media Files (MP4, 3GP, 3G2, OMA DCF). Note however that MP4Box prior to 0.9.0 does NOT re-encode audio, video and still image content, external tools shall be used for this purpose. With MP4Box 0.9.0 or above, MP4Box can be used in combination with encoding filters to [transcode the content](mp4box-filters).
 
 *   Transforming a DivX file to an MP4 file:
 
@@ -41,6 +43,10 @@ MP4Box can be used to repackage existing content to compliant ISO Media Files (M
 *   To add a single media from a container:
 
     <pre>MP4Box -add file.mpg#audio new_file.mp4</pre>
+
+*   To add a specific duration of a media from a container:
+
+    <pre>MP4Box -add file.mpg#audio:dur=10 new_file.mp4</pre>
 
 # Delivery Setup
 
