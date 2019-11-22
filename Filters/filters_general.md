@@ -179,7 +179,10 @@ Example
 ```
 fA fB:SID=*#ServiceID=2
 ```  
-fA fB:SID=#ServiceID=2  
+Example
+```
+fA fB:SID=#ServiceID=2
+```  
 This indicates to match connection between `fA` and `fB` only for PIDs with a `ServiceID` property of `2`.  
 These extensions also work with the _LINK_ `@` shortcut  
 Example
@@ -266,7 +269,7 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
-Templating can be usefull when encoding several qualities in one pass  
+Templating can be useful when encoding several qualities in one pass  
 Example
 ```
 src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
@@ -291,7 +294,7 @@ In this case, the destination will be cloned for each item, and all will be expo
 
 # Templating filter chains  
   
-There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accetp the input PIDs.  
+There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accept the input PIDs.  
 To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
 
 __Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
@@ -318,7 +321,20 @@ Example
 ```  
 This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`  
 
+# Using option files  
+  
+It is possible to use a file to define options of a filter, by specifying the target file name as an option, i.e. `:myopts.txt`.  
+An option file is a simple text file containing one or more options on one or more lines.  
+A line begining with "//" is a comment and is ignored.  
+Options in an option file may point to other option files, with a maximum redirection level of 5.  
+An option file declaration (`filter:myopts.txt`) follows the same inheritance rules as regular options.  
+Example
+```
+src=source.mp4:myopts.txt:foo=bar dst
+```  
+Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options  
+
 # External filters  
   
-GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named _gf_*_ and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
+GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named `gf_*` and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
   

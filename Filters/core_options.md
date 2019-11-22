@@ -68,7 +68,7 @@
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
 <a id="gl-offscreen">__-gl-offscreen__</a> (Enum, default: __Window__): openGL mode for offscreen rendering (will soon be deprecated).  
 * Window: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work  
-* VisibleWindow: a visible window is used to perform offscreen rendering. This can be usefull while debugging  
+* VisibleWindow: a visible window is used to perform offscreen rendering. This can be useful while debugging  
 * Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
 * PBuffer: use opengl PBuffers for drawing, not always supported  
   

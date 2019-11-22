@@ -41,7 +41,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs  
-* props: print the supported builtin PID properties  
+* props: print the supported builtin PID and packet properties  
 * links: print possible connections between each supported filters.  
 * links FNAME: print sources and sinks for filter `FNAME`  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given). For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`. Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_). By default only basic filter options and description are shown. Use `-ha` to show advanced options and filter IO capabilities, `-hx` for expert options, `-hh` for all options and filter capbilities  
@@ -51,7 +51,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optional). Can be specified several times  
 <a id="uncache">__-uncache__</a>:        revert all items in GPAC cache directory to their original name and server path  
 <a id="wc">__-wc__</a>:                  write all core options in the config file unless already set  
-<a id="we">__-we__</a>:                  write all file extensions in the config file unless already set (usefull to change some default file extensions)  
+<a id="we">__-we__</a>:                  write all file extensions in the config file unless already set (useful to change some default file extensions)  
 <a id="wf">__-wf__</a>:                  write all filter options in the config file unless already set  
 <a id="wfx">__-wfx__</a>:                write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
 <a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
@@ -85,7 +85,7 @@ Example
 ```
 gpac -alias="output aout vout"
 ```  
-This allows later playback using `gpac -i src.mp4 output`  
+This allows later audio and video playback using `gpac -i src.mp4 output`  
   
 Aliases can use arguments from the command line. The allowed syntaxes are:  
 * `@{a}`: replaced by the value of the argument with index `a` after the alias  

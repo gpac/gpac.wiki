@@ -10,7 +10,7 @@ This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and out
 
 # Options    
   
-<a id="fps">__fps__</a> (fraction, default: _0/1000_): import frame rate (0 default to FPS from from bitstream or 25 Hz)  
+<a id="fps">__fps__</a> (fraction, default: _0/1000_): import frame rate (0 default to FPS from bitstream or 25 Hz)  
 <a id="index">__index__</a> (number, default: _-1.0_): indexing window length. If 0, bitstream is not probed for duration. A negative value skips the indexing if the source file is larger than 100M (slows down importers) unless a play with start range > 0 is issued, otherwise uses the positive value  
 <a id="importer">__importer__</a> (boolean, default: _false_): compatibility with old importer  
 <a id="deps">__deps__</a> (boolean, default: _false_): import samples dependencies information  

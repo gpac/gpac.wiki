@@ -23,7 +23,7 @@ log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`
 * core: libgpac core  
 * coding: bitstream formats (audio, video, scene)  
 * container: container formats (ISO File, MPEG-2 TS, AVI, ...)  
-* network: network data exept RTP trafic  
+* network: network data except RTP trafic  
 * rtp: rtp trafic  
 * author: authoring tools (hint, import, export)  
 * sync: terminal sync layer  

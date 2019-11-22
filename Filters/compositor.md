@@ -81,7 +81,7 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 * debug: only renders changed areas, reseting other areas  
 Whether the setting is applied or not depends on the graphics module and player mode.  
   
-<a id="amc">__amc__</a> (boolean, default: _true_): audio multichannel support; if disabled always downmix to stereo. usefull if the multichannel output does not work properly  
+<a id="amc">__amc__</a> (boolean, default: _true_): audio multichannel support; if disabled always downmix to stereo. Useful if the multichannel output does not work properly  
 <a id="asr">__asr__</a> (unsigned int, default: _0_): force output sample rate - 0 for auto  
 <a id="ach">__ach__</a> (unsigned int, default: _0_): force output channels - 0 for auto  
 <a id="alayout">__alayout__</a> (unsigned int, default: _0_): force output channel layout - 0 for auto  
