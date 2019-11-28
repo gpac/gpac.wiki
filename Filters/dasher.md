@@ -78,13 +78,13 @@ src=m1.mp4:#BUrl=http://foo/bar dst=test.mpd
 This will assign a baseURL to src m1.mp4  
 Example
 ```
-src=m1.mp4:#ASCDesc=<ElemName val="attval">text</ElemName> dst=test.mpd
+src=m1.mp4:#ASCDesc=&ltElemName val="attval"&gttext&lt/ElemName&gt dst=test.mpd
 ```  
 This will assign the specified XML descriptor to the adaptation set.  
 _Note:  this can be used to inject most DASH descriptors not natively handled by the dasher. The dasher handles the XML descriptor as a string and does not attempt to validate it. Descriptors, as well as some dasher filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:_  
 Example
 ```
-src=m1.mp4:#RDesc=<Elem attribute="1"/>,<Elem2>text</Elem2> dst=test.mpd
+src=m1.mp4:#RDesc=&ltElem attribute="1"/&gt,&ltElem2&gttext&lt/Elem2&gt dst=test.mpd
 ```  
 This will insert two descriptors in the representation(s) of m1.mp4  
 Example
@@ -112,11 +112,11 @@ The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of th
 
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
-Cues are given in an XML file with a root element called <DASHCues>, with currently no attribute specified. The children are <Stream> elements, with attributes:  
+Cues are given in an XML file with a root element called &ltDASHCues&gt, with currently no attribute specified. The children are &ltStream&gt elements, with attributes:  
 * id: integer for stream/track/pid ID  
 - timescale:integer giving the units of following timestamps  
 * mode: if present and value is "edit", the timestamp are in presentation time (edit list applied). Otherwise they are in media time  
-The children of <Stream> are <Cue> elements, with attributes:  
+The children of &ltStream&gt are &ltCue&gt elements, with attributes:  
 * sample: integer giving the sample/frame number of a sample at which spliting shall happen  
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
 * cts: long integer giving the composition / presentation time stamp of a sample at which spliting shall happen  
