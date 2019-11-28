@@ -168,10 +168,11 @@ DCue | string | D | Name of a cue list file for this pid - see dasher help | DCU
 SingleScale | boolean | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | boolean | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | boolean | D | Indicates this is a primary item in isobmf | PITM    
-ColorPrimaries | unsigned int | D | Indicate color primaries for a visual pid (see ISO/IEC 23001-8) | CPRM    
-ColorTransfer | unsigned int | D | Indicate color transfer characteristics for a visual pid (see ISO/IEC 23001-8) | CTRC    
-ColorMatrixCoef | unsigned int | D | Indicate color matrix coeficient for a visual pid (see ISO/IEC 23001-8) | CMXC    
-FullRange | unsigned int | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8) | CFRA    
+ColorPrimaries | unsigned int | D | Indicate color primaries for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CPRM    
+ColorTransfer | unsigned int | D | Indicate color transfer characteristics for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CTRC    
+ColorMatrixCoef | unsigned int | D | Indicate color matrix coeficient for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CMXC    
+FullRange | unsigned int | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CFRA    
+ChromaLoc | unsigned int | D | Indicate chrom location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 SrcMagic | unsigned long int | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 FragStart | unsigned int | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | 64-bit fraction | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    

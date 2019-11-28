@@ -251,12 +251,19 @@ Example
 src=file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
 ```  
 This will pass the `:OPTBAR` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTFOO`  
-Arguments inheriting can be stopped by using the keyword `locarg`: arguments after the keyword will not be inherited  
+Arguments inheriting can be stopped by using the keyword `gfloc`: arguments after the keyword will not be inherited  
 Example
 ```
-src=file.mp4 dst=file.aac:OPTFOO:locarg:OPTBAR dst=file.264
+src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
 ```  
 This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
+Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
+It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked  
+Example
+```
+src=file.mp4 dst=file.aac:OPTFOO:gfopt:OPTBAR dst=file.264
+```  
+This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`  
 
 # URL templating  
   
@@ -311,7 +318,9 @@ In this case, each new `ServiceID` value found when connecting PIDs to the desti
 
 # Assigning PID properties  
   
-It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`. This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`). If a non built-in property is used, the value will be declared as string.  
+It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`.  
+This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`).  
+If a non built-in property is used, the value will be declared as string or as data for `file@` and `bxml@` property values.  
 
 __Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
   
