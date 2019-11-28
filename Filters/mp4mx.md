@@ -63,7 +63,7 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 <a id="abs_offset">__abs_offset__</a> (boolean, default: _false_): use absolute file offset in fragments rather than offsets from moof  
 <a id="fsap">__fsap__</a> (boolean, default: _true_): split truns in video fragments at SAPs to reduce file size  
 <a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
-<a id="m4cc">__m4cc__</a> (string, no default): 4 character code of empty box to appen at the end of a segment  
+<a id="m4cc">__m4cc__</a> (string):      4 character code of empty box to appen at the end of a segment  
 <a id="chain_sidx">__chain_sidx__</a> (boolean, default: _false_): use daisy-chaining of SIDX  
 <a id="msn">__msn__</a> (unsigned int, default: _1_): sequence number of first moof to N  
 <a id="msninc">__msninc__</a> (unsigned int, default: _1_): sequence number increase between moofs  
@@ -90,12 +90,12 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 * yes: clones all extension boxes  
 * udta: only loads udta  
   
-<a id="tmpd">__tmpd__</a> (string, no default): set temp directory for intermediate file(s)  
+<a id="tmpd">__tmpd__</a> (string):      set temp directory for intermediate file(s)  
 <a id="mvex">__mvex__</a> (boolean, default: _false_): set mvex after tracks  
 <a id="tkid">__tkid__</a> (unsigned int, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
 <a id="fdur">__fdur__</a> (boolean, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
 <a id="btrt">__btrt__</a> (boolean, default: _true_): set btrt box in sample description  
-<a id="styp">__styp__</a> (string, no default): set segment styp major brand to the given 4CC[.version]  
+<a id="styp">__styp__</a> (string):      set segment styp major brand to the given 4CC[.version]  
 <a id="mediats">__mediats__</a> (int, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  
 <a id="ase">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 * v0: use v0 signaling but channel count from stream, recommended for backward compatibility  

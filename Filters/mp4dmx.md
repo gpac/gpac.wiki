@@ -20,7 +20,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 
 # Options    
   
-<a id="src">__src__</a> (string, no default): location of source content  
+<a id="src">__src__</a> (string):        location of source content  
 <a id="allt">__allt__</a> (boolean, default: _false_): load all tracks even if unknown  
 <a id="noedit">__noedit__</a> (boolean, default: _false_): do not use edit lists  
 <a id="itt">__itt__</a> (boolean, default: _false_): convert all items of root meta into a single PID  
@@ -34,7 +34,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
 <a id="expart">__expart__</a> (boolean, default: _true_): expose cover art as a dedicated video pid  
 <a id="sigfrag">__sigfrag__</a> (boolean, default: _false_): signal fragment and segment boundaries of source on output packets  
-<a id="tkid">__tkid__</a> (string, no default): declare only track based on given param- integer value: declares track with the given ID  
+<a id="tkid">__tkid__</a> (string):      declare only track based on given param- integer value: declares track with the given ID  
 * audio: declares first audio track  
 * video: declares first video track  
 * 4CC: declares first track with matching 4CC for handler type  

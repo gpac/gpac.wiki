@@ -61,6 +61,6 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="debug_as">__debug_as__</a> (unsigned int, default: _-1_): play only the adaptation set indicated by its index in the MPD; if negative, all sets are used  
 <a id="speedadapt">__speedadapt__</a> (boolean, default: _no_): enable adaptation based on playback speed  
 <a id="noxlink">__noxlink__</a> (boolean, default: _no_): disable xlink if period has both xlink and adaptation sets  
-<a id="query">__query__</a> (string, no default): set query string (without initial '?') to append to xlink of periods  
+<a id="query">__query__</a> (string):    set query string (without initial '?') to append to xlink of periods  
 <a id="split_as">__split_as__</a> (boolean, default: _no_): seperate all qualities into different adaptation sets and stream all qualities  
   

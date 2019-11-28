@@ -27,8 +27,8 @@ EX: route add -net 239.255.1.4/32 -interface vboxnet0
 
 # Options    
   
-<a id="src">__src__</a> (string, no default): location of source content - see filter help  
-<a id="ifce">__ifce__</a> (string, no default): default interface to use for multicast. If NULL, the default system interface will be used  
+<a id="src">__src__</a> (string):        location of source content - see filter help  
+<a id="ifce">__ifce__</a> (string):      default interface to use for multicast. If NULL, the default system interface will be used  
 <a id="cache">__cache__</a> (boolean, default: _true_): indicate the files should populate GPAC HTTP cache - see filter help  
 <a id="tunein">__tunein__</a> (int, default: _-2_): service ID to bootstrap on. 0 means tune to no service, -1 tune all services -2 means tune on first service found  
 <a id="buffer">__buffer__</a> (unsigned int, default: _0x80000_): receive buffer size to use in bytes  

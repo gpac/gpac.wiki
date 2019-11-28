@@ -155,7 +155,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8).  
 * custom: images are interleaved according to the shader file indicated in [mvshader](#mvshader). The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
   
-<a id="mvshader">__mvshader__</a> (string, no default, updatable): file path to the custom multiview interleaving shader  
+<a id="mvshader">__mvshader__</a> (string, updatable): file path to the custom multiview interleaving shader  
 <a id="fpack">__fpack__</a> (enum, default: _none_, updatable): default frame packing of input video  
 * none: no frame packing  
 * top: top bottom frame packing  
@@ -174,8 +174,8 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="tvtd">__tvtd__</a> (boolean, default: _false_, updatable): disable the tile having full coverage of the SRD, only displaying partial tiles  
 <a id="tvtf">__tvtf__</a> (boolean, default: _false_, updatable): force all tiles to be considered visible, regardless of viewpoint  
 <a id="fov">__fov__</a> (float, default: _1.570796326794897_, updatable): default field of view for VR  
-<a id="vertshader">__vertshader__</a> (string, no default): path to vertex shader file  
-<a id="fragshader">__fragshader__</a> (string, no default): path to fragment shader file  
+<a id="vertshader">__vertshader__</a> (string): path to vertex shader file  
+<a id="fragshader">__fragshader__</a> (string): path to fragment shader file  
 <a id="autocal">__autocal__</a> (boolean, default: _false_, updatable): auto callibration of znear/zfar in depth rendering mode  
 <a id="dispdepth">__dispdepth__</a> (int, default: _-1_, updatable): display depth, negative value uses default screen height  
 <a id="dispdist">__dispdist__</a> (float, default: _50_, updatable): distance in cm between the camera and the zero-disparity plane. There is currently no automatic calibration of depth in GPAC  

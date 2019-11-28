@@ -18,7 +18,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 
 # Options    
   
-<a id="drv">__drv__</a> (string, no default): video driver name  
+<a id="drv">__drv__</a> (string):        video driver name  
 <a id="vsync">__vsync__</a> (boolean, default: _true_): enable video screen sync  
 <a id="drop">__drop__</a> (boolean, default: _false_): enable droping late frames  
 <a id="disp">__disp__</a> (enum, default: _gl_): display mode  
@@ -39,6 +39,6 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="hide">__hide__</a> (boolean, default: _false_): hide output window  
 <a id="fullscreen">__fullscreen__</a> (boolean, default: _false_): use fullcreen  
 <a id="buffer">__buffer__</a> (unsigned int, default: _100_): set buffer in ms  
-<a id="dumpframes">__dumpframes__</a> (uint list, no default): ordered list of frames to dump, 1 being first frame - see filter help  
+<a id="dumpframes">__dumpframes__</a> (uint list): ordered list of frames to dump, 1 being first frame - see filter help  
 <a id="out">__out__</a> (string, default: _dump_): radical of dump frame filenames. If no extension is provided, frames as exported as $OUT_%d.PFMT.  
   

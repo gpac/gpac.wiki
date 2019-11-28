@@ -47,12 +47,12 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 
 # Options    
   
-<a id="dst">__dst__</a> (string, no default): location of destination file - see filter help   
+<a id="dst">__dst__</a> (string):        location of destination file - see filter help   
 <a id="port">__port__</a> (unsigned int, default: _554_): server port  
 <a id="firstport">__firstport__</a> (unsigned int, default: _6000_): port for first stream in session  
 <a id="mtu">__mtu__</a> (unsigned int, default: _1460_): size of RTP MTU in bytes  
 <a id="ttl">__ttl__</a> (unsigned int, default: _0_): time-to-live for muticast packets. A value of 0 uses client requested TTL, or 1  
-<a id="ifce">__ifce__</a> (string, no default): default network inteface to use  
+<a id="ifce">__ifce__</a> (string):      default network inteface to use  
 <a id="payt">__payt__</a> (unsigned int, default: _96_, minmax: 96-127): payload type to use for dynamic configs.  
 <a id="mpeg4">__mpeg4__</a> (boolean, default: _false_): send all streams using MPEG-4 generic payload format if posible  
 <a id="delay">__delay__</a> (int, default: _0_): send delay for packet (negative means send earlier)  
@@ -61,7 +61,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="tso">__tso__</a> (int, default: _-1_): set timestamp offset in microsecs. Negative value means random initial timestamp  
 <a id="xps">__xps__</a> (boolean, default: _false_): force parameter set injection at each SAP. If not set, only inject if different from SDP ones  
 <a id="latm">__latm__</a> (boolean, default: _false_): use latm for AAC payload format  
-<a id="mounts">__mounts__</a> (string list, no default): list of directories to expose in server mode  
+<a id="mounts">__mounts__</a> (string list): list of directories to expose in server mode  
 <a id="block_size">__block_size__</a> (unsigned int, default: _4096_): block size used to read TCP socket  
 <a id="user_agent">__user_agent__</a> (string, default: _$GPAC_UA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (boolean, default: _true_): close RTSP connection after each request, except when RTP over RTSP is used  

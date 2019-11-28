@@ -10,16 +10,16 @@ This filter handles SDP file reading, rtp direct url and RTSP session and produc
 
 # Options    
   
-<a id="src">__src__</a> (string, no default): location of source content (SDP, RTP or RTSP URL)  
+<a id="src">__src__</a> (string):        location of source content (SDP, RTP or RTSP URL)  
 <a id="firstport">__firstport__</a> (unsigned int, default: _0_): default first port number to use. 0 lets the filter decide  
-<a id="ifce">__ifce__</a> (string, no default): default interface IP to use for multicast. If NULL, the default system interface will be used  
+<a id="ifce">__ifce__</a> (string):      default interface IP to use for multicast. If NULL, the default system interface will be used  
 <a id="ttl">__ttl__</a> (unsigned int, default: _127_, minmax: 0-127): multicast TTL  
 <a id="reorder_len">__reorder_len__</a> (unsigned int, default: _1000_): reorder length in packets  
 <a id="reorder_delay">__reorder_delay__</a> (unsigned int, default: _50_): max delay in RTP reorderer, packets will be dispatched after that  
 <a id="block_size">__block_size__</a> (unsigned int, default: _0x200000_): buffer size fur RTP/UDP or RTSP when interleaved  
 <a id="disable_rtcp">__disable_rtcp__</a> (boolean, default: _false_): disable RTCP reporting  
 <a id="nat_keepalive">__nat_keepalive__</a> (unsigned int, default: _0_): delay in ms of NAT keepalive, disabled by default (except for SatIP, set to 30s by default)  
-<a id="force_mcast">__force_mcast__</a> (string, no default): force multicast on indicated IP in RTSP setup  
+<a id="force_mcast">__force_mcast__</a> (string): force multicast on indicated IP in RTSP setup  
 <a id="use_client_ports">__use_client_ports__</a> (boolean, default: _false_): force using client ports  (hack for some RTSP servers overriding client ports)  
 <a id="bandwidth">__bandwidth__</a> (unsigned int, default: _0_): set bandwidth param for RTSP requests  
 <a id="default_port">__default_port__</a> (unsigned int, default: _554_, minmax: 0-65535): set default RTSP port  

@@ -12,5 +12,5 @@ This filter parses ProRes raw files/data and outputs corresponding visual PID an
   
 <a id="fps">__fps__</a> (fraction, default: _0/1000_): import frame rate (0 default to FPS from bitstream or 25 Hz)  
 <a id="findex">__findex__</a> (boolean, default: _true_): index frames. If true, filter will be able to work in rewind mode  
-<a id="cid">__cid__</a> (string, no default): set QT 4CC for the imported media. If not set, defaults to 'ap4h' for YUV444 or 'apch' for YUV422  
+<a id="cid">__cid__</a> (string):        set QT 4CC for the imported media. If not set, defaults to 'ap4h' for YUV444 or 'apch' for YUV422  
   

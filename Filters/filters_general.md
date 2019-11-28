@@ -332,8 +332,11 @@ This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp
 
 # Using option files  
   
-It is possible to use a file to define options of a filter, by specifying the target file name as an option, i.e. `:myopts.txt`.  
-An option file is a simple text file containing one or more options on one or more lines.  
+It is possible to use a file to define options of a filter, by specifying the target file name as an option without value, i.e. `:myopts.txt`.  
+
+__Warning: Only local files are allowed.__  
+  
+An option file is a simple text file containing one or more options or PID properties on one or more lines.  
 A line begining with "//" is a comment and is ignored.  
 Options in an option file may point to other option files, with a maximum redirection level of 5.  
 An option file declaration (`filter:myopts.txt`) follows the same inheritance rules as regular options.  
@@ -341,7 +344,7 @@ Example
 ```
 src=source.mp4:myopts.txt:foo=bar dst
 ```  
-Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options  
+Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options given in `myopts.txt`  
 
 # External filters  
   

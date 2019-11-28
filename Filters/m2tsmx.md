@@ -80,10 +80,10 @@ In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is
 <a id="pcr_only">__pcr_only__</a> (boolean, default: _false_): enable PCR-only TS packets  
 <a id="pcr_init">__pcr_init__</a> (long int, default: _-1_): set initial PCR value for the programs. Negative value implies random value is picked  
 <a id="sid">__sid__</a> (unsigned int, default: _0_): set service ID for the program - see filter help  
-<a id="name">__name__</a> (string, no default): set service name for the program - see filter help  
-<a id="provider">__provider__</a> (string, no default): set service provider name for the program - see filter help  
+<a id="name">__name__</a> (string):      set service name for the program - see filter help  
+<a id="provider">__provider__</a> (string): set service provider name for the program - see filter help  
 <a id="sdt_rate">__sdt_rate__</a> (unsigned int, default: _0_): interval in ms between two DVB SDT tables. If 0, SDT is disabled  
-<a id="temi">__temi__</a> (string, no default): insert TEMI time codes in adaptation field - see filter help  
+<a id="temi">__temi__</a> (string):      insert TEMI time codes in adaptation field - see filter help  
 <a id="temi_delay">__temi_delay__</a> (unsigned int, default: _1000_): set delay in ms between two TEMI url descriptors  
 <a id="temi_offset">__temi_offset__</a> (unsigned int, default: _0_): set offset in ms  to add to TEMI timecodes  
 <a id="temi_ntp">__temi_ntp__</a> (boolean, default: _false_): insert NTP timestamp in TEMI timeline descriptor  

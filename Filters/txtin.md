@@ -15,9 +15,9 @@ The TTXT documentation is available at https://github.com/gpac/gpac/wiki/TTXT-Fo
 <a id="webvtt">__webvtt__</a> (boolean, default: _false_): force WebVTT import of SRT files  
 <a id="nodefbox">__nodefbox__</a> (boolean, default: _false_): skip default text box  
 <a id="noflush">__noflush__</a> (boolean, default: _false_): skip final sample flush for srt  
-<a id="fontname">__fontname__</a> (string, no default): default font to use  
+<a id="fontname">__fontname__</a> (string): default font to use  
 <a id="fontsize">__fontsize__</a> (unsigned int, default: _18_): default font size  
-<a id="lang">__lang__</a> (string, no default): default language to use  
+<a id="lang">__lang__</a> (string):      default language to use  
 <a id="width">__width__</a> (unsigned int, default: _0_): default width of text area, set to 0 to resolve against visual PIDs  
 <a id="height">__height__</a> (unsigned int, default: _0_): default height of text area, set to 0 to resolve against visual PIDs  
 <a id="x">__x__</a> (unsigned int, default: _0_): default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  

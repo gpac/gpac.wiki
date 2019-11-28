@@ -17,9 +17,9 @@ The special file name "randsc" is used to generate random data with fake startco
 
 # Options    
   
-<a id="src">__src__</a> (string, no default): location of source content  
+<a id="src">__src__</a> (string):        location of source content  
 <a id="block_size">__block_size__</a> (unsigned int, default: _0_): block size used to read file. 0 means 5000 if file less than 500m, 1M otherwise.  
 <a id="range">__range__</a> (64-bit fraction, default: _0-0_): byte range  
-<a id="ext">__ext__</a> (string, no default): override file extension  
-<a id="mime">__mime__</a> (string, no default): set file mime type  
+<a id="ext">__ext__</a> (string):        override file extension  
+<a id="mime">__mime__</a> (string):      set file mime type  
   
