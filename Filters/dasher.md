@@ -112,6 +112,7 @@ The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of th
 
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
+Cue files can be specified for the entire dasher, or per PID using DashCue property.  
 Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are &lt;Stream&gt; elements, with attributes:  
 * id: integer for stream/track/pid ID  
 - timescale:integer giving the units of following timestamps  
@@ -121,7 +122,7 @@ The children of &lt;Stream&gt; are &lt;Cue&gt; elements, with attributes:
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
 * cts: long integer giving the composition / presentation time stamp of a sample at which spliting shall happen  
 
-__Warning: Cues shall be listed in decoding order. Cue files can be specified for the entire dasher, or per PID using DashCue property.__  
+__Warning: Cues shall be listed in decoding order.__  
   
   
 
