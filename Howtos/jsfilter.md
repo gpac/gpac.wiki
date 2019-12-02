@@ -516,7 +516,7 @@ let vout_f = gilter.add_filter("vout:vsync=no");
 This will load the video output filter with vsync disabled. 
 
 
-A filter loaded by a JS filter does not expose the JSFilter API, but the [FilterInstance API](https://doxygen.gpac.io/interface_filter_instance.html). In other words, you cannot manipulate the loaded filter by adding or removing PIDs or processing/sending packets in place of this filter. If you build a complex filter chain and need to explicelty indicate which of your filter outputs may connect to which loaded destination, you must use set the FIDs and SourceID options of yout filters, or use the `set_source()` function.
+A filter loaded by a JS filter does not expose the JSFilter API, but the [FilterInstance API](https://doxygen.gpac.io/interface_filter_instance.html). In other words, you cannot manipulate the loaded filter by adding or removing PIDs or processing/sending packets in place of this filter. If you build a complex filter chain and need to indicate which of your filter outputs may connect to which loaded destination, you must set the FIDs and SourceID options of your filters, or use the `set_source()` function.
 
 Example using filter IDs:
 ```
