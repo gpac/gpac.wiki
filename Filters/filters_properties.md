@@ -260,6 +260,8 @@ Font | MPEG-4 Font stream
 
 # Codecs  
   
+The codec name identifies a codec within GPAC. There can be several names for a given codec. The first name is used as a default file extension when dumping a raw media stream.  
+    
  Name | Description    
  --- | ---    
 bifs | MPEG-4 BIFS v1 Scene Description    
