@@ -10,7 +10,7 @@ The JS filter provides JS bindings to the GPAC filter architecture. JavaScript s
 
 # Principles
 
-In order to load, a JS Filter requires a source JS, specified in the filter  [js](jsf#js) option. A shortcut syntax is to directly specify the js script. In other words, the following syntaxes are equivalent:
+In order to load, a JS filter requires a source JS, specified in the filter  [js](jsf#js) option. A shortcut syntax is to directly specify the js script. In other words, the following syntaxes are equivalent:
 ```
 gpac -h jsf:js=script.js
 gpac -h script.js
@@ -19,11 +19,11 @@ gpac -h script.js
 A JS filter behaves like any other filters in GPAC, and can be a source, sink, filter or server.
 It is possible to use several JS filters in a given chain, but each JS filter will create its own JavaScript context, and JS objects cannot be shared between JS filters.
 
-Your script will be called with the JS API already loaded, and exposed an object called  `filter`  implementing the JSFilter API.
+Your script will be called with the JS API already loaded with a global object called  `filter`  implementing the JSFilter API.
 We will assume in the rest of this article that the script file is called `script.js` 
 
 
-JS Script lifecycle can be described as follows:
+JS filter lifecycle can be described as follows:
 * creation of JS context
 * loading of the JS file (load or setup phase)
 * filter initializing, executed in the callback function `filter.initialize`
@@ -38,7 +38,7 @@ While a filter is active, it can get the following notifications:
  * events sent by the pipeline through the callback function `filter.process_event`
  * update of arguments values through the callback function `filter.update_arg`
 
-Callback functions defined for `filter` object do not use exception error handling, they shall either return nothing (success) or a GF_Err code. 
+Callback functions defined for `filter` object do not use exception error handling, they shall either return nothing (success) or a \ref GF_Err code. 
  
 # Declaring a filter (optional)
 
