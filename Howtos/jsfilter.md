@@ -306,7 +306,7 @@ filter.set_cap({id: "CodecID", value: "raw", output: true});
 
 The above script will declare an output capability bundle of RAW (uncompressed) video. Note that we use here 'Video' instead of 'Visual', the two names are equivalent.
 
-An output PID is always created as part of the current filter. This will setup a new ouput PID dispatching raw video in rgb format:
+An output PID can only be created for the current filter. This will setup a new ouput PID dispatching raw video in rgb format:
 ```
 filter.opid = filter.new_pid();
 filter.opid.set_prop("StreamType", "Video");
@@ -318,7 +318,7 @@ You can also assign user-defined properties to the pid as follows:
 filter.opid.set_prop("MyTestProperty", "My Current State", true);
 ```
 
-PID properties are automatically attached to packets sent on the PID. Any modification to the PID properties will mark the next packet sent as a reconfiguration point, which will trigger a `configure_pid` on the consuming filter. If you which to attach information on a PID without triggering reconfiguration (for example, PID state not realted to packet processing, such as current download rate), you can use set PID information. Any modification to the PID information set will will mark the next packet sent as a info update point, which will trigger a call to `process_event`  on consuming filters.
+PID properties are automatically attached to packets sent on the PID. Any modification to the PID properties will mark the next packet sent as a reconfiguration point, which will trigger a `configure_pid` on consuming filters. If you which to attach information on a PID without triggering reconfiguration (for example, PID state not related to packet processing, such as current download rate), you can use PID information. Any modification to the PID information set will will mark the next packet sent as a info update point, which will trigger a call to `process_event`  on consuming filters.
 
  ```
  filter.opid.set_info("MyTestInfo", "My Current Info", true);
