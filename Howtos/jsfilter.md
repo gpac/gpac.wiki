@@ -185,10 +185,10 @@ Filters properties are mapped to their native type, e.g. unsigned int, boolean, 
 
 Once you have an input PID in place in your filter, you can start fetching packets from this PID in the `filter.process` callback. The packet access API follows the same principles as non-JS filters:
 - packets are always delivered in processing order
-- only the first packet of a PID packet queue can be fetched, and must be explicetly removed
+- only the first packet of an input PID packet queue can be fetched, and must be explicetly removed
 - packets can be reference counted for later reuse
 - packets properties can be reference counted for later reuse, while still discarding the associated packet data, thereby unblocking the filter chain
-- If you need access to the second packet, you need to add reference to the first packet and drop the PID output.
+- If you need access to the second packet in the PID queue, you need to reference the first packet and drop the input PID packet queue.
  
 ```
 filter.process = function()
@@ -200,7 +200,7 @@ filter.process = function()
 	let data = pck_in.data;
 	//inspect data
 
-	//drop the packet - at this stage, if the packet has not been referenced, its associated data is potentially destructed and shall no longer be used
+	//drop the packet - at this stage, if the packet has not been referenced, its associated data is potentially destroyed and shall no longer be used
 	filter.in_pid.drop_packet(); 
 }
 ```
@@ -297,7 +297,7 @@ gpac -i source_file script.js
 
 # Declaring output PIDs
 
-In GPAC, output PIDs can be declared pretty much at any time in the life cycle of the filter, except upon destruction. You should declare your output pids capabilities:
+In GPAC, output PIDs can be declared pretty much at any time in the life cycle of the filter, except upon destruction. You must however declare your output pids capabilities:
 
 ```
 filter.set_cap({id: "StreamType", value: "Video", output: true});
