@@ -4,7 +4,7 @@
 # Overview
 
 We discuss here how to use the [JavaScript Filter](jsf) to write JavaScript-based custom filters in GPAC.  
-The [JS scripts](https://github.com/gpac/test_suite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
+The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
 
 The JS filter provides JS bindings to the GPAC filter architecture. JavaScript support in GPAC is powered by QuickJS. Check the documentation of the [JS APIs](https://doxygen.gpac.io) for more details. 
 
