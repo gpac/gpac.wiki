@@ -61,7 +61,7 @@ filter.process = function
 }
 ```
 
-If your PID properties do not change between frames (as is usually the case), you don't need to recreate a canvas at each frame, simply reqssigning the buffer is enough:
+If your PID properties do not change between frames (as is usually the case), you don't need to recreate a canvas at each frame, simply reassigning the buffer is enough:
 
 ```
 if (canvas == null) {
@@ -256,7 +256,17 @@ let tx = new EVG.Texture(2, 2, 'rgba', ab);
 ```
 let tx = new EVG.Texture('myimage.jpg', true);
 ```
-Note that the image loader can resolve the image path as relative to the source JS or to the current working directory. In this example, we use source JS relative path.
+Note that the image loader can resolve the image path as relative to the source JS or to the current working directory. In this example, we use source JS relative path. Only local files are supported by this API.
+
+- create texture from a remote PNG or JPEG file
+
+```
+//get remote file using xhr with a respnse type set to arrayBuffer
+xhr = xhr_fetch_file(file_url);
+let tx = new EVG.Texture(xhr.response);
+```
+Check GPAC [XHR API](https://doxygen.gpac.io/group__xhr__grp.html) for more details.
+
 
 
 - create texture from a GPAC packet
