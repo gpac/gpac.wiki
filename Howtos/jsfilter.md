@@ -38,7 +38,7 @@ While a filter is active, it can get the following notifications:
  * events sent by the pipeline through the callback function `filter.process_event`
  * update of arguments values through the callback function `filter.update_arg`
 
-Callback functions defined for `filter` object do not use exception error handling, they shall either return nothing (success) or a \ref GF_Err code. 
+Callback functions defined for `filter` object do not use exception error handling, they shall either return nothing (success) or a GF_Err code. 
  
 # Declaring a filter (optional)
 
