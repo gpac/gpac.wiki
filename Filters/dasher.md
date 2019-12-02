@@ -136,7 +136,6 @@ The manifest generation only mode supports both MPD and HLS generation.
 
 ## Muxer development considerations  
 Output muxers allowing segmented output must obey the following:  
-- add a "DashMode" capability to their input caps (value of the cap is ignored, only its presence is required)  
 - inspect packet properties  
  * FileNumber: if set, indicate the start of a new DASH segment  
  * FileName: if set, indicate the file name. If not present, output shall be a single file. It is only set for packet carrying the "FileNumber" property, and only on one PID (usually the first) for multiplexed outputs  

@@ -7,7 +7,7 @@ We discuss here how to use the [JavaScript Filter](jsf) to generate 2D vector gr
 The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
 
 GPAC provides a media composition engine through its [Compositor Filter](compositor), capable of rendering BIFS, SVG, VRML and X3D. It requires however a scene description, and is limited to what the scene description syntax allows.
-For a simpler and/or more custom support of 2D graphics, GPAC includes JavaScript bindings to its 2D software rasterizer, allowing 2D graphics generation using the JS filter.
+For a simpler and/or more customized support of 2D graphics, GPAC includes JavaScript bindings to its 2D software rasterizer, allowing 2D graphics generation using the JS filter.
  
  Check the documentation of the [EVG APIs](https://doxygen.gpac.io/group__jsevg__grp.html) for more details. 
 
