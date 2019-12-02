@@ -338,6 +338,16 @@ ipid.drop_packet();
 opck.send();
 ```
 
-Note: this will only work if the input video data is not a set of GPU textures unavailable for read access.
+_Note: this will only work if the input video data is not a set of GPU textures unavailable for read access._
 
+In overlay mode, solid brush and gradients colors are internally converted to destination pixel format if needed (typically when drawing over YUV surfaces). This is however not the case for textures, you must do this conversion manually. For example when drawing an RGBA PNG image over a YUV canvas:
 
+```
+let canvas = ...
+let image = new EVG.texture('myimage.png');
+//if canvas is YUV, convert image to YUV
+image = image.rgb2yuv(canvas);
+
+```
+ 
+This will avoid doing the RGB to YUV conversion each time the texture is used.
