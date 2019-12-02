@@ -77,13 +77,13 @@ filter.set_arg({name: "str", desc: "string to send", type: GF_PROP_STRING, def: 
 ```
 Arguments simplify script configuration and usage, and will be shown by the command  `gpac -h script.js`.
 
-Defined arguments  will be parsed from command line and setup. Each defined argument results in a JS property in the `filter` object with the given value. 
+Defined arguments  will be parsed from command line. Each defined argument results in a JS property in the `filter` object with the given value. 
 
 For the above command:
 
-`gpac script.js` will result in the `filter` object having `raw: false` and  `str: "GPAC JS Filter Packet"`  properties defined in the filter.
+`gpac script.js` will result in the `filter` object having `raw: false` and  `str: "GPAC JS Filter Packet"`  properties defined in the filter object.
 
-`gpac script.js:raw=true` will result in the `filter` object having `raw: true` and  `str: "GPAC JS Filter Packet"`  properties defined in the filter.
+`gpac script.js:raw=true` will result in the `filter` object having `raw: true` and  `str: "GPAC JS Filter Packet"`  properties defined in the filter object.
 
 
 Filter arguments are parsed once the script is loaded. If you need to test the arguments during the initialization phase, do this in the `filter.initialize` callback: 
@@ -93,25 +93,30 @@ Filter arguments are parsed once the script is loaded. If you need to test the a
 	if (this.raw) {
 		//do something
 	} else {
-	 //do something else
+		//do something else
 	}
  }
 ```
 
 # Setting up filter capabilities
 
-Each filter in GPAC use a set of input and/or output capabilities in order to solve connections between filters, and JS filter are no exception. 
+Each filter in GPAC uses a set of input and/or output capabilities in order to solve connections between filters, and JS filter are no exception. 
 
 Capabilities shall be set during load or initialization phase, it is not possible to modify capabilities after initialization.
 
 The following will add an output capability indicating the property `StreamType` with a value `Video` is requested on input PIDs.
 ```
-filter.set_cap({id: "StreamType", value: "Visual", ouput: true});
+filter.set_cap({id: "StreamType", value: "Visual"});
 ```
 
 The following will add an input capability indicating the property `StreamType` with a value `File` is excluded on input PIDs, forcing a demultiplexing of the source.
 ```
 filter.set_cap({id: "StreamType", value: "File", excluded: true} );
+```
+
+The following will add an output capability indicating the property `StreamType` with a value `Video` is always present on output PIDs.
+```
+filter.set_cap({id: "StreamType", value: "Visual", output: true});
 ```
 
 The following will add an input and ouput capability indicating the property `CodecD` with a value  `raw` is required on input PIDs and present on output PIDs (typically, raw audio or video processing filter).
