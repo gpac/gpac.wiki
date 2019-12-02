@@ -274,38 +274,38 @@ syntex | MPEG-4 Synthetized Texture
 m4txt | MPEG-4 Streaming Text    
 laser | MPEG-4 LASeR    
 saf | MPEG-4 Simple Aggregation Format    
-cmp|m4vp2 | MPEG-4 Visual part 2    
-264|avc|h264 | MPEG-4 AVC|H264 Video    
+cmp,m4vp2 | MPEG-4 Visual part 2    
+264,avc,h264 | MPEG-4 AVC|H264 Video    
 avcps | MPEG-4 AVC|H264 Video Parameter Sets    
-svc|avc|264|h264 | MPEG-4 AVC|H264 Scalable Video Coding    
+svc,avc,264,h264 | MPEG-4 AVC|H264 Scalable Video Coding    
 mvc | MPEG-4 AVC|H264 Multiview Video Coding    
-hvc|hevc|h265 | HEVC Video    
-lhvc|shvc|mhvc | HEVC Video Layered Extensions    
+hvc,hevc,h265 | HEVC Video    
+lhvc,shvc,mhvc | HEVC Video Layered Extensions    
 m2vs | MPEG-2 Visual Simple    
 m2v | MPEG-2 Visual Main    
-m2v|m2vsnr | MPEG-2 Visual SNR    
-m2v|m2vspat | MPEG-2 Visual Spatial    
-m2v|m2vh | MPEG-2 Visual High    
-m2v|m2v4 | MPEG-2 Visual 422    
+m2v,m2vsnr | MPEG-2 Visual SNR    
+m2v,m2vspat | MPEG-2 Visual Spatial    
+m2v,m2vh | MPEG-2 Visual High    
+m2v,m2v4 | MPEG-2 Visual 422    
 m1v | MPEG-1 Video    
-jpg|jpeg | JPEG Image    
+jpg,jpeg | JPEG Image    
 png | PNG Image    
-jp2|j2k | JPEG200 Image    
+jp2,j2k | JPEG200 Image    
 aac | MPEG-4 AAC Audio    
-aac|aac2m | MPEG-2 AAC Audio Main    
-aac|aac2l | MPEG-2 AAC Audio Low Complexity    
-aac|aac2s | MPEG-2 AAC Audio Scalable Sampling Rate    
-mp3|m2a | MPEG-2 Audio    
-mp3|m1a | MPEG-1 Audio    
+aac,aac2m | MPEG-2 AAC Audio Main    
+aac,aac2l | MPEG-2 AAC Audio Low Complexity    
+aac,aac2s | MPEG-2 AAC Audio Scalable Sampling Rate    
+mp3,m2a | MPEG-2 Audio    
+mp3,m1a | MPEG-1 Audio    
 h263 | H263 Video    
 h263 | H263 Video    
 hvt1 | HEVC tiles Video    
-evc|evrc | EVRC Voice    
+evc,evrc | EVRC Voice    
 smv | SMV Voice    
-qcp|qcelp | QCELP Voice    
+qcp,qcelp | QCELP Voice    
 amr | AMR Audio    
-amr|amrwb | AMR WideBand Audio    
-qcp|evrcpv | EVRC (PacketVideo MUX) Audio    
+amr,amrwb | AMR WideBand Audio    
+qcp,evrcpv | EVRC (PacketVideo MUX) Audio    
 vc1 | SMPTE VC-1 Video    
 dirac | Dirac Video    
 ac3 | AC3 Audio    
@@ -328,11 +328,11 @@ mxml | Metadata XML Stream
 subs | Subtitle text Stream    
 subx | Subtitle XML Stream    
 tx3g | Subtitle/text 3GPP/Apple Stream    
-theo|theora | Theora Video    
-vorb|vorbis | Vorbis Audio    
+theo,theora | Theora Video    
+vorb,vorbis | Vorbis Audio    
 opus | Opus Audio    
 flac | Flac Audio    
-spx|speex | Speex Audio    
+spx,speex | Speex Audio    
 vobsub | VobSub Subtitle    
 vobsub | VobSub Subtitle    
 adpcm | AD-PCM    
@@ -350,15 +350,15 @@ ialaw | IBM ALAW
 iadpcl | IBM ADPCL    
 swf | Adobe Flash    
 raw | Raw media    
-av1|ivf|obu|av1b | AOM AV1 Video    
-vp8|ivf | VP8 Video    
-vp9|ivf | VP9 Video    
-vp10|ivf | VP10 Video    
-prores|apch | ProRes Video 422 HQ    
-prores|apco | ProRes Video 422 Proxy    
-prores|apcn | ProRes Video 422 STD    
-prores|apcs | ProRes Video 422 LT    
-prores|ap4x | ProRes Video 4444 XQ    
-prores|ap4h | ProRes Video 4444    
+av1,ivf,obu,av1b | AOM AV1 Video    
+vp8,ivf | VP8 Video    
+vp9,ivf | VP9 Video    
+vp10,ivf | VP10 Video    
+prores,apch | ProRes Video 422 HQ    
+prores,apco | ProRes Video 422 Proxy    
+prores,apcn | ProRes Video 422 STD    
+prores,apcs | ProRes Video 422 LT    
+prores,ap4x | ProRes Video 4444 XQ    
+prores,ap4h | ProRes Video 4444    
 ffmpeg | FFMPEG unmapped codec    
 tmcd | QT TimeCode    
