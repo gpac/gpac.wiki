@@ -187,7 +187,7 @@ Once you have an input PID in place in your filter, you can start fetching packe
 - packets are always delivered in processing order
 - only the first packet of a PID packet queue can be fetched, and must be explicetly removed
 - packets can be reference counted for later reuse
-- packets properties can be reference counted for later reuse yet discarding the associated packet data, unblocking the filter chain
+- packets properties can be reference counted for later reuse, while still discarding the associated packet data, thereby unblocking the filter chain
 - If you need access to the second packet, you need to add reference to the first packet and drop the PID output.
  
 ```
