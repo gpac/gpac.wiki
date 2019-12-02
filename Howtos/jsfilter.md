@@ -324,7 +324,7 @@ PID properties are automatically attached to packets sent on the PID. Any modifi
  filter.opid.set_info("MyTestInfo", "My Current Info", true);
  ```
  
-When a PID is used to forward after processing packets from an input PID, it is recommended to copy properties of the source pid to the destination pid as follows:
+When a PID is used to forward (potentially after processing) packets from an input PID, it is recommended to copy properties of the source pid to the destination pid as follows:
 
 ```
 filter.configure_pid = function(pid)
@@ -338,9 +338,9 @@ filter.configure_pid = function(pid)
 ```
 
 __Discussion__  
-The property copy is recommended especially when SourceIDs, URL templating or filter chain templating are used, as explained in [general filter concepts](filters_general) ). In these cases, the graph resolution or a destination filter may use a property of the input PID, which would be lost if not copied.
+The property copy is recommended especially when SourceIDs, URL templating or filter chain templating are used, as explained in [general filter concepts](filters_general). In these cases, the graph resolution or a destination filter may use a property of the input PID, which would be lost if not copied.
 
-As a general rule, you should always copy source PID properties to outpu properties, and then rewrite any needed properties.
+As a general rule, you should always copy source PID properties to output PID, and then rewrite or remove any needed properties.
 
 
 # Creating new packets
@@ -508,7 +508,7 @@ let vout_f = gilter.add_filter("vout");
 ```
 This will load the video output filter with no specific arguments. 
 
-For each of the methods, the filter name or URL used  can specifiy filter options, as usual with other GPAC filters. For example:
+For each of these methods, the filter name or URL used  can specifiy filter options, as usual within GPAC filter chains. For example:
 ```
 let vout_f = gilter.add_filter("vout:vsync=no");
 
@@ -516,7 +516,7 @@ let vout_f = gilter.add_filter("vout:vsync=no");
 This will load the video output filter with vsync disabled. 
 
 
-A filter loaded by a JS filter does not expose the JSFilter API, but the FilterInstance API. In other words, you cannot manipulate the loaded filter by adding or removing PIDs or processing/sending packets in place of this filter. If you build a complex filter chain and need to explicelty indicate which of your filter outputs may connect to which loaded destination, you must use set the FIDs and SourceID options of yout filters, or use the `set_source()` function.
+A filter loaded by a JS filter does not expose the JSFilter API, but the [FilterInstance API](https://doxygen.gpac.io/interface_filter_instance.html). In other words, you cannot manipulate the loaded filter by adding or removing PIDs or processing/sending packets in place of this filter. If you build a complex filter chain and need to explicelty indicate which of your filter outputs may connect to which loaded destination, you must use set the FIDs and SourceID options of yout filters, or use the `set_source()` function.
 
 Example using filter IDs:
 ```
