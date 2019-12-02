@@ -193,10 +193,24 @@ let mx = new EVG.Matrix2D();
 mx.scale(2.0, 0.5);
 
 //our circle drawn with this matrix will now appear as an ellipse
-canvas.mx = mx;
+canvas.matrix = mx;
 canvas.path = circle;	
 canvas.fill(brush);
 ```
+
+You can also use a 3D matrix to draw a path, usually to apply perspective transform. In this case, all points in the path are considered to have 0 as Z coordinate.
+
+ 
+ ```
+ let mx = new EVG.Matrix();
+ mx.perspective(Math.PI / 4, width/height, 0.1, 100);
+ //apply other transformation to the matrix
+ 
+ //our circle drawn with this matrix will now appear as an ellipse
+ canvas.matrix3d = mx;
+ canvas.path = circle;	
+ canvas.fill(brush);
+ ```
 
 # Outlining a Path
 GPAC EVG handles path outlines ("striking") as a regular path. If you want to outline a path, you first need to create the corresponding outline path using pen properties, then draw it as usual.
@@ -284,10 +298,11 @@ In this case, the texture properties are derived from the packet's parent PID pr
 ```
 let tx = new EVG.Texture(canvas);
 ```
-In this case, the texture properties are derived from the canvas properties.
+In this case, the texture properties are derived from the canvas properties. This is typically used to draw an offscreen canvas and use the result as a texture, similar to MPEG-4 CompositeTexture2D.
 
 
-You will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (eg, center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (eg 100, 100) and translated to the center of the local coord system (eg 50, 50).
+
+Once the texture data is setup, you will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (eg, center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (eg 100, 100) and translated to the center of the local coord system (eg 50, 50).
 
 ```
 let mmx = new evg.Matrix2D();
@@ -306,7 +321,7 @@ Note that the canvas matrix is always applied to the texture matrix, so that you
 
 # Overlays and canvas
 As seen previously, it is possible to create a canvas from an output  packet. Now recall how packets can be created from JS: it is possible to clone a source packet as an output, thereby transfering the source data into the destination packet (or creating a copy of the source into the destination otherwise).
-This means that you can create a canvas that operate on the pixels of your input video, thereby providing fast 2D graphics overlay
+This means that you can create a canvas that operate on the pixels of your input video, thereby providing fast 2D graphics overlay:
 
 ```
 let pfmt = ipid.get_prop('PixelFormat');
@@ -317,7 +332,7 @@ let ipck = ipid.get_packet();
 let opck = opid.new_packet(ipck);
 let canvas = new EVG.Canvas(width, height, pfmt, opck.data);
 
-//draw on canvas
+//draw on canvas, this will draw directly on the video
 
 ipid.drop_packet();
 opck.send();
