@@ -104,7 +104,7 @@ Each filter in GPAC uses a set of input and/or output capabilities in order to s
 
 Capabilities shall be set during load or initialization phase, it is not possible to modify capabilities after initialization.
 
-The following will add an output capability indicating the property `StreamType` with a value `Video` is requested on input PIDs.
+The following will add an output capability indicating the property `StreamType` with a value `Visual` is requested on input PIDs.
 ```
 filter.set_cap({id: "StreamType", value: "Visual"});
 ```
@@ -114,7 +114,7 @@ The following will add an input capability indicating the property `StreamType` 
 filter.set_cap({id: "StreamType", value: "File", excluded: true} );
 ```
 
-The following will add an output capability indicating the property `StreamType` with a value `Video` is always present on output PIDs.
+The following will add an output capability indicating the property `StreamType` with a value `Visual` is always present on output PIDs.
 ```
 filter.set_cap({id: "StreamType", value: "Visual", output: true});
 ```
@@ -183,7 +183,7 @@ Filters properties are mapped to their native type, e.g. unsigned int, boolean, 
 
 # Packet Query
 
-Once you have an input PID in place in your filter, you can start fetching packets from this PID in the `filter.process` callback. The packet acess folows the same principles as non-JS filters:
+Once you have an input PID in place in your filter, you can start fetching packets from this PID in the `filter.process` callback. The packet access API follows the same principles as non-JS filters:
 - packets are always delivered in processing order
 - only the first packet of a PID packet queue can be fetched, and must be explicetly removed
 - packets can be reference counted for later reuse
