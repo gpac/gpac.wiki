@@ -31,8 +31,8 @@ This filter handles SDP file reading, rtp direct url and RTSP session and produc
 <a id="autortsp">__autortsp__</a> (boolean, default: _true_): automatically reconfig RTSP interleaving if UDP timeout  
 <a id="first_packet_drop">__first_packet_drop__</a> (unsigned int, default: _0_): set number of first RTP packet to drop - 0 if no drop  
 <a id="frequency_drop">__frequency_drop__</a> (unsigned int, default: _0_): drop 1 out of N packet - 0 disable droping  
-<a id="user_agent">__user_agent__</a> (string, default: _$GPAC_UA_): user agent string, by default solved from GPAC preferences  
-<a id="languages">__languages__</a> (string, default: _$GPAC_LANG_): user languages, by default solved from GPAC preferences  
+<a id="user_agent">__user_agent__</a> (string, default: _$GUA_): user agent string, by default solved from GPAC preferences  
+<a id="languages">__languages__</a> (string, default: _$GLANG_): user languages, by default solved from GPAC preferences  
 <a id="stats">__stats__</a> (unsigned int, default: _500_): update statistics to the user every given MS, 0 disables reporting  
 <a id="max_sleep">__max_sleep__</a> (int, default: _1000_): set max sleep in milliseconds. A negative value -N means to always sleep for N ms, a positive value N means to sleep at most N ms but will sleep less if frame duration is shorter  
 <a id="rtcpsync">__rtcpsync__</a> (boolean, default: _true_): use RTCP to adjust synchronization  

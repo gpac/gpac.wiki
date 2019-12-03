@@ -346,7 +346,25 @@ src=source.mp4:myopts.txt:foo=bar dst
 ```  
 Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options given in `myopts.txt`  
 
+# Specific filter options  
+  
+Some specific keywords are replaced when processing filter options.  
+
+__Warning: These keywords do not apply to PID properties. Multiple keywords cannot be defined for a single option.__  
+  
+Defined keywords:  
+* $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share)  
+* $GJS: replaced by the first path specified by global config option [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
+* $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
+* $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
+* $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created. This can be used to dynamically assign numbers in filter chains:  
+Example
+```
+gpac -i source.ts tssplit @#ServiceID= -o dump_$GINC(10,2).ts
+```  
+This will dump first service in dump_10.ts, second service in dump_12.ts, etc...  
+
 # External filters  
   
-GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in GPAC config file section `core` key `mod-dirs`. The files shall be named `gf_*` and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
+GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in [-mod-dirs](core_options/#mod-dirs) option. The files shall be named `gf_*` and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
   
