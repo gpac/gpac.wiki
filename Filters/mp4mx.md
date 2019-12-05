@@ -6,6 +6,9 @@
 Register name used to load filter: __mp4mx__  
   
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
+    
+
+# Tracks and Items  
   
 By default all input PIDs with ItemID property set are muxed as items, otherwise they are muxed as tracks.  
 To prevent source items to be muxed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMF demuxer.  
@@ -20,11 +23,32 @@ Example
 -i source.jpg:#ItemID=1 -o file.mp4
 ```  
     
+
+# Storage  
+  
 The `store` mode allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
 The `cache` mode allows controling how DASH onDemand segments are generated:  
 -  When disabled, SIDX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX.  
 - When enabled, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
+    
+
+# Custom boxes  
+  
+Custom boxes can be specified as box patches:  
+For movie-level patch, the [boxpatch](#boxpatch) option of the filter should be used.  
+Per PID box patch can be specified through the PID property `boxpatch`.  
+Example
+```
+src=source:#boxpatch=myfile.xml dst=mux.mp4
+```  
+Per Item box patch can be specified through the PID property `boxpatch`.  
+Example
+```
+src=source:1ItemID=1:#boxpatch=myfile.xml dst=mux.mp4
+```  
+    
+The box patch is applied before writing the initial moov box in fragmented mode, or when writing the complete file otherwise.  
   
   
 
@@ -124,4 +148,5 @@ The `cache` mode allows controling how DASH onDemand segments are generated:
 * merge: create a single track run with a sample reorder map - EXPERIMENTAL  
   
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
+<a id="boxpatch">__boxpatch__</a> (string): apply box patch before writing  
   

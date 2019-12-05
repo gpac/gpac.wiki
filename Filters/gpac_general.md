@@ -37,6 +37,7 @@ boolean values do not need any value specified. Other types shall be formatted a
 * log: print the log system help  
 * core: print the supported libgpac core options. Use -ha/-hx/-hh for advanced/expert options  
 * cfg: print the GPAC configuration help  
+* prompt: print the GPAC prompt help when running in interactive mode (see [-k](gpac_general/#k) )  
 * modules: print available modules  
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  
