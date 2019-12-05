@@ -33,15 +33,16 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * crc: 32 bit CRC of packet  
 * lf: insert linefeed  
 * cr: insert carriage return  
-* data: hex dump of packet - WARNING, THIS IS BIG !!  
+* data: hex dump of packet (__ WARNING, BIG OUTPUT !! __)  
 * lp: leading picture flag  
 * depo: depends on other packet flag  
 * depf: is depended on other packet flag  
 * red: redundant coding flag  
-* ck: clock type (used for PCR discontinuities)  
-- Property name or 4cc.  
-* pid.P4CC: PID property 4CC  
-* pid.PropName: PID property name  
+* ck: clock type used for PCR discontinuities  
+* P4CC: 4CC of packet property  
+* PropName: Name of packet property  
+* pid.P4CC: 4CC of PID property  
+* pid.PropName: Name of PID property  
   
 Example
 ```
@@ -51,13 +52,13 @@ This dumps packet number, cts and dts as follows: `"PID 1 packet 10 DTS 100 CTS 
     
 An unrecognized keywork or missing property will resolve to an empty string.  
   
-_Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original  sequence order since the inspector fetches one packet at a time on each PID._  
+_Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original sequence order since the inspector fetches one packet at a time on each PID._  
   
   
 
 # Options    
   
-<a id="log">__log__</a> (string, default: _stderr_, minmax: fileName or stderr or stdout): set inspect log filename  
+<a id="log">__log__</a> (string, default: _stderr_, minmax: fileName, stderr or stdout): set inspect log filename  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
 * pck: dump full packet  
 * blk: dump packets before reconstruction  

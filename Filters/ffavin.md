@@ -12,7 +12,7 @@ Typical device name can be the webcam name:
 `screen-capture-recorder`, see http://screencapturer.sf.net/ on windows  
 `Capture screen 0` on OSX (0=first screen), or `screenN` for short  
 X display name (eg `:0.0`) on linux  
-See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on capture devices options  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
   
 
 # Options    

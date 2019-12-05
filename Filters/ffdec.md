@@ -5,7 +5,7 @@
   
 Register name used to load filter: __ffdec__  
   
-See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on decoder options  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
   
 
 # Options    

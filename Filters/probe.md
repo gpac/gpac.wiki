@@ -11,7 +11,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 
 # Options    
   
-<a id="log">__log__</a> (string, default: _stderr_, minmax: fileName or stderr or stdout): set inspect log filename  
+<a id="log">__log__</a> (string, default: _stderr_, minmax: fileName, stderr or stdout): set inspect log filename  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
 * pck: dump full packet  
 * blk: dump packets before reconstruction  

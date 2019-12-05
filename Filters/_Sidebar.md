@@ -111,5 +111,6 @@
 [[FFMPEG video rescaler (ffsws)|ffsws]]  
 [[FFMPEG encoder (ffenc)|ffenc]]  
 [[FFMPEG muxer (ffmx)|ffmx]]  
+[[FFMPEG AVFilter (ffavf)|ffavf]]  
 [[JavaScript filter (jsf)|jsf]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  

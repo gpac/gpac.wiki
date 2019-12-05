@@ -5,7 +5,7 @@
   
 Register name used to load filter: __ffmx__  
   
-See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detailed info on muxer options  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
   
 
 # Options    
@@ -17,5 +17,5 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 <a id="nodisc">__nodisc__</a> (boolean, default: _false_): ignore stream configuration changes while muxing, may result in broken streams  
 <a id="mime">__mime__</a> (string):      set mime type for graph resolution  
 <a id="ffiles">__ffiles__</a> (boolean, default: _false_): force complete files to be created for each segment in DASH modes  
-<a id="*">__*__</a> (string):            any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`  
+<a id="*">__*__</a> (string):            any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffmx` and `gpac -hx ffmx:*`  
   
