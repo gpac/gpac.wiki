@@ -182,9 +182,9 @@ The above code allows monitoring PID configuration and performs simple PID prope
 __Discussion__  
 
 Filters properties are mapped to their native type, e.g. unsigned int, boolean, string, float and double, or to objects for vector, arrays, and fractions. There are however a few exceptions here:
-- the `StreamType` property is converted to a string (see `gpac -h props`)
-- the `PixelFormat` property is converted to a string (see `gpac -h props`)
-- the `AudioFormat` property is converted to a string (see `gpac -h props`)
+- the `StreamType` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
+- the `PixelFormat` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
+- the `AudioFormat` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
 - the `CodecID` property is converted to a string corresponding to the first short name of the codec (see `gpac -h codecs`)
 
 # Packet Query
