@@ -49,6 +49,7 @@ src=source:1ItemID=1:#boxpatch=myfile.xml dst=mux.mp4
 ```  
     
 The box patch is applied before writing the initial moov box in fragmented mode, or when writing the complete file otherwise.  
+The box patch can either be a filename or the full XML string.  
   
   
 

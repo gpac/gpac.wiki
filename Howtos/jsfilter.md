@@ -142,6 +142,7 @@ filter.set_cap({id: "CodecID", value: "raw", inout: true} );
 ...
 ```
 
+You can check your JS filter sources and sinks links by using `gpac -h links script.js`.
 
 # Accepting input connections
 Once your capabilities are setup, you can get notifications of new inputs throught the `filter.configure_pid` callback. This allows you to keep track of PID reconfigurations, for later processing.
