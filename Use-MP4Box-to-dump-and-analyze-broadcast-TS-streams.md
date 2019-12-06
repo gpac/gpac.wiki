@@ -3,7 +3,7 @@
 
 ## Foreword
 
-This feature is deprecated in MP4Box. You can grab input streams using [gpac](gpac_general):
+This feature is deprecated in MP4Box starting from GPA C0.9.0. You can grab input streams using [gpac](gpac_general):
 ```
 gpac -i udp://ip_adress:port -o dump.ts
 ```
