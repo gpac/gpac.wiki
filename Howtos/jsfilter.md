@@ -185,7 +185,7 @@ Filters properties are mapped to their native type, e.g. unsigned int, boolean, 
 - the `StreamType` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
 - the `PixelFormat` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
 - the `AudioFormat` property is converted to a string (see `gpac -h props` and [Properties](filters_properties))
-- the `CodecID` property is converted to a string corresponding to the first short name of the codec (see `gpac -h codecs`)
+- the `CodecID` property is converted to a string corresponding to the first short name of the codec (see `gpac -h codecs`  and [Properties](filters_properties))
 
 # Packet Query
 
