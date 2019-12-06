@@ -17,7 +17,6 @@ gpac -h script.js
 ```
 
 A JS filter behaves like any other filters in GPAC, and can be a source, sink, filter or server.
-It is possible to use several JS filters in a given chain, but each JS filter will create its own JavaScript context, and JS objects cannot be shared between JS filters.
 
 Your script will be called with the JS API already loaded with a global object called  `filter`  implementing the JSFilter API.
 We will assume in the rest of this article that the script file is called `script.js` 
@@ -40,6 +39,12 @@ While a filter is active, it can get the following notifications:
 
 Callback functions defined for `filter` object do not use exception error handling, they shall either return nothing (success) or a GF_Err code. 
  
+It is possible to use several JS filters in a given chain, but each JS filter will create its own JavaScript context, and JS objects cannot be shared between JS filters.
+If you need to pass JS data across filters, you will have to serialize to JSON your data and either:
+- send it as PID information on a PID of your choice
+- send it as JSON-only packets through a dedicated JS PID
+- send it as associated property on existing packets
+
 # Declaring a filter (optional)
 
 The first thing to do when creating a filter is to setup a few things about your filter. 
