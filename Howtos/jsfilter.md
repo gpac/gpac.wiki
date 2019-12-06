@@ -258,7 +258,7 @@ filter.configure_pid=function(pid)
 	//no return value means no error
 }
 
-//packet callback
+//process callback
 filter.process=function()
 {
 	this.pids.forEach(function(pid) {
@@ -324,7 +324,7 @@ You can also assign user-defined properties to the pid as follows:
 filter.opid.set_prop("MyTestProperty", "My Current State", true);
 ```
 
-PID properties are automatically attached to packets sent on the PID. Any modification to the PID properties will mark the next packet sent as a reconfiguration point, which will trigger a `configure_pid` on consuming filters. If you which to attach information on a PID without triggering reconfiguration (for example, PID state not related to packet processing, such as current download rate), you can use PID information. Any modification to the PID information set will will mark the next packet sent as a info update point, which will trigger a call to `process_event`  on consuming filters.
+PID properties are automatically attached to packets sent on the PID. Any modification to the PID properties will mark the next packet sent as a reconfiguration point, which will trigger a `configure_pid` on consuming filters. If you wish to attach information on a PID without triggering reconfiguration (for example, PID state not related to packet processing, such as current download rate), you can use PID information. Any modification to the PID information set will mark the next packet sent as an info update point, which will trigger a call to `process_event`  on consuming filters.
 
  ```
  filter.opid.set_info("MyTestInfo", "My Current Info", true);
@@ -346,7 +346,10 @@ filter.configure_pid = function(pid)
 __Discussion__  
 The property copy is recommended especially when SourceIDs, URL templating or filter chain templating are used, as explained in [general filter concepts](filters_general). In these cases, the graph resolution or a destination filter may use a property of the input PID, which would be lost if not copied.
 
-As a general rule, you should always copy source PID properties to output PID, and then rewrite or remove any needed properties.
+As a general rule, you should always copy source PID properties to output PID, and then rewrite or remove any needed properties. Removing a property is done by using a `null`value:
+```
+pid.opid.set_props(pid, "MIMEType", null);
+```
 
 
 # Creating new packets
