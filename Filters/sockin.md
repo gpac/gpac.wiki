@@ -7,12 +7,12 @@ Register name used to load filter: __sockin__
   
 This filter handles generic TCP and UDP input sockets. It can also probe for MPEG-2 TS over RTP input. Probing of MPEG-2 TS over UDP/RTP is enabled by default but can be turned off.  
   
-Format of data can be specified by setting either [ext](#ext) or [mime](#mime) options. If not set, the format will be guessed by probing the first data packet  
+Data format can be specified by setting either [ext](#ext) or [mime](#mime) options. If not set, the format will be guessed by probing the first data packet  
   
-UDP sockets are used for source URLs formatted as udp://NAME  
-TCP sockets are used for source URLs formatted as tcp://NAME  
-UDP unix domain sockets are used for source URLs formatted as udpu://NAME  
-TCP unix domain sockets are used for source URLs formatted as tcpu://NAME  
+- UDP sockets are used for source URLs formatted as `udp://NAME`  
+- TCP sockets are used for source URLs formatted as `tcp://NAME`  
+- UDP unix domain sockets are used for source URLs formatted as `udpu://NAME`  
+- TCP unix domain sockets are used for source URLs formatted as `tcpu://NAME`  
   
 On OSX with VM packet replay you will need to force multicast routing, eg: route add -net 239.255.1.4/32 -interface vboxnet0  
   

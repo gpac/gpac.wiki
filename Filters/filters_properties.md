@@ -84,7 +84,7 @@ URL | string | D | URL of source | FURL
 RemoteURL | string | D | Remote URL of source - used for MPEG-4 systems | RURL    
 RedirectURL | string | D | Redirection URL of source | RELO    
 SourcePath | string | D | Path of source file on file system | FSRC    
-MIME Type | string | D | MIME type of source | MIME    
+MIMEType | string | D | MIME type of source | MIME    
 Extension | string | D | File extension of source | FEXT    
 Cached | boolean | D | indicates the file is completely cached | CACH    
 DownloadRate | unsigned int | D | Dowload rate of resource in bits per second - changes are signaled through pid info (no reconfigure) | DLBW    

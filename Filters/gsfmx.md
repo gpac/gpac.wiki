@@ -9,7 +9,7 @@ This filter provides GSF (_GPAC Super/Simple/Serialized/Stream/State Format_) mu
 It serializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs. This allows either saving to file a session, or forwarding the state/data of streams to another instance of GPAC using either pipes or sockets. Upstream events are not serialized.  
   
 The default behaviour does not insert sequence numbers. When running over general protocols not ensuring packet order, this should be inserted.  
-The serializer sends tune-in packets (global and per pid) at the requested carousel rate - if 0, no carousel. These packets are marked as redundant so that they can be discarded by output filters if needed  
+The serializer sends tune-in packets (global and per pid) at the requested carousel rate - if 0, no carousel. These packets are marked as redundant so that they can be discarded by output filters if needed.  
   
 The stream format can be encrypted in AES 128 CBC mode. For all packets, the packet header (header, size, frame size/block offset and optional seq num) are in the clear and the followings byte until the last byte of the last multiple of block size (16) fitting in the payload are encrypted.  
 For data packets, each fragment is encrypted individually to avoid error propagation in case of losses.  

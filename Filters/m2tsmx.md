@@ -8,8 +8,8 @@ Register name used to load filter: __m2tsmx__
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
 Streams are grouped in programs based on input PID property ServiceID if present. If absent, stream will go in the program with service ID as indicated by [sid](#sid) option.  
-[name](#name) option is overriden by input PID property ServiceName  
-[provider](#provider) option is overriden by input PID property ServiceProvider  
+[name](#name) option is overriden by input PID property `ServiceName`.  
+[provider](#provider) option is overriden by input PID property `ServiceProvider`.  
   
 
 # Time and External Media Information (TEMI)  
@@ -25,22 +25,22 @@ Example
 ```
 temi="url"
 ```  
-Iinserts a TEMI URL+timecode in the first stream of all programs  
+Iinserts a TEMI URL+timecode in the first stream of all programs.  
 Example
 ```
 temi="url,4"
 ```  
-Inserts a TEMI URL+timecode in the first stream of all programs and an external TEMI with ID 4 in the second stream of all programs  
+Inserts a TEMI URL+timecode in the first stream of all programs and an external TEMI with ID 4 in the second stream of all programs.  
 Example
 ```
 temi="#20#4,#10#URL"
 ```  
-Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the second stream of program with ServiceID 10  
+Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the second stream of program with ServiceID 10.  
 Example
 ```
 temi="#20#4,,#10#URL"
 ```  
-Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the third stream of program with ServiceID 10 (and nothing on second stream)  
+Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the third stream of program with ServiceID 10 (and nothing on second stream).  
   
 In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
   

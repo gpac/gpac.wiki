@@ -32,7 +32,8 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 # Specific URL syntaxes  
   
 The compositor accepts any URL type supported by GPAC. It also accepts the following syntaxes for URLs:  
-* views: creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.- mosaic: creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
+* views: creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.  
+* mosaic: creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
   
   
 

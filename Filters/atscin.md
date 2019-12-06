@@ -5,23 +5,31 @@
   
 Register name used to load filter: __atscin__  
   
-This filter is a receiver for ATSC 3.0 ROUTE sessions. Source is identified using the string atsc://.  
-The default behaviour is to populate GPAC HTTP Cache with the recieved files, using "http://gpatsc/serviceN/" as service root, N being the ATSC service ID.  
+This filter is a receiver for ATSC 3.0 ROUTE sessions. Source is identified using the string `atsc://`.  
+The default behaviour is to populate GPAC HTTP Cache with the recieved files, using `http://gpatsc/serviceN/` as service root, N being the ATSC service ID.  
 In [cache](#cache) mode, repeated files are always send.  
+    
 The cached MPD is assigned the following headers:  
 * x-dash-atsc: integer value, indicates the ATSC service ID  
 * x-dash-first-seg: string value, indicates the name of the first segment completely retrieved from the broadcast  
 * x-atsc-loop: boolean value, if yes indicates a loop in the service has been detected  
+    
 The cached files are assigned the following headers:  
-* x-atsc: bollean value, if yes indicates the file comes from an ATSC session  
+* x-atsc: boolean value, if yes indicates the file comes from an ATSC session  
   
-This behaviour can be changed by disabling the cache, in which case the filter will output files on a single output pid of type "file". The files are dispatched once fully received, the output pid carries a sequence of complete files. Repeated files are not repeated unless requested.  
+This behaviour can be changed by disabling the cache, in which case the filter will output files on a single output pid of type `file`. The files are dispatched once fully received, the output pid carries a sequence of complete files. Repeated files are not repeated unless requested.  
 If needed, one pid per TSI can be used rather than a single pid. This avoids mixing files of different mime types on the same pid (e.g. mpd and isobmff).  
   
 On OSX with VM packet replay you will need to force multicast routing on ATSC 3.0 base multicast  
-EX: route add -net 224.0.23.60/32 -interface vboxnet0  
+Example
+```
+route add -net 224.0.23.60/32 -interface vboxnet0
+```  
 and on each service multicast:  
-EX: route add -net 239.255.1.4/32 -interface vboxnet0  
+Example
+```
+route add -net 239.255.1.4/32 -interface vboxnet0
+```  
   
   
 

@@ -10,19 +10,19 @@ Register name used to load filter: __dasher__
   
 
 ## Template strings  
-The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is $File$_dash for ondemand and single file modes, and $File$_$Number$ for seperate segment files  
+The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for seperate segment files  
 Example
 ```
 template=Great_$File$_$Width$_$Number$
 ```  
-If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640_$Number$ for the DASH template  
+If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640_$Number$ for the DASH template.  
 Example
 ```
 template=Great_$File$_$Width$
 ```  
-If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640.mp4 for onDemand case  
+If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640.mp4 for onDemand case.  
   
-Standard DASH replacement strings  
+Standard DASH replacement strings:   
 * $Number[%%0Nd]$: replaced by the segment number, possibly prefixed with 0  
 * $RepresentationID$: replaced by representation name  
 * $Time$: replaced by segment start time  
@@ -33,7 +33,7 @@ Additionnal replacement strings (not DASH, not generic GPAC replacements but may
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
-* $DS$ (Dash Suffix): replaced by "_trackN" in case the input is an AV multiplex, or kept empty otherwise  
+* $DS$ (Dash Suffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
   
 
 ## PID assignment  
@@ -51,42 +51,44 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * DashDur: overrides dasher segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced. These properties are used to setup each representation and can be overriden on input PIDs using the general PID property settings (cf global help).  
+    
 Example
 ```
 src=test.mp4:#Bitrate=1M dst=test.mpd
 ```  
-This will force declaring a bitrate of 1M for the representation, regardless of actual input bitrate  
+This will force declaring a bitrate of 1M for the representation, regardless of actual input bitrate.  
 Example
 ```
 src=muxav.mp4 dst=test.mpd
 ```  
-This will create unmuxed DASH segments  
+This will create unmuxed DASH segments.  
 Example
 ```
 src=muxav.mp4:#Representation=1 dst=test.mpd
 ```  
-This will create muxed DASH segments  
+This will create muxed DASH segments.  
 Example
 ```
 src=m1.mp4 src=m2.mp4:#Period=Yep dst=test.mpd
 ```  
-This will put src m1.mp4 in first period, m2.mp4 in second period  
+This will put src m1.mp4 in first period, m2.mp4 in second period.  
 Example
 ```
 src=m1.mp4:#BUrl=http://foo/bar dst=test.mpd
 ```  
-This will assign a baseURL to src m1.mp4  
+This will assign a baseURL to src m1.mp4.  
 Example
 ```
 src=m1.mp4:#ASCDesc=&lt;ElemName val="attval"&gt;text&lt;/ElemName&gt; dst=test.mpd
 ```  
 This will assign the specified XML descriptor to the adaptation set.  
-_Note:  this can be used to inject most DASH descriptors not natively handled by the dasher. The dasher handles the XML descriptor as a string and does not attempt to validate it. Descriptors, as well as some dasher filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:_  
+_Note:  this can be used to inject most DASH descriptors not natively handled by the dasher._  
+The dasher handles the XML descriptor as a string and does not attempt to validate it.Descriptors, as well as some dasher filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:  
 Example
 ```
 src=m1.mp4:#RDesc=&lt;Elem attribute="1"/&gt;,&lt;Elem2&gt;text&lt;/Elem2&gt; dst=test.mpd
 ```  
-This will insert two descriptors in the representation(s) of m1.mp4  
+This will insert two descriptors in the representation(s) of m1.mp4.  
 Example
 ```
 src=video.mp4:#Template=foo$Number$ src=audio.mp4:#Template=bar$Number$ dst=test.mpd
@@ -96,18 +98,17 @@ Example
 ```
 src=null:#xlink=http://foo/bar.xml:#PDur=4 src=m.mp4:#PStart=-1
 ```  
-This will insert an create an MPD with first a remote period then a regular one  
+This will insert an create an MPD with first a remote period then a regular one.  
 Example
 ```
 src=null:#xlink=http://foo/bar.xml:#PStart=6 src=m.mp4
 ```  
-This will insert an create an MPD with first a regular period, dashing ony 6s of content, then a remote one  
+This will insert an create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
   
-The dasher will request muxing filter chains for each representation and will reassign PID IDs  
-so that each media component (video, audio, ...) in an adaptation set has the same ID  
+The dasher will request muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
-For HLS, the output pid will deliver the master playlist and the variant playlists  
-The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant  
+For HLS, the output pid will deliver the master playlist and the variant playlists.  
+The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
   
 
 ## Cue-driven segmentation  
@@ -116,7 +117,7 @@ Cue files can be specified for the entire dasher, or per PID using DashCue prope
 Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are &lt;Stream&gt; elements, with attributes:  
 * id: integer for stream/track/pid ID  
 - timescale:integer giving the units of following timestamps  
-* mode: if present and value is "edit", the timestamp are in presentation time (edit list applied). Otherwise they are in media time  
+* mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied). Otherwise they are in media time  
 The children of &lt;Stream&gt; are &lt;Cue&gt; elements, with attributes:  
 * sample: integer giving the sample/frame number of a sample at which spliting shall happen  
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
@@ -138,7 +139,7 @@ The manifest generation only mode supports both MPD and HLS generation.
 Output muxers allowing segmented output must obey the following:  
 - inspect packet properties  
  * FileNumber: if set, indicate the start of a new DASH segment  
- * FileName: if set, indicate the file name. If not present, output shall be a single file. It is only set for packet carrying the "FileNumber" property, and only on one PID (usually the first) for multiplexed outputs  
+ * FileName: if set, indicate the file name. If not present, output shall be a single file. It is only set for packet carrying the `FileNumber` property, and only on one PID (usually the first) for multiplexed outputs  
  * IDXName: gives the optional index name (if not present, index shall be in the same file as dash segment). Only used for MPEG-2 TS for now  
  * EODS: property is set on packets with no payload and no timestamp to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  

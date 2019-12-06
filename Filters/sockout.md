@@ -7,28 +7,28 @@ Register name used to load filter: __sockout__
   
 This filter handles generic output sockets (mono-directionnal) in blocking mode only.  
 The filter can work in server mode, waiting for source connections, or or in client mode, directly connecting.  
-In server mode, the filter can be instructed to keep running at the end of the stream  
+In server mode, the filter can be instructed to keep running at the end of the stream.  
 In server mode, the default behaviour is to keep input packets when no more clients are connected; this can be adjusted though the [kp](#kp) option, however there is no realtime regulation of how fast packets are droped.  
-If your sources are not real time, consider adding a real-time scheduler in the chain (cf reframer filter), or set the send [rate](#rate) option  
+If your sources are not real time, consider adding a real-time scheduler in the chain (cf reframer filter), or set the send [rate](#rate) option.  
   
-UDP sockets are used for destinations URLs formatted as udp://NAME  
-TCP sockets are used for destinations URLs formatted as tcp://NAME  
-UDP unix domain sockets are used for destinations URLs formatted as udpu://NAME  
-TCP unix domain sockets are used for destinations URLs formatted as tcpu://NAME  
+- UDP sockets are used for destinations URLs formatted as `udp://NAME`  
+- TCP sockets are used for destinations URLs formatted as `tcp://NAME`  
+- UDP unix domain sockets are used for destinations URLs formatted as `udpu://NAME`  
+- TCP unix domain sockets are used for destinations URLs formatted as `tcpu://NAME`  
   
 The socket output can be configured to drop or revert packet order for test purposes.  
-For both mode, a window size in packets is specified as the drop/revert fraction denominator, and the index of the packet to drop/revert is given as the numerator  
-If the numerator is 0, a packet is randomly chosen in that window  
+For both mode, a window size in packets is specified as the drop/revert fraction denominator, and the index of the packet to drop/revert is given as the numerator/  
+If the numerator is 0, a packet is randomly chosen in that window.  
 Example
 ```
 :pckd=4/10
 ```  
-This drops every 4th packet of each 10 packet window  
+This drops every 4th packet of each 10 packet window.  
 Example
 ```
 :pckr=0/100
 ```  
-This reverts the send order of one random packet in each 100 packet window  
+This reverts the send order of one random packet in each 100 packet window.  
   
   
   

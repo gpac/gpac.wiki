@@ -6,13 +6,14 @@
 Register name used to load filter: __pin__  
   
 This filter handles generic input pipes (mono-directionnal) in blocking or non blocking mode.  
-Input pipes cannot seek  
-The associated protocol scheme is pipe:// when loaded as a generic input (eg, -i pipe://URL where URL is a relative or absolute pipe name)  
-It can be set to run forever (until the session is closed), ignoring any potential pipe close on the writing side  
+
+__Warning: Input pipes cannot seek.__  
+  
+The associated protocol scheme is `pipe://` when loaded as a generic input (eg, `-i pipe://URL` where URL is a relative or absolute pipe name).  
 Data format of the pipe should be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
-On Windows hosts, the default pipe prefix is "\\.\pipe\gpac\" if no prefix is set   
+On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set   
 Example
 ```
 dst=mypipe resolves in \\.\pipe\gpac\mypipe
@@ -21,14 +22,14 @@ Example
 ```
 dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
 ```  
-Any destination name starting with \\ is used as is, with \ translated in /  
+Any destination name starting with `\\` is used as is, with `\` translated in `/`.  
   
-Input pipes are created by default in non-blocking mode  
+Input pipes are created by default in non-blocking mode.  
   
 The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
-On non windows hosts, the created pipe will delete the pipe file upon filter destruction  
+On non windows hosts, the created pipe will delete the pipe file upon filter destruction.  
   
-Input pipes can be setup to run forever using [ka](#ka). In this case, end of stream will never be triggered  
+Input pipes can be setup to run forever using [ka](#ka). In this case, any potential pipe close on the writing side and end of stream will only be triggered upon session close.  
 This can be useful to pipe raw streams from different process into gpac:  
 Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
 Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`  

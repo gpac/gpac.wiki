@@ -10,7 +10,7 @@ Example
 gpac -p=foo []
 ```  
 This will load configuration from $HOME/.gpac/foo/GPAC.cfg, creating it if needed.  
-By default the configuration file only holds a few system specific options and directories. It is possbible to serialize the entire set of options to the configuration file, using [-wc](gpac_general/#wc) [-wf](gpac_general/#wf). This should be avoided as the resulting configuration file size will be quite large, hence larger memory usage for the applications.  
+By default the configuration file only holds a few system specific options and directories. It is possible to serialize the entire set of options to the configuration file, using [-wc](gpac_general/#wc) [-wf](gpac_general/#wf). This should be avoided as the resulting configuration file size will be quite large, hence larger memory usage for the applications.  
 The options specified in the configuration file may be overriden by the values in _restrict.cfg_ file located in GPAC share system directory (e.g. /usr/share/gpac), if present; this allows enforcing system-wide configuration values.  
 _Note: The methods describe in this section apply to any application in GPAC transferring their arguments to libgpac. This is the case for _gpac_, _MP4Box_, _MP4Client/Osmo4_._  
 

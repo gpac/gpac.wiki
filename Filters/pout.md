@@ -6,12 +6,14 @@
 Register name used to load filter: __pout__  
   
 This filter handles generic output pipes (mono-directionnal) in blocking mode only.  
-Output pipes do not currently support non blocking mode  
-The assoicated protocol scheme is pipe:// when loaded as a generic output (eg, -o pipe://URL where URL is a relative or absolute pipe name)  
-Data format of the pipe __shall__ be specified using extension (either in filename or through [ext](#ext) option) or MIME type through [mime](#mime)  
-The pipe name indicated in [dst](#dst) can use template mechanisms from gpac, e.g. dst=pipe_$ServiceID$  
+
+__Warning: Output pipes do not currently support non blocking mode.__  
   
-On Windows hosts, the default pipe prefix is "\\.\pipe\gpac\" if no prefix is set   
+The assoicated protocol scheme is `pipe://` when loaded as a generic output (eg, -o `pipe://URL` where URL is a relative or absolute pipe name).  
+Data format of the pipe __shall__ be specified using extension (either in filename or through [ext](#ext) option) or MIME type through [mime](#mime)  
+The pipe name indicated in [dst](#dst) can use template mechanisms from gpac, e.g. `dst=pipe_$ServiceID$`  
+  
+On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set   
 Example
 ```
 dst=mypipe resolves in \\.\pipe\gpac\mypipe
@@ -20,10 +22,10 @@ Example
 ```
 dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
 ```  
-Any destination name starting with \\ is used as is, with \ translated in /  
+Any destination name starting with `\\` is used as is, with `\` translated in `/`  
   
 The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
-On non windows hosts, the created pipe will delete the pipe file upon filter destruction  
+On non windows hosts, the created pipe will delete the pipe file upon filter destruction.  
   
 
 # Options    
