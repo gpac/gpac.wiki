@@ -143,6 +143,7 @@ The box patch can either be a filename or the full XML string.
 * ssix: compress moof, sidx and ssix boxes  
 * all: compress moov, moof, sidx and ssix boxes  
   
+<a id="fcomp">__fcomp__</a> (boolean, default: _false_): force using compress box even when compressed size is larger than uncompressed  
 <a id="trun_inter">__trun_inter__</a> (enum, default: _no_): interleave samples in trun based on the temporal level, the lowest level are stored first  
 * no: disable sample interleaving  
 * runs: create multiple track runs to reorder sample (vanilla ISOBMFF)  
