@@ -28,7 +28,7 @@ MP4Box has many dump functionalities, from simple track listing to more complete
 Options:  
 <a id="stdb">__-stdb__</a>:              dump/write to stdout and assume stdout is opened in binary mode  
 <a id="stdb">__-stdb__</a>:              dump/write to stdout  and try to reopen stdout in binary mode  
-<a id="tracks">__-tracks__</a>:          return the number of tracks on stdout  
+<a id="tracks">__-tracks__</a>:          print the number of tracks on stdout  
 <a id="info">__-info__</a> (string):     print movie info (no parameter) or track info with specified ID  
 <a id="infon">__-infon__</a> (string):   print track info for given track number, 1 being the first track in the file  
 <a id="diso">__-diso__</a>:              dump IsoMedia file boxes in XML output  
@@ -67,4 +67,5 @@ Options:
 <a id="hash">__-hash__</a>:              generate SHA-1 Hash of the input file  
 <a id="comp">__-comp__</a> (string):     replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
 <a id="bin">__-bin__</a>:                convert input XML file using NHML bitstream syntax to binary  
-<a id="topsize">__-topsize__</a> (string): count number of bytes of all top level box types given as parameter, formated as `4cc_1,4cc_2N`  
+<a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formated as `4cc_1,4cc_2N`  
+<a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formated as `4cc_1,4cc_2N`  
