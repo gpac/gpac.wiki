@@ -94,6 +94,8 @@ ByteRange | 64-bit fraction | D | Byte range of resource | FBRA
 DisableProgressive | boolean | D | stream/file cannot be progressivley uploaded because first blocks need patching upon closing | NPRG    
 IsoAltBrands | uint list | D | indicates ISOBMFF brands associated with PID/file | ABRD    
 IsoBrand | unsigned int | D | indicates ISOBMFF major brand associated with PID/file | MBRD    
+MovieTime | 64-bit fraction | D | indicates ISOBMFF movie header duration and timescale | MHTS    
+HasSync | boolean | D | indicates ISOBMFF track has sync points | PSYN    
 ServiceWidth | unsigned int | D | Display width of service | DWDT    
 ServiceHeight | unsigned int | D | Display height of service | DHGT    
 CarouselRate | unsigned int | D | Repeat rate in ms for systems carousel data | CARA    

@@ -8,6 +8,14 @@ Register name used to load filter: __dasher__
 
 # GPAC DASH and HLS segmenter  
   
+This filter provides segmentation and manifest generation for MPEG-DASH and HLS formats.  
+The segmenter currently supports:  
+- MPD and m3u8 generation (potentially in parallel)  
+- ISOBMFF, MPEG-2 TS, MKV and raw bitstream segment formats  
+- override of profiles and levels in manifest for common codecs (aac, hevc, vp9, av1, aac)  
+- most MPEG-DASH profiles  
+- static and dynamic (live) manifest offering  
+- context store and reload for batch processing of live/dynamic sessions  
 
 ## Template strings  
 The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for seperate segment files  
@@ -27,6 +35,7 @@ Standard DASH replacement strings:
 * $RepresentationID$: replaced by representation name  
 * $Time$: replaced by segment start time  
 * $Bandwidth$: replaced by representation bandwidth.  
+_Note: these strings are not replaced in the manifest templates elements._  
   
 Additionnal replacement strings (not DASH, not generic GPAC replacements but may occur multiple times in template):  
 * $Init=NAME$: replaced by NAME for init segment, ignored otherwise  
@@ -34,10 +43,11 @@ Additionnal replacement strings (not DASH, not generic GPAC replacements but may
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
 * $DS$ (Dash Suffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
+_Note: these strings are replaced in the manifest templates elements._  
   
 
 ## PID assignment  
-To assign PIDs into periods and adaptation sets and configure the session, the dasher looks for the following properties on each input pid:  
+To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input pid:  
 * Representation: assigns representation ID to input pid. If not set, the default behaviour is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
 * Period: assigns period ID to input pid. If not set, the default behaviour is to have all media in the same period with the same start time  
 * PStart: assigns period start. If not set, 0 is assumed, and periods appear in the Period ID declaration order. If negative, this gives the period order (-1 first, then -2 ...). If positive, this gives the true start time and will abort DASHing at period end  
@@ -46,9 +56,9 @@ _Note: When both positive and negative values are found, the by-order periods (n
 _Note: If multiple streams in source, only the first stream will have an AS ID assigned_  
 * xlink: for remote periods, only checked for null pid  
 * Role, PDesc, ASDesc, ASCDesc, RDesc: various descriptors to set for period, AS or representation  
-* BUrl: overrides dasher [-base] with a set of BaseURLs to use for the pid (per representation)  
-* Template: overrides dasher [template](#template) for this PID  
-* DashDur: overrides dasher segment duration for this PID  
+* BUrl: overrides segmenter [-base] with a set of BaseURLs to use for the pid (per representation)  
+* Template: overrides segmenter [template](#template) for this PID  
+* DashDur: overrides segmenter segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced. These properties are used to setup each representation and can be overriden on input PIDs using the general PID property settings (cf global help).  
     
@@ -82,8 +92,8 @@ Example
 src=m1.mp4:#ASCDesc=&lt;ElemName val="attval"&gt;text&lt;/ElemName&gt; dst=test.mpd
 ```  
 This will assign the specified XML descriptor to the adaptation set.  
-_Note:  this can be used to inject most DASH descriptors not natively handled by the dasher._  
-The dasher handles the XML descriptor as a string and does not attempt to validate it.Descriptors, as well as some dasher filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:  
+_Note:  this can be used to inject most DASH descriptors not natively handled by the segmenter._  
+The segmenter handles the XML descriptor as a string and does not attempt to validate it. Descriptors, as well as some segmenter filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:  
 Example
 ```
 src=m1.mp4:#RDesc=&lt;Elem attribute="1"/&gt;,&lt;Elem2&gt;text&lt;/Elem2&gt; dst=test.mpd
@@ -103,21 +113,35 @@ Example
 ```
 src=null:#xlink=http://foo/bar.xml:#PStart=6 src=m.mp4
 ```  
-This will insert an create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
+This will create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
   
-The dasher will request muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
+The segmenter will create muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
-For HLS, the output pid will deliver the master playlist and the variant playlists.  
+For HLS, the output pid will deliver the master playlist __and__ the variant playlists.  
 The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
+  
+
+## Segmentation  
+The default behavior of the segmenter is to estimate the theoretical start time of each segment based on target segment duration, and start a new segment when a packet with SAP type 1,2,3 or 4 with time greater than the theoretical time is found.  
+This behavior can be changed to find the best SAP packet around a segment theoretical boundary using [sbound](#sbound):  
+* closest mode: the segment will start at the closest SAP of the theoretical boundary  
+* in mode: the segment will start at or before the theoretical boundary  
+
+__Warning: These modes will introduce delay in the segmenter (typically buffering of one GOP) and should not be used for low-latency modes.__  
+  
+The segmenter can also be configured to:  
+- completely ignore SAP when segmenting using [sap](#sap).  
+- ignore SAP on non-video streams when segmenting using [strict_sap](#strict_sap).  
   
 
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
-Cue files can be specified for the entire dasher, or per PID using DashCue property.  
+Cue files can be specified for the entire segmenter, or per PID using DashCue property.  
 Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are &lt;Stream&gt; elements, with attributes:  
 * id: integer for stream/track/pid ID  
-- timescale:integer giving the units of following timestamps  
+* timescale: integer giving the units of following timestamps  
 * mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied). Otherwise they are in media time  
+  
 The children of &lt;Stream&gt; are &lt;Cue&gt; elements, with attributes:  
 * sample: integer giving the sample/frame number of a sample at which spliting shall happen  
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
@@ -132,14 +156,14 @@ The segmenter can try to generate manifests from already fragmented ISOBMFF inpu
 In this case, segment boundaries are attached to each packet starting a segment and used to drive the segmentation.  
 This should only be used with single-track ISOBMFF sources. If onDemand [profile](#profile) is requested, sources have to be formatted as a DASH self-initializing media segment with the proper sidx.  
 This mode automatically disables templates and forces [sseg](#sseg) for all profiles except onDemand ones.  
-The manifest generation only mode supports both MPD and HLS generation.  
+The manifest generation-only mode supports both MPD and HLS generation.  
   
 
 ## Muxer development considerations  
 Output muxers allowing segmented output must obey the following:  
 - inspect packet properties  
  * FileNumber: if set, indicate the start of a new DASH segment  
- * FileName: if set, indicate the file name. If not present, output shall be a single file. It is only set for packet carrying the `FileNumber` property, and only on one PID (usually the first) for multiplexed outputs  
+ * FileName: if set, indicate the file name. If not present, output shall be a single file. This is only set for packet carrying the `FileNumber` property, and only on one PID (usually the first) for multiplexed outputs  
  * IDXName: gives the optional index name (if not present, index shall be in the same file as dash segment). Only used for MPEG-2 TS for now  
  * EODS: property is set on packets with no payload and no timestamp to signal the end of a DASH segment. This is only used when stoping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  
@@ -151,8 +175,8 @@ Output muxers allowing segmented output must obey the following:
  * xps_inband=all|no: indicates AVC/HEVC/... parameter sets shall be sent inband or out of band  
  * nofragdef: indicates fragment defaults should be set in each segment rather than in init segment  
   
-The dasher will add the following properties to the output PIDs:  
-* DashMode: identifies VoD (single file with global index) or regular DASH mode used by dasher  
+The segmenter will add the following properties to the output PIDs:  
+* DashMode: identifies VoD (single file with global index) or regular DASH mode used by segmenter  
 * DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
   
   
@@ -260,4 +284,9 @@ The dasher will add the following properties to the output PIDs:
 <a id="styp">__styp__</a> (string):      indicate the 4CC to use for styp boxes when using ISOBMFF output  
 <a id="dual">__dual__</a> (boolean):     indicate to produce both MPD and M3U files  
 <a id="sigfrag">__sigfrag__</a> (boolean): use manifest generation only mode - see filter help  
+<a id="sbound">__sbound__</a> (enum, default: _out_): indicate how the theoretical segment start `TSS (= segment_number * duration)` should be handled  
+* out: segment split as soon as `TSS` is exceeded (`TSS` <= segment_start)  
+* closest: segment split at closest SAP to theoretical bound  
+* in: `TSS` is always in segment (`TSS` >= segment_start)  
+  
   

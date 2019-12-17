@@ -96,7 +96,7 @@ The box patch can either be a filename or the full XML string.
 <a id="tfdt_traf">__tfdt_traf__</a> (boolean, default: _false_): set TFDT in each traf  
 <a id="nofragdef">__nofragdef__</a> (boolean, default: _false_): disable default flags in fragments  
 <a id="straf">__straf__</a> (boolean, default: _false_): use a single traf per moov (smooth streaming and co)  
-<a id="strun">__strun__</a> (boolean, default: _false_): use a single traf per moov (smooth streaming and co)  
+<a id="strun">__strun__</a> (boolean, default: _false_): use a single trun per traf (smooth streaming and co)  
 <a id="psshs">__psshs__</a> (enum, default: _moov_): set PSSH boxes store mode  
 * moof: in first moof of each segments  
 * moov: in movie box  
@@ -151,4 +151,5 @@ The box patch can either be a filename or the full XML string.
   
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
 <a id="boxpatch">__boxpatch__</a> (string): apply box patch before writing  
+<a id="deps">__deps__</a> (boolean, default: _true_): add samples dependencies information  
   
