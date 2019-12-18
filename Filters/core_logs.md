@@ -24,7 +24,8 @@ log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`
 * coding: bitstream formats (audio, video, scene)  
 * container: container formats (ISO File, MPEG-2 TS, AVI, ...)  
 * network: network data except RTP trafic  
-* rtp: rtp trafic  
+* http: HTTP trafic  
+* rtp: RTP trafic  
 * author: authoring tools (hint, import, export)  
 * sync: terminal sync layer  
 * codec: terminal codec messages  

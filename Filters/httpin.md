@@ -14,7 +14,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 # Options    
   
 <a id="src">__src__</a> (string):        location of source content  
-<a id="block_size">__block_size__</a> (unsigned int, default: _1000000_): block size used to read file  
+<a id="block_size">__block_size__</a> (unsigned int, default: _100000_): block size used to read file  
 <a id="cache">__cache__</a> (enum, default: _disk_): set cache mode  
 * disk: cache to disk,  discard once session is no longer used  
 * disk: cache to disk and keep  

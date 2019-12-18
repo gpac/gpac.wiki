@@ -62,7 +62,8 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="xps">__xps__</a> (boolean, default: _false_): force parameter set injection at each SAP. If not set, only inject if different from SDP ones  
 <a id="latm">__latm__</a> (boolean, default: _false_): use latm for AAC payload format  
 <a id="mounts">__mounts__</a> (string list): list of directories to expose in server mode  
-<a id="block_size">__block_size__</a> (unsigned int, default: _4096_): block size used to read TCP socket  
+<a id="block_size">__block_size__</a> (unsigned int, default: _10000_): block size used to read TCP socket  
+<a id="maxc">__maxc__</a> (unsigned int, default: _100_): maximum number of connections  
 <a id="user_agent">__user_agent__</a> (string, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (boolean, default: _true_): close RTSP connection after each request, except when RTP over RTSP is used  
 <a id="loop">__loop__</a> (boolean, default: _true_): loop all streams in session (not always possible depending on source type) - see filter help.  

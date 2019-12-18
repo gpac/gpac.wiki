@@ -100,6 +100,7 @@
 [[ATSC input (atscin)|atscin]]  
 [[RTP Streamer (rtpout)|rtpout]]  
 [[RTSP Server (rtspout)|rtspout]]  
+[[HTTP Server (httpout)|httpout]]  
 [[HEVC tile spliter (hevcsplit)|hevcsplit]]  
 [[HEVC Tile merger (hevcmerge)|hevcmerge]]  
 [[FLAC reframer (rfflac)|rfflac]]  

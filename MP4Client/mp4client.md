@@ -9,7 +9,7 @@ Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)
 Version: # Options    
     
   
-0.9.0-DEV-rev3017-gddf5bbc0a-filters  
+0.9.0-DEV-rev3024-gea313ee16-filters  
 For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)    
     
 <a id="mem-track">__-mem-track__</a>:    enable memory tracker  

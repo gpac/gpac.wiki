@@ -289,4 +289,5 @@ The segmenter will add the following properties to the output PIDs:
 * closest: segment split at closest SAP to theoretical bound  
 * in: `TSS` is always in segment (`TSS` >= segment_start)  
   
+<a id="reschedule">__reschedule__</a> (boolean): reschedule sources with no period ID assigned once done (dynamic mode only)  
   
