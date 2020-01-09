@@ -62,10 +62,50 @@ This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It 
 </NHNTStream>
 ```
 
-### MP4Box binary generation
+### MP4Box XML binary generation
 
-As of revision 5601, it is posible to convert an XML file with BS syntax element to a binary file directly using `MP4Box -bin source.xml` . The source file can be any XML file, not just NHML file. BS element can furthermore be located in children nodes if needed.
+As of revision 5601, it is posible to convert an XML file with BS syntax element to a binary file directly using `MP4Box -bin source.xml` . The source file can be any XML file. BS element can furthermore be located in children nodes if needed.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<SomeRoot>
+ <SomeChild>
+  <BS id="size" bits="32" value="100" />
+  <SomeOtherChild>
+  <BS id="size" bits="32" value="20000" endian="little"/>
+  </SomeOtherChild>
+ </SomeChild>
+</SomeRoot>
+```
+
+This example `source.xml` will generate a binary file containing 2 32-bits integers (first big endian, second little endian).
 
 ### Common Encryption binary generation
 See [[Common Encryption]]
+
+### Filter property specification using binary XML
+
+```
+gpac -i somesource:#MyProp=bxml@blob.xml ...
+```
+
+This example loads PID(s) from `somesource` and assigns them a property with name `MyProp` of type data with the property content set to the binarized XML in `blob.xml`.
+
+### ISOBMFF blob patching using binary XML
+
+```
+xml
+<?xml version="1.0" encoding="UTF-8" />
+<GPACBOXES>
+
+<Box path="moov-">
+<BS fcc="GPAC"/>
+<BS value="2" bits="32"/>
+<BS value="1" bits="32"/>
+</Box>
+
+</GPACBOXES>
+```
+
+This box patch inserts at the begining of the `moov` box a new box of type `GPAC` with a payload of 8 bytes `0x0000000100000002`.
 
