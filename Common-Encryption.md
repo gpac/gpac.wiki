@@ -108,7 +108,7 @@ The following example shows a simple GPAC DRM system info:
 
 ## Key Element Semantics
 The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CryptTrack` Element.
-The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by 'keyRoll' attribute.
+The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by `keyRoll` attribute.
 
  The defined attributes are:
 *   `KID` : the ID of the key (KID in CENC) to use
