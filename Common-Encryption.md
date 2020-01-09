@@ -20,7 +20,7 @@ The file is an XML with the following syntax:
 </GPACDRM>
 ```
 
-## Semantics
+## GPACDRM Element Semantics
 
 *   `type` : is the default protection scheme type used for all tracks in the source media file. The possible values are (full name or 4 char code):
     *   **ISMA** or **iAEC**: ISMA E&A (ISMACryp) Scheme
@@ -28,8 +28,14 @@ The file is an XML with the following syntax:
     *   **CENC AES-CTR** or **cenc**: CENC Protection Scheme using AES 128-bit keys in Counter Mode (AES-128 CTR),
     *   **CENC AES-CBC** or **cbc1**: CENC Protection Scheme using AES 128-bit keys in Cipher-block chaining mode (AES-128 CBC),
     *   **CENC AES-CTR Pattern** or **cens**: CENC Protection Scheme using AES 128-bit keys in Counter Mode (AES-128 CTR) using pattern of unencrypted/encrypted bytes,
-    *   **CENC AES-CBC Pattern** or **cbcs**: CENC Protection Scheme using AES 128-bit keys in Cipher-block chaining mode (AES-128 CBC) using pattern of unencrypted/encrypted bytes,
-*   `DRMInfo` : contains information needed by a Content Protection System to play back the content such as SystemID, the URL of license server(s) or rights issuer(s) used, embedded licenses/rights, embedded keys(s), and/or other protection system specific metadata. It is possible to specify  more than one DRM system by using one DRMInfo element per system ID. The following example shows a simple GPAC DRM system info:
+    *   **CENC AES-CBC Pattern** or **cbcs**: CENC Protection Scheme using AES 128-bit keys in Cipher-block chaining mode (AES-128 CBC) using pattern of unencrypted/encrypted bytes.
+
+
+## DRMInfo Element Semantics
+The `DRMInfo` element contains information needed by a Content Protection System to play back the content such as SystemID, the URL of license server(s) or rights issuer(s) used, embedded licenses/rights, embedded keys(s), and/or other protection system specific metadata. It is possible to specify  more than one DRM system by using one DRMInfo element per system ID. 
+The children of this element use the binary XML construction of GPAC. 
+
+The following example shows a simple GPAC DRM system info:
     
     ### Simple GPAC DRM system info
     
@@ -45,6 +51,7 @@ The file is an XML with the following syntax:
         <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
     </DRMInfo>
     ```
+## CryptTrack Element Semantics
     
 *   `trackID` : specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CryptTrack` with a `trackID` is specified.
 *   `type`: is the protection scheme type used for this track. If not set, use the type specified at `GPACDRM` level. Syntax is the same as type at `GPACDRM` level.
