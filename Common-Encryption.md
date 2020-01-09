@@ -58,7 +58,9 @@ The following example shows a simple GPAC DRM system info:
 *   `forceType`: if set, `type` is used during decryption instead of scheme type information indicated in encrypted track.
 *   `IsEncrypted` : is the flag which indicates the encryption state of the samples in this track. Default is 1.
 *   `IV_size` : is the size in bytes of the Initialization Vector. It should be 0 (if track is not encrypted i.e the IsEncrypted flag is 0x0), 8 or 16. When not set, guessed from the size of the `first_IV` attribute.
-*   `first_IV` : is the first Initialization Vector used for this track. If the scheme type uses constant IV and `constant_IV` attribute is not present, this will be used as constant IV.
+*   `first_IV` : is the first Initialization Vector used for this track. If the scheme type uses constant IV and `constant_IV` attribute is not present, this will be used as constant IV. When set, this must describe an 8 or 16 byte key.
+*   `salt` : same as `first_IV` for ISMA but does not check the size of the IV (padded to 0 if less than 16 bytes, abort parsing at 16 bytes).
+
 *   `selectiveType` : specifies how selective encryption is to be used. The possible values are:
     *   **None** : no selective encryption, all samples encrypted (this is the default behavior).
     *   **Clear**: samples are not encrypted but track is signaled as using encryption and sample group seig is used.
