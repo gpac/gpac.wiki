@@ -5,10 +5,20 @@
   
 Register name used to load filter: __vttdec__  
   
-This filter decodes WebVTT streams directly into a javascript context of the compositor. It cannot be used to dump WebVTT content.  
+This filter decodes WebVTT streams into a javascript context of the compositor.  
+
+__Warning: It cannot be used to dump WebVTT content.__  
+  
+The filter options are used to override the JS global variables of the WebVTT renderer.  
   
 
 # Options    
   
 <a id="script">__script__</a> (string, default: _$GSHARE/scripts/webvtt-renderer.js_): location of WebVTT SVG JS renderer  
+<a id="font">__font__</a> (string, default: _SANS_, updatable): font to use  
+<a id="fontSize">__fontSize__</a> (float, default: _20_, updatable): font size to use  
+<a id="color">__color__</a> (string, default: _white_, updatable): color to use  
+<a id="lineSpacing">__lineSpacing__</a> (float, default: _1.0_, updatable): line spacing as scaling factor to font size  
+<a id="x">__x__</a> (float, default: _5_, updatable): horizontal offset  
+<a id="y">__y__</a> (float, default: _5_, updatable): vertical offset  
   

@@ -74,6 +74,7 @@ CropOrigin | vec2d int |  | Position in source window, X,Y indicates coord in so
 OriginalSize | vec2d int |  | Original resolution of video | VOWH    
 SRD | vec4d int |  | Position and size of the video in the referential given by SRDRef | SRD     
 SRDRef | vec2d int |  | Width and Height of the SRD referential | SRDR    
+SRDMap | uint list |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
 Alpha | boolean |  | Indicates the video in this pid is an alpha map | VALP    
 Bitrate | unsigned int |  | Bitrate in bps | RATE    
 Maxrate | unsigned int |  | Max bitrate in bps | MRAT    

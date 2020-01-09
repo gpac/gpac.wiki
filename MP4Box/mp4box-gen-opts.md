@@ -47,7 +47,8 @@ Options:
 <a id="ab">__-ab__</a> (string):         add given brand to file's alternate brand list  
 <a id="rb">__-rb__</a> (string):         remove given brand to file's alternate brand list  
 <a id="cprt">__-cprt__</a> (string):     add copyright string to file  
-<a id="chap">__-chap__</a> (string):     add chapter information from given file  
+<a id="chap">__-chap__</a> (string):     set chapter information from given file  
+<a id="chapqt">__-chapqt__</a> (string): set chapter information from given file, using QT signaling for text tracks  
 <a id="set-track-id">__-set-track-id__</a>  `id1:id2` (string): change id of track with id1 to id2  
 <a id="swap-track-id">__-swap-track-id__</a>  `id1:id2` (string): swap the id between tracks with id1 to id2  
 <a id="rem">__-rem__</a> (int):          remove given track from file  
