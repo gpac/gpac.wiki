@@ -1,12 +1,15 @@
 [**HOME**](Home) » MP4Client Introduction
 
 
-GPAC provides a highly configurable multimedia player available in many flavors (command-line, GUI and browser plugins).
+GPAC provides a highly configurable multimedia player called MP4Client or Osmo4 (name unification is pending ...).
 
-The GPAC multimedia player is more than a traditional audiovisual player because, in addition to its capabilities to play most video or audio formats and its support for most of the existing delivery protocols, it focuses on graphics, animations and interactivity technologies.
+This player is much more than a traditional audiovisual player because, in addition to its capabilities to play most video or audio formats and its support for most of the existing delivery protocols, it focuses on graphics, animations and interactivity technologies.
 
-GPAC offers a unique integrated player capable of playing back audiovisual content mixed with 2D or 3D content in the following formats: MPEG-4 BIFS and LASeR, W3C SVG, W3D VRML and X3D. It is already widely used by academics and by industrials to display interactive 2D and/or 3D scenes.
+The player can playback audiovisual content mixed with 2D or 3D content in the following formats: MPEG-4 BIFS and LASeR, W3C SVG, W3D VRML and X3D. The player also supports 360 video (EQR projection only for now), and QTVR images (Cube Maps).
 
-The GPAC player is supported on Windows platforms (Osmo4/Osmophone on PocketPC), on Linux, MacOSX, iOS and Android, as well as all platforms with GCC and SDL (1.2 or 1.3).
+The core of the player uses:
+- all input, demuxing and decoding filters defined in GPAC
+- the [Compositor](compositor) filter for media composition and interactivity, acting as a video sink
+- the [aout](aout) filter for audio output
 
-The GPAC player is integrated with web browsers like Firefox, Opera (Osmozilla plugin – windows, linux) or Internet Explorer (GPAX ActiveX control – windows and windows mobile).
+The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platofrms providing GCC toolchain and SDL (1.2 or 2.0).
