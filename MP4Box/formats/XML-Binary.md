@@ -2,9 +2,13 @@
 
 
 As of 0.5.1, it is possible to describe bit sequences when importing XML data. This applies to:
-- [NHML](NHML-Format): both NHNTStream and NHNTSample may have child bitstream constructors. These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription. For an NHNTStream element, the BS elements shall be encapsulated in an DecoderSpecificInfo element. The content of the DecoderSpecificInfo element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
+- [NHML](NHML-Format): both NHNTStream and NHNTSample may have child bitstream constructors
 
 - [Encryption](Common-Encryption): a `DRMInfo` element may have child bitstream constructors
+
+- data loading in filter properties using `bxml@` syntax
+
+- ISOBMFF box patches
 
 - Blob generation using MP4Box
 
@@ -24,12 +28,14 @@ The XML syntax used is a sequence of one or more `BS` elements specifying a valu
 *   `double` : double value to write (64 bits)
 *   `mediaFile` or `dataFile`: file to get data from
 *   `mediaOffset` or `dataOffset`: offset in the file
-*   `mediaLength` or `dataLength`: number of bytes to copy from the file
+*   `dataLength`: number of bytes to copy from the file
 *   `text` or `string`: writes text without trailing 0. If `bits` is set, first writes the size of the text string using `bits` bits
+*   `textmode`: if set to **yes**, opens the indicate file in text mode
 *   `fcc`: writes a four character code on 32 bits
 *   `ID128`: writes a 128 bit value given in hexadecimal
 *   `data64`: writes data given encoded in base64. If `bits` is set, first writes the size of the data using `bits` bits.
 *   `data`: writes data given in hexadecimal. If `bits` is set, first writes the size of the data using `bits` bits.
+*   `endian`: if set to **little**, writes integers in little endian formats (for 16 and 32 bits only), otherwise in big endian format.
 
 ## NHML Example
 
@@ -56,6 +62,10 @@ This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It 
 </NHNTStream>
 ```
 
-### Using BS constructor outside of NHML
+### MP4Box binary generation
 
 As of revision 5601, it is posible to convert an XML file with BS syntax element to a binary file directly using `MP4Box -bin source.xml` . The source file can be any XML file, not just NHML file. BS element can furthermore be located in children nodes if needed.
+
+### Common Encryption binary generation
+See [[Common Encryption]]
+

@@ -65,3 +65,10 @@ Each access unit is then described with a `NHNTSample` element.
 *   `xmlFrom` : if the source file is XML data, indicates the location of the first element to copy fom the XML document. The location can be "doc.start", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
 *   `xmlTo` : if the source file is XML data, indicates the location of the last element to copy fom the XML document. The location can be "doc.end", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
 
+
+## XML bitstream constructor in NHML
+
+Both NHNTStream and NHNTSample may use child [bitstream constructors](XML-Binary).
+
+These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription. For an NHNTStream element, the BS elements shall be encapsulated in an DecoderSpecificInfo element. The content of the DecoderSpecificInfo element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
+
