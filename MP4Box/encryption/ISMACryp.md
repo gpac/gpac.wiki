@@ -16,27 +16,21 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 ## XML Syntax
 
 ```xml
-<ISMACryp>
-    <ISMACrypTrack trackID="..." key="..." salt="..." scheme_URI="..." kms_URI="..." selectiveType="..." ipmpType="..." ipmpDescriptorID="..." />
-</ISMACryp>
+<GPACDRM type="ISMA">
+    <CrypTrack trackID="..." key="..." salt="..." scheme_URI="..." kms_URI="..." selectiveType="..." ipmpType="..." ipmpDescriptorID="..." />
+</GPACDRM
 ```
 
-## Semantics
+## CrypTrack Semantics for ISMA
 
-*   `trackID` : specifies the track ID to encrypt. This is a mandatory field, not specifing it will result in an error.
-*   `key` : the AES-128 bit key to use. The key must be specified as an 32 bytes hex string, like **0x2b7e151628aed2a6abf7158809cf4f3c**. This is a mandatory field, not specifing it or using an improper length will result in an error.
-*   `salt` : the 64 bit salt key to use for the counter mode. The salting key must be specified as an 16 bytes hex string, like **0xf8f9fafbfcfdfeff**. This is a mandatory field, not specifing it or using an improper length will result in an error.
+*   `trackID` : specifies the track ID to encrypt. This is a mandatory field, not specifying it will result in an error.
+*   `key` : the AES-128 bit key to use. The key must be specified as an 32 bytes hex string, like **0x2b7e151628aed2a6abf7158809cf4f3c**. This is a mandatory field, not specifying it or using an improper length will result in an error.
+*   `salt` : the 64 bit salt key to use for the counter mode. The salting key must be specified as an 16 bytes hex string, like **0xf8f9fafbfcfdfeff**. This is a mandatory field, not specifying it or using an improper length will result in an error.
 *   `scheme_URI` : the URI of the scheme used for protection (for example the cryptographic tool provider). The default value is **urn:gpac:isma:encryption\_scheme**. This URI is added to the track meta-data.
 *   `kms_URI` : the URI of the key management system. This is the URI to which an ISMACryp client will request the keys. This URI is added to the track meta-data. Apart from regular URLs and URIs, two specific values are interpreted by GPAC:
     *   **self** : the keys will be written in the media track meta-data using base64 encoding. This is mainly useful for testing :)
     *   **file** : the URI will be set to this drm\_file name as given to MP4Box - in other words, if you indicate a relative path for the drm\_file, then the relative path will be used for the KMS URI.
-*   `selectiveType` : specifies how selective encryption is to be used. The possible values are:
-    *   **None** : no selective encryption, all samples encrypted (this is the default behavior).
-    *   **RAP** : only Random Access Samples (key frames) will be encrypted. If all media samples are RAPs, this defaults to `None`.
-    *   **Non-RAP** : only non-Random Access Samples (non-key frames) will be encrypted. If all media samples are RAPs, this defaults to `None`.
-    *   **Rand** : random selection of samples to encrypt is performed.
-    *   **X** : encrypts the first sample every `X` samples. `X` must be an integer greater than 2.
-    *   **RandX** : encrypts one random samples out of `X` samples. `X` must be an integer greater than 2.
+*   `selectiveType` : specifies how selective encryption is to be used. See [Common Encryption](#Common-Encryption) for more details
 *   `ipmpType` : specifies what kind of MPEG-4 IPMP signaling must be used for this media. The possible values are:
     *   **None** : no MPEG-4 IPMP signaling.
     *   **IPMP** : use MPEG-4 IPMP (`the hooks`) signaling.
