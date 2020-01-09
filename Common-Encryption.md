@@ -88,6 +88,7 @@ The following example shows a simple GPAC DRM system info:
     *   **always**: always perform block alignment, even if resulting sample is not encrypted
     *   **disable**: never perform block alignment
     *   **default**: performs block alignment unless the resulting sample would nit be encrypted. This is the default behaviour.
+*   `metadata`: metadata string to use for Adobe protection.
 
 # Encrypting/Decrypting a MP4 file with GPAC
 
