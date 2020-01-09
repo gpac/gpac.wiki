@@ -33,7 +33,18 @@ The file is an XML with the following syntax:
 
 ## DRMInfo Element Semantics
 The `DRMInfo` element contains information needed by a Content Protection System to play back the content such as SystemID, the URL of license server(s) or rights issuer(s) used, embedded licenses/rights, embedded keys(s), and/or other protection system specific metadata. It is possible to specify  more than one DRM system by using one DRMInfo element per system ID. 
-The children of this element use the binary XML construction of GPAC. 
+The children of this element use the binary XML construction of GPAC to build the CENC PSSH payload. 
+
+The payload of a DRMInfo describinf a PSSH blob can be encrypted using AES-128 CTR mode. In this case, the first byte of PSSH data is the first byte after the SystemID (version 0 of PSSH) or after the list of keys (version 1 of PSSH).
+
+*   `type`: the only defined value is **pssh**, indicating this DRMInfo describes a PSSH blob.
+*   `version`: if 0, indicates the payload is a PSSH version 0 (no key IDs given after the 16-bytes SystemID), otherwise a version 1 or more of PSSH.
+*   `cypherMode`: indicates the cypher mode of the PSSH blob. Possible values are:
+    *   **no** : no encryption (default if no cypher key is given)
+    *   **yes** : encrypts all PSSH data in AES-128 CTR mode (default if cypher key is given)
+*   `cypherKey`: indicates the cypher key to use (16 bytes). If not present, PSSH data is not encrypted.
+*   `cypherIV`: indicates the cypher IV to use (16 bytes). If not present, PSSH data is not encrypted.
+*   `cypherOffset`: indicates the offset in PSSH data to start encryption from, 0 if not present. 
 
 The following example shows a simple GPAC DRM system info:
     
@@ -42,10 +53,14 @@ The following example shows a simple GPAC DRM system info:
     ```xml
     <!-- example for GPAC 'clear' DRM System - keys are listed after the content and UL follows -->
     <DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
+        <!-- this indicates the PSSH SystemID -->
         <BS ID128="6770616363656E6364726D746F6F6C31"/>
+        <!-- this indicates the PSSH number of keys (version 1), on 32 bits -->
         <BS value="2" bits="32"/>
+        <!-- this gives the two key IDs in the PSSH (version 1) -->
         <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
         <BS ID128="0x676cb88f302d10227992649885984045"/>
+        <!-- the rest describe the remaining of the PSSH blob, the cypherOffset of 9 will keep the first 8 bytes in the clear -->
         <BS bits="8" string="CID=Toto"/>
         <BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
         <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
