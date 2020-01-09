@@ -1,11 +1,11 @@
 [**HOME**](Home) » [**MP4Client**](MP4Client-Configuration)
 
 
-**Configuration**
+*General**
 
 [Introduction](MP4Client-Intro)  
-[MP4Client/Osmo4](mp4client)  
-[Configuration File](Player-Config)  
+[Usage](mp4client)  
+[Configuration](Player-Config)  
 
 **Misc**
 
