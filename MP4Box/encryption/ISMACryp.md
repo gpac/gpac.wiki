@@ -37,6 +37,35 @@ Just like any XML file, the file must begin with the usual xml header. The file 
     *   **IPMPX** : use MPEG-4 IPMP-X (`ISO-IEC 14496-13` signaling.
 *   `ipmpDescriptorID` : specifies the IPMP(X) descriptor ID for this media. If not set, **defaults to the media track 1-based index**. Ignored when IPMP(X) signaling is not used.
 
+# Sample GPAC OMA drm files
+
+The following example shows how to encrypt a file with one track, using selective encryption of RAP samples, embedded keys and no IPMP signaling.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" >
+<GPACDRM type="ISMA">
+	<CrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="RAP" KMS_URI="self"/>
+</GPACDRM>
+```
+
+The following example shows how to encrypt a file with one track, using random encryption over 30 samples, using the source file as KMS URI and IPMP-X signaling.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" >
+<GPACDRM type="ISMA">
+	<CrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="Rand30" KMS_URI="file" ipmpType="IPMPX" ipmpDescriptorID="20" />
+</GPACDRM>
+```
+
+The following example shows how to encrypt a file with one track, without slective encryption, a KMS URI and no IPMP signaling.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" >
+<GPACDRM type="ISMA">
+	<CrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="None" KMS_URI="https://gpac.sourceforge.net/kms/file.xml" />
+</GPACDRM>
+```
+
 # Decrypting a file with GPAC
 
 MP4Box/GPAC players will attempt to load the keys from a KMS URI as follows:
