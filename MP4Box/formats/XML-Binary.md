@@ -1,7 +1,6 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » XML Binary
 
-
-As of 0.5.1, it is possible to describe bit sequences when importing XML data. This applies to:
+It is possible to describe bit sequences when importing XML data. This applies to:
 - [NHML](NHML-Format): both NHNTStream and NHNTSample may have child bitstream constructors
 
 - [Encryption](Common-Encryption): a `DRMInfo` element may have child bitstream constructors
