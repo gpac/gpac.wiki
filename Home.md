@@ -11,6 +11,10 @@ Additional resources not on this wiki:
 _Note: It is by no means exhaustive and might contain some errors or outdated information. Please raise any issue about the wiki, or GPAC in general, in the [GPAC issue tracker](https://github.com/gpac/gpac/issues)._
 
 
+Do not forget to also check our [github discussions](https://github.com/gpac/gpac/issues?utf8=%E2%9C%93&q=), and if needed check the archives of our old [sourceforge forums](https://sourceforge.net/p/gpac/discussion/).
+
+
+
 | [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
 |:-------------:|:-------------:|:-----:|:-----:|:-----:|
 | [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](mp4client) | [Filters](Filters) | [Howto](Howtos) |
