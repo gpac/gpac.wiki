@@ -2,11 +2,11 @@
 
 # OMA DRM authoring
 
-In order to encrypt a 3GP/MP4 file into a PDCF file, MP4Box uses the same process as ISMA encryption, only the drm file syntax changes.
+In order to encrypt a 3GP/MP4 file into a PDCF file, MP4Box uses the same process as CENC or ISMA encryption, only the drm file syntax changes.
 
-Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. The file is then a collection of `OMATrack` elements placed under an `OMADRM` document root (currently ignored). Each element describes all OMA DRM information needed to encrypt a given track. 
+This page documents OMA-specific options of the DRM file, see [Common Encryption](Common-Encryption) for more details on generic options.
 
-An `OMATrack` element may have children describing the optional textual headers defined in OMA DRM 2.0. Each textual header is inserted as is during OMA encryption, so be carefull not to specify twice the same header. More information on textual headers can be found in the [OMA (P)DCF specification](http://www.openmobilealliance.org/release_program/docs/CopyrightClick.asp?pck=DRM&file=V2_0-20060303-A/OMA-TS-DRM-DCF-V2_0-20060303-A.pdf).
+An `CryptTrack` element may have children describing the optional textual headers defined in OMA DRM 2.0. Each textual header is inserted as is during OMA encryption, so be carefull not to specify twice the same header. More information on textual headers can be found in the [OMA (P)DCF specification](http://www.openmobilealliance.org/release_program/docs/CopyrightClick.asp?pck=DRM&file=V2_0-20060303-A/OMA-TS-DRM-DCF-V2_0-20060303-A.pdf).
 
 ## XML Syntax
 
