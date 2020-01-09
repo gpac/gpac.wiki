@@ -53,7 +53,7 @@ The following example shows a simple GPAC DRM system info:
     ```
 ## CryptTrack Element Semantics
     
-*   `trackID` : specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CryptTrack` with a `trackID` is specified.
+*   `trackID` or 'ID`: specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CryptTrack` with a `trackID` is specified.
 *   `type`: is the protection scheme type used for this track. If not set, use the type specified at `GPACDRM` level. Syntax is the same as type at `GPACDRM` level.
 *   `forceType`: if set, `type` is used during decryption instead of scheme type information indicated in encrypted track.
 *   `IsEncrypted` : is the flag which indicates the encryption state of the samples in this track. Default is 1.
@@ -74,7 +74,7 @@ The following example shows a simple GPAC DRM system info:
 *   `keyRoll` : key selection policy and key rolling configuration. The possible values are:
     *   **IDX=N** : use only key whose index is N for encrypting this track. By default, the first key is used. (Note: we use the zero-based index)
     *   **roll=N** : Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. If this option is set, each N `encrypted` samples will share the same key supported by the DRM system.
-*   `key` : the AES-128 bit keys to use. The key ID and key value must be specified as an 32 bytes hex string. This is a mandatory field, not specifing it or using an improper length will result in an error. Note that we support the multiple key encryption. Key selection policy and key rolling are determinated by 'keyRoll' attribute.
+*   `key` : the AES-128 bit keys to use. The key ID and key value must be specified as an 32 bytes hex string. This is a mandatory field, not specifying it or using an improper length will result in an error. Note that we support the multiple key encryption. Key selection policy and key rolling are determinated by 'keyRoll' attribute.
 *   `skip_byte_block` : number of 16-bytes blocks in the clear at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
 *   `crypt_byte_block` : number of 16-bytes blocks encrypted at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
 *   `constant_IV_size` : size of constant IV used in pattern encryption mode. When not set, guessed from the size of the `constant_IV` attribute.
