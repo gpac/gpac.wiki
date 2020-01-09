@@ -9,7 +9,7 @@ In order to encrypt an MP4 file, MP4Box will need a specific file containing all
 MP4Box -crypt drm_file.xml movie.mp4 -out movie_encrypted.mp4
 ```
 
-The DRM file is an XML document containing mainly key information, KMS information, encryption instructions and eventually MPEG-4 IPMP(X) indications. The syntax is very basic and may be subject to changes in the future.
+The DRM file is an XML document containing mainly key information, KMS information, encryption instructions and eventually MPEG-4 IPMP(X) indications. This page documents ISMA-specific options of the DRM file, see [Common Encryption](Common-Encryption) for more details on generic options.
 
 Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. The file is then a collection of `ISMACrypTrack` elements placed at under an `ISMACryp`document root. Each element describes all ISMACryp information needed to encrypt a given track.
 
