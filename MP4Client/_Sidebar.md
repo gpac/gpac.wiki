@@ -3,8 +3,9 @@
 
 **Configuration**
 
-[MP4Client/Osmo4](mp4client)
-[Configuration File](Player-Config)
+[Introduction](MP4Client-Intro)  
+[MP4Client/Osmo4](mp4client)  
+[Configuration File](Player-Config)  
 
 **Misc**
 
