@@ -90,7 +90,6 @@ The following example shows a simple GPAC DRM system info:
 *   `keyRoll` : key selection policy and key rolling configuration. The possible values are:
     *   **idx=N** : use only key whose index is N for encrypting this track. By default, the first key is used. (Note: we use the zero-based index)
     *   **roll=N** : Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. If this option is set, each N `encrypted` samples will share the same key supported by the DRM system.
-*   `key` : the AES-128 bit keys to use. The key ID and key value must be specified as an 32 bytes hex string. This is a mandatory field, not specifying it or using an improper length will result in an error. Note that we support the multiple key encryption. Key selection policy and key rolling are determinated by 'keyRoll' attribute.
 *   `skip_byte_block` : number of 16-bytes blocks in the clear at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
 *   `crypt_byte_block` : number of 16-bytes blocks encrypted at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
 *   `constant_IV_size` : size of constant IV used in pattern encryption mode. When not set, guessed from the size of the `constant_IV` attribute.
@@ -107,6 +106,13 @@ The following example shows a simple GPAC DRM system info:
     *   **before**: a clear sample entry is used for non-protected sample, declared before the protected sample entry in `stsd` box
     *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
 
+## Key Element Semantics
+The `Key` element is used to specify multiple keys applying to a single track. Key selection policy and key rolling are determinated by 'keyRoll' attribute.
+The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are determinated by 'keyRoll' attribute.
+
+ The defined attributes are:
+*   `KID` : the ID of the key (KID in CENC) to use
+*    `value`: the AES-128 bit key corresponding to this KID to use. 
 
 # Encrypting/Decrypting a MP4 file with GPAC
 
