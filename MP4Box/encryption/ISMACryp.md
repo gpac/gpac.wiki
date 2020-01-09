@@ -37,7 +37,7 @@ Just like any XML file, the file must begin with the usual xml header. The file 
     *   **IPMPX** : use MPEG-4 IPMP-X (`ISO-IEC 14496-13` signaling.
 *   `ipmpDescriptorID` : specifies the IPMP(X) descriptor ID for this media. If not set, **defaults to the media track 1-based index**. Ignored when IPMP(X) signaling is not used.
 
-# Sample GPAC OMA drm files
+# Sample GPAC ISMA drm files
 
 The following example shows how to encrypt a file with one track, using selective encryption of RAP samples, embedded keys and no IPMP signaling.
 
