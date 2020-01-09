@@ -38,13 +38,6 @@
 [[TTXT Format|TTXT Format Documentation]]  
 [[EBU-TTD|EBU-TTD support in GPAC]]  
 
-**XML Formats**
-
-[[XML Binary Format|XML-Binary]]  
-[[NHML Format]]  
-[[NHNT Format]]  
-
-
 **Scene coding**
 
 [[BIFS Textual Format|MPEG-4 BIFS Textual Format]]  
@@ -55,6 +48,9 @@
 
 **Misc Features**
 
+[[XML Binary Format|XML-Binary]]  
+[[NHML Format]]  
+[[NHNT Format]]  
 [[SVC|SVC Support in MP4Box]]  
 [[HEVC|MPEG-HEVC Support in GPAC]]  
 [[HEIF|GPAC support for HEIF]]  

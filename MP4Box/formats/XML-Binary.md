@@ -5,7 +5,7 @@ It is possible to describe bit sequences when importing XML data. This applies t
 
 - [Encryption](Common-Encryption): a `DRMInfo` element may have child bitstream constructors
 
-- data loading in filter properties using `bxml@` syntax
+- Data loading in filter properties using `bxml@` syntax
 
 - ISOBMFF box patches
 
