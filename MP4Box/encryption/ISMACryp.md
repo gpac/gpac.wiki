@@ -43,7 +43,7 @@ MP4Box/GPAC players will attempt to load the keys from a KMS URI as follows:
 
 *   if kms\_URI begins with **(key)**, the keys are Base64 encoded in the track and can be fetched. This corresponds to the case of special value `kms_URI="self"` when encrypting.
 *   if the scheme URI is GPAC default one (**urn:gpac:isma:encryption\_scheme**) and the kms\_URI points to a file (ONLY LOCAL FILES FOR MP4BOX), the key and salt will be fetched from this file. This corresponds to the case of special value `kms_URI="file"` when encrypting. In this case only the `trackID`, `key` and `salt` attributes of the **ISMACrypTrack**element are needed.
-*   if kms\_URI is `AudioKey` or `VideoKey`, KMS is assumed to be MPEG4IP one and the file ~/.kms\_data is checked (cf [MPEG4IP](http://www.mpeg4ip.net/) documentation).
+*   if kms\_URI is `AudioKey` or `VideoKey`, KMS is assumed to be MPEG4IP one and the file ~/.kms\_data is checked (cf [MPEG4IP](https://sourceforge.net/projects/mpeg4ip/) documentation).
 
 In all other cases:
 
