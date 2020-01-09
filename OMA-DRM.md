@@ -18,9 +18,9 @@ An `CryptTrack` element may have children describing the optional textual heade
 </GPACDRM>
 ```
 
-## Semantics
+## CrypTrack OMA-specific Semantics
 
-*   `trackID` : specifies the track ID to encrypt. This is a mandatory field, not specifing it will result in an error.
+*   `trackID` : specifies the track ID to encrypt (mandatory, see [Common Encryption](Common-Encryption) ).
 *   `key` : the AES-128 bit key to use. The key must be specified as an 32 bytes hex string, like **0x2b7e151628aed2a6abf7158809cf4f3c**. This is a mandatory field, not specifing it or using an improper length will result in an error.
 *   `rightsIssuerURL` : the URL of the OMA DRM licence server. This is the URL to which an OMA client will request the keys using the ROAP protocol.
 *   `contentID` : a string identifier for the content, passed during ROAP exchanges.
