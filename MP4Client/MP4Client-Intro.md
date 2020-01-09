@@ -12,4 +12,4 @@ The core of the player uses:
 - the [Compositor](compositor) filter for media composition and interactivity, acting as a video sink
 - the [aout](aout) filter for audio output
 
-The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platofrms providing GCC toolchain and SDL (1.2 or 2.0).
+The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
