@@ -4,9 +4,9 @@
 
 A scene description is a language describing animations, interactivity, 2D and 3D shapes, audio and video relationship in a presentation. 
 GPAC supports a variety of scene description languages:
-- MPEG-4 BIFS, in its binary form, [text](MPEG-4 BIFS Textual Format) form and [XML](MPEG-4 XMT Format) form
+- MPEG-4 BIFS, in its binary form, [text](MPEG-4-BIFS-Textual-Format) form and [XML](MPEG-4-XMT-Format) form
 - Web3D VRML97 and X3D
 - SVG 1.2 Tiny profile
 - A subset of SWF (Adobe Flash)
 
-For MPEG-4 Systems scene coding and media packaging, GPAC relies on standard MPEG-4 descriptions but defines its own extensions for media multiplexing.
+For MPEG-4 Systems scene coding and media packaging, GPAC relies on standard MPEG-4 descriptions but defines its own extensions for media multiplexing, as well as for some [BIFS commands](MPEG-4-Scene-Commands).
