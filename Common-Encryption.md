@@ -4,7 +4,8 @@ MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specificat
 
 In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all informations about crypto/DRM system and the informations needed to encrypt a given track, hereafter refered as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) 
 
-The file is an XML with the following syntax:
+The file is an XML with a root element called `GPACDRM`with one or more `CryptTrack` children and zero or more DRMInfo children.
+Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. 
 
 ## XML Syntax
 
