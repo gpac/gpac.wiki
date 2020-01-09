@@ -59,7 +59,6 @@ The following example shows a simple GPAC DRM system info:
 *   `IsEncrypted` : is the flag which indicates the encryption state of the samples in this track. Default is 1.
 *   `IV_size` : is the size in bytes of the Initialization Vector. It should be 0 (if track is not encrypted i.e the IsEncrypted flag is 0x0), 8 or 16. When not set, guessed from the size of the `first_IV` attribute.
 *   `first_IV` : is the first Initialization Vector used for this track. If the scheme type uses constant IV and `constant_IV` attribute is not present, this will be used as constant IV. When set, this must describe an 8 or 16 byte key.
-*   `salt` : same as `first_IV` for ISMA but does not check the size of the IV (padded to 0 if less than 16 bytes, abort parsing at 16 bytes).
 
 *   `selectiveType` : specifies how selective encryption is to be used. The possible values are:
     *   **None** : no selective encryption, all samples encrypted (this is the default behavior).
@@ -84,11 +83,15 @@ The following example shows a simple GPAC DRM system info:
 *   `encryptSliceHeader`: enables old behaviour for cenc scheme for AVC in avc1 mode, for which slice headers (and other nal such as SEI) can be encrypted.
 *   `clear_bytes`: number of bytes to leave in the clear for non NAL-based tracks. Only used in cbcs mode.
 *   `blockAlign`: for 'cenc' scheme, enforces block alignment (multiple of 16 bytes) for encrypted part of subsamples to avoid partial cipher blocks at the end of subsamples. The possible values are:
-    
     *   **always**: always perform block alignment, even if resulting sample is not encrypted
     *   **disable**: never perform block alignment
     *   **default**: performs block alignment unless the resulting sample would nit be encrypted. This is the default behaviour.
-*   `metadata`: metadata string to use for Adobe protection.
+
+*   `clearStsd`: indicates if a non-protected sample entry shall be used for non-protected samples. The possible values are:
+    *   **none**: no additionnal sample entry is used (default)
+    *   **before**: a clear sample entry is used for non-protected sample, declared before the protected sample entry in `stsd` box
+    *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
+
 
 # Encrypting/Decrypting a MP4 file with GPAC
 
