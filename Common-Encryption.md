@@ -107,7 +107,7 @@ The following example shows a simple GPAC DRM system info:
     *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
 
 ## Key Element Semantics
-The `Key` element is used to specify multiple keys applying to a single track. Key selection policy and key rolling are determinated by 'keyRoll' attribute. This element must be a child of a `CryptTrack` Element.
+The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CryptTrack` Element.
 The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by 'keyRoll' attribute.
 
  The defined attributes are:
