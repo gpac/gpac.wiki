@@ -30,7 +30,7 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 *   `kms_URI` : the URI of the key management system. This is the URI to which an ISMACryp client will request the keys. This URI is added to the track meta-data. Apart from regular URLs and URIs, two specific values are interpreted by GPAC:
     *   **self** : the keys will be written in the media track meta-data using base64 encoding. This is mainly useful for testing :)
     *   **file** : the URI will be set to this drm\_file name as given to MP4Box - in other words, if you indicate a relative path for the drm\_file, then the relative path will be used for the KMS URI.
-*   `selectiveType` : specifies how selective encryption is to be used. See [Common Encryption](#Common-Encryption) for more details
+*   `selectiveType` : specifies how selective encryption is to be used. See [Common Encryption](Common-Encryption) for more details
 *   `ipmpType` : specifies what kind of MPEG-4 IPMP signaling must be used for this media. The possible values are:
     *   **None** : no MPEG-4 IPMP signaling.
     *   **IPMP** : use MPEG-4 IPMP (`the hooks`) signaling.
