@@ -21,7 +21,7 @@ The DRM file is an XML document containing mainly key information, KMS informati
 
 ## CrypTrack Semantics for ISMA
 
-*   `trackID` : specifies the track ID to encrypt. This is a mandatory field, not specifying it will result in an error.
+*   `trackID` : specifies the track ID to encrypt (mandatory, see [Common Encryption](Common-Encryption) ).
 *   `key` : the AES-128 bit key to use. The key must be specified as an 32 bytes hex string, like **0x2b7e151628aed2a6abf7158809cf4f3c**. This is a mandatory field, not specifying it or using an improper length will result in an error.
 *   `salt` : the 64 bit salt key to use for the counter mode. The salting key must be specified as an 16 bytes hex string, like **0xf8f9fafbfcfdfeff**. This is a mandatory field, not specifying it or using an improper length will result in an error.
 *   `scheme_URI` : the URI of the scheme used for protection (for example the cryptographic tool provider). The default value is **urn:gpac:isma:encryption\_scheme**. This URI is added to the track meta-data.
