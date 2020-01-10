@@ -1,9 +1,11 @@
 [**HOME**](Home) » Playback Features
 
 
-# Introduction
+# Foreword
 
 A true multimedia player is a complex system involving networking, media and user interactions management, rasterizing, etc. The following section is a more or less exhaustive list of supported features in the GPAC player.
+Since the GPAC player is mostly a frontend to the filter engine in GPAC, most features from [Filters](Filters) are supported.
+
 
 # VRML-Based Scene Graphs
 - Complete scene graphs for MPEG-4/VRML and X3D, configurable through included scene graph generators.
@@ -103,7 +105,19 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - AAC files and radio streams (icecast AAC-ADTS)
 - Subtitles (SRT/SUB/TeXML/TTXT/WebVTT formats)
 - MPEG-2 TS files and IP streams (and  experimental support for DVB for linux)
-- MPEG-DASH, HLS and Smooth
+- MPEG-DASH, HLS and Smooth. This includes
+ - playback from an HTTP(s) server or from local storage for test purposes.
+ - Media segments based on TS and ISOBMF, with 3GPP timed text support
+ - Multiple period support
+ - group selection support
+ - independent component download (one adaptation set for audio, one for video)
+ - most MPD syntax is supported
+ - Bitstream switching mode: multiple SampleDescription are not supported but using coherent (e.g. non-conflicting) SPS/PPS IDs in different representations works.
+ - Non Bitstream Switching mode
+ - manual quality switching by using ctrl+h and ctrl+l
+ - basic automatic quality switching when playing HTTP urls
+ - tiling adaptation
+ 
 - SDP input - RTP/RTSP streaming including RTP/UDP streaming, RTP over RTSP and HTTP tunneling of RTP traffic (QuickTime/Darwin Streaming Server). RTP Payload formats supported are:
  - RFC 3016 for MPEG-4 Simple Profile video and simple LATM AAC
  - RFC 3640 for any form of MPEG-4 streams (audio, video, systems)
