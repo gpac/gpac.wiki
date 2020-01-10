@@ -1,6 +1,6 @@
 [**HOME**](Home) » MP4Client Introduction
 
-
+# Overview
 GPAC provides a highly configurable multimedia player called MP4Client or Osmo4 (name unification is pending ...).
 
 This player is much more than a traditional audiovisual player because, in addition to its capabilities to play most video or audio formats and its support for most of the existing delivery protocols, it focuses on graphics, animations and interactivity technologies.
@@ -13,3 +13,16 @@ The core of the player uses:
 - the [aout](aout) filter for audio output
 
 The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
+
+# Checking your configuration
+
+For the purpose of evaluating if the compilation and installation steps went well, the GPAC framework provides a test content in the form of an MPEG-4 file containing an MPEG-4 BIFS stream testing JavaScript, text rendering, 2D vector graphics and OpenGL playback, image display (PNG stream), video playback( MPEG-4 video Part 2 stream) and audio playback (AAC stream).
+
+
+If the installation step went well, you should see this result and hear the audio:
+
+[[/images/test_compositor_ok.png]]
+
+Otherwise you should see at least one of the following lines:
+
+[[/images/test_compositor_ko.png]]
