@@ -53,7 +53,7 @@ Give a name to your filter (optional):
  ```
  filter.set_name("MyFilter");
 ```
-This name will be used when logging messages and inspecting the filter graph. If not set, the filter name wil be the script name.
+This name will be used when logging messages and inspecting the filter graph. If not set, the filter name will be the script name.
 
 Give a description to your filter  (optional): 
  ```
