@@ -95,7 +95,8 @@ canvas.clearf(clip, 1.0, 0.0., 0.0, 1.0);
 
 # Drawing a circle
 The canvas works by filling with a given brush (solid color, linear or radial gradient, textures) a path. A path is a sequence of move, line and curves (cubic and quadradic bezier) in 2D.
-The first step is therefore to create a graphical path continaingin circle:
+
+The first step is therefore to create a graphical path continaing a circle:
 
 ```
 let circle = new Path();
