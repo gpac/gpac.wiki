@@ -1,9 +1,10 @@
 [**HOME**](Home) » BIFS Implementation Status
 
 
-The following table is a detailed listing of supported MPEG-4 nodes in GPAC. Some nodes are only implemented in one of the renderers, some in both and the rest in none... Some nodes are refered to as not implemented, which means these nodes are not supported but implementation is on the short-term roadmap. Not supported nodes are likely to remain unsupported for a longer time.
+The following table is a detailed listing of supported MPEG-4 nodes in GPAC.
 
-This is not a bug tracker page, in other words it is quite possible that some nodes listed as supported have strange behaviors. In such a case please report on gpac sourceforge page
+This is not a bug tracker page, in other words it is quite possible that some nodes listed as supported have strange behaviors. In such a case please report on [our tracker](https://github.com/gpac/gpac/issues).
+
 
 ## MPEG-4 Scene Description Version 1
 

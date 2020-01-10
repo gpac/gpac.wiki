@@ -18,7 +18,7 @@ Since the GPAC player is mostly a frontend to the filter engine in GPAC, most fe
 
 The status of VRML/BIFS implementation in GPAC can be checked [here](BIFS-Implementation-Status).
 
-The status of X3D implementation in GPAC can be checked here.
+The status of X3D implementation in GPAC can be checked [here](X3D-Implementation-Status).
 
 ## MPEG-4 Systems specifc tools
 - ObjectDescriptor decoding.
