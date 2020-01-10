@@ -72,7 +72,7 @@ if (canvas == null) {
 
 ```
 
-Once your canvas is setuo, you need to indicate if the coordinate system is centered (0,0 at the center of the canvas, Y-axis going up) or not (0,0 at the top-left of the canvas, Y-axis going down). Non-centered coordinates are also refered to as "pixel coordinates".
+Once your canvas is setup, you need to indicate if the coordinate system is centered (0,0 at the center of the canvas, Y-axis going up) or not (0,0 at the top-left of the canvas, Y-axis going down). Non-centered coordinates are also refered to as "pixel coordinates".
 ```
 canvas.centered=true;
 ```
