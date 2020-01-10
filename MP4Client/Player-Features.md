@@ -45,7 +45,7 @@ The following hardcoded protos are available:
 
 
 # SVG-based Scene Graph
-- SVG 1.2 Tiny scene graph  (see SVG implementation details)
+- SVG 1.2 Tiny scene graph - see [SVG implementation details](SVG-Implementation-Status)
 - Complete LASeR scene graph (subset of SVG Tiny 1.2)
 - Some SVG 1.1 Full extensions
 - XML events and SMIL animation for SVG content
