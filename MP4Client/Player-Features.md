@@ -108,24 +108,25 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - MPEG-DASH, HLS and Smooth. This includes
   - playback from an HTTP(s) server or from local storage for test purposes.
   - Media segments based on TS and ISOBMF, with 3GPP timed text support
- - Multiple period support
- - group selection support
- - independent component download (one adaptation set for audio, one for video)
- - most MPD syntax is supported
- - Bitstream switching mode: multiple SampleDescription are not supported but using coherent (e.g. non-conflicting) SPS/PPS IDs in different representations works.
- - Non Bitstream Switching mode
- - manual quality switching by using ctrl+h and ctrl+l
- - basic automatic quality switching when playing HTTP urls
- - tiling adaptation
+  - Multiple period support
+  - group selection support
+  - independent component download (one adaptation set for audio, one for video)
+  - most MPD syntax is supported
+  - Bitstream switching mode: multiple SampleDescription are not supported but using coherent (e.g. non-conflicting) SPS/PPS IDs in different representations works.
+  - Non Bitstream Switching mode
+  - manual quality switching by using ctrl+h and ctrl+l
+  - basic automatic quality switching when playing HTTP urls
+  - tiling adaptation
  
 - SDP input - RTP/RTSP streaming including RTP/UDP streaming, RTP over RTSP and HTTP tunneling of RTP traffic (QuickTime/Darwin Streaming Server). RTP Payload formats supported are:
- - RFC 3016 for MPEG-4 Simple Profile video and simple LATM AAC
- - RFC 3640 for any form of MPEG-4 streams (audio, video, systems)
- - RFC 3267 for AMR audio (narrow-band, octet-align format only)
- - RFC 2250 for MPEG-1/2 audio and video and MPEG-2 TS
- - RFC 2429 for H263 video used by 3GPP (no VRC, no extra Picture Header)
- - RFC 3984 for H264/AVC video (only STAP-A, FU-A and regular NAL units)
- - RFC 7798 for H265|HEVC video (AP, FU and regular NAL units)
+  - RFC 3016 for MPEG-4 Simple Profile video and simple LATM AAC
+  - RFC 3640 for any form of MPEG-4 streams (audio, video, systems)
+  - RFC 3267 for AMR audio (narrow-band, octet-align format only)
+  - RFC 2250 for MPEG-1/2 audio and video and MPEG-2 TS
+  - RFC 2429 for H263 video used by 3GPP (no VRC, no extra Picture Header)
+  - RFC 3984 for H264/AVC video (only STAP-A, FU-A and regular NAL units)
+  - RFC 7798 for H265|HEVC video (AP, FU and regular NAL units)
+
  - Generic demuxer using FFMPEG avformat library, supports most AV containers known (MPEG, VOB, AVI, MOV ...)
  - Generic frame graber FFMPEG avdevice library, supports many capture devices
  
