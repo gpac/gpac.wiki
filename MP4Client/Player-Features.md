@@ -107,16 +107,16 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - MPEG-2 TS files and IP streams (and  experimental support for DVB for linux)
 - MPEG-DASH, HLS and Smooth. This includes
   - playback from an HTTP(s) server or from local storage for test purposes.
-  - Media segments based on TS and ISOBMF, with 3GPP timed text support
-  - Multiple period support
+  - media segments based on TS and ISOBMF, with 3GPP timed text support
+  - static (on demand) and dynamic (live) sessions
+  - multiple period support
   - group selection support
   - independent component download (one adaptation set for audio, one for video)
   - most MPD syntax is supported
-  - Bitstream switching mode: multiple SampleDescription are not supported but using coherent (e.g. non-conflicting) SPS/PPS IDs in different representations works.
-  - Non Bitstream Switching mode
+  - bitstream switching mode (single init segment) and non-bitstream switching mode
   - manual quality switching by using ctrl+h and ctrl+l
   - basic automatic quality switching when playing HTTP urls
-  - tiling adaptation
+  - tiling, gaze and decoding speed adaptation
  
 - SDP input - RTP/RTSP streaming including RTP/UDP streaming, RTP over RTSP and HTTP tunneling of RTP traffic (QuickTime/Darwin Streaming Server). RTP Payload formats supported are:
   - RFC 3016 for MPEG-4 Simple Profile video and simple LATM AAC
