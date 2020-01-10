@@ -496,30 +496,30 @@ JS filters can load other filters to create complex processing chain. This can b
 
 * load a source filter: this allows loading a demultiplexing chain loading data from a given URL
 ```
-let src_f = gilter.add_source("myfile.ts");
-let src_f = gilter.add_source("http://host/source.mp4");
+let src_f = filter.add_source("myfile.ts");
+let src_f = filter.add_source("http://host/source.mp4");
 
 ```
 Any URL supported by GPAC for source filter loading can be used.
 
 * load a destination (sink) filter: this allows loading a multiplexing chain targeting a given URL
 ```
-let src_f = gilter.add_destination("myfile.ts");
-let src_f = gilter.add_destination("pipe://mymux.gsf");
+let src_f = filter.add_destination("myfile.ts");
+let src_f = filter.add_destination("pipe://mymux.gsf");
 
 ```
 Any URL supported by GPAC  for destination/sink filter loading can be used.
 
 * load a generic filter: this allows loading any filter supported by GPAC
 ```
-let vout_f = gilter.add_filter("vout");
+let vout_f = filter.add_filter("vout");
 
 ```
 This will load the video output filter with no specific arguments. 
 
 For each of these methods, the filter name or URL used  can specifiy filter options, as usual within GPAC filter chains. For example:
 ```
-let vout_f = gilter.add_filter("vout:vsync=no");
+let vout_f = filter.add_filter("vout:vsync=no");
 
 ```
 This will load the video output filter with vsync disabled. 
