@@ -69,7 +69,7 @@ The above command will load the source file as a YUV 420 8 bits 320x240 @ 29.97 
 __Discussion__   
 You may ask yourself whether using MP4Box or gpac is more efficient for such an operation:
 -  When you add a single track using MP4Box to a new file, gpac and MP4Box are strictly equivalent. 
-- If you add several tracks in one shot in a new file, gpac will be more efficient as a single filter session will be used to import all tracks, whereas MP4Box uses one filter session per track to add.
+- If you add several tracks in one shot in a new file, gpac will be more efficient as a single filter session will be used to import all tracks, whereas MP4Box uses one filter session per track to add (unless [-newfs](mp4box-gen-opts#newfs) is set).
 - The filter architecture does not support (for the moment) reading and writing in the same file, so if you need to add a track to an existing file, you must use MP4Box for that.
 
 
