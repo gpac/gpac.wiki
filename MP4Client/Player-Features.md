@@ -6,6 +6,7 @@
 A true multimedia player is a complex system involving networking, media and user interactions management, rasterizing, etc. The following section is a more or less exhaustive list of supported features in the GPAC player.
 Since the GPAC player is mostly a frontend to the filter engine in GPAC, most features from [Filters](Filters) are supported.
 
+With the deprecation of NPAPI and browser plugins in general, GPAC player can no longer be embedded in web browsers. 
 
 # VRML-Based Scene Graphs
 - Complete scene graphs for MPEG-4/VRML and X3D, configurable through included scene graph generators.
