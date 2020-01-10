@@ -18,6 +18,7 @@ The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OS
 
 For the purpose of evaluating if the compilation and installation steps went well, the GPAC framework provides a test content in the form of an MPEG-4 file containing an MPEG-4 BIFS stream testing JavaScript, text rendering, 2D vector graphics and OpenGL playback, image display (PNG stream), video playback( MPEG-4 video Part 2 stream) and audio playback (AAC stream).
 
+This file is called [gpac_cfg_test.mp4](https://github.com/gpac/gpac/raw/filters/share/doc/gpac_cfg_test.mp4)  and is located in the share install directory of GPAC (/usr/share/gpac/, \Program Files\GPAC\share\) and 
 
 If the installation step went well, you should see this result and hear the audio:
 
