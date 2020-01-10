@@ -124,7 +124,7 @@ The following will add an output capability indicating the property `StreamType`
 filter.set_cap({id: "StreamType", value: "Visual", output: true});
 ```
 
-The following will add an input and ouput capability indicating the property `CodecD` with a value  `raw` is required on input PIDs and present on output PIDs (typically, raw audio or video processing filter).
+The following will add an input and ouput capability indicating the property `CodecID` with a value  `raw` is required on input PIDs and present on output PIDs (typically, raw audio or video processing filter).
 ```
 filter.set_cap({id: "CodecID", value: "raw", inout: true} );
 ```
