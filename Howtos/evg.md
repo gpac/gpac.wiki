@@ -166,7 +166,7 @@ filter.process = function()
 }
 ```
 
-You can also use radial gradients:
+You can also use a radial gradient:
 ```
 let brush = new evg.RadialGradient();
 brush.set_points(0.0, 0.0, 10.0, 10.0, 15.0, 15.0);
