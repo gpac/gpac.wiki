@@ -105,7 +105,7 @@ Filter arguments are parsed once the script is loaded. If you need to test the a
 
 # Setting up filter capabilities
 
-Each filter in GPAC uses a set of input and/or output capabilities in order to solve connections between filters, and JS filter are no exception. 
+Each filter in GPAC uses a set of input and/or output capabilities in order to solve connections between filters, and JS filters are no exception. 
 
 Capabilities shall be set during load or initialization phase, it is not possible to modify capabilities after initialization.
 
