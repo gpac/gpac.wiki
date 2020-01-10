@@ -104,9 +104,9 @@ Note: sources to MP4Box for dashing are no longer restricted to MP4 files. The d
 ```
 MP4Box -dash 2000 -profile live -out session.mpd source.264 source.aac
 ```
-The above command will invoke create a DASH session from non packaged AVCH264 and AAC sources, using ISOBMFF as output format.
+The above command will invoke create a DASH session from non packaged AVC/H264 and AAC sources, using ISOBMFF as output format.
 
 ```
 MP4Box -dash 2000 -profile live -out session.mpd:m2ts source.264 source.aac
 ```
-The above command will invoke create a DASH session from non packaged AVCH264 and AAC sources, using MPEG-2 TS as output format.
+The above command will invoke create a DASH session from non packaged AVC/H264 and AAC sources, using MPEG-2 TS as output format.
