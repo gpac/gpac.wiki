@@ -14,6 +14,8 @@ The core of the player uses:
 
 The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
 
+The command-line documentation is availbable [here](mp4client).
+
 # Checking your configuration
 
 For the purpose of evaluating if the compilation and installation steps went well, the GPAC framework provides a test content in the form of an MPEG-4 file containing an MPEG-4 BIFS stream testing JavaScript, text rendering, 2D vector graphics and OpenGL playback, image display (PNG stream), video playback( MPEG-4 video Part 2 stream) and audio playback (AAC stream).
