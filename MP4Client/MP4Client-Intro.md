@@ -16,6 +16,12 @@ The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OS
 
 The command-line documentation is availbable [here](mp4client).
 
+When no URL is given, the player will load the file indicated in the `StartupFile` key of the `General` section of the configuration.
+With a default install and configuration, this loads a GUI (written in JavaScript and BIFS !).
+
+When a URL is given, the player will directly load the URL without any GUI. If you want to enable the GUI, add `-gui` to your command line.
+
+
 # Checking playback capabilities
 
 For the purpose of evaluating if the compilation and installation steps went well, the GPAC framework provides a test content in the form of an MPEG-4 file containing an MPEG-4 BIFS stream testing JavaScript, text rendering, 2D vector graphics and OpenGL playback, image display (PNG stream), video playback( MPEG-4 video Part 2 stream) and audio playback (AAC stream).
@@ -31,4 +37,8 @@ Otherwise you should see at least one of the following lines:
 [[/images/test_compositor_ko.png]]
 
 # Configuring the player
-Currently there is no graphical interface for configuring the player. You will need to modify the GPAC configuration file for persistent modifications, or pass the appropriated options and filter arguments (see [[core_config]])
+Currently there is no graphical interface for configuring the player (old GUI apps have been deprecated).
+
+You will need to modify the GPAC configuration file for persistent modifications, or pass the appropriated options and filter arguments (see [[core_config]])
+
+
