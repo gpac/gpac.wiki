@@ -80,7 +80,7 @@ It is possible to provide a filter chain to each source being DASHed with MP4Box
 ```
 MP4Box -dash 1000 -profile live -out session.mpd source.mp4@@reframer:sap=1 source.mp4
 ```
-The above command will invoke an reframer filter filtering only IDR, allowing to create a trick mode representation and a regular representation.
+The above command will invoke a reframer filter forwarding only IDR and discarding other frames, allowing to create a trick mode representation and a regular representation.
 
  
 ```
