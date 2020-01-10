@@ -106,8 +106,8 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - Subtitles (SRT/SUB/TeXML/TTXT/WebVTT formats)
 - MPEG-2 TS files and IP streams (and  experimental support for DVB for linux)
 - MPEG-DASH, HLS and Smooth. This includes
- - playback from an HTTP(s) server or from local storage for test purposes.
- - Media segments based on TS and ISOBMF, with 3GPP timed text support
+  - playback from an HTTP(s) server or from local storage for test purposes.
+  - Media segments based on TS and ISOBMF, with 3GPP timed text support
  - Multiple period support
  - group selection support
  - independent component download (one adaptation set for audio, one for video)
