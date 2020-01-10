@@ -150,7 +150,7 @@ MediaSensor | Supported |
 
 Node  |  Rendering  |  Notes
 --- | --- | ---
-BitWrapper | Not Supported |
+BitWrapper | Supported | depends on the attached AFX decoder
 CoordinateInterpolator4D | Supported |
 DepthImage | Not Supported |
 FFD | Not Supported |
@@ -179,6 +179,8 @@ WaveletSubdivisionSurface | Not Supported ||
 
 ## MPEG-4 Scene Description Version 6
 
+Node  |  Rendering  |  Notes
+--- | --- | ---
 Clipper2D | Not Supported |
 ColorTransform | Supported |
 Ellipse | Supported |
