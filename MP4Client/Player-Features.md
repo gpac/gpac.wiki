@@ -16,7 +16,7 @@ Since the GPAC player is mostly a frontend to the filter engine in GPAC, most fe
 - Loading from binary (TS or MP4), text (bt) and XML (XMT-A)
 - SAX Progressive loading of XMT and X3D files (text and gziped).
 
-The status of VRML/BIFS implementation in GPAC can be checked [here](BIFS-Implementation-Status.md).
+The status of VRML/BIFS implementation in GPAC can be checked [here](BIFS-Implementation-Status).
 
 The status of X3D implementation in GPAC can be checked here.
 
