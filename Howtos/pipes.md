@@ -5,7 +5,7 @@
 
 We discuss here how to use pipes in GPAC.  
 
-GPAC supports data piping on Linux, OSX and Windows. The pipe is monodirectionnal, and can be used as source or as destination.
+GPAC supports data piping on Linux, OSX and Windows. The pipe is unidirectional, and can be used as source or as destination.
  
 # Input pipe
 
@@ -55,5 +55,5 @@ This will grab the source, resize it, encode it and write it to the pipe.
 __Discussion__  
 The  `ext` option is used to indicate the output format of the data carried on the pipe. If SHALL be set. Any mux format used by GPAC can be used on output [pipes](pout). 
 
-You should however be very carefull using containers (eg ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a pipe.
-This problematic of patching previous blocks of data in a file is signaled by the property `DisableProgressive` on the `file` PID. At the current time, only the [file output](fout) filter can support PIDs with this property set.
+You should however be very careful using containers (eg ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a pipe.
+This problematic of patching previous blocks of data in a file is signalled by the property `DisableProgressive` on the `file` PID. At the current time, only the [file output](fout) filter can support PIDs with this property set.
