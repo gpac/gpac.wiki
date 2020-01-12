@@ -2,7 +2,9 @@
 
 Since revision 2028 of the source code, the GPAC player can render content in a special mode called "defer-debug". In this mode, only the rectangular regions of the window that have changed since the previous frame are drawn in each frame. 
 
-To enable this mode, you need to modify the GPAC configuration file, by setting the DrawMode to "defer-debug" in the Compositor section.
+To enable this mode, you need to modify the GPAC configuration file, by setting:
+- new arch: `mode2d` to `debug` in the `filter@compositor`section, or using --mode2d=debug
+- old arch: `DrawMode` to `defer-debug` in the `Compositor` section.
 
 Below is a video showing the rendering by GPAC of an SVG animation.
 
