@@ -8,7 +8,7 @@ We discuss here how to use GPAC's compositor for complex scenes or simple AV as 
  
 # Simple AV scene: No compositor :)
 Let's start with something simple before pulling out the hammer.  
-Assume you have a source (MP4, RTP, DASH, ...) and you want to output the raw decoded data of this source to something such [pipes](pipes) , [sockets](sockets) , or [raw data](raw-formats).
+Assume you have a source (MP4, RTP, DASH, ...) and you want to output the raw decoded data of this source to something such as [pipes](pipes) , [sockets](sockets) , or [raw data](raw-formats).
 
 The simplest way to do this in GPAC is to use the [reframer](reframer) filter, enforcing it to use RAW data.
  
@@ -35,7 +35,13 @@ The [compositor](compositor) filter is a quite large piece of software in charge
 
 ## Overlaying 
 
-Assume you want to insert some text and logo over a video. Currently in GPAC, you MUST use a BIFS/BT/XMT scene to perform this. Design your scene, play it in MP4Client to see the result. You can get a lot of inspiration from the gpac [BIFS tests](https://github.com/gpac/gpac/tree/master/tests/media/bifs).
+Assume you want to insert some text and logo over a video. To do this with GPAC, you can:
+- use a BIFS/BT/XMT scene
+- use a [JavaScript drawing](evg) filter
+
+In this HowTo, we will only talk about using the compositor filter.
+
+Design your scene, play it in MP4Client to see the result. You can get a lot of inspiration from the gpac [BIFS tests](https://github.com/gpac/gpac/tree/master/tests/media/bifs).
 In order to perform overlays, you need to use a Background2D node with a url `gpid://` cf [this example](http://download.tsi.telecom-paristech.fr/gpac/gpac_test_suite/resources/media/raw/overlay.bt). This will instruct the video to take the first visual PID connecting to the compositor and use it as source for this background node.
 
 You can then compose the scene as follows:
