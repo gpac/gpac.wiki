@@ -41,7 +41,7 @@ Note that in case of pipes or socket, the `ext` option shall be set to the desir
  
 ## Extracting and resizing raw video from a file
 
-```gpac -i source.mp4 ffsws=osize=128x128 @ -o test.yuv```
+```gpac -i source.mp4 ffsws:osize=128x128 @ -o test.yuv```
 
 The above command will dump the video content from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`.   
 
@@ -91,7 +91,7 @@ The above command will do a one pass raw extraction of audio and video content f
 
 ## Extraction with processing of raw data
 
-```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws=osize=128x128 @ -o test.yuv```
+```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws:osize=128x128 @ -o test.yuv```
 
 The above command will do a one pass raw extraction of audio and video content from `source.mp4`, performing audio resampling to 44100 Hz stereo and video resizing to 128x128 pixels.   
 
