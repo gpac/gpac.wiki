@@ -29,7 +29,7 @@ You can enforce the format even when using a different extension.
 ```gpac -i source.mp4 -o test.foo:ext=yuv```
 
 
-You are obviously not limited to physical file ouput, this works as well with pipes and sockets:
+You are obviously not limited to physical file output, this works as well with pipes and sockets:
 
 ```
 gpac -i source.mp4 -o pipe://mypipe:ext=yuv
