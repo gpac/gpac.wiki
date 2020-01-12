@@ -38,7 +38,7 @@ let canvas = new evg.Canvas(width, height, 'rgb', buffer);
 
 ```
 
-If your canvas is the ouput of your filter, simply allocate an output packet and create the canvas from this:
+If your canvas is the output of your filter, simply allocate an output packet and create the canvas from this:
 
 ```
 let width=400;
@@ -72,7 +72,7 @@ if (canvas == null) {
 
 ```
 
-Once your canvas is setup, you need to indicate if the coordinate system is centered (0,0 at the center of the canvas, Y-axis going up) or not (0,0 at the top-left of the canvas, Y-axis going down). Non-centered coordinates are also refered to as "pixel coordinates".
+Once your canvas is setup, you need to indicate if the coordinate system is centered (0,0 at the center of the canvas, Y-axis going up) or not (0,0 at the top-left of the canvas, Y-axis going down). Non-centered coordinates are also referred to as "pixel coordinates".
 ```
 canvas.centered=true;
 ```
@@ -94,9 +94,9 @@ canvas.clearf(clip, 1.0, 0.0., 0.0, 1.0);
 
 
 # Drawing a circle
-The canvas works by filling with a given brush (solid color, linear or radial gradient, textures) a path. A path is a sequence of move, line and curves (cubic and quadradic bezier) in 2D.
+The canvas works by filling with a given brush (solid color, linear or radial gradient, textures) a path. A path is a sequence of move, line and curves (cubic and quadratic bezier) in 2D.
 
-The first step is therefore to create a graphical path continaing a circle:
+The first step is therefore to create a graphical path containing a circle:
 
 ```
 let circle = new Path();
@@ -188,7 +188,7 @@ brush.mode = GF_GRADIENT_MODE_PAD;
 # Moving a Path
 In GPAC EVG, a path is constructed in its local coordinate system; for the example above, the center of the circle was 0,0. Without any transformation, the (0,0) of the local coordinate system is positioned at the origin of the canvas (depending on the centered mode of the canvas).
 
-In order to change the positioning of an object on the canvas, a Matrix2D object must be used. This matrix can specifiy any affine transformation (scale, rotate, translate, skew, ...).
+In order to change the positioning of an object on the canvas, a Matrix2D object must be used. This matrix can specify any affine transformation (scale, rotate, translate, skew, ...).
 
 ```
 let mx = new EVG.Matrix2D();
@@ -277,7 +277,7 @@ Note that the image loader can resolve the image path as relative to the source 
 - create texture from a remote PNG or JPEG file
 
 ```
-//get remote file using xhr with a respnse type set to arrayBuffer
+//get remote file using xhr with a response type set to arrayBuffer
 xhr = xhr_fetch_file(file_url);
 let tx = new EVG.Texture(xhr.response);
 ```
@@ -304,13 +304,13 @@ In this case, the texture properties are derived from the canvas properties. Thi
 
 
 
-Once the texture data is setup, you will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (eg, center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (eg 100, 100) and translated to the center of the local coord system (eg 50, 50).
+Once the texture data is setup, you will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (eg, center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (eg 100, 100) and translated to the center of the local coordinate system (eg 50, 50).
 
 ```
 let mmx = new evg.Matrix2D();
 mmx.scale(100/tx.width, 100/tx.height);
 mmx.translate(50, 50);
-//and apply the same transfor as the object
+//and apply the same transformation as the object
 mmx.add(mx);
 tx.mx = mmx;
 
@@ -322,7 +322,7 @@ Note that the canvas matrix is always applied to the texture matrix, so that you
 
 
 # Overlays and canvas
-As seen previously, it is possible to create a canvas from an output  packet. Now recall how packets can be created from JS: it is possible to clone a source packet as an output, thereby transfering the source data into the destination packet (or creating a copy of the source into the destination otherwise).
+As seen previously, it is possible to create a canvas from an output  packet. Now recall how packets can be created from JS: it is possible to clone a source packet as an output, thereby transferring the source data into the destination packet (or creating a copy of the source into the destination otherwise).
 This means that you can create a canvas that operate on the pixels of your input video, thereby providing fast 2D graphics overlay:
 
 ```
