@@ -26,28 +26,39 @@ The above command will launch the display in fullscreen mode
 
 
 ```gpac -i source.mp4 vout:wsize=1280x720:wpos=100x100```
+
 The above command will launch the display at 1280x720 resolution, keeping this resolution regardless of the input video resolution. It will also place the window at screen coordinate {100,100} (if supported by the underlying video output module).
 
 ## Advanced playback
 
 ```gpac -i source.mp4 vout:speed=2:start=4```
+
 The above command will playback at twice the speed, starting at time 4 seconds.
 
 ```gpac -i source.mp4 vout:start=-0.5```
+
 The above command will playback starting at time half the source duration.
 
 
 ```gpac -i source.mp4 vout:vsync=false```
+
 The above command will start playback with vsync disabled, playing as fast as the GPU can handle it.
 
 
 ```gpac -i source.mp4 vout:speed=-1```
-The above command will try to playback the source in reverse order, starting from the end. This may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted pictures, in which case reverse playback will not be possible. However for MP4 inputs, the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter migght help in this case:
+
+The above command will try to playback the source in reverse order, starting from the end.
+
+__Discussion__  
+
+This may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted pictures, in which case reverse playback will not be possible. However for MP4 inputs, the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter migght help in this case:
 
 ```gpac -i source.mp4 rewind @ vout:speed=-1```
 
 
+
 ```gpac -i source.mp4 vout:drv="X11 Video Output"```
+
 The above command uses the [-drv](vout#drv) option to force the `X11 Video Output` module to be used for video output (see `gpac -h modules`).
 
 # Audio Output
@@ -71,6 +82,7 @@ This is just a simple combine of the two
 The above command will play the first audio and first video tracks (and ony these tracks) found in `source.mp4`.
 
 The gpac application comes with a set of default [aliases](gpac_general#using-aliases), one of which being `play`:
+ 
  ```gpac play source.mp4```
  
 As usual with gpac, you can also monitor the various filters used during the session at run time:
