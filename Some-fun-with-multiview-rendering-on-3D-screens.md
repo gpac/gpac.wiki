@@ -5,7 +5,19 @@ GPAC can now support various output type and view number, but requires OpenGL to
 Warning, multi-view rendering is a costly operation. The scene gets rendered multiple times, and you will need a decent graphic card to try that, especially support for [VBO](http://en.wikipedia.org/wiki/Vertex_Buffer_Object)s to avoid sending the geometry data repeatedly, and OpenGL shaders for most screen configurations. 
 
 The output type is selected in GPAC configuration file by the following keys
+## New Arch
+```ini
+[filter@compositor]
+nbviews=2
+rview=no
+stereo=custom
+mvshader=/path/to/fragmentshader_sourcecode.glsl
+dispdist=180
+camlay=circular
+```
+See `gpac -hh compositor` for documentation of these options (identical meaning as in old arch).
 
+## Old Arch
 ```ini
 [Compositor]
 NumViews=2
@@ -99,6 +111,14 @@ For video, we defined a new (not standard yet) MPEG-4 descriptor defining a vide
 The playback of video+depth or image+depth is in its early stage in GPAC, you will need a BIG machine and a recent graphics card to get good results. Don't expect too much from high resolution video yet, they will likely overkill the player. The reason for this ? The video data is sent as as a point sprite, triangle strip elevation grid or vertex buffer, and this costs a lot (this will have to be improved in the future). 
 
 The way depth video is rendered is defined by the following option:
+
+## New Arch
+```ini
+[filter@compositor]
+depth_gl_type=none
+```
+
+## Old Arch
 
 ```ini
 [Compositor]
