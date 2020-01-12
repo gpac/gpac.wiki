@@ -12,17 +12,17 @@ We discuss here how to work with audio and video outputs in GPAC.
 
 ```gpac -i source.mp4 vout```
 
-The above command will play the first video track (and ony this track) found in `source.mp4`.
+The above command will play the first video track (and only this track) found in `source.mp4`.
 
 __Discussion__  
 In GPAC, the video output filter is a wrapper around the video output modules available on your platforms. To get more information on the modules available for your build, use `gpac -h modules`.
 
-The `vout`filter will by default try to use OpenGL for video output, and currently only supports a full-window (or fill-screen) quad rendering.
+The `vout` filter will by default try to use OpenGL for video output, and currently only supports a full-window (or fill-screen) quad rendering.
 
 You can view the statistics and graph used by the session as usual with `-stats` and `-graph` options.
 
 ```gpac -i source.mp4 vout:fullscreen```
-The above command will launch the display in fullscreen mode
+The above command will launch the display in full-screen mode
 
 
 ```gpac -i source.mp4 vout:wsize=1280x720:wpos=100x100```
@@ -51,7 +51,7 @@ The above command will try to playback the source in reverse order, starting fro
 
 __Discussion__  
 
-Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted frames, in which case reverse playback will not be possible. However for MP4 inputs, the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter might help in this case:
+Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted frames, in which case reverse playback will not be possible. However for MP4 inputs (and only them at the time being), the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter might help in this case:
 
 ```gpac -i source.mp4 rewind @ vout:speed=-1```
 
@@ -67,7 +67,7 @@ This is basically the same as video output.
 
 ```gpac -i source.mp4 aout```
 
-The above command will play the first audio track (and ony this track) found in `source.mp4`.
+The above command will play the first audio track (and only this track) found in `source.mp4`.
 
 __Discussion__  
 As with the video output filter, the audio output filter is a wrapper around the audio output modules in GPAC, which can be configured using [-drv](aout#drv]) option (see `gpac -h modules`).
@@ -79,7 +79,7 @@ This is just a simple combine of the two
 
 ```gpac -i source.mp4 aout vout```
 
-The above command will play the first audio and first video tracks (and ony these tracks) found in `source.mp4`.
+The above command will play the first audio and first video tracks (and only these tracks) found in `source.mp4`.
 
 The gpac application comes with a set of default [aliases](gpac_general#using-aliases), one of which being `play`:
  
