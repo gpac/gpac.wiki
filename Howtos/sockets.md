@@ -5,7 +5,7 @@
 
 We discuss here how to use sockets in GPAC for generic IO.  
 
-GPAC supports UDP and TCP sockets on all platforms, and unix domain sockets on Linux and OSX . The socket is currently monodirectionnal, and can be used as source or as destination.
+GPAC supports UDP and TCP sockets on all platforms, and unix domain sockets on Linux and OSX . The socket is currently unidirectional, and can be used as source or as destination.
  
 # Input socket
 
@@ -34,7 +34,7 @@ gpac -i udp://127.0.0.1:1234:gpac:ext=avc -o test.mp4
 
  
 ## Advanced reception of data
-Assume you want gpac to grab from a TCP socket some  AVC|H264 content which could be sent sequentially by sender(s). typically, an encoder processing a playlist and sending each result to a socket. Having the encoder create the socket will result in closing the socket at each file, hence colsing gpac after the first file, which is not the goal. We need to
+Assume you want gpac to grab from a TCP socket some  AVC|H264 content which could be sent sequentially by sender(s). typically, an encoder processing a playlist and sending each result to a socket. Having the encoder create the socket will result in closing the socket at each file, hence closing gpac after the first file, which is not the goal. We need to
 - create the socket by asking the [socket](sockin) input to create it for us using [listen](sockin) option
 - tell the socket input to keep the session alive even when socket connection close messages are received, using [ka](sockin) option
 
@@ -51,7 +51,7 @@ There is currently no way to signal from the sender that the session should be c
 # Output socket
 
 
-Assume you have an app that consumes AVC|H264 in Annex B format from a UDP or TCP socket  `localhost:1234`. You can direct GPAC output to this socket:
+Assume you have an application which consumes AVC|H264 in Annex B format from a UDP or TCP socket  `localhost:1234`. You can direct GPAC output to this socket:
  
 ```
 gpac -i source.mp4 -o udp://127.0.0.1:1234/:ext=avc
@@ -67,7 +67,7 @@ This will grab the source, resize it, encode it and write it to the socket.
 __Discussion__  
 The  `ext` option is used to indicate the output format of the data carried on the socket. If SHALL be set. Any mux format used by GPAC can be used on output [sockets](sockout). 
 
-You should however be very carefull using containers (eg ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a socket.
+You should however be very careful using containers (eg ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a socket.
 This problematic of patching previous blocks of data in a file is signaled by the property `DisableProgressive` on the `file` PID. At the current time, only the [file output](fout) filter can support PIDs with this property set.
 
 Contrary to [output pipes](pout), output socket can work in server mode and use a keep-alive mode to keep the connection open until new clients come in - see the [socket output](sockout) filter help.
