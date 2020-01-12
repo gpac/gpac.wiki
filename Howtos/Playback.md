@@ -51,7 +51,7 @@ The above command will try to playback the source in reverse order, starting fro
 
 __Discussion__  
 
-This may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted pictures, in which case reverse playback will not be possible. However for MP4 inputs, the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter migght help in this case:
+Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted pictures, in which case reverse playback will not be possible. However for MP4 inputs, the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter migght help in this case:
 
 ```gpac -i source.mp4 rewind @ vout:speed=-1```
 
