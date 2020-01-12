@@ -3,7 +3,7 @@
 
 # Overview
 
-We discuss here how to work with audio and video outputs in GPAC.  
+We discuss here how to work with audio and video outputs in GPAC in filter chains, we do not discuss media playback through [GPAC player](MP4Client-Intro).
 
 
 # Video Output
