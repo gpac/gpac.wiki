@@ -10,7 +10,7 @@ The JS filter provides JS bindings to the GPAC filter architecture. JavaScript s
 
 # Principles
 
-In order to load, a JS filter requires a source JS, specified in the filter  [js](jsf#js) option. A shortcut syntax is to directly specify the js script. In other words, the following syntaxes are equivalent:
+In order to load, a JS filter requires a source JS, specified in the filter  [js](jsf#js) option. A short-cut syntax is to directly specify the js script. In other words, the following syntaxes are equivalent:
 ```
 gpac -h jsf:js=script.js
 gpac -h script.js
@@ -22,7 +22,7 @@ Your script will be called with the JS API already loaded with a global object c
 We will assume in the rest of this article that the script file is called `script.js` 
 
 
-JS filter lifecycle can be described as follows:
+JS filter life cycle can be described as follows:
 * creation of JS context
 * loading of the JS file (load or setup phase)
 * filter initializing, executed in the callback function `filter.initialize`
@@ -76,7 +76,7 @@ This will help other users understand what your filter does and how to use it. I
 
 You can specify arguments to your filter  (optional):
 ```
-filter.set_arg({ name: "raw", desc: "if set, accept undemuxed input PIDs", type: GF_PROP_BOOL, def: "false"} );
+filter.set_arg({ name: "raw", desc: "if set, accept non-demultiplexed input PIDs", type: GF_PROP_BOOL, def: "false"} );
 ...
 filter.set_arg({name: "str", desc: "string to send", type: GF_PROP_STRING, def: "GPAC JS Filter Packet"} );
 ```
@@ -130,12 +130,12 @@ filter.set_cap({id: "CodecID", value: "raw", inout: true} );
 ```
 
 __Discussion__  
-GPAC uses a concept of capabilities bundles for complex filters, allowing to describe caracteristics of different classes of input or output PIDs. This is also possible using JS filters, by adding an empty cap to your filter:
+GPAC uses a concept of capabilities bundles for complex filters, allowing to describe characteristics of different classes of input or output PIDs. This is also possible using JS filters, by adding an empty cap to your filter:
 
 ```
 filter.set_cap({id: "StreamType", value: "Visual", inout: true});
 filter.set_cap({id: "CodecID", value: "raw", inout: true} );
-//video specific PID caracteristics for input and output
+//video specific PID characteristics for input and output
 
 ...
 //start a new capability bundle
@@ -143,14 +143,14 @@ filter.set_cap();
 
 filter.set_cap({id: "StreamType", value: "Audio", inout: true});
 filter.set_cap({id: "CodecID", value: "raw", inout: true} );
-//audio specific PID caracteristics for input and output
+//audio specific PID characteristics for input and output
 ...
 ```
 
 You can check your JS filter sources and sinks links by using `gpac -h links script.js`.
 
 # Accepting input connections
-Once your capabilities are setup, you can get notifications of new inputs throught the `filter.configure_pid` callback. This allows you to keep track of PID reconfigurations, for later processing.
+Once your capabilities are setup, you can get notifications of new inputs through the `filter.configure_pid` callback. This allows you to keep track of PID reconfigurations, for later processing.
 
 ```
 ...
@@ -191,7 +191,7 @@ Filters properties are mapped to their native type, e.g. unsigned int, boolean, 
 
 Once you have an input PID in place in your filter, you can start fetching packets from this PID in the `filter.process` callback. The packet access API follows the same principles as non-JS filters:
 - packets are always delivered in processing order
-- only the first packet of an input PID packet queue can be fetched, and must be explicetly removed
+- only the first packet of an input PID packet queue can be fetched, and must be explicitly removed
 - packets can be reference counted for later reuse
 - packets properties can be reference counted for later reuse, while still discarding the associated packet data, thereby unblocking the filter chain
 - If you need access to the second packet in the PID queue, you need to reference the first packet and drop the input PID packet queue.
@@ -312,7 +312,7 @@ filter.set_cap({id: "CodecID", value: "raw", output: true});
 
 The above script will declare an output capability bundle of RAW (uncompressed) video. Note that we use here 'Video' instead of 'Visual', the two names are equivalent.
 
-An output PID can only be created for the current filter. This will setup a new ouput PID dispatching raw video in rgb format:
+An output PID can only be created for the current filter. This will setup a new output PID dispatching raw video in rgb format:
 ```
 filter.opid = filter.new_pid();
 filter.opid.set_prop("StreamType", "Video");
@@ -387,7 +387,7 @@ dst_pck = outpid.new_packet(ab, true, () => {
 
 ```
 
-- packets holding references to other packets, typically used to forward all or part of an input packet. An example of this feature is croping an input video packet into one or more smaller frames without copying the packet data, by adjusting strides and data pointers.
+- packets holding references to other packets, typically used to forward all or part of an input packet. An example of this feature is cropping an input video packet into one or more smaller frames without copying the packet data, by adjusting strides and data pointers.
 
 Examples:
 ```
@@ -404,7 +404,7 @@ dst_pck = outpid.new_packet(src_pck, true, () => {
 
 ```
 
-- packets cloning source packets - this special mode is used to perform inplace processing of packet whenever possible; if a source packet is only used by the calling filter and allows in-place processing, the input data is transfered to the output packet with no copy. 
+- packets cloning source packets - this special mode is used to perform in-place processing of packet whenever possible; if a source packet is only used by the calling filter and allows in-place processing, the input data is transferred to the output packet with no copy. 
 
 Examples:
 ```
@@ -517,7 +517,7 @@ let vout_f = filter.add_filter("vout");
 ```
 This will load the video output filter with no specific arguments. 
 
-For each of these methods, the filter name or URL used  can specifiy filter options, as usual within GPAC filter chains. For example:
+For each of these methods, the filter name or URL used  can specify filter options, as usual within GPAC filter chains. For example:
 ```
 let vout_f = filter.add_filter("vout:vsync=no");
 
