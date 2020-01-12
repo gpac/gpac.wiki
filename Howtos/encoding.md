@@ -27,11 +27,11 @@ The link directive `@` is used here to prevent the raw YUV/RGB data PID to link 
 
 The `enc` filter is an [internal reserved filter class](filters_general#specifying-encoders-and-decoders) used by GPAC to load an encoder satisfying the format given by `c=`. This means that if several encoders provide this format, the first one with the highest priority will be used.
 
-You can directly call your prefered encoder rather than letting the link resolver pick it for you:
+You can directly call your preferred encoder rather than letting the link resolver pick it for you:
 
 ```gpac -i source.yuv:size=1280x720 ffenc:c=avc @ -o test.mp4```
 
-This will explicetly load the FFMPEG encoder to do the job.
+This will explicitly load the FFMPEG encoder to do the job.
 
 Note that for `ffenc`, since the filter provides all encoders supported by your FFMPEG build, you may have several choices within FFMPEG itself. To specify the true desired codec rather than the format, use the [ffc](ffenc) option:
 
@@ -48,7 +48,7 @@ __Warning: Hardware encoders of FFMPEG have not been tested yet!__
 The above command will encode the video track in  `source.mp4`  into AVC|H264 using default encoding parameters of the encoder used and dump this as Annex B format (start codes).  
 
 __Discussion__  
-As explained previously, the link directive `@` ensures that we do the transcoding. If we ommit this directive and the `source.mp4` file has an AVC|H264 track in it, this track will simply be dumped to `test.avc`with no transcoding used. However, if we omit this and the file has video track __NOT__ in AVC|H264 format, the video will be transcoded.
+As explained previously, the link directive `@` ensures that we do the transcoding. If we omit this directive and the `source.mp4` file has an AVC|H264 track in it, this track will simply be dumped to `test.avc`with no transcoding used. However, if we omit this and the file has video track __NOT__ in AVC|H264 format, the video will be transcoded.
 
 ## Setting encoder parameters
 
@@ -70,7 +70,7 @@ The above command will encode the video track in  `source.mp4`  into AVC|H264 an
 -  `profile`, with value `baseline`
 
 __Discussion__  
-Note the usage of double colon in the command line. As explained [here](filters_general#specifying-encoders-and-decoders), this prevents the filter resolver to interpret arguments of `x264-params` as arguments of the ffenc filter; this is needed here since both gpac and libx264 use `:`seperated list of `key=value` pairs. Another possibility would be to change the set of separators used by GPAC using [-seps](gpac_general#seps). 
+Note the usage of double colon in the command line. As explained [here](filters_general#specifying-encoders-and-decoders), this prevents the filter resolver to interpret arguments of `x264-params` as arguments of the ffenc filter; this is needed here since both gpac and libx264 use `:`-separated list of `key=value` pairs. Another possibility would be to change the set of separators used by GPAC using [-seps](gpac_general#seps). 
 
 To get a list of all generic options supported by the [ffenc](ffenc) filter, use `gpac -h ffenc`.  
 
@@ -80,7 +80,7 @@ To get a list of all options supported by a given encoder of the ffenc filter, f
 The above command will encode the video track in  `source.mp4`  into AVC|H264, converting the source data to YUV 422 8bit planar.
 
 __Discussion__  
-FFMPEG usually comes with several variations of the same coding type, with diffferent pixel format supported. For example, AVC|H264 encoding can use both `libx264` and `libx264_rgb` encoders. If the source data is decoded into RGB by the decoder, the `ffenc` filter will match the `libx264_rgb` encoder as supporting RGB input and AVC format. The resulting file may be in a profile not supported by most devices !  
+FFMPEG usually comes with several variations of the same coding type, with different pixel format supported. For example, AVC|H264 encoding can use both `libx264` and `libx264_rgb` encoders. If the source data is decoded into RGB by the decoder, the `ffenc` filter will match the `libx264_rgb` encoder as supporting RGB input and AVC format. The resulting file may be in a profile not supported by most devices !  
 
 Setting the pixel format using [pfmt](ffenc) will make sure you encode in YUV format; alternatively, you can also enforce the encoder used by setting `ffc=libx264`. 
 
