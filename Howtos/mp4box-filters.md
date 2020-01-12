@@ -38,7 +38,7 @@ fin (src=source.aac:gpac:importer:index_dur=0:FID=1) (1)
 --(PID source.aac) mp4mx (importer:file=0x7fca97e03cb0:SID=1#PID=1) (0x7fca97d080d0)
 ```
 
-The filter stats can be seen by using the `fstat` option:
+The filter statistics can be seen by using the `fstat` option:
 
 ```
 MP4Box -add source.aac:fstat -new file.mp4
