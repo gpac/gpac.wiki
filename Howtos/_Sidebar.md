@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**How To**](Howtos)
+[**HOME**](Home) » [**HOWTOs**](Howtos)
 
 [File Inspection](inspecting)  
 [Playback](Playback)  
