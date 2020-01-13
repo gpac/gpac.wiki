@@ -97,12 +97,12 @@ By default filters chain will be resolved without any decoding/encoding if the d
 * all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
   
     
-Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
+Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg).  
 Example
 ```
 src=dump.yuv:size=320x240:fps=25 enc:c=avc:b=150000:g=50:cgop=true:fast=true dst=raw.264
 ```  
-This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using closed gop and fast encoding settings for ffmpeg  
+This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using closed gop and fast encoding settings for ffmpeg.  
   
 The inverse operation (forcing a decode to happen) is possible using the _reframer_ filter.  
 Example
@@ -116,17 +116,17 @@ Example
 ```
 f:a=foo:b=bar
 ```  
-This will set option `a` to `foo` and option `b` to `bar` on the filter  
+This will set option `a` to `foo` and option `b` to `bar` on the filter.  
 Example
 ```
 f::a=foo:b=bar
 ```  
-This will set option `a` to `foo:b=bar` on the filter  
+This will set option `a` to `foo:b=bar` on the filter.  
 Example
 ```
 f:a=foo::b=bar:c::d=fun
 ```  
-This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter  
+This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter.  
 
 # Expliciting links between filters [_LINK_]  
   
@@ -137,12 +137,12 @@ Example
 ```
 fA fB @1 fC
 ```  
-This indicates to direct `fA` outputs to `fC`  
+This indicates to direct `fA` outputs to `fC`.  
 Example
 ```
 fA fB @1 @0 fC
 ```  
-This indicates to direct `fB` outputs to `fC`, `@1` is ignored  
+This indicates to direct `fB` outputs to `fC`, `@1` is ignored.  
 If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
   
 
@@ -155,7 +155,7 @@ Example
 ```
 fA fB @1 fC
 ```  
-This is equivalent to `fA:FID=1 fB fC:SID=1`   
+This is equivalent to `fA:FID=1 fB fC:SID=1`.  
 Link directives specify which source a filter can accept connections from. They do not specifiy which destination a filter can connect to.  
 Example
 ```
