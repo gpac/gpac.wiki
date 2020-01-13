@@ -14,5 +14,5 @@ _Note: It is by no means exhaustive and might contain some errors or outdated in
 
 | [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
 |:-------------:|:-------------:|:-----:|:-----:|:-----:|
-| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](mp4client) | [Filters](Filters) | [Howto](HOWTOs) |
+| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](mp4client) | [Filters](Filters) | [HOWTOs](Howtos) |
 |Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Filters documentation|Cookbook|

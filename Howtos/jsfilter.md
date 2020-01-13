@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » JavaScript Filters
+[**HOME**](Home) » [**HOWTOs**](howtos) » JavaScript Filters
 
 
 # Overview

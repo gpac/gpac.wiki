@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » Pipes
+[**HOME**](Home) » [**HOWTOs**](howtos) » Pipes
 
 
 # Overview

@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » Sockets
+[**HOME**](Home) » [**HOWTOs**](howtos) » Sockets
 
 
 # Overview

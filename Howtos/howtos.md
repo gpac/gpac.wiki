@@ -1,6 +1,6 @@
-[**HOME**](Home) » Howtos  
+[**HOME**](Home) » HOWTOs  
 
-This part of the wiki describes quick howtos on various possibilities of GPAC. Feel free to contribute !
+This part of the wiki describes quick HOWTOs on various possibilities of GPAC. Feel free to contribute !
 
 You can also check [gpac test suite scripts](https://github.com/gpac/testsuite/tree/filters/scripts) for more examples.
 

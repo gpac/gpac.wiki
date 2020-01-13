@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » Encoding
+[**HOME**](Home) » [**HOWTOs**](howtos) » Encoding
 
 
 # Overview

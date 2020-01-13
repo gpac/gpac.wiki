@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Howtos**](howtos) » File Inspection
+[**HOME**](Home) » [**HOWTOs**](howtos) » File Inspection
 
 
 # Overview
