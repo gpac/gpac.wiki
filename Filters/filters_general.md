@@ -286,7 +286,7 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
   
     
-Templating can be useful when encoding several qualities in one pass  
+Templating can be useful when encoding several qualities in one pass.  
 Example
 ```
 src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
@@ -312,7 +312,7 @@ In this case, the destination will be cloned for each item, and all will be expo
 # Templating filter chains  
   
 There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accept the input PIDs.  
-To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned  
+To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned.  
 
 __Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
   
@@ -338,7 +338,7 @@ Example
 ```
 -i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
 ```  
-This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`  
+This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
 
 # Using option files  
   
@@ -354,7 +354,7 @@ Example
 ```
 src=source.mp4:myopts.txt:foo=bar dst
 ```  
-Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options given in `myopts.txt`  
+Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options given in `myopts.txt`.  
 
 # Specific filter options  
   
@@ -368,6 +368,8 @@ Defined keywords:
 * $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
 * $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
 * $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created. This can be used to dynamically assign numbers in filter chains:  
+  
+    
 Example
 ```
 gpac -i source.ts tssplit @#ServiceID= -o dump_$GINC(10,2).ts
