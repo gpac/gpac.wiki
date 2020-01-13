@@ -208,3 +208,58 @@ The core concept for dealing with NamedTexture is that the fragment shader sourc
 To summarize, NamedTexture allows you to use existing glsl fragment shaders sources with any pixel format for your source, provided that:
 - you tag the texture with the name of the sampler2D you want to replace
 - you upload data to your texture before creating the program using it
+
+
+# Primary framebuffer
+You can setup your WebGL context to work on the main (primary) framebuffer. This can be done by specifying the `primary` attribute in the WebGLContextAttributes object:
+
+```
+let gl = new WebGLContext(width, height, {primary: true});
+```
+
+Note however that you must makse sur that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
+
+```
+gpac vout source.js
+```
+
+or if your pipeline uses input files:
+```
+gpac -i source.mp4 vout:SID=1 source.js:FID=1
+```
+The above command will ensure that vout only accepts connections from the JS filter, and will load the OpenGL context (through vout) before loading the JS filter.
+
+You can then dispatch your output packets as usual:
+```
+if (filter.frame_pending) return;
+//draw scene
+...
+
+//output canvas
+let output_pck = output_pid.new_packet(gl, () => { filter.frame_pending=false; } );
+//setup output packet, set DTS/CTS/etc..
+...
+//send packet
+filter.frame_pending=true;
+output_pck.send();
+```
+
+In this mode, the `vout` filter consuming the output packets will only perform a backbuffer swap.
+
+# Dispatching the depth buffer
+
+You can setup your WebGL context to allow dispatching of the depth buffer as GPU textures by specifying the `depth` attribute in the WebGLContextAttributes object:
+
+```
+let gl = new WebGLContext(width, height, {depth: texture});
+```
+
+The depth buffer can then be dispatched by creating an output packet:
+
+```
+let output_pck = output_pid.new_packet(gl, () => { filter.frame_pending=false; }, true );
+```
+
+This mode still lets you output the color buffer.  This mode is however not compatible with usage of the primary framebuffer.
+
+You can also dispatch the depth buffer as a regular system memory packet by reading back the depth buffer using `gl.ReadPixels`. 
