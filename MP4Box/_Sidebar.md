@@ -51,6 +51,7 @@
 **Misc Features**
 
 [[XML Binary Format|XML-Binary]]  
+[[XML Box Patch Format|BoxPatch]]  
 [[NHML Format]]  
 [[NHNT Format]]  
 [[SVC|SVC Support in MP4Box]]  
