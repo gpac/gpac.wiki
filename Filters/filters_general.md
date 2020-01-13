@@ -7,6 +7,7 @@ Filters are configurable processing units consuming and producing data packets. 
 _Note: When a PID cannot be connected to any filter, a warning is thrown and all packets dispatched on this PID will be destroyed. The session may however still run._  
     
 Each output PID carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filters_properties) ), or user-defined (identified by a string). Each PID tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
+    
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting PIDs.  
     
 Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
