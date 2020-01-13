@@ -7,7 +7,7 @@ It is possible to describe bit sequences when importing XML data. This applies t
 
 - Data loading in filter properties using `bxml@` syntax
 
-- ISOBMFF box patches
+- ISOBMFF [box patches](BoxPatch)
 
 - Blob generation using MP4Box
 
