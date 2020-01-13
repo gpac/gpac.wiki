@@ -217,7 +217,7 @@ You can setup your WebGL context to work on the main (primary) framebuffer. This
 let gl = new WebGLContext(width, height, {primary: true});
 ```
 
-Note however that you must makse sur that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
+Note however that you must make sur that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
 
 ```
 gpac vout source.js
@@ -227,7 +227,7 @@ or if your pipeline uses input files:
 ```
 gpac -i source.mp4 vout:SID=1 source.js:FID=1
 ```
-The above command will ensure that vout only accepts connections from the JS filter, and will load the OpenGL context (through vout) before loading the JS filter.
+The above command will ensure that `vout` only accepts connections from the JS filter, and will load the OpenGL context (through `vout`) before loading the JS filter.
 
 You can then dispatch your output packets as usual:
 ```
