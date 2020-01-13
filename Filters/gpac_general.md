@@ -30,7 +30,7 @@ boolean values do not need any value specified. Other types shall be formatted a
   
 <a id="o">__-o__</a> __-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
   
-<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use ``help`/`-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:`  
+<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: print command line options help  
 * doc: print the general filter info  
 * alias: print the gpac alias syntax  
@@ -55,6 +55,10 @@ boolean values do not need any value specified. Other types shall be formatted a
 <a id="we">__-we__</a>:                  write all file extensions in the config file unless already set (useful to change some default file extensions)  
 <a id="wf">__-wf__</a>:                  write all filter options in the config file unless already set  
 <a id="wfx">__-wfx__</a>:                write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
+  
+    
+The following libgpac core options allow customizing the filter session:  
+    
 <a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="no-block">__-no-block__</a>:      disable blocking mode of filters  
 <a id="no-reg">__-no-reg__</a>:          disable regulation (no sleep) in session  
