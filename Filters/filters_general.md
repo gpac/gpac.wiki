@@ -39,8 +39,8 @@ Filters are listed by name, with options appended as a list of colon-separated `
 * boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
 * enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
   
-  
-  When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.    
+    
+When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.    
 Example
 ```
 filter:ARG=http://foo/bar?yes:gpac:opt=VAL
