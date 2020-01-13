@@ -20,11 +20,12 @@ Each filter exposes a set of argument to configure itself, using property types 
 * string: formatted as:  
  * `value`: copies value to string.  
  * `file@FILE`: load string from local `FILE` (opened in binary mode).  
+ * `bxml@FILE`: binarize XML from local `FILE` and move property type to data - see https://github.com/gpac/gpac/wiki/NHML-Format.  
 * data: formatted as:  
  * `size@address`: constant data block, not internally copied; `size` gives the size of the block, `address` the data pointer.  
  * `0xBYTESTRING`: data block specified in hexadecimal, internally copied.  
  * `file@FILE`: load data from local `FILE` (opened in binary mode).  
- * `bxml@FILE`: binarize XML from local `FILE`, see https://github.com/gpac/gpac/wiki/NHML-Format.  
+ * `bxml@FILE`: binarize XML from local `FILE` - see https://github.com/gpac/gpac/wiki/NHML-Format.  
 * pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
 * string lists: formatted as `val1,val2[,...]. Each value can also use `file@FILE` syntax.`  
 * interget lists: formatted as `val1,val2[,...]`  
@@ -37,7 +38,8 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
 Filters are listed by name, with options appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
 * boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
 * enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
-When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.    
+  
+  When string parameters are used (eg URLs), it is recommended to escape the string using the keyword `gpac`.    
 Example
 ```
 filter:ARG=http://foo/bar?yes:gpac:opt=VAL
