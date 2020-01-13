@@ -66,12 +66,12 @@ This will extract the URL and options.
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
 
 ## Source and Sink filters  
-Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells  
+Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells.  
 Example
 ```
 src=file.mp4 -src file.mp4 -i file.mp4
 ```  
-This will find a filter (for example `fin`) able to load `file.mp4`. The same result can be achieved by using `fin:src=file.mp4`  
+This will find a filter (for example `fin`) able to load `file.mp4`. The same result can be achieved by using `fin:src=file.mp4`.  
 Example
 ```
 src=file.mp4 dst=dump.yuv
@@ -80,7 +80,7 @@ This will dump the video content of `file.mp4` in `dump.yuv`.
 Specific source or sink filters may also be specified using `filterName:src=URL` or `filterName:dst=URL`.  
 
 ## Forcing specific filters  
-There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs  
+There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs.  
 Example
 ```
 src=file.mp4:gfreg=ffdmx,ffdec
@@ -95,6 +95,8 @@ By default filters chain will be resolved without any decoding/encoding if the d
 * g=UINT, gop=UINT: indicates the GOP size in frames  
 * pfmt=NAME: indicates the target pixel format name (see [properties (-h props)](filters_properties) ) of the source, if supported by codec  
 * all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
+  
+    
 Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg)  
 Example
 ```
