@@ -177,12 +177,12 @@ A sourceID name can be further extended using fragment identifier (`#` by defaul
 * name#AnyName=VAL: same as above, using the name of a non built-in property.  
 If the property is not defined on the PID, the property is matched. Otherwise, its value is checked against the given value.  
   
-The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`)  
+The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`):  
 * name#P4CC=!VAL: accepts only PIDs with property NOT matching `VAL`.  
 * name#P4CC-VAL: accepts only PIDs with property strictly less than `VAL` (only for 1-dimension number properties).  
 * name#P4CC+VAL: accepts only PIDs with property strictly greater than `VAL` (only for 1-dimension number properties).  
   
-A sourceID name can also use wildcard or be empty to match a property regardless of the source filter:  
+A sourceID name can also use wildcard or be empty to match a property regardless of the source filter.  
 Example
 ```
 fA fB:SID=*#ServiceID=2
@@ -192,39 +192,39 @@ Example
 fA fB:SID=#ServiceID=2
 ```  
 This indicates to match connection between `fA` and `fB` only for PIDs with a `ServiceID` property of `2`.  
-These extensions also work with the _LINK_ `@` shortcut  
+These extensions also work with the _LINK_ `@` shortcut.  
 Example
 ```
 fA fB @1#video fC
 ```  
-This indicates to direct `fA` video outputs to `fC`  
+This indicates to direct `fA` video outputs to `fC`.  
 Example
 ```
 src=img.heif @#ItemID=200 vout
 ```  
-This indicates to connect to `vout` only PIDs with `ItemID` property equal to `200`  
+This indicates to connect to `vout` only PIDs with `ItemID` property equal to `200`.  
 Example
 ```
 src=vid.mp4 @#PID=1 vout
 ```  
-This indicates to connect to `vout` only PIDs with `ID` property equal to `1`  
+This indicates to connect to `vout` only PIDs with `ID` property equal to `1`.  
 Example
 ```
 src=vid.mp4 @#Width=640 vout
 ```  
-This indicates to connect to `vout` only PIDs with `Width` property equal to `640`  
+This indicates to connect to `vout` only PIDs with `Width` property equal to `640`.  
 Example
 ```
 src=vid.mp4 @#Width-640 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property less than `640`  
   
-Multiple fragment can be specified to check for multiple PID properties  
+Multiple fragment can be specified to check for multiple PID properties.  
 Example
 ```
 src=vid.mp4 @#Width=640#Height+380 vout
 ```  
-This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`  
+This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
 
 __Warning: If a filter PID gets connected to a loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
@@ -247,31 +247,31 @@ Example
 ```
 src=file.mp4:OPT dst=file.aac dst=file.264
 ```  
-This will pass the `:OPT` to all filters loaded between the source and the two destinations  
+This will pass the `:OPT` to all filters loaded between the source and the two destinations.  
 Example
 ```
 src=file.mp4 dst=file.aac:OPT dst=file.264
 ```  
-This will pass the `:OPT` to all filters loaded between the source and the file.aac destination  
+This will pass the `:OPT` to all filters loaded between the source and the file.aac destination.  
 _Note: the destination arguments inherited are the arguments placed __AFTER__ the `dst=` option._  
 Example
 ```
 src=file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
 ```  
-This will pass the `:OPTBAR` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTFOO`  
-Arguments inheriting can be stopped by using the keyword `gfloc`: arguments after the keyword will not be inherited  
+This will pass the `:OPTBAR` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTFOO`.  
+Arguments inheriting can be stopped by using the keyword `gfloc`: arguments after the keyword will not be inherited.  
 Example
 ```
 src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
 ```  
 This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
 Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
-It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked  
+It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
 Example
 ```
 src=file.mp4 dst=file.aac:OPTFOO:gfopt:OPTBAR dst=file.264
 ```  
-This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`  
+This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`.  
 
 # URL templating  
   
@@ -284,6 +284,8 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
+  
+    
 Templating can be useful when encoding several qualities in one pass  
 Example
 ```
