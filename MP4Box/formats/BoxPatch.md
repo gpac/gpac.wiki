@@ -22,6 +22,8 @@ The path is formatted as a series of 4CC separated by a `.` indicating target ch
 - `+`: specifies that the new box shall be inserted after the indicated box, e.g. `trak.tkhd+` means insert box after track header
 - `-`: specifies that the new box shall be inserted before the indicated box, e.g. `trak.tkhd-` means insert box before track header
 
+To insert a box at the root level, simply indicate after or before which root box you want to insert the file, e.g. `moov-`or `moov+`.
+
  The trackID may be:
  - set in the Box patch
  - specified using the command line
