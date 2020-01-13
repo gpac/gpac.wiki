@@ -9,7 +9,8 @@ We discuss here how to customize ISOBMFF files using box patches.  Please first 
 # Applying a box patch to a file
 
 You can use MP4Box to patch boxes of an existing file.
-__Warning__: this only works for non fragmented files, see below for more details.
+
+__Warning__: the method in this section only works for non fragmented files, see [next section](#injecting-a-box-patch-in-your-workflow) for alternate ways.
 
 ## Injecting a box
 
