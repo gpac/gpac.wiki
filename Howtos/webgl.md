@@ -4,7 +4,7 @@
 # Overview
 
 We discuss here how to use the [JavaScript Filter](jsf) to generate 3D vector graphics in GPAC.  
-The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
+The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the GPAC test suite are also a good source of examples.
 
 GPAC provides a media composition engine through its [Compositor Filter](compositor), capable of rendering BIFS, SVG, VRML and X3D. It requires however a scene description, and is limited to what the scene description syntax allows.
 For a simpler and/or more customized support of 3D graphics, GPAC includes WebGL JavaScript bindings, allowing 3D graphics generation using the JS filter.
@@ -25,7 +25,7 @@ You will also very likely need to use matrices and textures. Helper tools from [
 import {Texture, Matrix} from 'evg'
 ```
 
-As explained in the API documentation, WebGL in GPAC is not using DOM and does not use a canvas element to access the context. Rather, the context is explicetly created through a constructor:
+As explained in the API documentation, WebGL in GPAC is not using DOM and does not use a canvas element to access the context. Rather, the context is explicitly created through a constructor:
 
 ```
 let width=1280;
@@ -50,7 +50,7 @@ gl.activate(true);
 gl.activate(false);
  ```
  
-Similarly, the context being not tied to a window or a particular PID, its is the filter's responsability to resize the underlying framebuffer of the WebGL context:
+Similarly, the context being not tied to a window or a particular PID, its is the filter's responsibility to resize the underlying framebuffer of the WebGL context:
 
 ```
 gl.resize(640, 480);
@@ -147,7 +147,7 @@ let canvas = new evg.Canvas(200, 200, 'rgba');
 
 ## NamedTextures 
 
-Named textures provide a quick way of setting up textturing in various formats supported by GPAC for later use in GLSL shaders, hiding all the complexity of pixel conversion.
+Named textures provide a quick way of setting up texturing in various formats supported by GPAC for later use in GLSL shaders, hiding all the complexity of pixel conversion.
 
 A named texture is a texture created with a name:
 ```
@@ -188,7 +188,7 @@ void main(void) {
   gl_FragColor = vid;
 }
 ```
-The resulting fragment shader may contain one or more sampler2D and a few additionals uniforms, but they are managed for you by GPAC!
+The resulting fragment shader may contain one or more sampler2D and a few additional uniforms, but they are managed for you by GPAC!
 
 The named texture is then used as usual:
 ```
