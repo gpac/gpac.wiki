@@ -35,8 +35,8 @@ Box patching only supports 32 bit box sizes. The first 4 bytes of the payload wi
   
 ### Semantics
 
-*   `trackID` : integer specifying the ID of the track to which the box patch applies; this is ignored if a trackID was set through command lines or if the box patch is attached to a PID
+*   `trackID` : integer specifying the ID of the track to which the box patch applies; this is ignored if a trackID was set through command lines or if the box patch is attached to a PID.
 *   `path` : path to the box to add
 *   `essential` : boolean value (`yes`, `true`, `no`, `false`) used when the box parent is an item property container box (`ipco`).
-*   `itemID` : integer value giving the ID of the, used when the box parent is an item property container box (`ipco`).
+*   `itemID` : integer value giving the ID of the item, used when the box parent is an item property container box (`ipco`). This will automatically insert an item property association entry (`ipma`). If not set, no association will be added.  
 
