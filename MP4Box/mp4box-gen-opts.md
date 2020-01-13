@@ -109,7 +109,7 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 _Note: If no source is set, UDTA of type CODE will be removed_  
   
   
-<a id="patch">__-patch__</a> (string):   apply box patch in the given file  
+<a id="patch">__-patch__</a>  [tkID=]FILE (string): apply box patch described in FILE, for given trackID if set  
   
 <a id="bo">__-bo__</a>:                  freeze the order of boxes in input file  
   
