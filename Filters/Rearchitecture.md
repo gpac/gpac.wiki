@@ -18,7 +18,7 @@ This was a long process (almost 2 years) resulting in
 - moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
 - moving DASH/HLS segmenter to a filter
 - moving MP4Client compositor and most of the GF_Terminal internals to a filter
-- addition of a new application [gpac](gpac_general) whose only purpose is to create and run filter chains
+- addition of a new application [gpac](gpac_general), whose only purpose is to create and run filter chains
 - additions of a bunch of filters, including:
   -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
   - generic pipe and socket input and output
@@ -27,7 +27,7 @@ This was a long process (almost 2 years) resulting in
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in one day. 
 - profile system allowing to override through a static file default options of all filters and libgpac core
-- an ad-hoc stream format called [GSF](gsfmx) to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains
+- an ad-hoc stream format called [GSF](gsfmx) to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains.
 
 
 The following lists the core principles of the re-architecture. Read the [general filter documentation](filters_general) for a deeper understanding of how all of this connects together. You can also have a look at the [doxygen for filters](https://doxygen.gpac.io/group__filters__grp.html#details).
