@@ -100,7 +100,12 @@ __Warning: this does not  modify generated files location__
   
 <a id="sample-groups-traf">__-sample-groups-traf__</a>: store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
 <a id="mvex-after-traks">__-mvex-after-traks__</a>: store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
-<a id="sdtp-traf">__-sdtp-traf__</a>:    use `sdtp` box in `traf` rather than storing dependency info in trun entry (Smooth-like)  
+<a id="sdtp-traf">__-sdtp-traf__</a> (Enum): use `sdtp` box in `traf` (Smooth-like).  
+* no: do not use sdtp  
+* sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
+* both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
+  
+  
 <a id="no-cache">__-no-cache__</a>:      disable file cache for dash inputs  
 <a id="no-loop">__-no-loop__</a>:        disable looping content in live mode and uses period switch instead  
 <a id="hlsc">__-hlsc__</a>:              insert UTC in variant playlists for live HLS  

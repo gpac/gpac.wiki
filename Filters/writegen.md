@@ -23,5 +23,5 @@ The writegen filter should usually not be explicetly loaded without a source ID 
 <a id="split">__split__</a> (boolean, default: _false_): force one file per decoded frame.  
 <a id="frame">__frame__</a> (boolean, default: _false_): force single frame dump with no rewrite. In this mode, all codecids are supported  
 <a id="sstart">__sstart__</a> (unsigned int, default: _0_): start number of frame to dump. If 0, all samples are dumped  
-<a id="send">__send__</a> (unsigned int, default: _0_): end number of frame to dump. If start<end, all samples after start are dumped  
+<a id="send">__send__</a> (unsigned int, default: _0_): end number of frame to dump. If less than start frame, all samples after start are dumped  
   

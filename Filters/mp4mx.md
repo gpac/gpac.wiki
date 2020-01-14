@@ -117,7 +117,11 @@ The box patch can either be a filename or the full XML string.
   
 <a id="tmpd">__tmpd__</a> (string):      set temp directory for intermediate file(s)  
 <a id="mvex">__mvex__</a> (boolean, default: _false_): set mvex after tracks  
-<a id="sdtp">__sdtp__</a> (boolean, default: _false_): use sdtp in traf rather than using flags in trun sample entries  
+<a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use sdtp in traf rather than using flags in trun sample entries  
+* no: do not use sdtp  
+* sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
+* both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
+  
 <a id="tkid">__tkid__</a> (unsigned int, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
 <a id="fdur">__fdur__</a> (boolean, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
 <a id="btrt">__btrt__</a> (boolean, default: _true_): set btrt box in sample description  
