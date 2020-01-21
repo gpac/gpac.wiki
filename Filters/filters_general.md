@@ -60,13 +60,15 @@ Example
 ```
 -i tcp://127.0.0.1:1234:OPT
 ```  
-This will fail to extract the URL and options/  
+This will fail to extract the URL and options.  
 Example
 ```
 -i tcp://127.0.0.1:1234/:OPT
 ```  
 This will extract the URL and options.  
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
+  
+A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed by the underlying filter.  
 
 ## Source and Sink filters  
 Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells.  
@@ -158,7 +160,7 @@ __Warning: This means that `fA fB fC` and `fA fB @ fC` will likely not give the 
   
 
 ## Complex links  
-The link directive is just a quick shortcut to set the following filter arguments:  
+The link directive is just a quick shortcut to set the following arguments:  
 - FID=name, which assigns an identifier to the filter  
 - SID=name1[,name2...], which set a list of filter identifiers , or _sourceIDs_, restricting the list of possible inputs for a filter.  
   
