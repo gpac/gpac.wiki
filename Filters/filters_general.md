@@ -150,6 +150,7 @@ Example
 fA fB @1 @0 fC
 ```  
 This indicates to direct `fB` outputs to `fC`, `@1` is ignored.  
+  
 If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
 
 __Warning: This means that `fA fB fC` and `fA fB @ fC` will likely not give the same result.__  
