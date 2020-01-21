@@ -18,7 +18,7 @@ The segmenter currently supports:
 - context store and reload for batch processing of live/dynamic sessions  
 
 ## Template strings  
-The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for seperate segment files  
+The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for separate segment files  
 Example
 ```
 template=Great_$File$_$Width$_$Number$
@@ -266,7 +266,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="base">__base__</a> (string list): set base URLs of MPD  
 <a id="refresh">__refresh__</a> (number, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
 <a id="tsb">__tsb__</a> (number, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
-<a id="subdur">__subdur__</a> (number, default: _0_): maximum duration of the input file to be segmentated. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
+<a id="subdur">__subdur__</a> (number, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
 <a id="ast">__ast__</a> (string):        set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
 <a id="state">__state__</a> (string):    path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
 <a id="loop">__loop__</a> (boolean, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  

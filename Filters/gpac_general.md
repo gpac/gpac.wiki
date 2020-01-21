@@ -4,7 +4,7 @@
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains.  
   
-_FILTER_: a filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...), see [here](filters_general#filter-declaration-filter).  
+_FILTER_: a single filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...), see [here](filters_general#filter-declaration-filter).  
 _[LINK]_: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see [here](filters_general#expliciting-links-between-filters-link).  
 _[options]_: one or more option strings, each starting with a `-` character.  
   - an option using a single `-` indicates an option of gpac (see `gpac -hx` -OPT=VAL) or of libgpac (see `gpac -hx core`)  
@@ -28,10 +28,10 @@ The possible options are:
 * r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx`for ISOBMFF muxer only  
 * r=: only print final report  
   
-<a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to seperate various arguments  
-- the first char is used to seperate argument names  
-- the second char, if present, is used to seperate names and values  
-- the third char, if present, is used to seperate fragments for PID sources  
+<a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to separate various arguments  
+- the first char is used to separate argument names  
+- the second char, if present, is used to separate names and values  
+- the third char, if present, is used to separate fragments for PID sources  
 - the fourth char, if present, is used for list separators (_sourceIDs_, _gfreg_, ...)  
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (see [filters help (-h doc)](filters_general))  
@@ -85,7 +85,7 @@ The following libgpac core options allow customizing the filter session:
 <a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>:      disable data probing on sources and relies on extension (faster load but more error-prone)  
 <a id="no-argchk">__-no-argchk__</a>:    disable tracking of argument usage (all arguments will be considered as used)  
-<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-seperated list)  
+<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
 # Using Aliases

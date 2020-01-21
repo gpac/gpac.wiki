@@ -31,14 +31,14 @@ Each filter exposes a set of argument to configure itself, using property types 
  * `bxml@FILE`: binarize XML from local `FILE` - see https://github.com/gpac/gpac/wiki/NHML-Format.  
 * pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
 * string lists: formatted as `val1,val2[,...]. Each value can also use `file@FILE` syntax.`  
-* interget lists: formatted as `val1,val2[,...]`  
+* integer lists: formatted as `val1,val2[,...]`  
 _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be configured._  
 
 # Filter declaration [_FILTER_]  
   
 
 ## Generic declaration  
-Filters are listed by name, with options appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
+Each filter is declared by its name, with optionnal filter arguments appended as a list of colon-separated `name=value` pairs. Additionnal syntax is provided for:  
 * boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
 * enumerations: name can be omitted (eg `:disp=pbo` is equivalent to `:pbo`), provided that filter developers pay attention to not reuse enumeration names in the same filter.  
   
@@ -138,7 +138,8 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
   
 
 ## Quick links  
-Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates which previous (0-based) filters should be link to the next filter listed. Only the last link directive occuring before a filter is used to setup links for that filter.  
+Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates which filter previous specified at prompt should be link to the next filter listed. The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous delaration, ...)  
+.Only the last link directive occuring before a filter is used to setup links for that filter.  
 Example
 ```
 fA fB @1 fC
