@@ -2,8 +2,18 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
-gpac is GPAC's command line tool for setting up and running filter chains. Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
+gpac is GPAC's command line tool for setting up and running filter chains.  
+  
+_ FILTER _: a filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...), see [here](filters_general#filter-declaration-filter).  
+_ [LINK] _: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see `gpac -h doc`.  
+_ [options] _: one or more option strings, each starting with a `-` character.  
+  - an option using a single `-` indicates an option of gpac (see `gpac -hx` -OPT=VAL) or of libgpac (see `gpac -hx core`)  
+  - an option using `--` indicates a global filter option, for example `--block_size=1000` (see `gpac -h doc`)  
+  - an option using `-+` indicates a global meta-filter filter (eg FFMPEG) option, for example `-+profile=Baseline` (see `gpac -h doc`)  
+Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
 boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `src`, [-o](#o), `dst` and [-h](#h) options.  
+  
+The possible options are:  
   
 <a id="mem-track">__-mem-track__</a>:    enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
@@ -30,7 +40,7 @@ boolean values do not need any value specified. Other types shall be formatted a
   
 <a id="o">__-o__</a> __-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
   
-<a id="h">__-h__</a> __-help__ -ha -hx -hh (string): print help. Use `help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
+<a id="h">__-h__</a> __-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: print command line options help  
 * doc: print the general filter info  
 * alias: print the gpac alias syntax  

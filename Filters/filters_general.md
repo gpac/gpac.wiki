@@ -72,15 +72,18 @@ _Note: one trick to avoid the escape sequence is to declare the URLs option at t
 Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells.  
 Example
 ```
-src=file.mp4 -src file.mp4 -i file.mp4
+"src=file.mp4" or "-src file.mp4" or  "-i file.mp4"
 ```  
 This will find a filter (for example `fin`) able to load `file.mp4`. The same result can be achieved by using `fin:src=file.mp4`.  
 Example
 ```
-src=file.mp4 dst=dump.yuv
+"dst=dump.yuv" or "-dst dump.yuv" or "-o dump.yuv"
 ```  
-This will dump the video content of `file.mp4` in `dump.yuv`.  
+This will dump the video content in `dump.yuv`. The same result can be achieved by using `fout:dst=dump.yuv`.  
+  
 Specific source or sink filters may also be specified using `filterName:src=URL` or `filterName:dst=URL`.  
+  
+The `src=` and `dst=` syntaxes can also be used in alias for dynamic argument cloning (see `gpac -hx alias`).  
 
 ## Forcing specific filters  
 There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs.  
