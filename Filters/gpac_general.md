@@ -5,7 +5,7 @@ Usage: gpac [options] FILTER [LINK] FILTER [...]
 gpac is GPAC's command line tool for setting up and running filter chains.  
   
 _ FILTER _: a filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...), see [here](filters_general#filter-declaration-filter).  
-_ [LINK] _: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see `gpac -h doc`.  
+_ [LINK] _: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see [here](filters_general#expliciting-links-between-filters-link).  
 _ [options] _: one or more option strings, each starting with a `-` character.  
   - an option using a single `-` indicates an option of gpac (see `gpac -hx` -OPT=VAL) or of libgpac (see `gpac -hx core`)  
   - an option using `--` indicates a global filter option, for example `--block_size=1000` (see `gpac -h doc`)  
