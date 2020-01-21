@@ -48,7 +48,7 @@ MP4Box -add source.aac:fstat -new file.mp4
  
 It is possible to provide a filter chain to a source being imported in MP4Box.
 ```
-MP4Box -add source.264@@reframer:sap=1 -new file.mp4
+MP4Box -add source.264:@@reframer:sap=1 -new file.mp4
 ```
 
 The above command will invoke the [reframer](reframer) filter with the [sap](reframer#sap) option. The filter will be inserted between the source and the destination. 
@@ -56,7 +56,7 @@ The above command will invoke the [reframer](reframer) filter with the [sap](ref
 You can also play with [encoding](encoding):
  
 ```
-MP4Box -add source.264@@enc:c=avc:fintra=2 -new file.mp4
+MP4Box -add source.264:@@enc:c=avc:fintra=2 -new file.mp4
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds. The filter will be inserted between the source and the destination. 
  
@@ -78,7 +78,7 @@ You may ask yourself whether using MP4Box or gpac is more efficient for such an 
 
 It is possible to provide a filter chain to each source being DASHed with MP4Box.
 ```
-MP4Box -dash 1000 -profile live -out session.mpd source.mp4@@reframer:sap=1 source.mp4
+MP4Box -dash 1000 -profile live -out session.mpd source.mp4:@@reframer:sap=1 source.mp4
 ```
 The above command will invoke a reframer filter forwarding only IDR and discarding other frames, allowing to create a trick mode representation and a regular representation.
 
@@ -89,7 +89,7 @@ MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds.
 
 ```
-MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2@@cecrypt:cfile=drm.xml
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2:@@cecrypt:cfile=drm.xml
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds, followed by an encryption driven by the file `drm.xml`.
 
