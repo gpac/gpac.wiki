@@ -6,7 +6,7 @@
 Register name used to load filter: __nhmlw__  
   
 This filter converts a single stream to an NHML output file.  
-NHML documentation is available at https://github.com/gpac/gpac/wiki/NHML-Format  
+NHML documentation is available at https://wiki.gpac.io/NHML-Format  
   
   
 

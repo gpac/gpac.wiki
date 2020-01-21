@@ -121,7 +121,7 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 # Encryption/Decryption Options  
   
 MP4Box supports encryption and decryption of ISMA, OMA and CENC content, see [encryption filter `gpac -h cecrypt`](cecrypt).  
-It requires a specific XML file called `CryptFile`, whose syntax is available at https://github.com/gpac/gpac/wiki/Common-Encryption  
+It requires a specific XML file called `CryptFile`, whose syntax is available at https://wiki.gpac.io/Common-Encryption  
     
 Options:  
 <a id="crypt">__-crypt__</a> (string):   encrypt the input file using the given CryptFile  
