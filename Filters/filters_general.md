@@ -68,7 +68,7 @@ Example
 This will extract the URL and options.  
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
   
-A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed by the underlying filter.  
+A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
 
 ## Source and Sink filters  
 Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells.  
