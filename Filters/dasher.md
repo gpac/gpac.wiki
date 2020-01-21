@@ -37,7 +37,7 @@ Standard DASH replacement strings:
 * $Bandwidth$: replaced by representation bandwidth.  
 _Note: these strings are not replaced in the manifest templates elements._  
   
-Additionnal replacement strings (not DASH, not generic GPAC replacements but may occur multiple times in template):  
+Additional replacement strings (not DASH, not generic GPAC replacements but may occur multiple times in template):  
 * $Init=NAME$: replaced by NAME for init segment, ignored otherwise  
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  

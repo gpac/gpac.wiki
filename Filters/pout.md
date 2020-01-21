@@ -5,7 +5,7 @@
   
 Register name used to load filter: __pout__  
   
-This filter handles generic output pipes (mono-directionnal) in blocking mode only.  
+This filter handles generic output pipes (mono-directional) in blocking mode only.  
 
 __Warning: Output pipes do not currently support non blocking mode.__  
   

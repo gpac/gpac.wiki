@@ -5,7 +5,7 @@
   
 Register name used to load filter: __pin__  
   
-This filter handles generic input pipes (mono-directionnal) in blocking or non blocking mode.  
+This filter handles generic input pipes (mono-directional) in blocking or non blocking mode.  
 
 __Warning: Input pipes cannot seek.__  
   

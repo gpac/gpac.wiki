@@ -158,7 +158,7 @@ DashMode | unsigned int | D | DASH mode to be used by muxer if any, set by dashe
 DashDur | number | D | DASH target segment duration in seconds to muxer if any, set by dasher | DDUR    
 Role | string list | D | List of roles for this pid | ROLE    
 PDesc | string list | D | List of descriptors for the DASH period containing this pid | PDES    
-ASDesc | string list | D | List of conditionnal descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
+ASDesc | string list | D | List of conditional descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
 ASCDesc | string list | D | List of common descriptors for the DASH AdaptationSet containing this pid | AADS    
 RDesc | string list | D | List of descriptors for the DASH Representation containing this pid | RDES    
 BUrl | string list | D | List of base URLs for this pid | BURL    

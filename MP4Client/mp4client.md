@@ -6,7 +6,7 @@ Usage: MP4Client [options] [filename]
   
 The player accepts any URL supported by GPAC.  
 Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)](compositor)  
-Version: 0.9.0-DEV-rev3149-g09064203a-filters  
+Version: 0.9.0-DEV-rev3158-g357c770a0-filters  
 (c) 2000-2019 Telecom ParisTech distributed under LGPL v2.1+ - http://gpac.io  
 For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)    
     
@@ -37,7 +37,7 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`)
 <a id="stats">__-stats__</a>:            dump filter session stats after playback  
 <a id="graph">__-graph__</a>:            dump filter session graph after playback  
 <a id="nk">__-nk__</a>:                  disable keyboard interaction  
-<a id="h">__-h__</a> __-help__:          show this help. Use `-hx` to show expert help  
+<a id="h">__-h__</a>,__-help__:          show this help. Use `-hx` to show expert help  
 <a id="hc">__-hc__</a>:                  show libgpac core options  
 <a id="hr">__-hr__</a>:                  show runtime options when keybard interaction is enabled  
 

@@ -26,7 +26,7 @@ __Warning: This may not work with some files/formats not supporting seeking__
 This works on any source (implemented independently from seek support).  
   
 The source lines follow the usual source syntax, see `gpac -h`.  
-Additionnal pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
+Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
 The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
   

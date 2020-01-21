@@ -6,14 +6,14 @@
   
 <a id="noprog">__-noprog__</a>:          disable progress messages  
 <a id="quiet">__-quiet__</a>:            disable all messages, including errors  
-<a id="strict-error">__-strict-error__</a> __-se__: exit after the first error is reported  
+<a id="strict-error">__-strict-error__</a>,__-se__: exit after the first error is reported  
 <a id="store-dir">__-store-dir__</a> (string): set storage directory  
 <a id="mod-dirs">__-mod-dirs__</a> (string list): set module directories  
 <a id="js-dirs">__-js-dirs__</a> (string list): set javascript directories  
 <a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
 <a id="ifce">__-ifce__</a> (string):     set default multicast interface through interface IP address  
 <a id="lang">__-lang__</a> (string):     set preferred language  
-<a id="cfg">__-cfg__</a> __-opt__ (string): set configuration file value. The string parameter can be formatted as:  
+<a id="cfg">__-cfg__</a>,__-opt__ (string): set configuration file value. The string parameter can be formatted as:  
 * `section:key=val`: set the key to a new value  
 * `section:key=null`, `section:key`: remove the key  
 * `section:*=null`: remove the section  
@@ -33,9 +33,9 @@
 <a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
 <a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
 <a id="broken-cert">__-broken-cert__</a>: enable accepting broken SSL certificates  
-<a id="user-agent">__-user-agent__</a> __-ua__ (string): set user agent name for HTTP/RTSP  
-<a id="user-profileid">__-user-profileid__</a> __-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
-<a id="user-profile">__-user-profile__</a> __-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
+<a id="user-agent">__-user-agent__</a>,__-ua__ (string): set user agent name for HTTP/RTSP  
+<a id="user-profileid">__-user-profileid__</a>,__-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
+<a id="user-profile">__-user-profile__</a>,__-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
 <a id="dm-threads">__-dm-threads__</a>:  force using threads for async download requests rather than session scheduler  
 <a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  

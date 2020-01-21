@@ -5,7 +5,7 @@
   
 Register name used to load filter: __sockout__  
   
-This filter handles generic output sockets (mono-directionnal) in blocking mode only.  
+This filter handles generic output sockets (mono-directional) in blocking mode only.  
 The filter can work in server mode, waiting for source connections, or or in client mode, directly connecting.  
 In server mode, the filter can be instructed to keep running at the end of the stream.  
 In server mode, the default behaviour is to keep input packets when no more clients are connected; this can be adjusted though the [kp](#kp) option, however there is no realtime regulation of how fast packets are droped.  
