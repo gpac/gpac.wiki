@@ -8,8 +8,8 @@ _FILTER_: a single filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...)
 _[LINK]_: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see [gpac -h doc](filters_general#expliciting-links-between-filters-link).  
 _[options]_: one or more option strings, each starting with a `-` character.  
   - an option using a single `-` indicates an option of gpac (see [gpac -hx](gpac_general#h)) or of libgpac (see [gpac -hx core](core_options))  
-  - an option using `--` indicates a global filter option, for example `--block_size=1000` (see `gpac -h doc`)  
-  - an option using `-+` indicates a global meta-filter filter (eg FFMPEG) option, for example `-+profile=Baseline` (see `gpac -h doc`)  
+  - an option using `--` indicates a global filter option, for example `--block_size=1000` (see [gpac -h doc](core_config#global-filter-options))  
+  - an option using `-+` indicates a global meta-filter filter (eg FFMPEG) option, for example `-+profile=Baseline` (see [gpac -h doc](core_config#global-filter-options))  
 Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
 boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `-src`, [-o](#o), `-dst` and [-h](#h) options.  
   
