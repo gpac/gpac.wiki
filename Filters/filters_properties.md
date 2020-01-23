@@ -61,7 +61,7 @@ StrideUV | unsigned int |  | UV plane or U/V planes stride | VSTC
 BitDepthLuma | unsigned int |  | Bit depth for luma components | YBPS    
 BitDepthChroma | unsigned int |  | Bit depth for chroma components | CBPS    
 FPS | fraction |  | Video framerate | VFPF    
-Interlaced | boolean |  | Video interlaced flag | VILC    
+Interlaced | boolean |  | Video is interlaced | VILC    
 SAR | fraction |  | Sample (ie pixel) aspect ratio | PSAR    
 PAR | fraction | D | Picture aspect ratio | VPAR    
 MaxWidth | unsigned int |  | Maximum width (video / text / graphics) of all enhancement layers | MWID    
@@ -109,7 +109,7 @@ ProtectionScheme | unsigned int |  | Protection scheme type (4CC) used | SCHT
 SchemeVersion | unsigned int |  | Protection scheme version used | SCHV    
 SchemeURI | string |  | Protection scheme URI | SCHU    
 KMS_URI | string |  | URI for key management system | KMSU    
-SelectiveEncryption | boolean |  | Indicates if ISAM/OMA selective encryption is used | ISSE    
+SelectiveEncryption | boolean |  | Indicates if ISMA/OMA selective encryption is used | ISSE    
 IVLength | unsigned int |  | ISMA IV size | ISIV    
 KILength | unsigned int |  | ISMA KeyIndication size | ISKI    
 CryptType | unsigned int |  | OMA encryption type | OMCT    

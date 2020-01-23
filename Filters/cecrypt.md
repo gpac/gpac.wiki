@@ -5,7 +5,7 @@
   
 Register name used to load filter: __cecrypt__  
   
-The CENC encryptor supports CENC, ISAM and Adobe encryption. It uses a configuration file for declaring keys.  
+The CENC encryptor supports CENC, ISMA and Adobe encryption. It uses a configuration file for declaring keys.  
 The syntax is available at https://wiki.gpac.io/Common-Encryption  
 The file can be set per PID using the property CryptFile, or set at the filter option level.  
 When the file is set per PID, the first CrypTrack with the same ID is used, otherwise the first CrypTrack is used.  

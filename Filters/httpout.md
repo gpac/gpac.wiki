@@ -96,7 +96,7 @@ In this example, the filter will send PUT methods to the server running on [port
   
 In this mode, the server acts as a source rather than a sink. It declares incoming PUT or POST methods as output PIDs  
 This mode must be explicitly activated using [hmode](#hmode).  
-The filter uses no read or write directories in this mode, and updloaded data is NOT stored by the server.  
+The filter uses no read or write directories in this mode, and uploaded data is NOT stored by the server.  
 Example
 ```
 gpac httpout:hmode=source vout aout
