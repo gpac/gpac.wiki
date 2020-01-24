@@ -203,6 +203,7 @@ nv1l | nv1l | Semi-planar YUV 420 10 bit, Y plane and UV plane
 nv2l | nv2l | Semi-planar YUV 420 8 bit, Y plane and VU plane    
 yuva | yuva | Planar YUV+alpha 420 8 bit    
 yuvd | yuvd | Planar YUV+depth  420 8 bit    
+yuv444a | yp4a | Planar YUV+alpha 444 8 bit    
 grey | grey | Greyscale 8 bit    
 algr | algr | Alpha+Grey 8 bit    
 gral | gral | Grey+Alpha 8 bit    
