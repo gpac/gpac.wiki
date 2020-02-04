@@ -48,7 +48,7 @@ SampleRate | unsigned int |  | Audio sample rate | AUSR
 SamplesPerFrame | unsigned int |  | Number of audio sample in one coded frame | FRMS    
 NumChannels | unsigned int |  | Number of audio channels | CHNB    
 BPS | unsigned int |  | Number of bits per sample in compressed source | ABPS    
-ChannelLayout | unsigned int |  | Channel Layout | CHLO    
+ChannelLayout | unsigned long int |  | Channel Layout mask | CHLO    
 AudioFormat | audio format |  | Audio sample format | AFMT    
 AudioPlaybackSpeed | number | D | Audio playback speed, only used for audio output reconfiguration | ASPD    
 Delay | int |  | Delay of presentation compared to composition timestamps, in media timescale. Positive value imply holding (delaying) the stream. Negative value imply skipping the beginning of stream | MDLY    

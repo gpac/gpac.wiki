@@ -68,4 +68,4 @@ Options:
 <a id="comp">__-comp__</a> (string):     replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
 <a id="bin">__-bin__</a>:                convert input XML file using NHML bitstream syntax to binary  
 <a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formated as `4cc_1,4cc_2N`  
-<a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formated as `4cc_1,4cc_2N`  
+<a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formated as `4cc_1,4cc_2N` or `all` for all boxes  

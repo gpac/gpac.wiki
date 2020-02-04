@@ -91,7 +91,7 @@ __Warning: this does not  modify generated files location__
 <a id="ast-offset">__-ast-offset__</a> (int, default: __0__): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
 <a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash) and [-frag](#frag) are expressed in given timexale (units per seconds)  
 <a id="mem-frags">__-mem-frags__</a>:    fragmentation happens in memory rather than on disk before flushing to disk  
-<a id="pssh">__-pssh__</a> (Enum):       set pssh store mode.  
+<a id="pssh=">__-pssh=__</a> (Enum):     set pssh store mode.  
 * v: initial movie  
 * f: movie fragments  
 * m: MPD  

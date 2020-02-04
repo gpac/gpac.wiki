@@ -46,6 +46,7 @@ log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`
 * filter: filters debugging  
 * sched: filter session scheduler debugging  
 * mutex: log all mutex calls  
+* atsc: ATSC3 debugging  
 * all: all tools logged - other tools can be specified afterwards.    
 The special keyword `ncl` can be set to disable color logs.    
 The special keyword `strict` can be set to exit at first error.    

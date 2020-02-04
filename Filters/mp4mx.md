@@ -130,7 +130,7 @@ The box patch can either be a filename or the full XML string.
 <a id="ase">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 * v0: use v0 signaling but channel count from stream, recommended for backward compatibility  
 * v0s: use v0 signaling and force channel count to 2 (stereo) if more than 2 channels  
-* v1: use v1 signaling, ISOBMFF style  
+* v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
 * v1qt: use v1 signaling, QTFF style  
   
 <a id="ssix">__ssix__</a> (boolean, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
