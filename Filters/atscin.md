@@ -6,17 +6,20 @@
 Register name used to load filter: __atscin__  
   
 This filter is a receiver for ATSC 3.0 ROUTE sessions. Source is identified using the string `atsc://`.  
-The filter can work in cached mode, source mode or standalone mode.# Cached mode  
+The filter can work in cached mode, source mode or standalone mode.  
+
+# Cached mode  
+  
 The cached mode is the default filter behaviour. It populates GPAC HTTP Cache with the recieved files, using `http://gpatsc/serviceN/` as service root, N being the ATSC service ID.  
 In cached mode, repeated files are always send.  
     
 The cached MPD is assigned the following headers:  
-* x-dash-atsc: integer value, indicates the ATSC service ID  
-* x-dash-first-seg: string value, indicates the name of the first segment completely retrieved from the broadcast  
-* x-atsc-loop: boolean value, if yes indicates a loop in the service has been detected  
+* x-dash-atsc: integer value, indicates the ATSC service ID.  
+* x-dash-first-seg: string value, indicates the name of the first segment completely retrieved from the broadcast.  
+* x-atsc-loop: boolean value, if yes indicates a loop in the service has been detected (usually pcap replay loop).  
     
 The cached files are assigned the following headers:  
-* x-atsc: boolean value, if yes indicates the file comes from an ATSC session  
+* x-atsc: boolean value, if yes indicates the file comes from an ATSC session.  
   
 
 # Source mode  
@@ -42,7 +45,7 @@ This will grab the files and write them to `output` directory.
 
 # Interface setup  
   
-On some systems (OSX), when using VM packet replay you may need to force multicast routing on your local interface.  
+On some systems (OSX), when using VM packet replay, you may need to force multicast routing on your local interface.  
 You will have to do this for the base ATSC3 multicast (224.0.23.60):  
 Example
 ```
