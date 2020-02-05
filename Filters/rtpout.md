@@ -14,7 +14,7 @@ When the destination url is an SDP, the filter outputs an SDP on a file pid and 
 # Direct RTP mode  
   
 When the destination url uses the protocol scheme `rtp://IP:PORT`, the filter does not output any SDP and streams a single input over RTP, using PORT indicated in the destination URL, or the first [port](#port) configured.  
-In this mode, it is usually needed to specify the desired format usig [ext](#ext) or [mime](#mime).  
+In this mode, it is usually needed to specify the desired format using [ext](#ext) or [mime](#mime).  
 Example
 ```
 gpac -i src -o rtp://localhost:1234/:ext=ts
@@ -35,7 +35,7 @@ The real-time scheduling algorithm works as follows:
 
 # Options    
   
-<a id="ip">__ip__</a> (string):          destination IP adress (NULL is 127.0.0.1)  
+<a id="ip">__ip__</a> (string):          destination IP address (NULL is 127.0.0.1)  
 <a id="port">__port__</a> (unsigned int, default: _7000_): port for first stream in session  
 <a id="loop">__loop__</a> (boolean, default: _true_): loop all streams in session (not always possible depending on source type)  
 <a id="mpeg4">__mpeg4__</a> (boolean, default: _false_): send all streams using MPEG-4 generic payload format if posible  
