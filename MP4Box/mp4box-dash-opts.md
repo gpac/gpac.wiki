@@ -17,13 +17,13 @@ Input media files to dash can use the following modifiers
 * #audio: only use the first audio track from the source file  
 * :id=NAME: set the representation ID to NAME. Reserved value `NULL` disables representation ID for multiplexed inputs  
 * :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
-* :period=NAME: set the representation's period to NAME. Multiple periods may be used period appear in the MPD in the same order as specified with this option  
+* :period=NAME: set the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
 
 __Warning: This does not modify generated files location (see segment template).__  
   
 * :bandwidth=VALUE: set the representation's bandwidth to a given value  
-* :period_duration=VALUE: increase the duration of this period by the given duration in seconds. This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:duration=Y`  
+* :pdur=VALUE: increase the duration of this period by the given duration in seconds (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:pdur=Y`  
 * :duration=VALUE: override target DASH segment duration for this input  
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
 * :asID=VALUE: set the AdaptationSet ID to NAME  

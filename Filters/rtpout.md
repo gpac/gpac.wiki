@@ -5,9 +5,32 @@
   
 Register name used to load filter: __rtpout__  
   
-The RTP streamer outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated port.  
+The RTP streamer handles SDP/RTP output streaming.  
+
+# SDP mode  
+  
+When the destination url is an SDP, the filter outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated [port](#port).  
+
+# Direct RTP mode  
+  
+When the destination url uses the protocol scheme `rtp://IP:PORT`, the filter does not output any SDP and streams a single input over RTP, using PORT indicated in the destination URL, or the first [port](#port) configured.  
+In this mode, it is usually needed to specify the desired format usig [ext](#ext) or [mime](#mime).  
+Example
+```
+gpac -i src -o rtp://localhost:1234/:ext=ts
+```  
+This will indicate that the RTP streamer expects a MPEG-2 TS mux as an input.  
+
+# RTP Packets  
+  
 The RTP packets produced have a maximum payload set by the [mtu](#mtu) option (IP packet will be MTU + 40 bytes of IP+UDP+RTP headers).  
-The real-time scheduling algorithm first initializes the clock by computing the smallest timestamp for all input pids and mapping this media time to the system clock. It then determines the earliest packet to send next on each input pid, adding [delay](#delay) if any. It finally compares the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent.  
+The real-time scheduling algorithm works as follows:  
+- first initialize the clock by:  
+ - computing the smallest timestamp for all input pids  
+ - mapping this media time to the system clock  
+- determine the earliest packet to send next on each input pid, adding [delay](#delay) if any  
+- finally compare the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent  
+  
   
 
 # Options    
@@ -26,4 +49,7 @@ The real-time scheduling algorithm first initializes the clock by computing the 
 <a id="tso">__tso__</a> (int, default: _-1_): set timestamp offset in microsecs. Negative value means random initial timestamp  
 <a id="xps">__xps__</a> (boolean, default: _false_): force parameter set injection at each SAP. If not set, only inject if different from SDP ones  
 <a id="latm">__latm__</a> (boolean, default: _false_): use latm for AAC payload format  
+<a id="dst">__dst__</a> (string):        URL for direct RTP mode - see filter help  
+<a id="ext">__ext__</a> (string):        file extension for direct RTP mode - see filter help  
+<a id="mime">__mime__</a> (string):      set mime type for direct RTP mode - see filter help  
   

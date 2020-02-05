@@ -5,7 +5,12 @@
   
 Register name used to load filter: __rtpin__  
   
-This filter handles SDP file reading, rtp direct url and RTSP session and produces media PIDs and frames.  
+This filter handles SDP/RTSP/RTP input reading. It supports:  
+- SDP file reading  
+- RTP direct url through `rtp://` protocol scheme  
+- RTSP session processing through `rtsp://` and `satip://` protocol schemes  
+   
+The filter produces either media PIDs and compressed media frames, or file PIDs and multiplex data (e.g., MPEG-2 TS).  
   
 
 # Options    
