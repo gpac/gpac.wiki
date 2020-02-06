@@ -30,7 +30,10 @@ Allowed per-file options:
 * #video, #audio: base import for most AV files  
 * #trackID=ID: track import for IsoMedia and other files  
 * #pid=ID: stream import from MPEG-2 TS  
-* :dur=D: `*` import only the first D seconds  
+* :dur=D: import only the specified duration from the media. D can be:  
+ * positive float: specifies duration in seconds  
+ * fraction: specifies duration as NUM/DEN fraction  
+ * negative integer: specifies duration in number of coded frames  
 * :lang=LAN: set imported media language code  
 * :delay=delay_ms: set imported media initial delay in ms  
 * :par=PAR: set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
