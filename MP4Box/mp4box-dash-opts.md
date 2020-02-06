@@ -16,7 +16,10 @@ Input media files to dash can use the following modifiers
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
 * :id=NAME: set the representation ID to NAME. Reserved value `NULL` disables representation ID for multiplexed inputs  
-* :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
+* :dur=VALUE: import only the specified duration from the media. If duration is longer than media duration, last sample duration is extended. VALUE can be:  
+ * positive float: specifies duration in seconds  
+ * fraction: specifies duration as NUM/DEN fraction  
+ * negative integer: specifies duration in number of coded frames  
 * :period=NAME: set the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
 

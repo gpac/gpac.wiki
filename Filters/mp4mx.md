@@ -62,7 +62,7 @@ The box patch can either be a filename or the full XML string.
 * noedit: ignore edit lists and does not shift timeline  
 * negctts: uses ctts v1 with possibly negative offsets and no edit lists  
   
-<a id="idur">__idur__</a> (fraction, default: _0_): only import the specified duration  
+<a id="idur">__idur__</a> (fraction, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
 <a id="pack3gp">__pack3gp__</a> (unsigned int, default: _1_): pack a given number of 3GPP audio frames in one sample  
 <a id="importer">__importer__</a> (boolean, default: _false_): compatibility with old importer, displays import progress  
 <a id="pack_nal">__pack_nal__</a> (boolean, default: _false_): repack NALU size length to minimum possible size for AVC/HEVC/...  
