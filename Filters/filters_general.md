@@ -4,7 +4,7 @@
 # General  
   
 Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _pid_. A PID is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output PID may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
-_Note: When a PID cannot be connected to any filter, a warning is thrown and all packets dispatched on this PID will be destroyed. The session may however still run._  
+_Note: When a PID cannot be connected to any filter, a warning is thrown and all packets dispatched on this PID will be destroyed. The session may however still run, unless [-full-link](core_options/#full-link) is set._  
     
 Each output PID carries a set of properties describing the data it delivers (eg _width_, _height_, _codec_, ...). Properties can be built-in (identified by a 4 character code __abcd__, see [properties (-h props)](filters_properties) ), or user-defined (identified by a string). Each PID tracks its properties changes and triggers filter reconfiguration during packet processing. This allows the filter chain to be reconfigured at run time, potentially reloading part of the chain (eg unload a video decoder when switching from compressed to uncompressed sources).  
     

@@ -177,6 +177,7 @@ ColorMatrixCoef | unsigned int | D | Indicate color matrix coeficient for a visu
 FullRange | unsigned int | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CFRA    
 ChromaLoc | unsigned int | D | Indicate chrom location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 SrcMagic | unsigned long int | D | Indicate a magic number to store in the track, only used by importers | PSMG    
+TrackIndex | unsigned long int | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | boolean |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
 FragStart | unsigned int | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | 64-bit fraction | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
