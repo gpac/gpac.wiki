@@ -8,7 +8,9 @@
 [[OSX|GPAC Build Guide for OSX]]      
 [[iOS|GPAC Build Guide for iOS]]      
 [[Android|GPAC Build Guide for Android]]      
-      
+
+[[MSYS2|GPAC Build Guide for MSYS-MinGW]]      
+
 
 **Old Build Docs**
 
