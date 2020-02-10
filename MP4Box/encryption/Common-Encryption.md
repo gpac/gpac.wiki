@@ -4,7 +4,7 @@ MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specificat
 
 In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all informations about crypto/DRM system and the informations needed to encrypt a given track, hereafter refered as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) 
 
-The file is an XML with a root element called `GPACDRM`with one or more `CryptTrack` children and zero or more DRMInfo children.
+The file is an XML with a root element called `GPACDRM`with one or more `CrypTrack` children and zero or more DRMInfo children.
 Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. 
 
 ## XML Syntax
@@ -67,9 +67,9 @@ The following example shows a simple GPAC DRM system info:
         <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
     </DRMInfo>
     ```
-## CryptTrack Element Semantics
+## CrypTrack Element Semantics
     
-*   `trackID` or 'ID`: specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CryptTrack` with a `trackID` is specified.
+*   `trackID` or 'ID`: specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CrypTrack` with a `trackID` is specified.
 *   `type`: is the protection scheme type used for this track. If not set, use the type specified at `GPACDRM` level. Syntax is the same as type at `GPACDRM` level.
 *   `forceType`: if set, `type` is used during decryption instead of scheme type information indicated in encrypted track.
 *   `IsEncrypted` : is the flag which indicates the encryption state of the samples in this track. Default is 1.
@@ -108,7 +108,7 @@ The following example shows a simple GPAC DRM system info:
     *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
 
 ## Key Element Semantics
-The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CryptTrack` Element.
+The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CrypTrack` Element.
 The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by `keyRoll` attribute.
 
  The defined attributes are:
