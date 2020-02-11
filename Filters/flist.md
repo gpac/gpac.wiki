@@ -15,8 +15,8 @@ The filter loads any source supported by GPAC, files (remote or local) or other.
 The filter forces input demultiplex (no streamtype FILE) and recomputes the input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
-When using a playlist, directives can be given in a comment line (starting with '#' before the file name).  
-The following directives (separated with space or comma) are supported:  
+When using a playlist, directives can be given in a comment line (line starting with '#' before line with the file name).  
+The following directives, separated with space or comma, are supported:  
 * repeat=N: repeats N times the content (hence played N+1)  
 * start=T: tries to play the file from start time T seconds (double format only)  
 
@@ -34,7 +34,7 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 
 # Options    
   
-<a id="loop">__loop__</a> (boolean, default: _false_): continuously loop playlist/list of files - see filter help  
+<a id="floop">__floop__</a> (boolean, default: _false_): continuously loop playlist/list of files - see filter help  
 <a id="srcs">__srcs__</a> (string list): list of files to play - see filter help  
 <a id="dur">__dur__</a> (fraction, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (boolean, default: _false_): revert list of files (not playlist)  

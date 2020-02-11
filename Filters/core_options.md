@@ -34,8 +34,8 @@
 <a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
 <a id="broken-cert">__-broken-cert__</a>: enable accepting broken SSL certificates  
 <a id="user-agent">__-user-agent__</a>,__-ua__ (string): set user agent name for HTTP/RTSP  
-<a id="user-profileid">__-user-profileid__</a>,__-upid__ (string): set user profile ID (through __X-UserProfileID__ entity header)  
-<a id="user-profile">__-user-profile__</a>,__-up__ (string): set user profile filename. Content of file is appended as body to HEAD/GET requests  
+<a id="user-profileid">__-user-profileid__</a> (string): set user profile ID (through __X-UserProfileID__ entity header) in HTTP requests  
+<a id="user-profile">__-user-profile__</a> (string): set user profile filename. Content of file is appended as body to HTTP HEAD/GET requests, associated Mime is __text/xml__  
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
 <a id="dm-threads">__-dm-threads__</a>:  force using threads for async download requests rather than session scheduler  
 <a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  

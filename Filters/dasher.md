@@ -228,7 +228,7 @@ The segmenter will add the following properties to the output PIDs:
 * raw: uses raw media format (disables muxed representations)  
 * auto: guess format based on extension, default to mp4 if no extension  
   
-<a id="asto">__asto__</a> (int, default: _0_): availabilityStartTimeOffset to use. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
+<a id="asto">__asto__</a> (number, default: _0_): availabilityStartTimeOffset to use in seconds. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
 <a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
 * auto: turns profile to live for dynamic and full for non-dynamic  
 * live: DASH live profile, using segment template  
@@ -290,4 +290,5 @@ The segmenter will add the following properties to the output PIDs:
 * in: `TSS` is always in segment (`TSS` >= segment_start)  
   
 <a id="reschedule">__reschedule__</a> (boolean): reschedule sources with no period ID assigned once done (dynamic mode only)  
+<a id="sreg">__sreg__</a> (boolean, default: _false_): regulate the session when using subdur to only generate segments from the past up to live edge  
   

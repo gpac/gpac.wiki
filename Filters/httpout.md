@@ -130,4 +130,6 @@ In this example, the filter will try to play uploaded files through video and au
 <a id="quit">__quit__</a> (boolean, default: _false_): exit server once all input PIDs are done and client disconnects (for test purposes)  
 <a id="post">__post__</a> (boolean, default: _false_): use POST instead of PUT for uploading files  
 <a id="dlist">__dlist__</a> (boolean, default: _false_): enable HTML listing for GET requests on directories  
+<a id="sutc">__sutc__</a> (boolean, default: _false_): insert server UTC in response headers as `Server-UTC: VAL_IN_MS`  
+<a id="cors">__cors__</a> (boolean, default: _false_): insert CORS header allowing all domains  
   
