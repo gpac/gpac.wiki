@@ -5,17 +5,24 @@
   
 Register name used to load filter: __flist__  
   
-This filter can be used to play playlist files (extension txt or m3u) or a list of sources using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enum.  
-Syntax for directory is:  
-* dir/*: enumerates everything in dir  
-* foo/*.png: enumerates all files with extension png in foo  
-* foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  
+This filter can be used to play playlist files or a list of sources.  
   
 The filter loads any source supported by GPAC, files (remote or local) or other.  
 The filter forces input demultiplex (no streamtype FILE) and recomputes the input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
-When using a playlist, directives can be given in a comment line (line starting with '#' before line with the file name).  
+
+# Source list modeThe source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enum.  
+  
+The syntax for directory enum is:  
+* dir/*: enumerates everything in dir  
+* foo/*.png: enumerates all files with extension png in foo  
+* foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  
+  
+
+# Playlist modeThe playlost mode is activated when opening a playlist file (extension txt or m3u).  
+  
+In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
 The following directives, separated with space or comma, are supported:  
 * repeat=N: repeats N times the content (hence played N+1)  
 * start=T: tries to play the file from start time T seconds (double format only)  
@@ -34,7 +41,7 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 
 # Options    
   
-<a id="floop">__floop__</a> (boolean, default: _false_): continuously loop playlist/list of files - see filter help  
+<a id="floop">__floop__</a> (int, default: _0_): loop playlist/list of files, `0` for one time, `n` for n+1 times, `-1` for indefinitely  
 <a id="srcs">__srcs__</a> (string list): list of files to play - see filter help  
 <a id="dur">__dur__</a> (fraction, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (boolean, default: _false_): revert list of files (not playlist)  

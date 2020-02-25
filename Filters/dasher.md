@@ -137,12 +137,12 @@ The segmenter can also be configured to:
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
 Cue files can be specified for the entire segmenter, or per PID using DashCue property.  
-Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are &lt;Stream&gt; elements, with attributes:  
+Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are one or more &lt;Stream&gt; elements, with attributes:  
 * id: integer for stream/track/pid ID  
 * timescale: integer giving the units of following timestamps  
-* mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied). Otherwise they are in media time  
+* mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied) otherwise they are in media time  
   
-The children of &lt;Stream&gt; are &lt;Cue&gt; elements, with attributes:  
+The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attributes:  
 * sample: integer giving the sample/frame number of a sample at which spliting shall happen  
 * dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
 * cts: long integer giving the composition / presentation time stamp of a sample at which spliting shall happen  
