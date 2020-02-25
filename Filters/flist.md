@@ -12,16 +12,18 @@ The filter forces input demultiplex (no streamtype FILE) and recomputes the inpu
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
 
-# Source list modeThe source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enum.  
+# Source list mode  
   
+The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enum.  
 The syntax for directory enum is:  
 * dir/*: enumerates everything in dir  
 * foo/*.png: enumerates all files with extension png in foo  
 * foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  
   
 
-# Playlist modeThe playlost mode is activated when opening a playlist file (extension txt or m3u).  
+# Playlist mode  
   
+The playlost mode is activated when opening a playlist file (extension txt or m3u).  
 In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
 The following directives, separated with space or comma, are supported:  
 * repeat=N: repeats N times the content (hence played N+1)  
