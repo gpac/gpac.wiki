@@ -7,8 +7,8 @@ Register name used to load filter: __flist__
   
 This filter can be used to play playlist files or a list of sources.  
   
-The filter loads any source supported by GPAC, files (remote or local) or other.  
-The filter forces input demultiplex (no streamtype FILE) and recomputes the input timestamps into a continuous timeline.  
+The filter loads any source supported by GPAC: remote or local files or streaming sessions (TS, RTP, DASH or other).  
+The filter forces input demultiplex and recomputes the input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
 
