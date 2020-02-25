@@ -89,7 +89,7 @@ In this example, we use a local playlist to generate an icecast server. If we do
 - send all packets way too fast when clients are connected
 
 ```
-gpac -i playlist.m3u:floop=-1 reframer:rt=on @ -o http://localhost:8080/:rdirs=./temp:wdir=./temp
+gpac -i playlist.m3u:floop=-1 reframer:rt=on @ -o http://localhost:8080/
 ```
 
 Note that in this example we loop the playlist, but as discussed [here](flist), we could also override the playlist with new content on regular basis.
@@ -100,4 +100,5 @@ Note that in this example we loop the playlist, but as discussed [here](flist), 
 Some output formats may perform their own real-time regulation, without needing the [reframer](reframer) filter. The following lists such formats:
 - [RTP](rtpout) and [RTSP](rtspout) always stream in real-time
 - [MPEG-2 TS multiplexer](m2tsmx) will perform real-time regulation when invoked with [rt](m2tsmx#rt) option
+- [DASHing](dasher) in [dynamic mode](dasher#dmode) with [subdur](dasher#subdur) and [sreg](dasher#sreg) options set will perform regulation of segments, so no reframer is needed if you don't want low latency DASH.
 
