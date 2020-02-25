@@ -6,8 +6,7 @@
 We discuss here how to simulate real-time sources in GPAC.  
 
 
-# Use Case
-
+# Introduction
 
 Assume you have one or several sources dispatching data in a non real-time fashion, such as a local file, an HTTP download or a pipe input. You may want to produce data in realtime, for DASH, HLS, MPEG-2 TS or HTTP delivery. 
 GPAC comes with the [reframer](reframer) filter, in charge of forcing a demultiplexing of input data. This filter supports several features including:
@@ -66,6 +65,8 @@ gpac -i source.mp4 reframer:rt=sync @ -o dest.mp4
 ```
 
 The PIDs share a time base: the first frame of each PID will be first be probed, the first frame with the earliest timeing will be dispatched as soon as received, and all other frames will be delivered according to their timestamp and the system clock at first dispatched frame.
+
+# Use Cases
 
 ## DASH Low Latency example
 In this example, we use a local source to generate a low-latency DASH session. Since in low-latency mode, a segment is divided in several subsegments (e.g. CMAF chunks), not using a real-time regulation would produce all these subsegments way too early. Injecting the reframer allows the subsegments to be dispatched only when the last frame of the subsegment is produced.
