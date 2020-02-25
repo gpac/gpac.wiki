@@ -50,7 +50,7 @@ gl.activate(true);
 gl.activate(false);
  ```
  
-Similarly, the context being not tied to a window or a particular PID, its is the filter's responsibility to resize the underlying framebuffer of the WebGL context:
+Similarly, the context being not tied to a window or a particular PID, it is the filter's responsibility to resize the underlying framebuffer of the WebGL context:
 
 ```
 gl.resize(640, 480);
