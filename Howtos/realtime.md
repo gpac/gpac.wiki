@@ -14,6 +14,8 @@ GPAC comes with the [reframer](reframer) filter, in charge of forcing a demultip
 - force decoding of media data
 - and real-time regulation
 
+## Foreword
+
 The reframer usually produces output PIDs with the same configuration as input PIDs. This means that you must take care of graph connection when setting up your filter chain:
 ```
 gpac -i source.mp4 reframer -o dest.mp4 -graph
