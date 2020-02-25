@@ -20,6 +20,14 @@ The syntax for directory enum is:
 * foo/*.png: enumerates all files with extension png in foo  
 * foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  
   
+The resulting file list can be sorted using [fsort](#fsort).  
+If the sort mode is `datex` and source files are images or single frame files, the following applies:  
+- options [floop](#floop), [revert](#revert) and [dur](#dur) are ignored  
+- the files are sorted by modification time  
+- the first frame is assigned a timestamp of 0  
+- each frame (coming from each file) is assigned a duration equal to the difference of modification time between the file and the next file  
+- the last frame is assigned the same duration as the previous one  
+  
 
 # Playlist mode  
   
@@ -48,4 +56,11 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 <a id="dur">__dur__</a> (fraction, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (boolean, default: _false_): revert list of files (not playlist)  
 <a id="timescale">__timescale__</a> (unsigned int, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  
+<a id="fsort">__fsort__</a> (enum, default: _no_): sort list of files  
+* no: no sorting, use default directory enumeration of OS  
+* name: sort by alphabetical name  
+* size: sort by increasing size  
+* date: sort by increasing modification time  
+* datex: sort by increasing modification time - see filter help  
+  
   
