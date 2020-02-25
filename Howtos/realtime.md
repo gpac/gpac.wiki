@@ -92,7 +92,7 @@ In this example, we use a local playlist to generate an icecast server. If we do
 gpac -i playlist.m3u:floop=-1 reframer:rt=on @ -o http://localhost:8080/
 ```
 
-Note that in this example we loop the playlist, but as discussed [here](flist), we could also override the playlist with new content on regular basis.
+Note that in this example we loop the playlist, but as discussed [here](flist#playlist-mode), we could also override the playlist with new content on regular basis.
 
 
 # When Real-time reframer is NOT needed
