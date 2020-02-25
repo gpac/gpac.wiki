@@ -8,9 +8,9 @@ We discuss here how to simulate real-time sources in GPAC.
 
 # Introduction
 
-Assume you have one or several sources dispatching data in a non real-time fashion, such as a local file, an HTTP download or a pipe input. You may want to produce data in realtime, for DASH, HLS, MPEG-2 TS or HTTP delivery. 
-GPAC comes with the [reframer](reframer) filter, in charge of forcing a demultiplexing of input data. This filter supports several features including:
-- discarding frames based on their SAP type (eg, build a stream containgin only I-frames of the input stream)
+Assume you have one or several sources dispatching data in a non real-time fashion, such as a local file, an HTTP download or a pipe input. You may want to produce data in real-time, for DASH, HLS, MPEG-2 TS or HTTP delivery. 
+GPAC comes with the [reframer](reframer) filter, in charge of forcing a de-multiplexing of input data. This filter supports several features including:
+- discarding frames based on their SAP type (eg, build a stream containing only I-frames of the input stream)
 - force decoding of media data
 - and real-time regulation
 
@@ -48,7 +48,7 @@ fin (src=source.mp4) (0x7f9662509340)
 ```
 
 
-The reframer realtime mode is enabled by the [rt](reframer#rt) option.
+The reframer real-time mode is enabled by the [rt](reframer#rt) option.
 
 ## Simple regulation
 In this example, we regulate the session with independent real-time clocks for each of the PIDs handled by the reframer:
@@ -66,7 +66,7 @@ In this example, we regulate the session with a single real-time clock for all P
 gpac -i source.mp4 reframer:rt=sync @ -o dest.mp4
 ```
 
-The PIDs share a time base: the first frame of each PID will be first be probed, the first frame with the earliest timeing will be dispatched as soon as received, and all other frames will be delivered according to their timestamp and the system clock at first dispatched frame.
+The PIDs share a single time base: the first frame of each PID will be first be probed, the first frame with the earliest time will be dispatched as soon as received, and all other frames will be delivered according to their timestamp and the system clock at first dispatched frame.
 
 # Use Cases
 
@@ -84,7 +84,7 @@ gpac flist:srcs=source.mp4:floop=-1 reframer:rt=sync @ -o live.mpd:dur=2:cdur=0.
 ```
 
 ## Icecast-like server
-In this example, we use a local playlist to generate an icecast server. If we don't inject a realtime regulation, the server will:
+In this example, we use a local playlist to generate an icecast server. If we don't inject a real-time regulation, the server will:
 - drop all packets way too fast when no client is connected
 - send all packets way too fast when clients are connected
 
