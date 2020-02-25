@@ -28,8 +28,6 @@ As discussed [here](realtime#foreword) ( and [here](encoding) ), you need to spe
 
 
 
-The reframer realtime mode is enabled by the [rt](reframer#rt) option.
-
 ## Changing destination format
 
 With your filter chain in place, you can now modify the output to the desired format.
