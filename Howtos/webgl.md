@@ -217,7 +217,7 @@ You can setup your WebGL context to work on the main (primary) framebuffer. This
 let gl = new WebGLContext(width, height, {primary: true});
 ```
 
-Note however that you must make sur that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
+Note however that you must make sure that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
 
 ```
 gpac vout source.js
