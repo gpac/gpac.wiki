@@ -67,12 +67,6 @@
 <a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set prefered YUV 4CC for overlays (used by DirectX only)  
 <a id="offscreen-yuv">__-offscreen-yuv__</a>: indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
-<a id="gl-offscreen">__-gl-offscreen__</a> (Enum, default: __Window__): openGL mode for offscreen rendering (will soon be deprecated).  
-* Window: a hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work  
-* VisibleWindow: a visible window is used to perform offscreen rendering. This can be useful while debugging  
-* Pixmap: an X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player  
-* PBuffer: use opengl PBuffers for drawing, not always supported  
-  
 <a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in openGL  
 <a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in openGL  
 <a id="gl-doublebuf">__-gl-doublebuf__</a>: enable openGL double buffering  

@@ -17,6 +17,10 @@ Single or multiple byte ranges are supported for both GET and PUT/POST methods.
 - for GET, the resulting body is a single-part body formed by the concatenated byte ranges as requested (no overlap checking).  
 - for PUT/POST, the received data is pushed to the target file according to the byte ranges specified in the client request.  
     
+
+__Warning: the partial PUT request is RFC2616 compliant but not compliant with RFC7230. PATCH method is not yet implemented in GPAC.__  
+  
+    
 When a single read directory is specified, the server root `/` is the content of this directory.  
 When multiple read directories are specified, the server root `/` contains the list of the mount points with their directory names.  
 When a write directory is specified, the upload resource name identifies a file in this directory (the write directory name is not present in the URL).  
@@ -102,6 +106,13 @@ Example
 gpac httpout:hmode=source vout aout
 ```  
 In this example, the filter will try to play uploaded files through video and audio output.  
+    
+
+# HTTPS server  
+  
+The server can run over TLS (https) for all the server modes. TLS is enabled by specifying [cert](#cert) and [pkey](#pkey) options.  
+Both certificate and key must be in PEM format.  
+_Note: the server currently only operates in either HTTPS or HTTP mode and cannot run both modes at the same time. You will need to use two httpout filters for this, one operating in HTTPS and one operating in HTTP._  
   
   
 
@@ -112,6 +123,8 @@ In this example, the filter will try to play uploaded files through video and au
 <a id="ifce">__ifce__</a> (string):      default network inteface to use  
 <a id="rdirs">__rdirs__</a> (string list): list of directories to expose for read - see filter help  
 <a id="wdir">__wdir__</a> (string):      directory to expose for write - see filter help  
+<a id="cert">__cert__</a> (string):      certificate file in PEM format to use for TLS mode  
+<a id="pkey">__pkey__</a> (string):      private key file in PEM format to use for TLS mode  
 <a id="block_size">__block_size__</a> (unsigned int, default: _10000_): block size used to read and write TCP socket  
 <a id="user_agent">__user_agent__</a> (string, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (boolean, default: _false_): close HTTP connection after each request  
