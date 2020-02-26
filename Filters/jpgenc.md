@@ -15,5 +15,5 @@ This filter encodes a single uncompressed video PID to JPEG using libjpeg.
 * fast: less precise but faster integer DCT  
 * float: float DCT  
   
-<a id="quality">__quality__</a> (unsigned int, default: _100_, minmax: 0-100, updatable): compression quality  
+<a id="quality">__quality__</a> (uint, default: _100_, minmax: 0-100, updatable): compression quality  
   

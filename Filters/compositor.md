@@ -44,16 +44,16 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 * text: anti-aliasing for text only  
 * all: complete anti-aliasing  
   
-<a id="hlfill">__hlfill__</a> (unsigned int, default: _0x0_, updatable): set highlight fill color (ARGB)  
-<a id="hlline">__hlline__</a> (unsigned int, default: _0xFF000000_, updatable): set highlight stroke color (ARGB)  
-<a id="hllinew">__hllinew__</a> (float, default: _1.0_, updatable): set highlight stroke width  
-<a id="sz">__sz__</a> (boolean, default: _true_, updatable): enable scalable zoom. When scalable zoom is enabled, resizing the output window will also recompute all vectorial objects. Otherwise only the final buffer is stretched.  
-<a id="bc">__bc__</a> (unsigned int, default: _0_, updatable): default background color to use when displaying transparent images or video with no scene composition instructions  
-<a id="yuvhw">__yuvhw__</a> (boolean, default: _true_, updatable): enable YUV hardware for 2D blits  
-<a id="blitp">__blitp__</a> (boolean, default: _true_, updatable): partial hardware blits (if not set, will force more redraw)  
-<a id="softblt">__softblt__</a> (boolean, default: _true_): enable software blit/stretch in 2D. If disabled, vector graphics rasterizer will always be used  
-<a id="stress">__stress__</a> (boolean, default: _false_, updatable): enable stress mode of compositor (rebuild all vector graphics and texture states at each frame)  
-<a id="fast">__fast__</a> (boolean, default: _false_, updatable): enable speed optimization - whether the setting is applied or not depends on the graphics module / graphic card  
+<a id="hlfill">__hlfill__</a> (uint, default: _0x0_, updatable): set highlight fill color (ARGB)  
+<a id="hlline">__hlline__</a> (uint, default: _0xFF000000_, updatable): set highlight stroke color (ARGB)  
+<a id="hllinew">__hllinew__</a> (flt, default: _1.0_, updatable): set highlight stroke width  
+<a id="sz">__sz__</a> (bool, default: _true_, updatable): enable scalable zoom. When scalable zoom is enabled, resizing the output window will also recompute all vectorial objects. Otherwise only the final buffer is stretched.  
+<a id="bc">__bc__</a> (uint, default: _0_, updatable): default background color to use when displaying transparent images or video with no scene composition instructions  
+<a id="yuvhw">__yuvhw__</a> (bool, default: _true_, updatable): enable YUV hardware for 2D blits  
+<a id="blitp">__blitp__</a> (bool, default: _true_, updatable): partial hardware blits (if not set, will force more redraw)  
+<a id="softblt">__softblt__</a> (bool, default: _true_): enable software blit/stretch in 2D. If disabled, vector graphics rasterizer will always be used  
+<a id="stress">__stress__</a> (bool, default: _false_, updatable): enable stress mode of compositor (rebuild all vector graphics and texture states at each frame)  
+<a id="fast">__fast__</a> (bool, default: _false_, updatable): enable speed optimization - whether the setting is applied or not depends on the graphics module / graphic card  
 <a id="bvol">__bvol__</a> (enum, default: _no_, updatable): draw bounding volume of objects.  
 * no: disable bounding box  
 * box: draws a rectangle (2D) or box (3D mode)  
@@ -64,45 +64,45 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 * never: never uses text textures  
 * always: always render text to texture before drawing  
   
-<a id="out8b">__out8b__</a> (boolean, default: _false_, updatable): convert 10-bit video to 8 bit texture before GPU upload.  
-<a id="drop">__drop__</a> (boolean, default: _false_, updatable): drop late frame when drawing. By default frames are not droped until a heavy desync of 1 sec is observed  
-<a id="sclock">__sclock__</a> (boolean, default: _false_, updatable): force synchronizing all streams on a single clock  
-<a id="sgaze">__sgaze__</a> (boolean, default: _false_, updatable): simulate gaze events through mouse  
-<a id="ckey">__ckey__</a> (unsigned int, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported.  
-<a id="timeout">__timeout__</a> (unsigned int, default: _10000_, updatable): timeout in ms after which a source is considered dead  
-<a id="fps">__fps__</a> (fraction, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
-<a id="timescale">__timescale__</a> (unsigned int, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
-<a id="autofps">__autofps__</a> (boolean, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
-<a id="vfr">__vfr__</a> (boolean, default: _false_): only emit frames when changes are detected. Always true in player mode  
-<a id="dur">__dur__</a> (number, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  
-<a id="fsize">__fsize__</a> (boolean, default: _false_, updatable): force the scene to resize to the biggest bitmap available if no size info is given in the BIFS configuration  
+<a id="out8b">__out8b__</a> (bool, default: _false_, updatable): convert 10-bit video to 8 bit texture before GPU upload.  
+<a id="drop">__drop__</a> (bool, default: _false_, updatable): drop late frame when drawing. By default frames are not droped until a heavy desync of 1 sec is observed  
+<a id="sclock">__sclock__</a> (bool, default: _false_, updatable): force synchronizing all streams on a single clock  
+<a id="sgaze">__sgaze__</a> (bool, default: _false_, updatable): simulate gaze events through mouse  
+<a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported.  
+<a id="timeout">__timeout__</a> (uint, default: _10000_, updatable): timeout in ms after which a source is considered dead  
+<a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
+<a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
+<a id="autofps">__autofps__</a> (bool, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
+<a id="vfr">__vfr__</a> (bool, default: _false_): only emit frames when changes are detected. Always true in player mode  
+<a id="dur">__dur__</a> (dbl, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  
+<a id="fsize">__fsize__</a> (bool, default: _false_, updatable): force the scene to resize to the biggest bitmap available if no size info is given in the BIFS configuration  
 <a id="mode2d">__mode2d__</a> (enum, default: _defer_, updatable): specify whether immediate drawing should be used or not  
 * immediate: the screen is completely redrawn at each frame (always on if passthrough mode is detected).  
 * defer: object positioning is tracked from frame to frame and dirty rectangles info is collected in order to redraw the minimal amount of the screen buffer.  
 * debug: only renders changed areas, reseting other areas  
 Whether the setting is applied or not depends on the graphics module and player mode.  
   
-<a id="amc">__amc__</a> (boolean, default: _true_): audio multichannel support; if disabled always downmix to stereo. Useful if the multichannel output does not work properly  
-<a id="asr">__asr__</a> (unsigned int, default: _0_): force output sample rate - 0 for auto  
-<a id="ach">__ach__</a> (unsigned int, default: _0_): force output channels - 0 for auto  
-<a id="alayout">__alayout__</a> (unsigned int, default: _0_): force output channel layout - 0 for auto  
-<a id="afmt">__afmt__</a> (audio format, default: _s16_, minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): force output channel format - 0 for auto  
-<a id="asize">__asize__</a> (unsigned int, default: _1024_): audio output packet size in samples  
-<a id="abuf">__abuf__</a> (unsigned int, default: _100_): audio output buffer duration in ms - the audio renderer fills the output pid up to this value. A too low value will lower latency but can have real-time playback issues  
-<a id="avol">__avol__</a> (unsigned int, default: _100_, updatable): audio volume in percent  
-<a id="apan">__apan__</a> (unsigned int, default: _50_, updatable): audio pan in percent, 50 is no pan  
-<a id="async">__async__</a> (boolean, default: _true_, updatable): audio resynchronization; if disabled, audio data is never dropped but may get out of sync  
-<a id="buf">__buf__</a> (unsigned int, default: _3000_, updatable): playout buffer in ms. Overriden by BufferLenth property of input pid  
-<a id="rbuf">__rbuf__</a> (unsigned int, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
-<a id="mbuf">__mbuf__</a> (unsigned int, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
-<a id="nojs">__nojs__</a> (boolean, default: _false_): disable javascript  
+<a id="amc">__amc__</a> (bool, default: _true_): audio multichannel support; if disabled always downmix to stereo. Useful if the multichannel output does not work properly  
+<a id="asr">__asr__</a> (uint, default: _0_): force output sample rate - 0 for auto  
+<a id="ach">__ach__</a> (uint, default: _0_): force output channels - 0 for auto  
+<a id="alayout">__alayout__</a> (uint, default: _0_): force output channel layout - 0 for auto  
+<a id="afmt">__afmt__</a> (afmt, default: _s16_, minmax: none,u8,s16,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): force output channel format - 0 for auto  
+<a id="asize">__asize__</a> (uint, default: _1024_): audio output packet size in samples  
+<a id="abuf">__abuf__</a> (uint, default: _100_): audio output buffer duration in ms - the audio renderer fills the output pid up to this value. A too low value will lower latency but can have real-time playback issues  
+<a id="avol">__avol__</a> (uint, default: _100_, updatable): audio volume in percent  
+<a id="apan">__apan__</a> (uint, default: _50_, updatable): audio pan in percent, 50 is no pan  
+<a id="async">__async__</a> (bool, default: _true_, updatable): audio resynchronization; if disabled, audio data is never dropped but may get out of sync  
+<a id="buf">__buf__</a> (uint, default: _3000_, updatable): playout buffer in ms. Overriden by BufferLenth property of input pid  
+<a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
+<a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
+<a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
 * auto: automatically decides betwwen on, off and hybrid based on content.  
 * off: disables OpenGL - 3D will not be rendered.  
 * on: uses OpenGL for all graphics - this will involve polygon tesselation and 2D graphics will not look as nice as 2D mode.  
 * hybrid: the compositor performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all 2D objects with textures and 3D objects.  
   
-<a id="pbo">__pbo__</a> (boolean, default: _false_, updatable): enable PixelBufferObjects to push YUV textures to GPU in OpenGL Mode. This may slightly increase the performances of the playback.  
+<a id="pbo">__pbo__</a> (bool, default: _false_, updatable): enable PixelBufferObjects to push YUV textures to GPU in OpenGL Mode. This may slightly increase the performances of the playback.  
 <a id="nav">__nav__</a> (enum, default: _none_, updatable): override the default navigation mode of MPEG-4/VRML (Walk) and X3D (Examine)  
 * none: disables navigation  
 * walk: 3D world walk  
@@ -114,11 +114,11 @@ Whether the setting is applied or not depends on the graphics module and player 
 * orbit: 3D object orbit  
 * vr: 3D world VR (yaw/pitch/roll)  
   
-<a id="linegl">__linegl__</a> (boolean, default: _false_, updatable): indicate that outlining shall be done through OpenGL pen width rather than vectorial outlining  
-<a id="epow2">__epow2__</a> (boolean, default: _true_, updatable): emulate power-of-2 textures for openGL (old hardware). Ignored if OpenGL rectangular texture extension is enabled  
+<a id="linegl">__linegl__</a> (bool, default: _false_, updatable): indicate that outlining shall be done through OpenGL pen width rather than vectorial outlining  
+<a id="epow2">__epow2__</a> (bool, default: _true_, updatable): emulate power-of-2 textures for openGL (old hardware). Ignored if OpenGL rectangular texture extension is enabled  
 * yes: video texture is not resized but emulated with padding. This usually speeds up video mapping on shapes but disables texture transformations  
 * no: video is resized to a power of 2 texture when mapping to a shape  
-<a id="paa">__paa__</a> (boolean, default: _false_, updatable): indicate whether polygon antialiasing should be used in full antialiasing mode. If not set, only lines and points antialiasing are used.  
+<a id="paa">__paa__</a> (bool, default: _false_, updatable): indicate whether polygon antialiasing should be used in full antialiasing mode. If not set, only lines and points antialiasing are used.  
 <a id="bcull">__bcull__</a> (enum, default: _on_, updatable): indicate whether backface culling shall be disable or not  
 * on: enables backface culling  
 * off: disables backface culling  
@@ -134,17 +134,17 @@ Whether the setting is applied or not depends on the graphics module and player 
 * face: one normal per face drawn  
 * vertex: one normal per vertex drawn  
   
-<a id="glus">__glus__</a> (boolean, default: _true_, updatable): use GLU scale, which may be slower but nicer than GPAC software stretch routines.  
-<a id="rext">__rext__</a> (boolean, default: _true_, updatable): use non power of two (rectangular) texture GL extension  
-<a id="cull">__cull__</a> (boolean, default: _true_, updatable): use aabb culling: large objects are rendered in multiple calls when not fully in viewport  
-<a id="yuvgl">__yuvgl__</a> (boolean, default: _true_, updatable): enable YUV open GL pixel format support if hardware supports it. If not supported and shaders are available, YUV to RGB will be done on GPU  
-<a id="depth_gl_scale">__depth_gl_scale__</a> (float, default: _100_, updatable): set depth scaler  
+<a id="glus">__glus__</a> (bool, default: _true_, updatable): use GLU scale, which may be slower but nicer than GPAC software stretch routines.  
+<a id="rext">__rext__</a> (bool, default: _true_, updatable): use non power of two (rectangular) texture GL extension  
+<a id="cull">__cull__</a> (bool, default: _true_, updatable): use aabb culling: large objects are rendered in multiple calls when not fully in viewport  
+<a id="yuvgl">__yuvgl__</a> (bool, default: _true_, updatable): enable YUV open GL pixel format support if hardware supports it. If not supported and shaders are available, YUV to RGB will be done on GPU  
+<a id="depth_gl_scale">__depth_gl_scale__</a> (flt, default: _100_, updatable): set depth scaler  
 <a id="depth_gl_type">__depth_gl_type__</a> (enum, default: _none_, updatable): set geometry type used to draw depth video  
 * none: no geometric conversion  
 * point: compute point cloud from pixel+depth  
 * strip: same as point but thins point set  
   
-<a id="nbviews">__nbviews__</a> (unsigned int, default: _0_, updatable): number of views to use in stereo mode  
+<a id="nbviews">__nbviews__</a> (uint, default: _0_, updatable): number of views to use in stereo mode  
 <a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available.  
 * side: images are displayed side by side from left to right.  
 * top: images are displayed from top (laft view) to bottom (right view).  
@@ -156,7 +156,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8).  
 * custom: images are interleaved according to the shader file indicated in [mvshader](#mvshader). The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
   
-<a id="mvshader">__mvshader__</a> (string, updatable): file path to the custom multiview interleaving shader  
+<a id="mvshader">__mvshader__</a> (str, updatable): file path to the custom multiview interleaving shader  
 <a id="fpack">__fpack__</a> (enum, default: _none_, updatable): default frame packing of input video  
 * none: no frame packing  
 * top: top bottom frame packing  
@@ -168,24 +168,24 @@ Whether the setting is applied or not depends on the graphics module and player 
 * linear: camera is moved along a straight line with rotation  
 * circular: camera is moved along a circle with rotation  
   
-<a id="iod">__iod__</a> (float, default: _6.4_, updatable): inter-occular distance (eye separation) in cm (distance between the cameras).   
-<a id="rview">__rview__</a> (boolean, default: _false_, updatable): reverse view order  
-<a id="tvtn">__tvtn__</a> (unsigned int, default: _30_, updatable): number of point sampling for tile visibility algo  
-<a id="tvtt">__tvtt__</a> (unsigned int, default: _0_, updatable): number of points above which the tile is considered visible  
-<a id="tvtd">__tvtd__</a> (boolean, default: _false_, updatable): disable the tile having full coverage of the SRD, only displaying partial tiles  
-<a id="tvtf">__tvtf__</a> (boolean, default: _false_, updatable): force all tiles to be considered visible, regardless of viewpoint  
-<a id="fov">__fov__</a> (float, default: _1.570796326794897_, updatable): default field of view for VR  
-<a id="vertshader">__vertshader__</a> (string): path to vertex shader file  
-<a id="fragshader">__fragshader__</a> (string): path to fragment shader file  
-<a id="autocal">__autocal__</a> (boolean, default: _false_, updatable): auto callibration of znear/zfar in depth rendering mode  
-<a id="dispdepth">__dispdepth__</a> (int, default: _-1_, updatable): display depth, negative value uses default screen height  
-<a id="dispdist">__dispdist__</a> (float, default: _50_, updatable): distance in cm between the camera and the zero-disparity plane. There is currently no automatic calibration of depth in GPAC  
-<a id="focdist">__focdist__</a> (float, default: _0_, updatable): distance of focus point  
-<a id="osize">__osize__</a> (vec2d int, default: _0x0_, updatable): force output size. If not set, size is derived from inputs  
-<a id="dpi">__dpi__</a> (vec2d int, default: _96x96_, updatable): default dpi if not indicated by video output  
-<a id="dbgpvr">__dbgpvr__</a> (float, default: _0_, updatable): debug scene used by PVR addon  
-<a id="player">__player__</a> (boolean, default: _false_): set compositor in player mode, see filter help  
-<a id="opfmt">__opfmt__</a> (pixel format, default: _none_): pixel format to use for output. Ignored in [player](#player) mode  
+<a id="iod">__iod__</a> (flt, default: _6.4_, updatable): inter-occular distance (eye separation) in cm (distance between the cameras).   
+<a id="rview">__rview__</a> (bool, default: _false_, updatable): reverse view order  
+<a id="tvtn">__tvtn__</a> (uint, default: _30_, updatable): number of point sampling for tile visibility algo  
+<a id="tvtt">__tvtt__</a> (uint, default: _0_, updatable): number of points above which the tile is considered visible  
+<a id="tvtd">__tvtd__</a> (bool, default: _false_, updatable): disable the tile having full coverage of the SRD, only displaying partial tiles  
+<a id="tvtf">__tvtf__</a> (bool, default: _false_, updatable): force all tiles to be considered visible, regardless of viewpoint  
+<a id="fov">__fov__</a> (flt, default: _1.570796326794897_, updatable): default field of view for VR  
+<a id="vertshader">__vertshader__</a> (str): path to vertex shader file  
+<a id="fragshader">__fragshader__</a> (str): path to fragment shader file  
+<a id="autocal">__autocal__</a> (bool, default: _false_, updatable): auto callibration of znear/zfar in depth rendering mode  
+<a id="dispdepth">__dispdepth__</a> (sint, default: _-1_, updatable): display depth, negative value uses default screen height  
+<a id="dispdist">__dispdist__</a> (flt, default: _50_, updatable): distance in cm between the camera and the zero-disparity plane. There is currently no automatic calibration of depth in GPAC  
+<a id="focdist">__focdist__</a> (flt, default: _0_, updatable): distance of focus point  
+<a id="osize">__osize__</a> (v2di, default: _0x0_, updatable): force output size. If not set, size is derived from inputs  
+<a id="dpi">__dpi__</a> (v2di, default: _96x96_, updatable): default dpi if not indicated by video output  
+<a id="dbgpvr">__dbgpvr__</a> (flt, default: _0_, updatable): debug scene used by PVR addon  
+<a id="player">__player__</a> (bool, default: _false_): set compositor in player mode, see filter help  
+<a id="opfmt">__opfmt__</a> (pfmt, default: _none_): pixel format to use for output. Ignored in [player](#player) mode  
 <a id="drv">__drv__</a> (enum, default: _auto_): indicate if graphics driver should be used. Ignored in player mode  
 * no: never loads a graphics driver (software blitting used, no 3D possible)  
 * yes: always loads a graphics driver. Output pixel format will be RGB  

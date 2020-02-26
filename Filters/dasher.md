@@ -183,27 +183,27 @@ The segmenter will add the following properties to the output PIDs:
 
 # Options    
   
-<a id="dur">__dur__</a> (number, default: _1.0_): target segment duration in seconds  
-<a id="tpl">__tpl__</a> (boolean, default: _true_): use template mode (multiple segment, template URLs)  
-<a id="stl">__stl__</a> (boolean, default: _false_): use segment timeline (ignored in on_demand mode)  
+<a id="dur">__dur__</a> (dbl, default: _1.0_): target segment duration in seconds  
+<a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
+<a id="stl">__stl__</a> (bool, default: _false_): use segment timeline (ignored in on_demand mode)  
 <a id="dmode">__dmode__</a> (enum, default: _static_, updatable): dash content mode  
 * static: static content  
 * dynamic: live generation  
 * dynlast: last call for live, will turn the MPD into static  
   
-<a id="sseg">__sseg__</a> (boolean, default: _false_): single segment is used  
-<a id="sfile">__sfile__</a> (boolean, default: _false_): use a single file for all segments (default in on_demand)  
-<a id="align">__align__</a> (boolean, default: _true_): enable segment time alignment between representations  
-<a id="sap">__sap__</a> (boolean, default: _true_): enable spliting segments at SAP boundaries  
-<a id="mix_codecs">__mix_codecs__</a> (boolean, default: _false_): enable mixing different codecs in an adaptation set  
+<a id="sseg">__sseg__</a> (bool, default: _false_): single segment is used  
+<a id="sfile">__sfile__</a> (bool, default: _false_): use a single file for all segments (default in on_demand)  
+<a id="align">__align__</a> (bool, default: _true_): enable segment time alignment between representations  
+<a id="sap">__sap__</a> (bool, default: _true_): enable spliting segments at SAP boundaries  
+<a id="mix_codecs">__mix_codecs__</a> (bool, default: _false_): enable mixing different codecs in an adaptation set  
 <a id="ntp">__ntp__</a> (enum, default: _rem_): insert/override NTP clock at the begining of each segment  
 * rem: removes NTP from all input packets  
 * yes: inserts NTP at each segment start  
 * keep: leaves input packet NTP untouched.  
   
-<a id="no_sar">__no_sar__</a> (boolean, default: _false_): do not check for identical sample aspect ratio for adaptation sets  
-<a id="m2ts">__m2ts__</a> (boolean, default: _false_): generate MPEG-2 TS output  
-<a id="forcep">__forcep__</a> (boolean, default: _false_): force profile string for avc/hevc/aac  
+<a id="no_sar">__no_sar__</a> (bool, default: _false_): do not check for identical sample aspect ratio for adaptation sets  
+<a id="m2ts">__m2ts__</a> (bool, default: _false_): generate MPEG-2 TS output  
+<a id="forcep">__forcep__</a> (bool, default: _false_): force profile string for avc/hevc/aac  
 <a id="bs_switch">__bs_switch__</a> (enum, default: _def_): bitstream switching mode (single init segment)  
 * def: resolves to off for onDemand and inband for live  
 * off: disables BS switching  
@@ -212,14 +212,14 @@ The segmenter will add the following properties to the output PIDs:
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  
   
-<a id="avcp">__avcp__</a> (string):      profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
-<a id="hvcp">__hvcp__</a> (string):      profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
-<a id="aacp">__aacp__</a> (string):      profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
-<a id="av1p">__av1p__</a> (string):      profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
-<a id="vpxp">__vpxp__</a> (string):      profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
-<a id="template">__template__</a> (string): template string to use to generate segment name - see filter help  
-<a id="segext">__segext__</a> (string):  file extension to use for segments  
-<a id="initext">__initext__</a> (string): file extension to use for the init segment  
+<a id="avcp">__avcp__</a> (str):         profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
+<a id="hvcp">__hvcp__</a> (str):         profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
+<a id="aacp">__aacp__</a> (str):         profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
+<a id="av1p">__av1p__</a> (str):         profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
+<a id="vpxp">__vpxp__</a> (str):         profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
+<a id="template">__template__</a> (str): template string to use to generate segment name - see filter help  
+<a id="segext">__segext__</a> (str):     file extension to use for segments  
+<a id="initext">__initext__</a> (str):   file extension to use for the init segment  
 <a id="muxtype">__muxtype__</a> (enum, default: _auto_): muxtype to use for the segments  
 * mp4: uses ISOBMFF format  
 * ts: uses MPEG-2 TS format  
@@ -228,7 +228,7 @@ The segmenter will add the following properties to the output PIDs:
 * raw: uses raw media format (disables muxed representations)  
 * auto: guess format based on extension, default to mp4 if no extension  
   
-<a id="asto">__asto__</a> (number, default: _0_): availabilityStartTimeOffset to use in seconds. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
+<a id="asto">__asto__</a> (dbl, default: _0_): availabilityStartTimeOffset to use in seconds. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
 <a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
 * auto: turns profile to live for dynamic and full for non-dynamic  
 * live: DASH live profile, using segment template  
@@ -239,7 +239,7 @@ The segmenter will add the following properties to the output PIDs:
 * dashavc264.live: DASH-IF live profile  
 * dashavc264.onDemand: DASH-IF onDemand profile  
   
-<a id="profX">__profX__</a> (string):    list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
+<a id="profX">__profX__</a> (str):       list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
 <a id="cp">__cp__</a> (enum, default: _set_): content protection element location  
 * set: in adaptation set element  
 * rep: in representation element  
@@ -253,42 +253,42 @@ The segmenter will add the following properties to the output PIDs:
 * mv: stores in mpd and movie  
 * n: discard pssh from mpd and segments  
   
-<a id="buf">__buf__</a> (int, default: _-100_): min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur)  
-<a id="timescale">__timescale__</a> (int, default: _0_): set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
-<a id="check_dur">__check_dur__</a> (boolean, default: _true_): check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
-<a id="skip_seg">__skip_seg__</a> (boolean, default: _false_): increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT  
-<a id="title">__title__</a> (string):    MPD title  
-<a id="source">__source__</a> (string):  MPD Source  
-<a id="info">__info__</a> (string):      MPD info url  
-<a id="cprt">__cprt__</a> (string):      MPD copyright string  
-<a id="lang">__lang__</a> (string):      language of MPD Info  
-<a id="location">__location__</a> (string list): set MPD locations to given URL  
-<a id="base">__base__</a> (string list): set base URLs of MPD  
-<a id="refresh">__refresh__</a> (number, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
-<a id="tsb">__tsb__</a> (number, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
-<a id="subdur">__subdur__</a> (number, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
-<a id="ast">__ast__</a> (string):        set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
-<a id="state">__state__</a> (string):    path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
-<a id="loop">__loop__</a> (boolean, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
-<a id="split">__split__</a> (boolean, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
-<a id="hlsc">__hlsc__</a> (boolean, default: _false_): insert clock reference in variant playlist in live HLS  
-<a id="cues">__cues__</a> (string):      set cue file - see filter help  
-<a id="strict_cues">__strict_cues__</a> (boolean, default: _false_): strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
+<a id="buf">__buf__</a> (sint, default: _-100_): min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur)  
+<a id="timescale">__timescale__</a> (sint, default: _0_): set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
+<a id="check_dur">__check_dur__</a> (bool, default: _true_): check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
+<a id="skip_seg">__skip_seg__</a> (bool, default: _false_): increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT  
+<a id="title">__title__</a> (str):       MPD title  
+<a id="source">__source__</a> (str):     MPD Source  
+<a id="info">__info__</a> (str):         MPD info url  
+<a id="cprt">__cprt__</a> (str):         MPD copyright string  
+<a id="lang">__lang__</a> (str):         language of MPD Info  
+<a id="location">__location__</a> (strl): set MPD locations to given URL  
+<a id="base">__base__</a> (strl):        set base URLs of MPD  
+<a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
+<a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
+<a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
+<a id="ast">__ast__</a> (str):           set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
+<a id="state">__state__</a> (str):       path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
+<a id="loop">__loop__</a> (bool, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
+<a id="split">__split__</a> (bool, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
+<a id="hlsc">__hlsc__</a> (bool, default: _false_): insert clock reference in variant playlist in live HLS  
+<a id="cues">__cues__</a> (str):         set cue file - see filter help  
+<a id="strict_cues">__strict_cues__</a> (bool, default: _false_): strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
 <a id="strict_sap">__strict_sap__</a> (enum, default: _off_): strict mode for sap  
 * off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
 * sig: same as [off](#off) but keep _startsWithSAP_ to the true SAP value  
 * on: warn if any PID uses SAP 3 or 4 and switch to FULL profile  
   
-<a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
-<a id="cmpd">__cmpd__</a> (boolean, default: _false_): skip line feed and spaces in MPD XML for more compacity  
-<a id="styp">__styp__</a> (string):      indicate the 4CC to use for styp boxes when using ISOBMFF output  
-<a id="dual">__dual__</a> (boolean):     indicate to produce both MPD and M3U files  
-<a id="sigfrag">__sigfrag__</a> (boolean): use manifest generation only mode - see filter help  
+<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
+<a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for more compacity  
+<a id="styp">__styp__</a> (str):         indicate the 4CC to use for styp boxes when using ISOBMFF output  
+<a id="dual">__dual__</a> (bool):        indicate to produce both MPD and M3U files  
+<a id="sigfrag">__sigfrag__</a> (bool):  use manifest generation only mode - see filter help  
 <a id="sbound">__sbound__</a> (enum, default: _out_): indicate how the theoretical segment start `TSS (= segment_number * duration)` should be handled  
 * out: segment split as soon as `TSS` is exceeded (`TSS` <= segment_start)  
 * closest: segment split at closest SAP to theoretical bound  
 * in: `TSS` is always in segment (`TSS` >= segment_start)  
   
-<a id="reschedule">__reschedule__</a> (boolean): reschedule sources with no period ID assigned once done (dynamic mode only)  
-<a id="sreg">__sreg__</a> (boolean, default: _false_): regulate the session when using subdur to only generate segments from the past up to live edge  
+<a id="reschedule">__reschedule__</a> (bool): reschedule sources with no period ID assigned once done (dynamic mode only)  
+<a id="sreg">__sreg__</a> (bool, default: _false_): regulate the session when using subdur to only generate segments from the past up to live edge  
   

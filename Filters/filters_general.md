@@ -343,7 +343,11 @@ In this case, each new `ServiceID` value found when connecting PIDs to the desti
   
 It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`.  
 This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`).  
-If a non built-in property is used, the value will be declared as string or as data for `file@` and `bxml@` property values.  
+Non built-in properties are parsed as follows:  
+- `file@FOO` will be declared as string with a value set to the content of `FOO`.  
+- `bxml@FOO` will be declared as data with a value set to the binarized content of `FOO`.  
+- `FOO` will be declared as string with a value set to `FOO`.  
+- `TYPE@FOO` will be parsed according to `TYPE`. If the type is not recognized, the entire value is copied as string. See `gpac -h props` for defined types.  
 
 __Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
   

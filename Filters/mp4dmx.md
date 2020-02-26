@@ -20,23 +20,23 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 
 # Options    
   
-<a id="src">__src__</a> (string):        location of source content  
-<a id="allt">__allt__</a> (boolean, default: _false_): load all tracks even if unknown  
-<a id="noedit">__noedit__</a> (boolean, default: _false_): do not use edit lists  
-<a id="itt">__itt__</a> (boolean, default: _false_): convert all items of root meta into a single PID  
-<a id="itemid">__itemid__</a> (boolean, default: _true_): keep item IDs in PID properties  
+<a id="src">__src__</a> (cstr):          location of source content  
+<a id="allt">__allt__</a> (bool, default: _false_): load all tracks even if unknown  
+<a id="noedit">__noedit__</a> (bool, default: _false_): do not use edit lists  
+<a id="itt">__itt__</a> (bool, default: _false_): convert all items of root meta into a single PID  
+<a id="itemid">__itemid__</a> (bool, default: _true_): keep item IDs in PID properties  
 <a id="smode">__smode__</a> (enum, default: _split_): load mode for scalable/tile tracks  
 * split: each track is declared, extractors are removed  
 * splitx: each track is declared, extractors are kept  
 * single: a single track is declared (highest level for scalable, tile base for tiling)  
   
-<a id="alltk">__alltk__</a> (boolean, default: _false_): declare all tracks even disabled ones  
-<a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
-<a id="expart">__expart__</a> (boolean, default: _true_): expose cover art as a dedicated video pid  
-<a id="sigfrag">__sigfrag__</a> (boolean, default: _false_): signal fragment and segment boundaries of source on output packets  
-<a id="tkid">__tkid__</a> (string):      declare only track based on given param- integer value: declares track with the given ID  
+<a id="alltk">__alltk__</a> (bool, default: _false_): declare all tracks even disabled ones  
+<a id="frame_size">__frame_size__</a> (uint, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
+<a id="expart">__expart__</a> (bool, default: _true_): expose cover art as a dedicated video pid  
+<a id="sigfrag">__sigfrag__</a> (bool, default: _false_): signal fragment and segment boundaries of source on output packets  
+<a id="tkid">__tkid__</a> (str):         declare only track based on given param- integer value: declares track with the given ID  
 * audio: declares first audio track  
 * video: declares first video track  
 * 4CC: declares first track with matching 4CC for handler type  
-<a id="stsd">__stsd__</a> (unsigned int, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
+<a id="stsd">__stsd__</a> (uint, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
   

@@ -55,17 +55,17 @@ The box patch can either be a filename or the full XML string.
 
 # Options    
   
-<a id="m4sys">__m4sys__</a> (boolean, default: _false_): force MPEG-4 Systems signaling of tracks  
-<a id="dref">__dref__</a> (boolean, default: _false_): only references data from source file - not compatible with all media sources  
+<a id="m4sys">__m4sys__</a> (bool, default: _false_): force MPEG-4 Systems signaling of tracks  
+<a id="dref">__dref__</a> (bool, default: _false_): only references data from source file - not compatible with all media sources  
 <a id="ctmode">__ctmode__</a> (enum, default: _edit_): set composition offset mode for video tracks.  
 * edit: uses edit lists to shift first frame to presentation time 0  
 * noedit: ignore edit lists and does not shift timeline  
 * negctts: uses ctts v1 with possibly negative offsets and no edit lists  
   
-<a id="idur">__idur__</a> (fraction, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
-<a id="pack3gp">__pack3gp__</a> (unsigned int, default: _1_): pack a given number of 3GPP audio frames in one sample  
-<a id="importer">__importer__</a> (boolean, default: _false_): compatibility with old importer, displays import progress  
-<a id="pack_nal">__pack_nal__</a> (boolean, default: _false_): repack NALU size length to minimum possible size for AVC/HEVC/...  
+<a id="idur">__idur__</a> (frac, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
+<a id="pack3gp">__pack3gp__</a> (uint, default: _1_): pack a given number of 3GPP audio frames in one sample  
+<a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import progress  
+<a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for AVC/HEVC/...  
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for AVC/HEVC/...  
 * no: paramater sets are not inband, several sample descriptions might be created  
 * all: paramater sets are inband, no param sets in sample description  
@@ -80,31 +80,31 @@ The box patch can either be a filename or the full XML string.
 * frag: fragments the file using cdur duration  
 * sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
   
-<a id="cdur">__cdur__</a> (number, default: _-1.0_): chunk duration for interleaving and fragmentation modes  
+<a id="cdur">__cdur__</a> (dbl, default: _-1.0_): chunk duration for interleaving and fragmentation modes  
 * 0: no specific interleaving but moov first  
 * negative: defaults to 1.0 unless overriden by storage profile  
-<a id="moovts">__moovts__</a> (int, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  
-<a id="moof_first">__moof_first__</a> (boolean, default: _true_): generate fragments starting with moof then mdat  
-<a id="abs_offset">__abs_offset__</a> (boolean, default: _false_): use absolute file offset in fragments rather than offsets from moof  
-<a id="fsap">__fsap__</a> (boolean, default: _true_): split truns in video fragments at SAPs to reduce file size  
-<a id="subs_sidx">__subs_sidx__</a> (int, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
-<a id="m4cc">__m4cc__</a> (string):      4 character code of empty box to appen at the end of a segment  
-<a id="chain_sidx">__chain_sidx__</a> (boolean, default: _false_): use daisy-chaining of SIDX  
-<a id="msn">__msn__</a> (unsigned int, default: _1_): sequence number of first moof to N  
-<a id="msninc">__msninc__</a> (unsigned int, default: _1_): sequence number increase between moofs  
-<a id="tfdt">__tfdt__</a> (64-bit fraction, default: _0_): set TFDT of first traf  
-<a id="tfdt_traf">__tfdt_traf__</a> (boolean, default: _false_): set TFDT in each traf  
-<a id="nofragdef">__nofragdef__</a> (boolean, default: _false_): disable default flags in fragments  
-<a id="straf">__straf__</a> (boolean, default: _false_): use a single traf per moov (smooth streaming and co)  
-<a id="strun">__strun__</a> (boolean, default: _false_): use a single trun per traf (smooth streaming and co)  
+<a id="moovts">__moovts__</a> (sint, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  
+<a id="moof_first">__moof_first__</a> (bool, default: _true_): generate fragments starting with moof then mdat  
+<a id="abs_offset">__abs_offset__</a> (bool, default: _false_): use absolute file offset in fragments rather than offsets from moof  
+<a id="fsap">__fsap__</a> (bool, default: _true_): split truns in video fragments at SAPs to reduce file size  
+<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
+<a id="m4cc">__m4cc__</a> (str):         4 character code of empty box to appen at the end of a segment  
+<a id="chain_sidx">__chain_sidx__</a> (bool, default: _false_): use daisy-chaining of SIDX  
+<a id="msn">__msn__</a> (uint, default: _1_): sequence number of first moof to N  
+<a id="msninc">__msninc__</a> (uint, default: _1_): sequence number increase between moofs  
+<a id="tfdt">__tfdt__</a> (lfrac, default: _0_): set TFDT of first traf  
+<a id="tfdt_traf">__tfdt_traf__</a> (bool, default: _false_): set TFDT in each traf  
+<a id="nofragdef">__nofragdef__</a> (bool, default: _false_): disable default flags in fragments  
+<a id="straf">__straf__</a> (bool, default: _false_): use a single traf per moov (smooth streaming and co)  
+<a id="strun">__strun__</a> (bool, default: _false_): use a single trun per traf (smooth streaming and co)  
 <a id="psshs">__psshs__</a> (enum, default: _moov_): set PSSH boxes store mode  
 * moof: in first moof of each segments  
 * moov: in movie box  
 * none: pssh is discarded  
   
-<a id="sgpd_traf">__sgpd_traf__</a> (boolean, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
-<a id="cache">__cache__</a> (boolean, default: _false_): enable temp storage for VoD dash modes - see filter help  
-<a id="noinit">__noinit__</a> (boolean, default: _false_): do not produce initial moov, used for DASH bitstream switching mode  
+<a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
+<a id="cache">__cache__</a> (bool, default: _false_): enable temp storage for VoD dash modes - see filter help  
+<a id="noinit">__noinit__</a> (bool, default: _false_): do not produce initial moov, used for DASH bitstream switching mode  
 <a id="tktpl">__tktpl__</a> (enum, default: _yes_): use track box from input if any as a template to create new track  
 * no: disables template  
 * yes: clones the track (except edits and decoder config)  
@@ -115,31 +115,31 @@ The box patch can either be a filename or the full XML string.
 * yes: clones all extension boxes  
 * udta: only loads udta  
   
-<a id="tmpd">__tmpd__</a> (string):      set temp directory for intermediate file(s)  
-<a id="mvex">__mvex__</a> (boolean, default: _false_): set mvex after tracks  
+<a id="tmpd">__tmpd__</a> (str):         set temp directory for intermediate file(s)  
+<a id="mvex">__mvex__</a> (bool, default: _false_): set mvex after tracks  
 <a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use sdtp in traf rather than using flags in trun sample entries  
 * no: do not use sdtp  
 * sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
   
-<a id="tkid">__tkid__</a> (unsigned int, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
-<a id="fdur">__fdur__</a> (boolean, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
-<a id="btrt">__btrt__</a> (boolean, default: _true_): set btrt box in sample description  
-<a id="styp">__styp__</a> (string):      set segment styp major brand to the given 4CC[.version]  
-<a id="mediats">__mediats__</a> (int, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  
+<a id="tkid">__tkid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
+<a id="fdur">__fdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
+<a id="btrt">__btrt__</a> (bool, default: _true_): set btrt box in sample description  
+<a id="styp">__styp__</a> (str):         set segment styp major brand to the given 4CC[.version]  
+<a id="mediats">__mediats__</a> (sint, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  
 <a id="ase">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 * v0: use v0 signaling but channel count from stream, recommended for backward compatibility  
 * v0s: use v0 signaling and force channel count to 2 (stereo) if more than 2 channels  
 * v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
 * v1qt: use v1 signaling, QTFF style  
   
-<a id="ssix">__ssix__</a> (boolean, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
-<a id="ccst">__ccst__</a> (boolean, default: _false_): insert coding constraint box for video tracks  
-<a id="maxchunk">__maxchunk__</a> (unsigned int, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
-<a id="noroll">__noroll__</a> (boolean, default: _false_): disable roll sample grouping  
-<a id="saio32">__saio32__</a> (boolean, default: _false_): set single segment mode for dash  
-<a id="ctrn">__ctrn__</a> (boolean, default: _false_): use compact track run (experimental)  
-<a id="ctrni">__ctrni__</a> (boolean, default: _false_): use inheritance in compact track run for HEVC tile tracks (highly experimental)  
+<a id="ssix">__ssix__</a> (bool, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
+<a id="ccst">__ccst__</a> (bool, default: _false_): insert coding constraint box for video tracks  
+<a id="maxchunk">__maxchunk__</a> (uint, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
+<a id="noroll">__noroll__</a> (bool, default: _false_): disable roll sample grouping  
+<a id="saio32">__saio32__</a> (bool, default: _false_): set single segment mode for dash  
+<a id="ctrn">__ctrn__</a> (bool, default: _false_): use compact track run (experimental)  
+<a id="ctrni">__ctrni__</a> (bool, default: _false_): use inheritance in compact track run for HEVC tile tracks (highly experimental)  
 <a id="compress">__compress__</a> (enum, default: _no_): set top-level box compression mode  
 * no: disable box compression  
 * moov: compress only moov box  
@@ -148,13 +148,13 @@ The box patch can either be a filename or the full XML string.
 * ssix: compress moof, sidx and ssix boxes  
 * all: compress moov, moof, sidx and ssix boxes  
   
-<a id="fcomp">__fcomp__</a> (boolean, default: _false_): force using compress box even when compressed size is larger than uncompressed  
+<a id="fcomp">__fcomp__</a> (bool, default: _false_): force using compress box even when compressed size is larger than uncompressed  
 <a id="trun_inter">__trun_inter__</a> (enum, default: _no_): interleave samples in trun based on the temporal level, the lowest level are stored first  
 * no: disable sample interleaving  
 * runs: create multiple track runs to reorder sample (vanilla ISOBMFF)  
 * merge: create a single track run with a sample reorder map - EXPERIMENTAL  
   
-<a id="block_size">__block_size__</a> (unsigned int, default: _10000_): target output block size, 0 for default internal value (10k)  
-<a id="boxpatch">__boxpatch__</a> (string): apply box patch before writing  
-<a id="deps">__deps__</a> (boolean, default: _true_): add samples dependencies information  
+<a id="block_size">__block_size__</a> (uint, default: _10000_): target output block size, 0 for default internal value (10k)  
+<a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
+<a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
   

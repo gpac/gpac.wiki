@@ -10,7 +10,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 
 # Options    
   
-<a id="auto_switch">__auto_switch__</a> (unsigned int, default: _0_): switch quality every N segments, disabled if 0  
+<a id="auto_switch">__auto_switch__</a> (uint, default: _0_): switch quality every N segments, disabled if 0  
 <a id="store">__store__</a> (enum, default: _mem_): enable file caching  
 * mem: all files are stored in memory, no disk IO  
 * file: files are stored to disk but discarded once played  
@@ -33,15 +33,15 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * max_bw: start with highest bitrate; for tiles are used, all low priority tiles will have the lower (below max) bandwidth selected  
 * max_bw_tiles: start with highest bitrate; for tiles all low priority tiles will have their lowest bandwidth selected  
   
-<a id="max_res">__max_res__</a> (boolean, default: _true_): use max media resolution to configure display  
-<a id="immediate">__immediate__</a> (boolean, default: _false_): when interactive switching is requested and immediate is set, the buffer segments are trashed  
-<a id="abort">__abort__</a> (boolean, default: _false_): allow abort during a segment download  
-<a id="use_bmin">__use_bmin__</a> (boolean, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
-<a id="shift_utc">__shift_utc__</a> (int, default: _0_): shift DASH UTC clock  
-<a id="atsc_shift">__atsc_shift__</a> (int, default: _0_): shift ATSC requests time by given ms  
-<a id="server_utc">__server_utc__</a> (boolean, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
-<a id="screen_res">__screen_res__</a> (boolean, default: _yes_): use screen resolution in selection phase  
-<a id="timeshift">__timeshift__</a> (unsigned int, default: _0_): set initial timshift in ms (if >0) or in %% of timeshift buffer (if <0)  
+<a id="max_res">__max_res__</a> (bool, default: _true_): use max media resolution to configure display  
+<a id="immediate">__immediate__</a> (bool, default: _false_): when interactive switching is requested and immediate is set, the buffer segments are trashed  
+<a id="abort">__abort__</a> (bool, default: _false_): allow abort during a segment download  
+<a id="use_bmin">__use_bmin__</a> (bool, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
+<a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock  
+<a id="atsc_shift">__atsc_shift__</a> (sint, default: _0_): shift ATSC requests time by given ms  
+<a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
+<a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  
+<a id="timeshift">__timeshift__</a> (uint, default: _0_): set initial timshift in ms (if >0) or in %% of timeshift buffer (if <0)  
 <a id="tile_mode">__tile_mode__</a> (enum, default: _none_): tile adaptation mode  
 * none: bitrate is shared equaly accross all tiles  
 * rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  
@@ -53,14 +53,14 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * center: bitrate decreased for all tiles on the edge of the picture  
 * edges: bitrate decreased for all tiles on the center of the picture  
   
-<a id="tiles_rate">__tiles_rate__</a> (unsigned int, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media.  
-<a id="delay40X">__delay40X__</a> (unsigned int, default: _500_): delay in millisconds to wait between two 40X on the same segment  
-<a id="exp_threshold">__exp_threshold__</a> (unsigned int, default: _100_): delay in millisconds to wait after the segment AvailabilityEndDate before considering the segment lost  
-<a id="switch_count">__switch_count__</a> (unsigned int, default: _1_): indicate how many segments the client shall wait before switching up bandwidth. If 0, switch will happen as soon as the bandwidth is enough, but this is more prone to network variations  
-<a id="aggressive">__aggressive__</a> (boolean, default: _no_): if enabled, switching algo targets the closest bandwidth fitting the available download rate. If no, switching algo targets the lowest bitrate representation that is above the currently played (eg does not try to switch to max bandwidth)  
-<a id="debug_as">__debug_as__</a> (unsigned int, default: _-1_): play only the adaptation set indicated by its index in the MPD; if negative, all sets are used  
-<a id="speedadapt">__speedadapt__</a> (boolean, default: _no_): enable adaptation based on playback speed  
-<a id="noxlink">__noxlink__</a> (boolean, default: _no_): disable xlink if period has both xlink and adaptation sets  
-<a id="query">__query__</a> (string):    set query string (without initial '?') to append to xlink of periods  
-<a id="split_as">__split_as__</a> (boolean, default: _no_): separate all qualities into different adaptation sets and stream all qualities  
+<a id="tiles_rate">__tiles_rate__</a> (uint, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media.  
+<a id="delay40X">__delay40X__</a> (uint, default: _500_): delay in millisconds to wait between two 40X on the same segment  
+<a id="exp_threshold">__exp_threshold__</a> (uint, default: _100_): delay in millisconds to wait after the segment AvailabilityEndDate before considering the segment lost  
+<a id="switch_count">__switch_count__</a> (uint, default: _1_): indicate how many segments the client shall wait before switching up bandwidth. If 0, switch will happen as soon as the bandwidth is enough, but this is more prone to network variations  
+<a id="aggressive">__aggressive__</a> (bool, default: _no_): if enabled, switching algo targets the closest bandwidth fitting the available download rate. If no, switching algo targets the lowest bitrate representation that is above the currently played (eg does not try to switch to max bandwidth)  
+<a id="debug_as">__debug_as__</a> (uint, default: _-1_): play only the adaptation set indicated by its index in the MPD; if negative, all sets are used  
+<a id="speedadapt">__speedadapt__</a> (bool, default: _no_): enable adaptation based on playback speed  
+<a id="noxlink">__noxlink__</a> (bool, default: _no_): disable xlink if period has both xlink and adaptation sets  
+<a id="query">__query__</a> (str):       set query string (without initial '?') to append to xlink of periods  
+<a id="split_as">__split_as__</a> (bool, default: _no_): separate all qualities into different adaptation sets and stream all qualities  
   

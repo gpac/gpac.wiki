@@ -10,5 +10,5 @@ This filter demultiplexes VobSub files/data to produce media PIDs and frames.
 
 # Options    
   
-<a id="blankframe">__blankframe__</a> (boolean, default: _true_): force inserting a blank frame if first subpic is not at 0  
+<a id="blankframe">__blankframe__</a> (bool, default: _true_): force inserting a blank frame if first subpic is not at 0  
   

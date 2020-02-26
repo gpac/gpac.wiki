@@ -14,11 +14,11 @@ The filter options are used to override the JS global variables of the WebVTT re
 
 # Options    
   
-<a id="script">__script__</a> (string, default: _$GSHARE/scripts/webvtt-renderer.js_): location of WebVTT SVG JS renderer  
-<a id="font">__font__</a> (string, default: _SANS_, updatable): font to use  
-<a id="fontSize">__fontSize__</a> (float, default: _20_, updatable): font size to use  
-<a id="color">__color__</a> (string, default: _white_, updatable): color to use  
-<a id="lineSpacing">__lineSpacing__</a> (float, default: _1.0_, updatable): line spacing as scaling factor to font size  
-<a id="x">__x__</a> (float, default: _5_, updatable): horizontal offset  
-<a id="y">__y__</a> (float, default: _5_, updatable): vertical offset  
+<a id="script">__script__</a> (str, default: _$GSHARE/scripts/webvtt-renderer.js_): location of WebVTT SVG JS renderer  
+<a id="font">__font__</a> (str, default: _SANS_, updatable): font to use  
+<a id="fontSize">__fontSize__</a> (flt, default: _20_, updatable): font size to use  
+<a id="color">__color__</a> (str, default: _white_, updatable): color to use  
+<a id="lineSpacing">__lineSpacing__</a> (flt, default: _1.0_, updatable): line spacing as scaling factor to font size  
+<a id="x">__x__</a> (flt, default: _5_, updatable): horizontal offset  
+<a id="y">__y__</a> (flt, default: _5_, updatable): vertical offset  
   

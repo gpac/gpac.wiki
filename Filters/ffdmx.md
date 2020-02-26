@@ -10,6 +10,6 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 
 # Options    
   
-<a id="src">__src__</a> (string):        location of source content  
-<a id="*">__*__</a> (string):            any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffdmx` and `gpac -hx ffdmx:*`  
+<a id="src">__src__</a> (cstr):          location of source content  
+<a id="*">__*__</a> (str):               any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffdmx` and `gpac -hx ffdmx:*`  
   

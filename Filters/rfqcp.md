@@ -10,5 +10,5 @@ This filter parses QCP files/data and outputs corresponding audio PID and frames
 
 # Options    
   
-<a id="index">__index__</a> (number, default: _1.0_): indexing window length  
+<a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
   

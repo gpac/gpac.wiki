@@ -12,6 +12,6 @@ NHNT documentation is available at https://wiki.gpac.io/NHNT-Format
 
 # Options    
   
-<a id="exporter">__exporter__</a> (boolean, default: _false_): compatibility with old exporter, displays export results  
-<a id="large">__large__</a> (boolean, default: _false_): use large file mode  
+<a id="exporter">__exporter__</a> (bool, default: _false_): compatibility with old exporter, displays export results  
+<a id="large">__large__</a> (bool, default: _false_): use large file mode  
   

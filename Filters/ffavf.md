@@ -64,11 +64,11 @@ The filter handles option updates as commands passed to the AV filter graph. The
 
 # Options    
   
-<a id="f">__f__</a> (string):            filter or filter chain description - see filter help  
-<a id="pfmt">__pfmt__</a> (pixel format, default: _none_): pixel format of output. If not set, let AVFilter decide  
-<a id="afmt">__afmt__</a> (audio format, default: _none_): audio format of output. If not set, let AVFilter decide  
-<a id="sr">__sr__</a> (unsigned int, default: _0_): sample rate of output. If not set, let AVFilter decide  
-<a id="ch">__ch__</a> (unsigned int, default: _0_): number of channels of output. If not set, let AVFilter decide  
-<a id="dump">__dump__</a> (boolean, default: _false_, updatable): dump graph as log madia@info or stderr if not set  
-<a id="*">__*__</a> (string):            any possible options defined for AVFilter and sub-classes. See `gpac -hx ffavf` and `gpac -hx ffavf:*`  
+<a id="f">__f__</a> (str):               filter or filter chain description - see filter help  
+<a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format of output. If not set, let AVFilter decide  
+<a id="afmt">__afmt__</a> (afmt, default: _none_): audio format of output. If not set, let AVFilter decide  
+<a id="sr">__sr__</a> (uint, default: _0_): sample rate of output. If not set, let AVFilter decide  
+<a id="ch">__ch__</a> (uint, default: _0_): number of channels of output. If not set, let AVFilter decide  
+<a id="dump">__dump__</a> (bool, default: _false_, updatable): dump graph as log madia@info or stderr if not set  
+<a id="*">__*__</a> (str):               any possible options defined for AVFilter and sub-classes. See `gpac -hx ffavf` and `gpac -hx ffavf:*`  
   

@@ -10,5 +10,5 @@ This filter parses SVG files directly into the scene graph of the compositor. It
 
 # Options    
   
-<a id="sax_dur">__sax_dur__</a> (unsigned int, default: _0_): loading duration for SAX parsing, 0 disables SAX parsing  
+<a id="sax_dur">__sax_dur__</a> (uint, default: _0_): loading duration for SAX parsing, 0 disables SAX parsing  
   

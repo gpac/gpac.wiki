@@ -12,6 +12,6 @@ NHNT documentation is available at https://wiki.gpac.io/NHNT-Format
 
 # Options    
   
-<a id="reframe">__reframe__</a> (boolean, default: _false_): force reparsing of referenced content  
-<a id="index">__index__</a> (number, default: _1.0_): indexing window length  
+<a id="reframe">__reframe__</a> (bool, default: _false_): force reparsing of referenced content  
+<a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
   

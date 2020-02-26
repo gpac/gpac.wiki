@@ -10,10 +10,10 @@ This filter parses AAC files/data and outputs corresponding audio PID and frames
 
 # Options    
   
-<a id="frame_size">__frame_size__</a> (unsigned int, default: _1024_): size of AAC frame in audio samples  
-<a id="index">__index__</a> (number, default: _1.0_): indexing window length  
-<a id="mpeg4">__mpeg4__</a> (boolean, default: _false_): force signaling as MPEG-4 AAC  
-<a id="ovsbr">__ovsbr__</a> (boolean, default: _false_): force oversampling SBR (does not multiply timescales by 2)  
+<a id="frame_size">__frame_size__</a> (uint, default: _1024_): size of AAC frame in audio samples  
+<a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
+<a id="mpeg4">__mpeg4__</a> (bool, default: _false_): force signaling as MPEG-4 AAC  
+<a id="ovsbr">__ovsbr__</a> (bool, default: _false_): force oversampling SBR (does not multiply timescales by 2)  
 <a id="sbr">__sbr__</a> (enum, default: _no_): set SBR signaling  
 * no: no SBR signaling at all  
 * imp: backward-compatible SBR signaling (audio signaled as AAC-LC)  

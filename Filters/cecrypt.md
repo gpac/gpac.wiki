@@ -5,13 +5,16 @@
   
 Register name used to load filter: __cecrypt__  
   
-The CENC encryptor supports CENC, ISMA and Adobe encryption. It uses a configuration file for declaring keys.  
+The CENC encryptor supports CENC, ISMA and Adobe encryption. It uses a DRM config file for declaring keys.  
 The syntax is available at https://wiki.gpac.io/Common-Encryption  
-The file can be set per PID using the property `CryptInfo`, or set at the filter option level.  
-When the file is set per PID, the first `CryptInfo` with the same ID is used, otherwise the first `CryptInfo` is used.  
+The DRM config file can be set per PID using the property `CryptInfo`, or set at the filter level using [cfile](#cfile).  
+When the DRM config file is set per PID, the first `CrypTrack` in the DRM config file with the same ID is used, otherwise the first `CrypTrack` is used.  
+If no DRM config file is defined for a given PID, this PID will not be encrypted, or an error will be thrown if [allc](#allc) is specified.  
+  
   
 
 # Options    
   
-<a id="cfile">__cfile__</a> (string):    crypt file location - see filter help  
+<a id="cfile">__cfile__</a> (str):       crypt file location - see filter help  
+<a id="allc">__allc__</a> (str):         throw error if no DRM config file is found for a PID - see filter help  
   

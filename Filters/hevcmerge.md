@@ -61,6 +61,6 @@ Assuming the two sources are encoded at 320x240 and merged as src1 above src2, t
 
 # Options    
   
-<a id="strict">__strict__</a> (boolean, default: _false_): strict comparison of SPS and PPS of input pids - see filter help  
-<a id="mrows">__mrows__</a> (boolean, default: _false_): signal multiple rows in tile grid when possible  
+<a id="strict">__strict__</a> (bool, default: _false_): strict comparison of SPS and PPS of input pids - see filter help  
+<a id="mrows">__mrows__</a> (bool, default: _false_): signal multiple rows in tile grid when possible  
   
