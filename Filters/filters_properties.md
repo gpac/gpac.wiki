@@ -8,30 +8,30 @@
     
 Name | Description    
 --- | ---    
-sint | DISE    
-uint | DITI    
-lsint | DISP    
-luint | DIKC    
-bool | DIPD    
-frac | LSPD    
-lfrac | MKBP    
-flt | LACS    
-dbl | TBAS    
-v2di | GNAL    
-v2df | MANS    
-v3di | ORPS    
-v3df | TSMP    
-v4di | TSSP    
-v4df | TSIP    
-pfmt | TSOP    
-afmt | ITOP    
-str | DOIP    
-mem | FRFP    
-cstr | MTAL    
-cmem | MRFN    
-ptr | SRFC    
-strl | DSTP    
-uintl | TSTP    
+sint | signed 32 bit integer    
+uint | unsigned 32 bit integer    
+lsint | signed 64 bit integer    
+luint | unsigned 32 bit integer    
+bool | boolean    
+frac | 32/32 bit fraction    
+lfrac | 64/64 bit fraction    
+flt | 32 bit float number    
+dbl | 64 bit float number    
+v2di | 2D 32-bit integer vector    
+v2df | 2D 32-bit float vector    
+v3di | 3D 32-bit integer vector    
+v3df | 3D 32-bit float vector    
+v4di | 4D 32-bit integer vector    
+v4df | 4D 32-bit float vector    
+pfmt | raw pixel format    
+afmt | raw audio format    
+str | UTF-8 string    
+mem | data buffer    
+cstr | const UTF-8 string    
+cmem | const data buffer    
+ptr | 32 or 64 bit pointer    
+strl | UTF-8 string list    
+uintl | unsigned 32 bit integer list    
 
 ## Built-in properties for PIDs and packets, pixel formats and audio formats  
     
