@@ -33,6 +33,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 <a id="analyze">__analyze__</a> (boolean, default: _false_): analyze sample content (NALU, OBU)  
 <a id="xml">__xml__</a> (boolean, default: _false_): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
 <a id="fftmcd">__fftmcd__</a> (boolean, default: _false_): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
+<a id="dtype">__dtype__</a> (boolean, default: _false_): dump property type  
 <a id="test">__test__</a> (enum, default: _no_): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  

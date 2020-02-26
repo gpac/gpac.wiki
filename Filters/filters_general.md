@@ -352,6 +352,33 @@ Example
 -i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
 ```  
 This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
+  
+PID properties may be conditionally assigned by checking other PID properties. The syntax uses paranthesis (not configurable) after the property assignment sign:  
+`#Prop=(CP=CV)VAL`  
+This will assign PID property `Prop` to `VAL` for PIDs with property `CP` equal to `CV`.  
+`#Prop=(CP=CV)VAL,(CP2=CV2)VAL2`  
+This will assign PID property `Prop` to `VAL` for PIDs with property `CP` equal to `CV`, and to `VAL2` for PIDs with property `CP2` equal to `CV2`.  
+`#Prop=(CP=CV)(CP2=CV2)VAL`  
+This will assign PID property `Prop` to `VAL` for PIDs with property `CP` equal to `CV` and property `CP2` equal to `CV2`.  
+`#Prop=(CP=CV)VAL,()DEFAULT`  
+This will assign PID property `Prop` to `VAL` for PIDs with property `CP` equal to `CV`, or to `DEFAULT` for other PIDs.  
+The condition syntax is the same as source ID fragment syntax.  
+_Note: When set, the default value (empty condition) always matches the PID, therefore it should be placed last in the list of conditions._  
+Example
+```
+gpac -i source.mp4:#MyProp=(audio)"Super Audio",(video)"Super Video"
+```  
+This will assign property `MyProp` to `Super Audio` for audio PIDs and to `Super Video` for video PIDs.  
+Example
+```
+gpac -i source.mp4:#MyProp=(audio1)"Super Audio"
+```  
+This will assign property `MyProp` to `Super Audio` for first audio PID declared.  
+Example
+```
+gpac -i source.mp4:#MyProp=(Width+1280)HD
+```  
+This will assign property `MyProp` to `HD` for PIDs with property `Width` greater than 1280.  
 
 # Using option files  
   
@@ -367,7 +394,7 @@ Example
 ```
 src=source.mp4:myopts.txt:foo=bar dst
 ```  
-Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options given in `myopts.txt`.  
+Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options and PID properties given in `myopts.txt`.  
 
 # Specific filter options  
   
@@ -380,9 +407,9 @@ Defined keywords:
 * $GJS: replaced by the first path specified by global config option [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
 * $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
 * $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
-* $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created. This can be used to dynamically assign numbers in filter chains:  
+* $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created.  
   
-    
+The $GINC construct can be used to dynamically assign numbers in filter chains:  
 Example
 ```
 gpac -i source.ts tssplit @#ServiceID= -o dump_$GINC(10,2).ts
