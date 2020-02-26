@@ -124,9 +124,9 @@ MP4Box supports encryption and decryption of ISMA, OMA and CENC content, see [en
 It requires a specific XML file called `CryptFile`, whose syntax is available at https://wiki.gpac.io/Common-Encryption  
     
 Options:  
-<a id="crypt">__-crypt__</a> (string):   encrypt the input file using the given CryptFile  
-<a id="decrypt">__-decrypt__</a>  `[drm_file]` (string): decrypt the input file, potentially using the given CryptFile. If not given, will fail if the key management system is not supported  
-<a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri`is used  
+<a id="crypt">__-crypt__</a> (string):   encrypt the input file using the given `CryptFile`  
+<a id="decrypt">__-decrypt__</a> (string): decrypt the input file, potentially using the given `CryptFile`. If `CryptFile` is not given, will fail if the key management system is not supported  
+<a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri` is used  
 # Help Options
 <a id="nodes">__-nodes__</a>:            list supported MPEG4 nodes  
 <a id="node">__-node__</a> (string):     get given MPEG4 node syntax and QP infolist  
