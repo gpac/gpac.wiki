@@ -21,6 +21,7 @@
 <a id="no-save">__-no-save__</a>:        discard any changes made to the config file upon exit  
 <a id="mod-reload">__-mod-reload__</a>:  unload / reload module shared libs when no longer used  
 <a id="for-test">__-for-test__</a>:      disable all creation/modif dates and GPAC versions in files  
+<a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for file bitstream parsing (0 disable cache)  
 <a id="cache">__-cache__</a> (string):   cache directory location  
 <a id="proxy-on">__-proxy-on__</a>:      enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  

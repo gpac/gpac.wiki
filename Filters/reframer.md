@@ -5,15 +5,30 @@
   
 Register name used to load filter: __reframer__  
   
-Passthrough filter ensuring reframing, and optionally decoding, of inputs  
+Passthrough filter ensuring reframing, and optionally decoding, of inputs.  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  
-The filter can be used to filter out packets based on SAP types, for example to extract only the key frame (SAP 1,2,3) of a video.  
-The filter can be used to only keep specific [frames](#frames) of the source.  
-The filter can be used to force input media to be decoded.  
-The filter can be used to add real-time regulation of input packets. For example to simulate a live DASH:  
+
+# SAP Extraction  
+  
+The filter can remove packets based on their SAP types using [saps](#saps) option.  
+This can be useful to extract only the key frame (SAP 1,2,3) of a video to create a trick mode version.  
+
+# Frame Extraction  
+  
+This filter can keep only specific of the source using [frames](#frames) option.  
+This can be useful to extract only specific key frame of a video to create a HEIF collection.  
+
+# Frame Decoding  
+  
+This filter can force input media streams to be decoded using the [raw](#raw) option.  
+
+# Real-time Regulation  
+  
+The filter can be perform real-time regulation of input packets, based on their timescale and timestamps.  
+For example to simulate a live DASH:  
 Example
 ```
-"src=m.mp4 reframer:rt=on dst=live.mpd:dynamic"
+gpac src=m.mp4 reframer:rt=on @ dst=live.mpd:dynamic
 ```  
   
   
@@ -32,4 +47,5 @@ Example
 <a id="speed">__speed__</a> (dbl, default: _1.0_): speed for real-time regulation mode - only positive value  
 <a id="raw">__raw__</a> (bool, default: _false_): force input streams to be in raw format (i.e. forces decoding of input)  
 <a id="frames">__frames__</a> (uintl):   drop all except listed frames (first being 1), off by default  
+<a id="snapdur">__snapdur__</a> (uint, default: _0_): specify duration between two forward, 0 forward all frames otherwise frames in the middle of this interval are dropped  
   
