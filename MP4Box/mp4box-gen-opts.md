@@ -32,7 +32,6 @@ Options:
 <a id="out">__-out__</a> (string):       specify output file name. By default input file is overwritten  
 <a id="tmp">__-tmp__</a> (string):       specify directory for temporary file creation  
 <a id="co64">__-co64__</a>:              force usage of 64-bit chunk offsets for ISOBMF files  
-<a id="write-buffer">__-write-buffer__</a> (int): specify write buffer in bytes for ISOBMF files to reduce disk IO  
 <a id="new">__-new__</a>:                force creation of a new destination file  
 <a id="newfs">__-newfs__</a>:            force creation of a new destination file without temp file but interleaving support  
 <a id="no-sys">__-no-sys__</a>:          remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when creating regular AV content  
