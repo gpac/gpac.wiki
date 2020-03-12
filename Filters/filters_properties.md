@@ -214,6 +214,7 @@ FragRange | lfrac | D | Indicate start and end position in bytes of fragment if 
 SIDXRange | lfrac | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
 MoofTemplate | mem | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
 RawGrab | bool | D | Indicate PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
+KeepAfterEOS | bool | D | Indicate the PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
 
 # Pixel formats  
   

@@ -13,6 +13,8 @@ The special file name `null` is used for creating a file with no data, needed by
 The special file name `rand` is used to generate random data.  
 The special file name `randsc` is used to generate random data with fake startcodes (0x000001).  
   
+The filter handles both files and GF_FileIO objects as input URL.  
+  
   
 
 # Options    

@@ -9,11 +9,27 @@ This filter handles generic input pipes (mono-directional) in blocking or non bl
 
 __Warning: Input pipes cannot seek.__  
   
-The associated protocol scheme is `pipe://` when loaded as a generic input (eg, `-i pipe://URL` where URL is a relative or absolute pipe name).  
-Data format of the pipe should be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
+Data format of the pipe may be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
-On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set   
+
+# stdin pipe  
+  
+The filter can handle reading from stdin, by using `-`or `stdin` as input file name.  
+Example
+```
+gpac -i - vout
+```  
+Example
+```
+gpac -i stdin vout
+```  
+  
+
+# Named pipes  
+  
+The filter can handle reading from named pipes. The associated protocol scheme is `pipe://` when loaded as a generic input (eg, `-i pipe://URL` where URL is a relative or absolute pipe name).  
+On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set.  
 Example
 ```
 dst=mypipe resolves in \\.\pipe\gpac\mypipe
@@ -26,7 +42,7 @@ Any destination name starting with `\\` is used as is, with `\` translated in `/
   
 Input pipes are created by default in non-blocking mode.  
   
-The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
+The filter can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction.  
   
 Input pipes can be setup to run forever using [ka](#ka). In this case, any potential pipe close on the writing side and end of stream will only be triggered upon session close.  

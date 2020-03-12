@@ -37,7 +37,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="immediate">__immediate__</a> (bool, default: _false_): when interactive switching is requested and immediate is set, the buffer segments are trashed  
 <a id="abort">__abort__</a> (bool, default: _false_): allow abort during a segment download  
 <a id="use_bmin">__use_bmin__</a> (bool, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
-<a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock  
+<a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock in ms  
 <a id="atsc_shift">__atsc_shift__</a> (sint, default: _0_): shift ATSC requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  

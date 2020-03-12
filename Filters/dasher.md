@@ -16,6 +16,15 @@ The segmenter currently supports:
 - most MPEG-DASH profiles  
 - static and dynamic (live) manifest offering  
 - context store and reload for batch processing of live/dynamic sessions  
+  
+
+__Warning: the filter does not perform any real-time regulation, even in dynamic offering mode.__  
+  
+If your inputs are not real-time, insert a [reframer](reframer) before to perform real-time regulation.  
+Example
+```
+src=file.mp4 reframer:rt=on @ -o live.mpd:dmode=dynamic
+```  
 
 ## Template strings  
 The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for separate segment files  

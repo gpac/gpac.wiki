@@ -39,4 +39,5 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * video: declares first video track  
 * 4CC: declares first track with matching 4CC for handler type  
 <a id="stsd">__stsd__</a> (uint, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
+<a id="nocrypt">__nocrypt__</a> (bool):  signal encrypted tracks as non encrypted (mostly used for export)  
   

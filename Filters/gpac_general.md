@@ -41,6 +41,8 @@ The possible options for gpac are:
   
 <a id="o">__-o__</a>,__-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
   
+<a id="ib">__-ib__</a> (string):         specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="ob">__-ob__</a> (string):         specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="h">__-h__</a>,__-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: print command line options help  
 * doc: print the general filter info  

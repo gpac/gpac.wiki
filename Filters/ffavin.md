@@ -28,5 +28,6 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
   
 <a id="sclock">__sclock__</a> (bool, default: _false_): use system clock (us) instead of device timestamp (for buggy devices)  
 <a id="probes">__probes__</a> (uint, default: _10_, minmax: 0-100): probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
+<a id="block_size">__block_size__</a> (uint, default: _4096_): block size used to read file when using avio context  
 <a id="*">__*__</a> (str):               any possible options defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
   
