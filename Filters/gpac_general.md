@@ -16,15 +16,15 @@ boolean values do not need any value specified. Other types shall be formatted a
   
 The possible options for gpac are:  
   
-<a id="mem-track">__-mem-track__</a>:    enable memory tracker  
+<a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
-<a id="ltf">__-ltf__</a>:                load test-unit filters (used for for unit tests only)  
-<a id="loop">__-loop__</a> (int):        loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
-<a id="runfor">__-runfor__</a> (int):    run for the given amount of milliseconds  
-<a id="stats">__-stats__</a>:            print stats after execution  
-<a id="graph">__-graph__</a>:            print graph after execution  
-<a id="k">__-k__</a>:                    enable keyboard interaction from command line  
-<a id="r">__-r__</a> (string):           enable reporting  
+<a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
+<a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
+<a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds  
+<a id="stats">__-stats__</a>:  print stats after execution  
+<a id="graph">__-graph__</a>:  print graph after execution  
+<a id="k">__-k__</a>:          enable keyboard interaction from command line  
+<a id="r">__-r__</a> (string): enable reporting  
 * r: runtime reporting  
 * r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx`for ISOBMFF muxer only  
 * r=: only print final report  
@@ -37,12 +37,12 @@ The possible options for gpac are:
 - the fifth char, if present, is used for boolean negation  
 - the sixth char, if present, is used for LINK directives (see [filters help (-h doc)](filters_general))  
   
-<a id="i">__-i__</a>,__-src__ (string):  specify an input file - see [filters help (-h doc)](filters_general)  
+<a id="i">__-i__</a>,__-src__ (string): specify an input file - see [filters help (-h doc)](filters_general)  
   
-<a id="o">__-o__</a>,__-dst__ (string):  specify an output file - see [filters help (-h doc)](filters_general)  
+<a id="o">__-o__</a>,__-dst__ (string): specify an output file - see [filters help (-h doc)](filters_general)  
   
-<a id="ib">__-ib__</a> (string):         specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
-<a id="ob">__-ob__</a> (string):         specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="ib">__-ib__</a> (string): specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="ob">__-ob__</a> (string): specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="h">__-h__</a>,__-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all. String parameter can be:  
 * empty: print command line options help  
 * doc: print the general filter info  
@@ -61,22 +61,24 @@ The possible options for gpac are:
 * FNAME: print filter `FNAME` info (multiple FNAME can be given). For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`. Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_). By default only basic filter options and description are shown. Use `-ha` to show advanced options and filter IO capabilities, `-hx` for expert options, `-hh` for all options and filter capbilities  
 * FNAME.OPT: print option `OPT` in filter `FNAME`  
   
-<a id="p">__-p__</a> (string):           use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk  
-<a id="alias">__-alias__</a> (string):   assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
+<a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk  
+<a id="alias">__-alias__</a> (string): assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optional). Can be specified several times  
-<a id="uncache">__-uncache__</a>:        revert all items in GPAC cache directory to their original name and server path  
-<a id="wc">__-wc__</a>:                  write all core options in the config file unless already set  
-<a id="we">__-we__</a>:                  write all file extensions in the config file unless already set (useful to change some default file extensions)  
-<a id="wf">__-wf__</a>:                  write all filter options in the config file unless already set  
-<a id="wfx">__-wfx__</a>:                write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
+<a id="uncache">__-uncache__</a>: revert all items in GPAC cache directory to their original name and server path  
+<a id="wc">__-wc__</a>:        write all core options in the config file unless already set  
+<a id="we">__-we__</a>:        write all file extensions in the config file unless already set (useful to change some default file extensions)  
+<a id="wf">__-wf__</a>:        write all filter options in the config file unless already set  
+<a id="wfx">__-wfx__</a>:      write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
+<a id="xopt">__-xopt__</a>:    do not throw error on any unrecognized options following this option - used to pass arguments to GUI  
+  
   
     
 The following libgpac core options allow customizing the filter session:  
     
-<a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="full-link">__-full-link__</a>:    throw error if any pid in the filter graph cannot be linked  
-<a id="no-block">__-no-block__</a>:      disable blocking mode of filters  
-<a id="no-reg">__-no-reg__</a>:          disable regulation (no sleep) in session  
+<a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
+<a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
+<a id="no-block">__-no-block__</a>: disable blocking mode of filters  
+<a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
 * free: lock-free queues except for task list (default)  
@@ -87,9 +89,9 @@ The following libgpac core options allow customizing the filter session:
   
 <a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
-<a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
-<a id="no-probe">__-no-probe__</a>:      disable data probing on sources and relies on extension (faster load but more error-prone)  
-<a id="no-argchk">__-no-argchk__</a>:    disable tracking of argument usage (all arguments will be considered as used)  
+<a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
+<a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  
+<a id="no-argchk">__-no-argchk__</a>: disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  

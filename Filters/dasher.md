@@ -221,14 +221,14 @@ The segmenter will add the following properties to the output PIDs:
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  
   
-<a id="avcp">__avcp__</a> (str):         profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
-<a id="hvcp">__hvcp__</a> (str):         profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
-<a id="aacp">__aacp__</a> (str):         profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
-<a id="av1p">__av1p__</a> (str):         profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
-<a id="vpxp">__vpxp__</a> (str):         profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
+<a id="avcp">__avcp__</a> (str): profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
+<a id="hvcp">__hvcp__</a> (str): profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
+<a id="aacp">__aacp__</a> (str): profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
+<a id="av1p">__av1p__</a> (str): profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
+<a id="vpxp">__vpxp__</a> (str): profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
 <a id="template">__template__</a> (str): template string to use to generate segment name - see filter help  
-<a id="segext">__segext__</a> (str):     file extension to use for segments  
-<a id="initext">__initext__</a> (str):   file extension to use for the init segment  
+<a id="segext">__segext__</a> (str): file extension to use for segments  
+<a id="initext">__initext__</a> (str): file extension to use for the init segment  
 <a id="muxtype">__muxtype__</a> (enum, default: _auto_): muxtype to use for the segments  
 * mp4: uses ISOBMFF format  
 * ts: uses MPEG-2 TS format  
@@ -248,7 +248,7 @@ The segmenter will add the following properties to the output PIDs:
 * dashavc264.live: DASH-IF live profile  
 * dashavc264.onDemand: DASH-IF onDemand profile  
   
-<a id="profX">__profX__</a> (str):       list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
+<a id="profX">__profX__</a> (str): list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
 <a id="cp">__cp__</a> (enum, default: _set_): content protection element location  
 * set: in adaptation set element  
 * rep: in representation element  
@@ -266,22 +266,22 @@ The segmenter will add the following properties to the output PIDs:
 <a id="timescale">__timescale__</a> (sint, default: _0_): set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
 <a id="check_dur">__check_dur__</a> (bool, default: _true_): check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
 <a id="skip_seg">__skip_seg__</a> (bool, default: _false_): increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT  
-<a id="title">__title__</a> (str):       MPD title  
-<a id="source">__source__</a> (str):     MPD Source  
-<a id="info">__info__</a> (str):         MPD info url  
-<a id="cprt">__cprt__</a> (str):         MPD copyright string  
-<a id="lang">__lang__</a> (str):         language of MPD Info  
+<a id="title">__title__</a> (str): MPD title  
+<a id="source">__source__</a> (str): MPD Source  
+<a id="info">__info__</a> (str): MPD info url  
+<a id="cprt">__cprt__</a> (str): MPD copyright string  
+<a id="lang">__lang__</a> (str): language of MPD Info  
 <a id="location">__location__</a> (strl): set MPD locations to given URL  
-<a id="base">__base__</a> (strl):        set base URLs of MPD  
+<a id="base">__base__</a> (strl): set base URLs of MPD  
 <a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
 <a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
 <a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
-<a id="ast">__ast__</a> (str):           set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
-<a id="state">__state__</a> (str):       path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
+<a id="ast">__ast__</a> (str): set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
+<a id="state">__state__</a> (str): path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
 <a id="loop">__loop__</a> (bool, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
 <a id="split">__split__</a> (bool, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
 <a id="hlsc">__hlsc__</a> (bool, default: _false_): insert clock reference in variant playlist in live HLS  
-<a id="cues">__cues__</a> (str):         set cue file - see filter help  
+<a id="cues">__cues__</a> (str): set cue file - see filter help  
 <a id="strict_cues">__strict_cues__</a> (bool, default: _false_): strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
 <a id="strict_sap">__strict_sap__</a> (enum, default: _off_): strict mode for sap  
 * off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
@@ -290,9 +290,9 @@ The segmenter will add the following properties to the output PIDs:
   
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
 <a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for more compacity  
-<a id="styp">__styp__</a> (str):         indicate the 4CC to use for styp boxes when using ISOBMFF output  
-<a id="dual">__dual__</a> (bool):        indicate to produce both MPD and M3U files  
-<a id="sigfrag">__sigfrag__</a> (bool):  use manifest generation only mode - see filter help  
+<a id="styp">__styp__</a> (str): indicate the 4CC to use for styp boxes when using ISOBMFF output  
+<a id="dual">__dual__</a> (bool): indicate to produce both MPD and M3U files  
+<a id="sigfrag">__sigfrag__</a> (bool): use manifest generation only mode - see filter help  
 <a id="sbound">__sbound__</a> (enum, default: _out_): indicate how the theoretical segment start `TSS (= segment_number * duration)` should be handled  
 * out: segment split as soon as `TSS` is exceeded (`TSS` <= segment_start)  
 * closest: segment split at closest SAP to theoretical bound  

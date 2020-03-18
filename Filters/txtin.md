@@ -17,7 +17,7 @@ The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Document
 <a id="noflush">__noflush__</a> (bool, default: _false_): skip final sample flush for srt  
 <a id="fontname">__fontname__</a> (str): default font to use  
 <a id="fontsize">__fontsize__</a> (uint, default: _18_): default font size  
-<a id="lang">__lang__</a> (str):         default language to use  
+<a id="lang">__lang__</a> (str): default language to use  
 <a id="width">__width__</a> (uint, default: _0_): default width of text area, set to 0 to resolve against visual PIDs  
 <a id="height">__height__</a> (uint, default: _0_): default height of text area, set to 0 to resolve against visual PIDs  
 <a id="x">__x__</a> (uint, default: _0_): default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  

@@ -10,7 +10,7 @@ This filter outputs a single uncompressed audio PID to a soundcard.
 
 # Options    
   
-<a id="drv">__drv__</a> (cstr):          audio driver name  
+<a id="drv">__drv__</a> (cstr): audio driver name  
 <a id="bnum">__bnum__</a> (uint, default: _2_): number of audio buffers - 0 for auto  
 <a id="bdur">__bdur__</a> (uint, default: _100_): total duration of all buffers in ms - 0 for auto. The longer the audio buffer is, the longer the audio latency will be (pause/resume). The quality of fast forward audio playback will also be degradated when using large audio buffers  
 <a id="threaded">__threaded__</a> (bool, default: _true_): force dedicated thread creation if sound card driver is not threaded  
@@ -20,5 +20,6 @@ This filter outputs a single uncompressed audio PID to a soundcard.
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="vol">__vol__</a> (uint, default: _100_, minmax: 0-100, updatable): set default audio volume, as a percentage between 0 and 100  
 <a id="pan">__pan__</a> (uint, default: _50_, minmax: 0-100, updatable): set stereo pan, as a percentage between 0 and 100, 50 being centered  
-<a id="buffer">__buffer__</a> (uint, default: _100_): set buffer in ms  
+<a id="buffer">__buffer__</a> (uint, default: _200_): set buffer in ms  
+<a id="adelay">__adelay__</a> (frac, default: _0_, updatable): set audio delay in sec  
   

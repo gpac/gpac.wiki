@@ -92,6 +92,8 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="avol">__avol__</a> (uint, default: _100_, updatable): audio volume in percent  
 <a id="apan">__apan__</a> (uint, default: _50_, updatable): audio pan in percent, 50 is no pan  
 <a id="async">__async__</a> (bool, default: _true_, updatable): audio resynchronization; if disabled, audio data is never dropped but may get out of sync  
+<a id="max_aspeed">__max_aspeed__</a> (dbl, default: _2.0_, updatable): silence audio if playback speed is greater than sepcified value  
+<a id="max_vspeed">__max_vspeed__</a> (dbl, default: _4.0_, updatable): move to i-frame only decoding if playback speed is greater than sepcified value  
 <a id="buf">__buf__</a> (uint, default: _3000_, updatable): playout buffer in ms. Overriden by BufferLenth property of input pid  
 <a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
 <a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
@@ -184,7 +186,12 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="osize">__osize__</a> (v2di, default: _0x0_, updatable): force output size. If not set, size is derived from inputs  
 <a id="dpi">__dpi__</a> (v2di, default: _96x96_, updatable): default dpi if not indicated by video output  
 <a id="dbgpvr">__dbgpvr__</a> (flt, default: _0_, updatable): debug scene used by PVR addon  
-<a id="player">__player__</a> (bool, default: _false_): set compositor in player mode, see filter help  
+<a id="player">__player__</a> (enum, default: _no_): set compositor in player mode, see filter help  
+* no: regular mode  
+* base: player mode  
+* gui: player mode with GUI auto-start  
+  
+<a id="noaudio">__noaudio__</a> (bool, default: _false_): disable audio output  
 <a id="opfmt">__opfmt__</a> (pfmt, default: _none_): pixel format to use for output. Ignored in [player](#player) mode  
 <a id="drv">__drv__</a> (enum, default: _auto_): indicate if graphics driver should be used. Ignored in player mode  
 * no: never loads a graphics driver (software blitting used, no 3D possible)  

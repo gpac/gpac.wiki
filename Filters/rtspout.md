@@ -47,12 +47,12 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr):          location of destination file - see filter help   
+<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
 <a id="port">__port__</a> (uint, default: _554_): server port  
 <a id="firstport">__firstport__</a> (uint, default: _6000_): port for first stream in session  
 <a id="mtu">__mtu__</a> (uint, default: _1460_): size of RTP MTU in bytes  
 <a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for muticast packets. A value of 0 uses client requested TTL, or 1  
-<a id="ifce">__ifce__</a> (str):         default network inteface to use  
+<a id="ifce">__ifce__</a> (str): default network inteface to use  
 <a id="payt">__payt__</a> (uint, default: _96_, minmax: 96-127): payload type to use for dynamic configs.  
 <a id="mpeg4">__mpeg4__</a> (bool, default: _false_): send all streams using MPEG-4 generic payload format if posible  
 <a id="delay">__delay__</a> (sint, default: _0_): send delay for packet (negative means send earlier)  
@@ -61,7 +61,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="tso">__tso__</a> (sint, default: _-1_): set timestamp offset in microsecs. Negative value means random initial timestamp  
 <a id="xps">__xps__</a> (bool, default: _false_): force parameter set injection at each SAP. If not set, only inject if different from SDP ones  
 <a id="latm">__latm__</a> (bool, default: _false_): use latm for AAC payload format  
-<a id="mounts">__mounts__</a> (strl):    list of directories to expose in server mode  
+<a id="mounts">__mounts__</a> (strl): list of directories to expose in server mode  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read TCP socket  
 <a id="maxc">__maxc__</a> (uint, default: _100_): maximum number of connections  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  

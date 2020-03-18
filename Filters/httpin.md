@@ -13,7 +13,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 
 # Options    
   
-<a id="src">__src__</a> (cstr):          location of source content  
+<a id="src">__src__</a> (cstr): location of source content  
 <a id="block_size">__block_size__</a> (uint, default: _100000_): block size used to read file  
 <a id="cache">__cache__</a> (enum, default: _disk_): set cache mode  
 * disk: cache to disk,  discard once session is no longer used  
@@ -22,6 +22,6 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 * none: no cache  
   
 <a id="range">__range__</a> (lfrac, default: _0-0_): set byte range, as fraction  
-<a id="ext">__ext__</a> (cstr):          override file extension  
-<a id="mime">__mime__</a> (cstr):        set file mime type  
+<a id="ext">__ext__</a> (cstr): override file extension  
+<a id="mime">__mime__</a> (cstr): set file mime type  
   

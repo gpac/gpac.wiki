@@ -118,13 +118,13 @@ _Note: the server currently only operates in either HTTPS or HTTP mode and canno
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr):          location of destination file - see filter help   
+<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
 <a id="port">__port__</a> (uint, default: _80_): server port  
-<a id="ifce">__ifce__</a> (str):         default network inteface to use  
-<a id="rdirs">__rdirs__</a> (strl):      list of directories to expose for read - see filter help  
-<a id="wdir">__wdir__</a> (str):         directory to expose for write - see filter help  
-<a id="cert">__cert__</a> (str):         certificate file in PEM format to use for TLS mode  
-<a id="pkey">__pkey__</a> (str):         private key file in PEM format to use for TLS mode  
+<a id="ifce">__ifce__</a> (str): default network inteface to use  
+<a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read - see filter help  
+<a id="wdir">__wdir__</a> (str): directory to expose for write - see filter help  
+<a id="cert">__cert__</a> (str): certificate file in PEM format to use for TLS mode  
+<a id="pkey">__pkey__</a> (str): private key file in PEM format to use for TLS mode  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read and write TCP socket  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (bool, default: _false_): close HTTP connection after each request  
@@ -138,11 +138,12 @@ _Note: the server currently only operates in either HTTPS or HTTP mode and canno
 * source: use server as source filter on incoming PUT/POST  
   
 <a id="timeout">__timeout__</a> (uint, default: _30_): timeout in seconds for persistent connections; 0 disable timeout  
-<a id="ext">__ext__</a> (cstr):          set extension for graph resolution, regardless of file extension  
-<a id="mime">__mime__</a> (cstr):        set mime type for graph resolution  
+<a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
+<a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="quit">__quit__</a> (bool, default: _false_): exit server once all input PIDs are done and client disconnects (for test purposes)  
 <a id="post">__post__</a> (bool, default: _false_): use POST instead of PUT for uploading files  
 <a id="dlist">__dlist__</a> (bool, default: _false_): enable HTML listing for GET requests on directories  
 <a id="sutc">__sutc__</a> (bool, default: _false_): insert server UTC in response headers as `Server-UTC: VAL_IN_MS`  
 <a id="cors">__cors__</a> (bool, default: _false_): insert CORS header allowing all domains  
+<a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings  
   

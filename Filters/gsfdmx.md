@@ -14,8 +14,8 @@ The stream format can be encrypted in AES 128 CBC mode, in which case the demux 
 
 # Options    
   
-<a id="key">__key__</a> (mem):           key for decrypting packets  
-<a id="magic">__magic__</a> (str):       magic string to check in setup packet  
+<a id="key">__key__</a> (mem): key for decrypting packets  
+<a id="magic">__magic__</a> (str): magic string to check in setup packet  
 <a id="mq">__mq__</a> (uint, default: _4_): set max packet queue length for loss detection. 0 will flush incomplete packet when a new one starts  
 <a id="pad">__pad__</a> (uint, default: _0_, minmax: 0-255): byte value used to pad lost packets  
   

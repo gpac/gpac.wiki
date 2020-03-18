@@ -15,6 +15,6 @@ If no DRM config file is defined for a given PID, this PID will not be encrypted
 
 # Options    
   
-<a id="cfile">__cfile__</a> (str):       crypt file location - see filter help  
-<a id="allc">__allc__</a> (str):         throw error if no DRM config file is found for a PID - see filter help  
+<a id="cfile">__cfile__</a> (str): crypt file location - see filter help  
+<a id="allc">__allc__</a> (str): throw error if no DRM config file is found for a PID - see filter help  
   

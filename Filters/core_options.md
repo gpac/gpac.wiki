@@ -4,31 +4,31 @@
 
 # libgpac core options:  
   
-<a id="noprog">__-noprog__</a>:          disable progress messages  
-<a id="quiet">__-quiet__</a>:            disable all messages, including errors  
+<a id="noprog">__-noprog__</a>: disable progress messages  
+<a id="quiet">__-quiet__</a>:  disable all messages, including errors  
 <a id="strict-error">__-strict-error__</a>,__-se__: exit after the first error is reported  
 <a id="store-dir">__-store-dir__</a> (string): set storage directory  
 <a id="mod-dirs">__-mod-dirs__</a> (string list): set module directories  
 <a id="js-dirs">__-js-dirs__</a> (string list): set javascript directories  
 <a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
-<a id="ifce">__-ifce__</a> (string):     set default multicast interface through interface IP address  
-<a id="lang">__-lang__</a> (string):     set preferred language  
+<a id="ifce">__-ifce__</a> (string): set default multicast interface through interface IP address  
+<a id="lang">__-lang__</a> (string): set preferred language  
 <a id="cfg">__-cfg__</a>,__-opt__ (string): set configuration file value. The string parameter can be formatted as:  
 * `section:key=val`: set the key to a new value  
 * `section:key=null`, `section:key`: remove the key  
 * `section:*=null`: remove the section  
   
-<a id="no-save">__-no-save__</a>:        discard any changes made to the config file upon exit  
-<a id="mod-reload">__-mod-reload__</a>:  unload / reload module shared libs when no longer used  
-<a id="for-test">__-for-test__</a>:      disable all creation/modif dates and GPAC versions in files  
-<a id="old-arch">__-old-arch__</a>:      enable compatibility with pre-filters versions of GPAC  
+<a id="no-save">__-no-save__</a>: discard any changes made to the config file upon exit  
+<a id="mod-reload">__-mod-reload__</a>: unload / reload module shared libs when no longer used  
+<a id="for-test">__-for-test__</a>: disable all creation/modif dates and GPAC versions in files  
+<a id="old-arch">__-old-arch__</a>: enable compatibility with pre-filters versions of GPAC  
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
-<a id="cache">__-cache__</a> (string):   cache directory location  
-<a id="proxy-on">__-proxy-on__</a>:      enable HTTP proxy  
+<a id="cache">__-cache__</a> (string): cache directory location  
+<a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
 <a id="proxy-port">__-proxy-port__</a> (int, default: __80__): set HTTP proxy port  
-<a id="maxrate">__-maxrate__</a> (int):  set max HTTP download rate in bits per sec. 0 means unlimited  
-<a id="no-cache">__-no-cache__</a>:      disable HTTP caching  
+<a id="maxrate">__-maxrate__</a> (int): set max HTTP download rate in bits per sec. 0 means unlimited  
+<a id="no-cache">__-no-cache__</a>: disable HTTP caching  
 <a id="offline-cache">__-offline-cache__</a>: enable offline HTTP caching (no revalidation of existing resource in cache)  
 <a id="clean-cache">__-clean-cache__</a> (string): indicate if HTTP cache should be clean upon launch/exit  
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
@@ -39,11 +39,11 @@
 <a id="user-profileid">__-user-profileid__</a> (string): set user profile ID (through __X-UserProfileID__ entity header) in HTTP requests  
 <a id="user-profile">__-user-profile__</a> (string): set user profile filename. Content of file is appended as body to HTTP HEAD/GET requests, associated Mime is __text/xml__  
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
-<a id="dm-threads">__-dm-threads__</a>:  force using threads for async download requests rather than session scheduler  
-<a id="dbg-edges">__-dbg-edges__</a>:    log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="full-link">__-full-link__</a>:    throw error if any pid in the filter graph cannot be linked  
-<a id="no-block">__-no-block__</a>:      disable blocking mode of filters  
-<a id="no-reg">__-no-reg__</a>:          disable regulation (no sleep) in session  
+<a id="dm-threads">__-dm-threads__</a>: force using threads for async download requests rather than session scheduler  
+<a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
+<a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
+<a id="no-block">__-no-block__</a>: disable blocking mode of filters  
+<a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
 * free: lock-free queues except for task list (default)  
@@ -54,9 +54,9 @@
   
 <a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
-<a id="threads">__-threads__</a> (int):  set N extra thread for the session. -1 means use all available cores  
-<a id="no-probe">__-no-probe__</a>:      disable data probing on sources and relies on extension (faster load but more error-prone)  
-<a id="no-argchk">__-no-argchk__</a>:    disable tracking of argument usage (all arguments will be considered as used)  
+<a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
+<a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  
+<a id="no-argchk">__-no-argchk__</a>: disable tracking of argument usage (all arguments will be considered as used)  
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list)  
 <a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
@@ -72,7 +72,7 @@
 <a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in openGL  
 <a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in openGL  
 <a id="gl-doublebuf">__-gl-doublebuf__</a>: enable openGL double buffering  
-<a id="sdl-defer">__-sdl-defer__</a>:    use defer rendering for SDL  
+<a id="sdl-defer">__-sdl-defer__</a>: use defer rendering for SDL  
 <a id="no-colorkey">__-no-colorkey__</a>: disable color keying at the video output level  
 <a id="glfbo-txid">__-glfbo-txid__</a> (int): set output texture ID when using `glfbo` output. The OpenGL context shall be initialized and gf_term_process shall be called with the OpenGL context active  
 <a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the openGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the terminal  
@@ -83,13 +83,13 @@
 <a id="font-reader">__-font-reader__</a> (string): indicate name of font reader module  
 <a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
 <a id="rescan-fonts">__-rescan-fonts__</a>: indicate the font directory must be rescanned  
-<a id="wait-fonts">__-wait-fonts__</a>:  wait for SVG fonts to be loaded before displaying frames  
-<a id="rmt">__-rmt__</a>:                enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
+<a id="wait-fonts">__-wait-fonts__</a>: wait for SVG fonts to be loaded before displaying frames  
+<a id="rmt">__-rmt__</a>:      enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
 <a id="rmt-port">__-rmt-port__</a> (int, default: __17815__): set remotery port  
-<a id="rmt-reuse">__-rmt-reuse__</a>:    allow remotery to reuse port  
+<a id="rmt-reuse">__-rmt-reuse__</a>: allow remotery to reuse port  
 <a id="rmt-localhost">__-rmt-localhost__</a>: make remotery only accepts localhost connection  
 <a id="rmt-sleep">__-rmt-sleep__</a> (int, default: __10__): set remotery sleep (ms) between server updates  
 <a id="rmt-nmsg">__-rmt-nmsg__</a> (int, default: __10__): set remotery number of messages per update  
 <a id="rmt-qsize">__-rmt-qsize__</a> (int, default: __131072__): set remotery message queue size in bytes  
-<a id="rmt-log">__-rmt-log__</a>:        redirect logs to remotery (experimental, usually not well handled by browser)  
-<a id="rmt-ogl">__-rmt-ogl__</a>:        make remotery sample opengl calls  
+<a id="rmt-log">__-rmt-log__</a>: redirect logs to remotery (experimental, usually not well handled by browser)  
+<a id="rmt-ogl">__-rmt-ogl__</a>: make remotery sample opengl calls  

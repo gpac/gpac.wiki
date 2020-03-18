@@ -13,5 +13,5 @@ When the file is set per PID, the first `CryptInfo` with the same ID is used, ot
 
 # Options    
   
-<a id="cfile">__cfile__</a> (str):       crypt file location - see filter help  
+<a id="cfile">__cfile__</a> (str): crypt file location - see filter help  
   

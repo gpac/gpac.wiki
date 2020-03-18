@@ -52,7 +52,7 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 # Options    
   
 <a id="floop">__floop__</a> (sint, default: _0_): loop playlist/list of files, `0` for one time, `n` for n+1 times, `-1` for indefinitely  
-<a id="srcs">__srcs__</a> (strl):        list of files to play - see filter help  
+<a id="srcs">__srcs__</a> (strl): list of files to play - see filter help  
 <a id="dur">__dur__</a> (frac, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (bool, default: _false_): revert list of files (not playlist)  
 <a id="timescale">__timescale__</a> (uint, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  

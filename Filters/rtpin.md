@@ -15,9 +15,9 @@ The filter produces either media PIDs and compressed media frames, or file PIDs 
 
 # Options    
   
-<a id="src">__src__</a> (cstr):          location of source content (SDP, RTP or RTSP URL)  
+<a id="src">__src__</a> (cstr): location of source content (SDP, RTP or RTSP URL)  
 <a id="firstport">__firstport__</a> (uint, default: _0_): default first port number to use. 0 lets the filter decide  
-<a id="ifce">__ifce__</a> (str):         default interface IP to use for multicast. If NULL, the default system interface will be used  
+<a id="ifce">__ifce__</a> (str): default interface IP to use for multicast. If NULL, the default system interface will be used  
 <a id="ttl">__ttl__</a> (uint, default: _127_, minmax: 0-127): multicast TTL  
 <a id="reorder_len">__reorder_len__</a> (uint, default: _1000_): reorder length in packets  
 <a id="reorder_delay">__reorder_delay__</a> (uint, default: _50_): max delay in RTP reorderer, packets will be dispatched after that  

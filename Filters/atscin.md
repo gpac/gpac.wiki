@@ -61,8 +61,8 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 
 # Options    
   
-<a id="src">__src__</a> (cstr):          location of source content - see filter help  
-<a id="ifce">__ifce__</a> (str):         default interface to use for multicast. If NULL, the default system interface will be used  
+<a id="src">__src__</a> (cstr): location of source content - see filter help  
+<a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
 <a id="cache">__cache__</a> (bool, default: _true_): indicate the files should populate GPAC HTTP cache - see filter help  
 <a id="tunein">__tunein__</a> (sint, default: _-2_): service ID to bootstrap on. 0 means tune to no service, -1 tune all services -2 means tune on first service found  
 <a id="buffer">__buffer__</a> (uint, default: _0x80000_): receive buffer size to use in bytes  
@@ -73,7 +73,7 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 <a id="stats">__stats__</a> (uint, default: _1000_): log statistics at the given rate in ms (0 disables stats)  
 <a id="tsidbg">__tsidbg__</a> (uint, default: _0_): gather only objects with given TSI (debug)  
 <a id="max_segs">__max_segs__</a> (uint, default: _0_): maximum number of segments to keep - ignored in [cache](#cache) mode  
-<a id="odir">__odir__</a> (str):         output directory for stand-alone mode - see filter help  
+<a id="odir">__odir__</a> (str): output directory for stand-alone mode - see filter help  
 <a id="reorder">__reorder__</a> (bool, default: _false_): ignore order flag in ROUTE/LCT packets, avoiding considering object done when TOI changes  
 <a id="rtimeout">__rtimeout__</a> (uint, default: _5000_): default timeout in ms to wait when gathering out-of-order packets  
   

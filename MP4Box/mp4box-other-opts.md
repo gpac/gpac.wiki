@@ -7,20 +7,20 @@ MP4Box supports creation of hint tracks for RTSP servers supporting these such a
 _Note: GPAC streaming tools [rtp output](rtpout) and [rtsp server](rtspout) do not use hint tracks, they use on-the-fly packetization from any media sources, not just MP4_  
     
 Options:  
-<a id="hint">__-hint__</a>:              hint the file for RTP/RTSP  
+<a id="hint">__-hint__</a>:    hint the file for RTP/RTSP  
 <a id="hint">__-hint__</a> (int, default: __1450__): specify RTP MTU (max size) in bytes (this includes 12 bytes RTP header)  
-<a id="copy">__-copy__</a>:              copy media data to hint track rather than reference (speeds up server but takes much more space)  
+<a id="copy">__-copy__</a>:    copy media data to hint track rather than reference (speeds up server but takes much more space)  
 <a id="multi">__-multi__</a>  `[maxptime]` (int): enable frame concatenation in RTP packets if possible (with max duration 100 ms or `maxptime` ms if given)  
 <a id="rate">__-rate__</a> (int, default: __90000__): specify rtp rate in Hz when no default for payload  
-<a id="mpeg4">__-mpeg4__</a>:            force MPEG-4 generic payload whenever possible  
-<a id="latm">__-latm__</a>:              force MPG4-LATM transport for AAC streams  
-<a id="static">__-static__</a>:          enable static RTP payload IDs whenever possible (by default, dynamic payloads are always used)  
+<a id="mpeg4">__-mpeg4__</a>:  force MPEG-4 generic payload whenever possible  
+<a id="latm">__-latm__</a>:    force MPG4-LATM transport for AAC streams  
+<a id="static">__-static__</a>: enable static RTP payload IDs whenever possible (by default, dynamic payloads are always used)  
 <a id="add-sdp">__-add-sdp__</a> (string): add given SDP string to hint track (`tkID:string`) or movie (`string`)  
-<a id="unhint">__-unhint__</a>:          remove all hinting information from file  
+<a id="unhint">__-unhint__</a>: remove all hinting information from file  
 <a id="group-single">__-group-single__</a>: put all tracks in a single hint group  
-<a id="ocr">__-ocr__</a>:                force all MPEG-4 streams to be synchronized (MPEG-4 Systems only)  
-<a id="rap">__-rap__</a>:                signal random access points in RTP packets (MPEG-4 Systems)  
-<a id="ts">__-ts__</a>:                  signal AU Time Stamps in RTP packets (MPEG-4 Systems)  
-<a id="size">__-size__</a>:              signal AU size in RTP packets (MPEG-4 Systems)  
-<a id="idx">__-idx__</a>:                signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
-<a id="iod">__-iod__</a>:                prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  
+<a id="ocr">__-ocr__</a>:      force all MPEG-4 streams to be synchronized (MPEG-4 Systems only)  
+<a id="rap">__-rap__</a>:      signal random access points in RTP packets (MPEG-4 Systems)  
+<a id="ts">__-ts__</a>:        signal AU Time Stamps in RTP packets (MPEG-4 Systems)  
+<a id="size">__-size__</a>:    signal AU size in RTP packets (MPEG-4 Systems)  
+<a id="idx">__-idx__</a>:      signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
+<a id="iod">__-iod__</a>:      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  

@@ -18,7 +18,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 
 # Options    
   
-<a id="drv">__drv__</a> (cstr):          video driver name  
+<a id="drv">__drv__</a> (cstr): video driver name  
 <a id="vsync">__vsync__</a> (bool, default: _true_): enable video screen sync  
 <a id="drop">__drop__</a> (bool, default: _false_): enable droping late frames  
 <a id="disp">__disp__</a> (enum, default: _gl_): display mode  
@@ -35,7 +35,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="back">__back__</a> (uint, default: _0x808080_): back color for transparent images  
 <a id="wsize">__wsize__</a> (v2di, default: _-1x-1_): default init window size. 0x0 holds the window size of the first frame. Negative values indicate video media size  
 <a id="wpos">__wpos__</a> (v2di, default: _-1x-1_): default position (0,0 top-left)  
-<a id="delay">__delay__</a> (frac, default: _0_, updatable): set delay, positive value displays after audio clock  
+<a id="vdelay">__vdelay__</a> (frac, default: _0_, updatable): set delay in sec, positive value displays after audio clock  
 <a id="hide">__hide__</a> (bool, default: _false_): hide output window  
 <a id="fullscreen">__fullscreen__</a> (bool, default: _false_): use fullcreen  
 <a id="buffer">__buffer__</a> (uint, default: _100_): set buffer in ms  

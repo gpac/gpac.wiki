@@ -46,6 +46,6 @@ gpac src=m.mp4 reframer:rt=on @ dst=live.mpd:dynamic
 <a id="refs">__refs__</a> (bool, default: _false_): forward only frames used as reference frames, if indicated in the input stream  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): speed for real-time regulation mode - only positive value  
 <a id="raw">__raw__</a> (bool, default: _false_): force input streams to be in raw format (i.e. forces decoding of input)  
-<a id="frames">__frames__</a> (uintl):   drop all except listed frames (first being 1), off by default  
+<a id="frames">__frames__</a> (uintl): drop all except listed frames (first being 1), off by default  
 <a id="snapdur">__snapdur__</a> (uint, default: _0_): specify duration between two forward, 0 forward all frames otherwise frames in the middle of this interval are dropped  
   

@@ -35,12 +35,12 @@ This reverts the send order of one random packet in each 100 packet window.
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr):          location of destination file  
+<a id="dst">__dst__</a> (cstr): location of destination file  
 <a id="sockbuf">__sockbuf__</a> (uint, default: _65536_): block size used to read file  
 <a id="port">__port__</a> (uint, default: _1234_): default port if not specified  
-<a id="ifce">__ifce__</a> (cstr):        default multicast interface  
-<a id="ext">__ext__</a> (str):           file extension of pipe data - see filter help  
-<a id="mime">__mime__</a> (str):         mime type of pipe data - see filter help  
+<a id="ifce">__ifce__</a> (cstr): default multicast interface  
+<a id="ext">__ext__</a> (str): file extension of pipe data - see filter help  
+<a id="mime">__mime__</a> (str): mime type of pipe data - see filter help  
 <a id="listen">__listen__</a> (bool, default: _false_): indicate the output socket works in server mode  
 <a id="maxc">__maxc__</a> (uint, default: _+I_): max number of concurrent connections  
 <a id="ka">__ka__</a> (bool, default: _false_): keep socket alive if no more connections  

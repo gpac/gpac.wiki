@@ -30,9 +30,9 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr):          location of destination file  
-<a id="ext">__ext__</a> (str):           indicate file extension of pipe data  
-<a id="mime">__mime__</a> (str):         indicate mime type of pipe data  
+<a id="dst">__dst__</a> (cstr): location of destination file  
+<a id="ext">__ext__</a> (str): indicate file extension of pipe data  
+<a id="mime">__mime__</a> (str): indicate mime type of pipe data  
 <a id="dynext">__dynext__</a> (bool, default: _false_): indicate the file extension is set by filter chain, not dst  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
