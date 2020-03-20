@@ -70,7 +70,7 @@ In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is
 * none: make exactly one AU per PES  
 * all: will pack multiple AUs per PES for all streams  
   
-<a id="rt">__rt__</a> (bool, default: _false_): use real-time output  
+<a id="realtime">__realtime__</a> (bool, default: _false_): use real-time output  
 <a id="bifs_pes">__bifs_pes__</a> (enum, default: _off_): select BIFS streams packetization (PES vs sections)  
 * on: uses BIFS PES  
 * off: uses BIFS sections  

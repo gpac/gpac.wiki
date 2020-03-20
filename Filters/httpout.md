@@ -70,6 +70,13 @@ gpac -i MP3_SOURCE reframer:rt=on @ -o http://localhost/live.mp3
 ```  
 In this example, the server will push each input packet to all connected clients, or trash the packet if no connected clients.  
     
+In this mode, ICECast meta-data can be inserted using [ice](#ice). The default inserted values are `ice-audio-info`, `icy-br`, `icy-pub` (set to 1) and `icy-name` if input `ServiceName` property is set.  
+The server will also look for any property called `ice-*` on the input pid and inject them.  
+Example
+```
+gpac -i source.mp3:#ice-Genre=CoolRock -o http://IP/live.mp3:ice
+```  
+This will inject the header `ice-Genre: CoolRock` in the response.    
 
 # HTTP server file sink  
   
@@ -146,4 +153,5 @@ _Note: the server currently only operates in either HTTPS or HTTP mode and canno
 <a id="sutc">__sutc__</a> (bool, default: _false_): insert server UTC in response headers as `Server-UTC: VAL_IN_MS`  
 <a id="cors">__cors__</a> (bool, default: _false_): insert CORS header allowing all domains  
 <a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings  
+<a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode - see filter help  
   

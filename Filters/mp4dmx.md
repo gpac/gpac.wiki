@@ -57,4 +57,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * 4CC: declares first track with matching 4CC for handler type  
 <a id="stsd">__stsd__</a> (uint, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
 <a id="nocrypt">__nocrypt__</a> (bool): signal encrypted tracks as non encrypted (mostly used for export)  
+<a id="mstore_size">__mstore_size__</a> (uint, default: _1000000_): target buffer size in bytes  
+<a id="mstore_purge">__mstore_purge__</a> (uint, default: _50000_): minimum size in bytes between memory purges when reading from memory stream (pipe etc...), 0 means purge as sonn as possible  
+<a id="mstore_samples">__mstore_samples__</a> (uint, default: _50_): minimum number of samples to be present before purging sample tables when reading from memory stream (pipe etc...), 0 means purge as soon as possible  
   
