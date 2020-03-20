@@ -42,11 +42,6 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="noedit">__noedit__</a> (bool, default: _false_): do not use edit lists  
 <a id="itt">__itt__</a> (bool, default: _false_): convert all items of root meta into a single PID  
 <a id="itemid">__itemid__</a> (bool, default: _true_): keep item IDs in PID properties  
-<a id="tkid">__tkid__</a> (str): declare only track based on given param- integer value: declares track with the given ID  
-* audio: declares first audio track  
-* video: declares first video track  
-* 4CC: declares first track with matching 4CC for handler type  
-
 <a id="smode">__smode__</a> (enum, default: _split_): load mode for scalable/tile tracks  
 * split: each track is declared, extractors are removed  
 * splitx: each track is declared, extractors are kept  
@@ -56,6 +51,11 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="frame_size">__frame_size__</a> (uint, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
 <a id="expart">__expart__</a> (bool, default: _true_): expose cover art as a dedicated video pid  
 <a id="sigfrag">__sigfrag__</a> (bool, default: _false_): signal fragment and segment boundaries of source on output packets  
+<a id="tkid">__tkid__</a> (str): declare only track based on given param- integer value: declares track with the given ID  
+* audio: declares first audio track  
+* video: declares first video track  
+* 4CC: declares first track with matching 4CC for handler type  
+
 <a id="stsd">__stsd__</a> (uint, default: _0_): only extract sample mapped to the given sample desciption index. 0 means no filter  
 <a id="nocrypt">__nocrypt__</a> (bool): signal encrypted tracks as non encrypted (mostly used for export)  
 <a id="mstore_size">__mstore_size__</a> (uint, default: _1000000_): target buffer size in bytes  
