@@ -46,6 +46,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * audio: declares first audio track  
 * video: declares first video track  
 * 4CC: declares first track with matching 4CC for handler type  
+
 <a id="smode">__smode__</a> (enum, default: _split_): load mode for scalable/tile tracks  
 * split: each track is declared, extractors are removed  
 * splitx: each track is declared, extractors are kept  
