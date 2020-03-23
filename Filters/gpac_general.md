@@ -21,6 +21,7 @@ The possible options for gpac are:
 <a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
 <a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds  
+<a id="runforx">__-runforx__</a> (int): run for the given amount of milliseconds and exit with no cleanup  
 <a id="stats">__-stats__</a>:  print stats after execution  
 <a id="graph">__-graph__</a>:  print graph after execution  
 <a id="k">__-k__</a>:          enable keyboard interaction from command line  
