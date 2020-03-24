@@ -44,6 +44,13 @@ This works on any source (implemented independently from seek support).
   
 The source lines follow the usual source syntax, see `gpac -h`.  
 Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
+  
+The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
+Example
+```
+audio.mp4 && video.mp4
+```  
+  
 The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
   
