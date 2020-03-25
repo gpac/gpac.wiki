@@ -15,6 +15,6 @@ The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Document
   
 <a id="texture">__texture__</a> (bool, default: _false_): use texturing for output text  
 <a id="outline">__outline__</a> (bool, default: _false_): draw text outline  
-<a id="tw">__tw__</a> (uint, default: _400_): default width in standalone rendering  
-<a id="th">__th__</a> (uint, default: _200_): default height in standalone rendering  
+<a id="txtw">__txtw__</a> (uint, default: _400_): default width in standalone rendering  
+<a id="txth">__txth__</a> (uint, default: _200_): default height in standalone rendering  
   
