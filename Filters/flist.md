@@ -4,6 +4,7 @@
 # Sources concatenator  
   
 Register name used to load filter: __flist__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter can be used to play playlist files or a list of sources.  
   

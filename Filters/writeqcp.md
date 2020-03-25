@@ -4,6 +4,7 @@
 # QCP writer  
   
 Register name used to load filter: __writeqcp__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter converts a single stream to a QCP output file.  
   

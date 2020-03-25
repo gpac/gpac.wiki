@@ -4,6 +4,7 @@
 # Raw AAC to LATM writer  
   
 Register name used to load filter: __uflatm__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter converts AAC streams into LATM encapsulated data.  
   

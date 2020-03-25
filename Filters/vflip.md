@@ -4,6 +4,7 @@
 # Video flip  
   
 Register name used to load filter: __vflip__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 Filter used to flip video frames vertically, horizontally, in both directions or no flip  
   

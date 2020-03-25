@@ -4,6 +4,7 @@
 # HTTP Server  
   
 Register name used to load filter: __httpout__  
+This filter may be automatically loaded during graph resolution.  
   
 The HTTP output filter can act as:  
 - a simple HTTP server  

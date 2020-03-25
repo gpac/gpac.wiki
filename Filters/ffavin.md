@@ -4,6 +4,7 @@
 # FFMPEG AV Capture  
   
 Register name used to load filter: __ffavin__  
+This filter may be automatically loaded during graph resolution.  
   
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
   

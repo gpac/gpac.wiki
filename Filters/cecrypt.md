@@ -4,6 +4,7 @@
 # CENC  encryptor  
   
 Register name used to load filter: __cecrypt__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 The CENC encryptor supports CENC, ISMA and Adobe encryption. It uses a DRM config file for declaring keys.  
 The syntax is available at https://wiki.gpac.io/Common-Encryption  

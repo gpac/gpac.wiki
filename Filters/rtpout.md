@@ -4,6 +4,7 @@
 # RTP Streamer  
   
 Register name used to load filter: __rtpout__  
+This filter may be automatically loaded during graph resolution.  
   
 The RTP streamer handles SDP/RTP output streaming.  
 

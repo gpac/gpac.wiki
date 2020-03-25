@@ -4,6 +4,7 @@
 # Subtitle loader  
   
 Register name used to load filter: __txtin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter reads subtitle data (srt/webvtt/ttxt/sub) to produce media PIDs and frames.  
 The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Documentation  

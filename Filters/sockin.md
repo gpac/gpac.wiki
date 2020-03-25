@@ -4,6 +4,7 @@
 # UDP/TCP input  
   
 Register name used to load filter: __sockin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic TCP and UDP input sockets. It can also probe for MPEG-2 TS over RTP input. Probing of MPEG-2 TS over UDP/RTP is enabled by default but can be turned off.  
   

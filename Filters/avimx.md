@@ -4,6 +4,7 @@
 # AVI muxer  
   
 Register name used to load filter: __avimx__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter multiplexes raw or compressed audio and video to produce an AVI output.  
   

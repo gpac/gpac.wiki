@@ -4,6 +4,7 @@
 # FFMPEG demuxer  
   
 Register name used to load filter: __ffdmx__  
+This filter may be automatically loaded during graph resolution.  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
   

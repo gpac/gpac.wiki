@@ -4,6 +4,7 @@
 # UDP/TCP output  
   
 Register name used to load filter: __sockout__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic output sockets (mono-directional) in blocking mode only.  
 The filter can work in server mode, waiting for source connections, or or in client mode, directly connecting.  

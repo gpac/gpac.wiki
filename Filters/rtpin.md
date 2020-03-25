@@ -4,6 +4,7 @@
 # RTP/RTSP/SDP input  
   
 Register name used to load filter: __rtpin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter handles SDP/RTSP/RTP input reading. It supports:  
 - SDP file reading  

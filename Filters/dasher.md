@@ -4,6 +4,7 @@
 # DASH and HLS segmenter  
   
 Register name used to load filter: __dasher__  
+This filter may be automatically loaded during graph resolution.  
   
 
 # GPAC DASH and HLS segmenter  

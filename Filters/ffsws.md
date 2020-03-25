@@ -4,6 +4,7 @@
 # FFMPEG video rescaler  
   
 Register name used to load filter: __ffsws__  
+This filter may be automatically loaded during graph resolution.  
   
 For bicubic, to tune the shape of the basis function, [p1](#p1) tunes f(1) and [p2](#p2) f´(1)  
 For gauss [p1](#p1) tunes the exponent and thus cutoff frequency  

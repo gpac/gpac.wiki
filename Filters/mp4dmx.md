@@ -4,6 +4,7 @@
 # ISOBMFF/QT demuxer  
   
 Register name used to load filter: __mp4dmx__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter demultiplexes ISOBMF and QT files (regular or fragmented).  
 

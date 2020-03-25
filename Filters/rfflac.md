@@ -4,6 +4,7 @@
 # FLAC reframer  
   
 Register name used to load filter: __rfflac__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses FLAC files/data and outputs corresponding audio PID and frames.  
   

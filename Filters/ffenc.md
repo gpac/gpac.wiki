@@ -4,6 +4,7 @@
 # FFMPEG encoder  
   
 Register name used to load filter: __ffenc__  
+This filter may be automatically loaded during graph resolution.  
   
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
 _Note: if no codec is explicited through [ffc](#ffc) option and no pixel format is given, codecs will be enumerated to find a matching pixel format._  

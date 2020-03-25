@@ -4,6 +4,7 @@
 # File output  
   
 Register name used to load filter: __fout__  
+This filter may be automatically loaded during graph resolution.  
   
 The file output filter can work as a null sink when its destination is `null`, dropping all input packets. In this case it accepts ANY type of input pid, not just file ones.  
 In regular mode, the filter will dump to file incomming packets (stream type file), starting a new file for each packet having a _frame_start_ flag set, unless operating in [cat](#cat) mode.  

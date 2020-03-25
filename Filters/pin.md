@@ -4,6 +4,7 @@
 # pipe input  
   
 Register name used to load filter: __pin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic input pipes (mono-directional) in blocking or non blocking mode.  
 

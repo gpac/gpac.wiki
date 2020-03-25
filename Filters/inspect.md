@@ -4,6 +4,7 @@
 # Inspect packets  
   
 Register name used to load filter: __inspect__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 The inspect filter can be used to dump pid and packets. It may also be used to check parts of payload of the packets. The default options inspect only pid changes.  
 The packet inspector can be configured to dump specific properties of packets using [fmt](#fmt).  

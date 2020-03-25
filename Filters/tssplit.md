@@ -4,6 +4,7 @@
 # MPEG Transport Stream splitter  
   
 Register name used to load filter: __tssplit__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 This filter splits an MPEG-2 transport stream into several single program transport streams.  
 Only the PAT table is rewritten, the CAT table, PMT and all program streams are forwarded as is.  

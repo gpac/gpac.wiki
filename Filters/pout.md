@@ -4,6 +4,7 @@
 # pipe output  
   
 Register name used to load filter: __pout__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic output pipes (mono-directional) in blocking mode only.  
 

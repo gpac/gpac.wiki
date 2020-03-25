@@ -4,6 +4,7 @@
 # MPEG-2 TS demuxer  
   
 Register name used to load filter: __m2tsdmx__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter demultiplexes MPEG-2 Transport Stream files/data into a set of media PIDs and frames.  
   

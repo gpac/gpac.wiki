@@ -4,6 +4,7 @@
 # OGG demuxer  
   
 Register name used to load filter: __oggdmx__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter demultiplexes OGG files/data into a set of media PIDs and frames.  
   

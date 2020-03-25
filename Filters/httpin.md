@@ -4,6 +4,7 @@
 # HTTP input  
   
 Register name used to load filter: __httpin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter dispatch raw blocks from a remote HTTP resource into a filter chain.  
 Block size can be adjusted using [block_size](#block_size), and disk caching policies can be adjusted.  

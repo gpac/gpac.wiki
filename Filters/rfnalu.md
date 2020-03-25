@@ -4,6 +4,7 @@
 # AVC/HEVC reframer  
   
 Register name used to load filter: __rfnalu__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses AVC|H264 and HEVC files/data and outputs corresponding video PID and frames.  
 This demuxer only produces ISOBMFF-compatible output: start codes are removed, NALU length field added and avcC/hvcC config created.  

@@ -4,6 +4,7 @@
 # ATSC input  
   
 Register name used to load filter: __atscin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter is a receiver for ATSC 3.0 ROUTE sessions. Source is identified using the string `atsc://`.  
 The filter can work in cached mode, source mode or standalone mode.  

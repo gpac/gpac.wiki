@@ -4,6 +4,7 @@
 # ProRes reframer  
   
 Register name used to load filter: __rfprores__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses ProRes raw files/data and outputs corresponding visual PID and frames.  
   

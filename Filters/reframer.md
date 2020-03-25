@@ -4,6 +4,7 @@
 # Media Reframer  
   
 Register name used to load filter: __reframer__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 Passthrough filter ensuring reframing, and optionally decoding, of inputs.  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit). It is mostly used for file to file operations.  

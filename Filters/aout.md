@@ -4,6 +4,7 @@
 # Audio output  
   
 Register name used to load filter: __aout__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter outputs a single uncompressed audio PID to a soundcard.  
   

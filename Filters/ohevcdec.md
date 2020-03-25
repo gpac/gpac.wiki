@@ -4,6 +4,7 @@
 # OpenHEVC decoder  
   
 Register name used to load filter: __ohevcdec__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter decodes HEVC and LHVC (HEVC scalable extensions) from one or more PIDs through the OpenHEVC library  
   

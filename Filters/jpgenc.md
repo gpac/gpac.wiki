@@ -4,6 +4,7 @@
 # JPG encoder  
   
 Register name used to load filter: __jpgenc__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter encodes a single uncompressed video PID to JPEG using libjpeg.  
   

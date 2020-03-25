@@ -4,6 +4,7 @@
 # JavaScript filter  
   
 Register name used to load filter: __jsf__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter runs a javascript file specified in [js](#js) defining a new JavaScript filter.  
     

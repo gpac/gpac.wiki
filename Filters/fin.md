@@ -4,6 +4,7 @@
 # File input  
   
 Register name used to load filter: __fin__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter dispatch raw blocks from input file into a filter chain.  
 Block size can be adjusted using [block_size](#block_size).  

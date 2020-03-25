@@ -4,6 +4,7 @@
 # XVid decoder  
   
 Register name used to load filter: __xviddec__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter decodes MPEG-4 part 2 (and DivX) through libxvidcore library.  
   

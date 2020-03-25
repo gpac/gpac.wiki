@@ -4,6 +4,7 @@
 # TTXT/TX3G decoder  
   
 Register name used to load filter: __ttxtdec__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter decodes TTXT/TX3G streams directly into the scene graph of the compositor. It cannot be used to dump TTXT/TX3G content.  
 The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Documentation  

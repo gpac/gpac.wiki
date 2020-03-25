@@ -4,6 +4,7 @@
 # AVI demuxer  
   
 Register name used to load filter: __avidmx__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter demultiplexes AVI files/data to produce media PIDs and frames.  
   

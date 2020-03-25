@@ -4,6 +4,7 @@
 # RAW video reframer  
   
 Register name used to load filter: __rfrawvid__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses raw YUV and RGB files/data and outputs corresponding raw video PID and frames.  
   

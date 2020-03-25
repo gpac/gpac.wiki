@@ -4,6 +4,7 @@
 # WebVTT writer  
   
 Register name used to load filter: __writevtt__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter converts a single stream to a WebVTT output file.  
   

@@ -4,6 +4,7 @@
 # ISOBMFF/QT muxer  
   
 Register name used to load filter: __mp4mx__  
+This filter may be automatically loaded during graph resolution.  
   
 Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
     

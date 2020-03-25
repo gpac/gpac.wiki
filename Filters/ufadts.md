@@ -4,6 +4,7 @@
 # ADTS writer  
   
 Register name used to load filter: __ufadts__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter converts AAC streams into ADTS encapsulated data.  
   

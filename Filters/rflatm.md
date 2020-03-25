@@ -4,6 +4,7 @@
 # LATM reframer  
   
 Register name used to load filter: __rflatm__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses AAC in LATM files/data and outputs corresponding audio PID and frames.  
   

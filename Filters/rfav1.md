@@ -4,6 +4,7 @@
 # AV1/IVF/VP9 reframer  
   
 Register name used to load filter: __rfav1__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and outputs corresponding visual PID and frames.  
   

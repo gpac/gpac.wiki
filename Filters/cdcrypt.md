@@ -4,6 +4,7 @@
 # CENC decryptor  
   
 Register name used to load filter: __cdcrypt__  
+This filter may be automatically loaded during graph resolution.  
   
 The CENC decryptor supports decrypting CENC, ISMA and Adobe streams. It uses a configuration file for retrieving keys.  
 The syntax is available at https://wiki.gpac.io/Common-Encryption  

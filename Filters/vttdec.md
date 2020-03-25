@@ -4,6 +4,7 @@
 # WebVTT decoder  
   
 Register name used to load filter: __vttdec__  
+This filter may be automatically loaded during graph resolution.  
   
 This filter decodes WebVTT streams into a javascript context of the compositor.  
 

@@ -4,6 +4,7 @@
 # Compositor  
   
 Register name used to load filter: __compositor__  
+This filter is not checked during graph resolution and needs explicit loading.  
   
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
 The filter is explicit only and is never loaded during link resolution.  
