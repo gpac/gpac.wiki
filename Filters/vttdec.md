@@ -22,4 +22,6 @@ The filter options are used to override the JS global variables of the WebVTT re
 <a id="lineSpacing">__lineSpacing__</a> (flt, default: _1.0_, updatable): line spacing as scaling factor to font size  
 <a id="x">__x__</a> (flt, default: _5_, updatable): horizontal offset  
 <a id="y">__y__</a> (flt, default: _5_, updatable): vertical offset  
+<a id="tw">__tw__</a> (uint, default: _400_): default width in standalone rendering  
+<a id="th">__th__</a> (uint, default: _200_): default height in standalone rendering  
   
