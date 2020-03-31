@@ -23,4 +23,5 @@ The ouput file name can use gpac templating mechanism, see gpac help.
 <a id="cat">__cat__</a> (bool, default: _false_): cat each file of input pid rather than creating one file per filename  
 <a id="ow">__ow__</a> (bool, default: _true_): overwrite output if existing  
 <a id="mvbk">__mvbk__</a> (uint, default: _8192_): block size used when moving parts of the file around in patch mode  
+<a id="redund">__redund__</a> (bool, default: _false_): keep redundant packet in output file  
   

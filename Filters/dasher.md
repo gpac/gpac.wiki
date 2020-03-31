@@ -193,7 +193,7 @@ The segmenter will add the following properties to the output PIDs:
 
 # Options    
   
-<a id="dur">__dur__</a> (dbl, default: _1.0_): target segment duration in seconds  
+<a id="segdur">__segdur__</a> (dbl, default: _1.0_): target segment duration in seconds  
 <a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
 <a id="stl">__stl__</a> (bool, default: _false_): use segment timeline (ignored in on_demand mode)  
 <a id="dmode">__dmode__</a> (enum, default: _static_, updatable): dash content mode  

@@ -124,7 +124,7 @@ The box patch can either be a filename or the full XML string.
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
   
 <a id="tkid">__tkid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
-<a id="fdur">__fdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
+<a id="fragdur">__fragdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
 <a id="btrt">__btrt__</a> (bool, default: _true_): set btrt box in sample description  
 <a id="styp">__styp__</a> (str): set segment styp major brand to the given 4CC[.version]  
 <a id="mediats">__mediats__</a> (sint, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  

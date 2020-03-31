@@ -30,7 +30,7 @@
 <a id="maxrate">__-maxrate__</a> (int): set max HTTP download rate in bits per sec. 0 means unlimited  
 <a id="no-cache">__-no-cache__</a>: disable HTTP caching  
 <a id="offline-cache">__-offline-cache__</a>: enable offline HTTP caching (no revalidation of existing resource in cache)  
-<a id="clean-cache">__-clean-cache__</a> (string): indicate if HTTP cache should be clean upon launch/exit  
+<a id="clean-cache">__-clean-cache__</a>: indicate if HTTP cache should be clean upon launch/exit  
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
 <a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
 <a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  

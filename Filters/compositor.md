@@ -137,10 +137,8 @@ Whether the setting is applied or not depends on the graphics module and player 
 * face: one normal per face drawn  
 * vertex: one normal per vertex drawn  
   
-<a id="glus">__glus__</a> (bool, default: _true_, updatable): use GLU scale, which may be slower but nicer than GPAC software stretch routines.  
 <a id="rext">__rext__</a> (bool, default: _true_, updatable): use non power of two (rectangular) texture GL extension  
 <a id="cull">__cull__</a> (bool, default: _true_, updatable): use aabb culling: large objects are rendered in multiple calls when not fully in viewport  
-<a id="yuvgl">__yuvgl__</a> (bool, default: _true_, updatable): enable YUV open GL pixel format support if hardware supports it. If not supported and shaders are available, YUV to RGB will be done on GPU  
 <a id="depth_gl_scale">__depth_gl_scale__</a> (flt, default: _100_, updatable): set depth scaler  
 <a id="depth_gl_type">__depth_gl_type__</a> (enum, default: _none_, updatable): set geometry type used to draw depth video  
 * none: no geometric conversion  
