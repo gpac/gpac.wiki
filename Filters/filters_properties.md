@@ -86,6 +86,7 @@ CTSShift | uint |  | CTS offset to apply in case of negative ctts | MDTS
 Width | uint |  | Visual Width (video / text / graphics) | WIDT    
 Height | uint |  | Visual Height (video / text / graphics) | HEIG    
 PixelFormat | pfmt |  | Pixel format | PFMT    
+PixelFormatWrapped | pfmt |  | Underlying pixel format of video stream if pixel format is external GL texture | PFMW    
 Stride | uint |  | Image or Y/alpha plane stride | VSTY    
 StrideUV | uint |  | UV plane or U/V planes stride | VSTC    
 BitDepthLuma | uint |  | Bit depth for luma components | YBPS    
@@ -257,6 +258,7 @@ rgbd | rgbd | RGB+depth 32 bits (8 bits / component)
 rgbds | rgbds | RGB+depth+bit shape (8 bits / RGB component, 7 bit depth (low bits) + 1 bit shape)    
 rgbs | rgbs | RGB 24 bits stereo (side-by-side) - to be removed  <br/>    
 rgbas | rgbas | RGBA 32 bits stereo (side-by-side) - to be removed  <br/>    
+extgl | extgl | External OpenGL texture of unknown format, to be used with samplerExternalOES  <br/>    
 
 # Audio formats  
   

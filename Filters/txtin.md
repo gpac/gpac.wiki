@@ -21,8 +21,8 @@ The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Document
 <a id="lang">__lang__</a> (str): default language to use  
 <a id="width">__width__</a> (uint, default: _0_): default width of text area, set to 0 to resolve against visual PIDs  
 <a id="height">__height__</a> (uint, default: _0_): default height of text area, set to 0 to resolve against visual PIDs  
-<a id="x">__x__</a> (uint, default: _0_): default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  
-<a id="y">__y__</a> (uint, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
+<a id="txtx">__txtx__</a> (uint, default: _0_): default horizontal offset of text area: -1 (left), 0 (center) or 1 (right)  
+<a id="txty">__txty__</a> (uint, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
 <a id="zorder">__zorder__</a> (sint, default: _0_): default z-order of the PID  
 <a id="timescale">__timescale__</a> (uint, default: _1000_): default timescale of the PID  
   
