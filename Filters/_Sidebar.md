@@ -97,6 +97,7 @@
 [[UDP/TCP output (sockout)|sockout]]  
 [[AV1/IVF/VP9 reframer (rfav1)|rfav1]]  
 [[IVF/OBU/annexB writer (ufobu)|ufobu]]  
+[[NVidia decoder (nvdec)|nvdec]]  
 [[ATSC input (atscin)|atscin]]  
 [[RTP Streamer (rtpout)|rtpout]]  
 [[RTSP Server (rtspout)|rtspout]]  
