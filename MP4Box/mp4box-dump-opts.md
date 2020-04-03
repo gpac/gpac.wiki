@@ -47,6 +47,8 @@ Options:
 <a id="dtsxc">__-dtsxc__</a>:  same as [-dtsc](#dtsc) but does not print offset (_slow !_)  
 <a id="dnal">__-dnal__</a> (int): print NAL sample info of given track  
 <a id="dnalc">__-dnalc__</a> (int): print NAL sample info of given track, adding CRC for each nal  
+<a id="dnald">__-dnald__</a> (int): print NAL sample info of given track without DTS and CTS info  
+<a id="dnalx">__-dnalx__</a> (int): print NAL sample info of given track without DTS and CTS info and adding CRC for each nal  
 <a id="sdp">__-sdp__</a>:      dump SDP description of hinted file  
 <a id="dsap">__-dsap__</a> (int): dump DASH SAP cues (see -cues) for a given track  
 <a id="dsaps">__-dsaps__</a> (int): same as [-dsap](#dsap) but only print sample number  

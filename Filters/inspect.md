@@ -34,6 +34,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * crc: 32 bit CRC of packet  
 * lf: insert linefeed  
 * cr: insert carriage return  
+* t: insert tab  
 * data: hex dump of packet (__ WARNING, BIG OUTPUT !! __)  
 * lp: leading picture flag  
 * depo: depends on other packet flag  
