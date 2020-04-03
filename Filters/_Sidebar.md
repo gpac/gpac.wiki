@@ -115,5 +115,5 @@
 [[FFMPEG muxer (ffmx)|ffmx]]  
 [[FFMPEG AVFilter (ffavf)|ffavf]]  
 [[JavaScript filter (jsf)|jsf]]  
-[[TextRenderer (txtrend)|txtrend]]  
+[[DynCompositor (dyncomp)|dyncomp]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
