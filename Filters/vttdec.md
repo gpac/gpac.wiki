@@ -6,10 +6,8 @@
 Register name used to load filter: __vttdec__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter decodes WebVTT streams into a javascript context of the compositor.  
-
-__Warning: It cannot be used to dump WebVTT content.__  
-  
+This filter decodes WebVTT streams into a SVG scene graph of the compositor filter.  
+The scene graph creation is done through JavaScript.  
 The filter options are used to override the JS global variables of the WebVTT renderer.  
   
 

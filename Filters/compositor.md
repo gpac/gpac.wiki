@@ -4,21 +4,33 @@
 # Compositor  
   
 Register name used to load filter: __compositor__  
-This filter is not checked during graph resolution and needs explicit loading.  
+This filter may be automatically loaded during graph resolution.  
   
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
-The filter is explicit only and is never loaded during link resolution.  
 The compositor operates either in media-client or filter-only mode.  
   
-In media-client mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
+
+# Media-client mode  
+  
+In this mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
 The video frames are dispatched to the output video pid in the form of frame pointers requiring later GPU read if used.  
 The audio part acts as a regular filter, potentially mixing and resampling the audio inputs to generate its output.  
+User events are directly processed by the filter in this mode.  
   
-In filter-only mode, the compositor acts as a regular filter generating frames based on the loaded scene.  
-It will generate its outputs based on the input video frames.  
+
+# Filter mode  
+  
+In this mode, the compositor acts as a regular filter generating frames based on the loaded scene.  
+It will generate its outputs based on the input video frames and will not process any user event.  
 If no input video frames (e.g. pure BIFS / SVG / VRML), the filter will generate frames based on the [fps](#fps), at constant or variable frame rate.  
 It will stop generating frames as soon as all input streams are done, unless extended/reduced by [dur](#dur).  
 If audio streams are loaded, an audio output pid is created.  
+  
+The default output pixel format in filter mode is:  
+- `rgb` when the filter is explictly loaded by the application  
+- `rgba` when the filter is loaded during a link resolution  
+This can be changed by assigning the [opfmt](#opfmt) option.  
+  
 In filter-only mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a pid is associated to a `Background2D` node in BIFS (no SVG mapping yet), the compositor operates in passthrough mode.  
 In this mode, only new input frames on the passthrough pid will generate new frames, and the scene clock matches the input packet time.  
@@ -99,6 +111,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
 <a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
 <a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
+<a id="noback">__noback__</a> (bool, default: _false_): ignore background nodes and viewport fill (usefull when dumping to PNG)  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
 * auto: automatically decides betwwen on, off and hybrid based on content.  
 * off: disables OpenGL - 3D will not be rendered.  
