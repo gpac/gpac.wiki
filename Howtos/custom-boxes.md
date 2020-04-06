@@ -5,7 +5,7 @@
 
 We discuss here how to customize ISOBMFF files using box patches.  Please first check the XML [Box Patch](BoxPatch) syntax before reading.
 
-__Warning__: the box patch does not allow modifications of fields of a box, it can only be used to insert new boxes or  remove existing boxes. Box modifications must be done through available options of [MP4Box](MP4Box_Introduction) or the [ISOBMF muxer](mp4mx).
+__Warning__: the box patch does not allow modifications of fields of a box, it can only be used to insert new boxes or  remove existing boxes. Box modifications must be done through available options of [MP4Box](MP4Box-Introduction) or the [ISOBMF muxer](mp4mx).
 
 
 # Applying a box patch to a file
