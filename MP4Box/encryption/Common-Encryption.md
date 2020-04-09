@@ -2,7 +2,7 @@
 
 MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specification (ISO/IEC 23001-7:2016), including latest pattern encryption tools introduced in the standard. 
 
-In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all informations about crypto/DRM system and the informations needed to encrypt a given track, hereafter refered as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) 
+In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all information about crypto/DRM system and the information needed to encrypt a given track, hereafter referred as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) 
 
 The file is an XML with a root element called `GPACDRM`with one or more `CrypTrack` children and zero or more DRMInfo children.
 Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. 
@@ -30,6 +30,7 @@ Just like any XML file, the file must begin with the usual xml header. The file 
     *   **CENC AES-CBC** or **cbc1**: CENC Protection Scheme using AES 128-bit keys in Cipher-block chaining mode (AES-128 CBC),
     *   **CENC AES-CTR Pattern** or **cens**: CENC Protection Scheme using AES 128-bit keys in Counter Mode (AES-128 CTR) using pattern of unencrypted/encrypted bytes,
     *   **CENC AES-CBC Pattern** or **cbcs**: CENC Protection Scheme using AES 128-bit keys in Cipher-block chaining mode (AES-128 CBC) using pattern of unencrypted/encrypted bytes.
+    *   **piff**: PIFF Protection Scheme using AES 128-bit keys in Counter Mode (AES-128 CTR); this will force using PIFF specific boxes for storage of CENC information.
 
 
 ## DRMInfo Element Semantics
@@ -91,11 +92,11 @@ The following example shows a simple GPAC DRM system info:
 *   `keyRoll` : key selection policy and key rolling configuration. The possible values are:
     *   **idx=N** : use only key whose index is N for encrypting this track. By default, the first key is used. (Note: we use the zero-based index)
     *   **roll=N** : Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. If this option is set, each N `encrypted` samples will share the same key supported by the DRM system.
-*   `skip_byte_block` : number of 16-bytes blocks in the clear at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
-*   `crypt_byte_block` : number of 16-bytes blocks encrypted at the begining of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
+*   `skip_byte_block` : number of 16-bytes blocks in the clear at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
+*   `crypt_byte_block` : number of 16-bytes blocks encrypted at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
 *   `constant_IV_size` : size of constant IV used in pattern encryption mode. When not set, guessed from the size of the `constant_IV` attribute.
 *   `constant_IV` : constant IV used for all samples in cbcs pattern encryption mode. If IV\_size is set, constant IV is ignored and each sample has a dedicated IV.  If the scheme type does not use constant IV and `first_IV` attribute is not present, this will be used as the first IV.
-*   `encryptSliceHeader`: enables old behaviour for cenc scheme for AVC in avc1 mode, for which slice headers (and other nal such as SEI) can be encrypted.
+*   `encryptSliceHeader`: enables old behavior for cenc scheme for AVC in avc1 mode, for which slice headers (and other nal such as SEI) can be encrypted.
 *   `clear_bytes`: number of bytes to leave in the clear for non NAL-based tracks. Only used in cbcs mode.
 *   `blockAlign`: for 'cenc' scheme, enforces block alignment (multiple of 16 bytes) for encrypted part of subsamples to avoid partial cipher blocks at the end of subsamples. The possible values are:
     *   **always**: always perform block alignment, even if resulting sample is not encrypted
@@ -103,13 +104,14 @@ The following example shows a simple GPAC DRM system info:
     *   **default**: performs block alignment unless the resulting sample would nit be encrypted. This is the default behaviour.
 
 *   `clearStsd`: indicates if a non-protected sample entry shall be used for non-protected samples. The possible values are:
-    *   **none**: no additionnal sample entry is used (default)
+    *   **none**: no additional sample entry is used (default)
     *   **before**: a clear sample entry is used for non-protected sample, declared before the protected sample entry in `stsd` box
     *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
 
 ## Key Element Semantics
 The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CrypTrack` Element.
 The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by `keyRoll` attribute.
+If the KID attribute is not specified, the key will match any KID in the file. Such a key should be placed after all other key declarations.
 
  The defined attributes are:
 *   `KID` : the ID of the key (KID in CENC) to use
