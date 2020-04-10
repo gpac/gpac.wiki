@@ -22,6 +22,7 @@
 <a id="mod-reload">__-mod-reload__</a>: unload / reload module shared libs when no longer used  
 <a id="for-test">__-for-test__</a>: disable all creation/modif dates and GPAC versions in files  
 <a id="old-arch">__-old-arch__</a>: enable compatibility with pre-filters versions of GPAC  
+<a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock by given amount in seconds  
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  

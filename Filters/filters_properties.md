@@ -149,7 +149,8 @@ TextualHeaders | str |  | OMA textual headers | OMTH
 PlaintextLen | luint |  | OMA size of plaintext data | OMPT    
 CryptInfo | str | D | URL (local file only) of crypt info file for this pid | ECRI    
 DecryptInfo | str | D | URL (local file only) of crypt info file for this pid - see decrypter help | EDRI    
-SenderNTP | luint | DP | Sender NTP time | NTPS    
+SenderNTP | luint | DP | NTP time at sender side or grabber side | NTPS    
+ReceiverNTP | luint | DP | Receiver NTP time (usually associated with the sender NTP property) | NTPR    
 Encrypted | bool |  | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through pid_set_info (no reconfigure) | EPCK    
 OMAPreview | luint |  | OMA Preview range  | ODPR    
 CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data] | PSSH    

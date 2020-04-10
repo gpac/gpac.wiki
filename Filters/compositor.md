@@ -110,6 +110,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="buf">__buf__</a> (uint, default: _3000_, updatable): playout buffer in ms. Overriden by BufferLenth property of input pid  
 <a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
 <a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
+<a id="ntpsync">__ntpsync__</a> (uint, default: _0_, updatable): ntp resync threshold (drops frame if their NTP is more than the given threshold above local ntp), 0 disables ntp drop  
 <a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
 <a id="noback">__noback__</a> (bool, default: _false_): ignore background nodes and viewport fill (usefull when dumping to PNG)  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
