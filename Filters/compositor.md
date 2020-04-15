@@ -86,7 +86,7 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 <a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
 <a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
 <a id="autofps">__autofps__</a> (bool, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
-<a id="vfr">__vfr__</a> (bool, default: _false_): only emit frames when changes are detected. Always true in player mode  
+<a id="vfr">__vfr__</a> (bool, default: _false_): only emit frames when changes are detected. Always true in player mode and when filter is dynamically loaded  
 <a id="dur">__dur__</a> (dbl, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  
 <a id="fsize">__fsize__</a> (bool, default: _false_, updatable): force the scene to resize to the biggest bitmap available if no size info is given in the BIFS configuration  
 <a id="mode2d">__mode2d__</a> (enum, default: _defer_, updatable): specify whether immediate drawing should be used or not  

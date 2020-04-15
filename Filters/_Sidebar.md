@@ -64,6 +64,7 @@
 [[Subtitle loader (txtin)|txtin]]  
 [[TTXT/TX3G decoder (ttxtdec)|ttxtdec]]  
 [[WebVTT decoder (vttdec)|vttdec]]  
+[[TTML decoder (ttmldec)|ttmldec]]  
 [[RTP/RTSP/SDP input (rtpin)|rtpin]]  
 [[File output (fout)|fout]]  
 [[Raw AAC to LATM writer (uflatm)|uflatm]]  
