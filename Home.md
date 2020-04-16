@@ -11,7 +11,7 @@ Additional resources not on this wiki:
 
 _Note: It is by no means exhaustive and might contain some errors or outdated information. Please raise any issue about the wiki, or GPAC in general, in the [GPAC issue tracker](https://github.com/gpac/gpac/issues)._
 
-_*Warning: The documentation in this wiki applies for GPAC 0.9.0 or above. The HowTos also assume GPAC 0.9.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.*_
+***Warning: The documentation in this wiki applies for GPAC 0.9.0 or above. The HowTos also assume GPAC 0.9.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.***
 
 
 | [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
