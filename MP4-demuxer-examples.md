@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Dexmuer examples
+[**HOME**](Home) » [**Build**](Build-Introduction) » Demuxer examples
 
 At the request of some people, we have added to GPAC some sample applications demonstrating how to use GPAC to demux MP4 files. 
 
