@@ -143,6 +143,10 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
   * [d]FPS[/FPS_den],h,m,s,f[,framespertick]: optional drop flag, framerate (integer or fractional), hours, minutes, seconds and frame number  
   * : `d` is an optional flag used to indicate that the counter is in drop-frame format  
   * : the `framespertick` is optional and defaults to round(framerate); it indicates the number of frames per counter tick  
+- :lastsampdur[=VAL]" sets duration of the last sample. `VAL` is formated as:  
+  * no value: use the previous sample duration  
+  * integer: indicate the duration in milliseconds  
+  * N/D: indicate the duration as fractional second  
 * :fstat: print filter session stats after import  
 * :fgraph: print filter session graph after import  
 * :sopt:[OPTS]: set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  

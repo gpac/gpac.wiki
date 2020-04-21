@@ -40,5 +40,6 @@ The filter does not produce any output nor feedback, it is up to the app develop
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
 * encode: same as network plus skip decoder config (used for hashing encoding results)  
+* encx: same as encode and skip bitrates, media data size and co  
   
   

@@ -88,5 +88,6 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
 * encode: same as network plus skip decoder config (used for hashing encoding results)  
+* encx: same as encode and skip bitrates, media data size and co  
   
   

@@ -19,6 +19,7 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`
 <a id="rti">__-rti__</a> (string): log run-time info (FPS, CPU, Mem usage) to given file  
 <a id="rtix">__-rtix__</a> (string): same as -rti but driven by GPAC logs  
 <a id="size">__-size__</a> (string): specify visual size WxH. If not set, scene size or video size is used  
+<a id="rti-refresh">__-rti-refresh__</a> (int): set refresh time in ms between two runt-time counters queries (default is 200)  
 <a id="no-thread">__-no-thread__</a>: disable thread usage (except for depending on driver audio)  
 <a id="no-audio">__-no-audio__</a>: disable audio  
 <a id="pause">__-pause__</a>:  pause at first frame  
