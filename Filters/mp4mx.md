@@ -29,7 +29,7 @@ Example
   
 The `store` mode allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
-The `cache` mode allows controling how DASH onDemand segments are generated:  
+The `vodcache` mode allows controling how DASH onDemand segments are generated:  
 -  When disabled, SIDX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX.  
 - When enabled, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
     
@@ -104,7 +104,7 @@ The box patch can either be a filename or the full XML string.
 * none: pssh is discarded  
   
 <a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
-<a id="cache">__cache__</a> (bool, default: _false_): enable temp storage for VoD dash modes - see filter help  
+<a id="vodcache">__vodcache__</a> (bool, default: _false_): enable temp storage for VoD dash modes - see filter help  
 <a id="noinit">__noinit__</a> (bool, default: _false_): do not produce initial moov, used for DASH bitstream switching mode  
 <a id="tktpl">__tktpl__</a> (enum, default: _yes_): use track box from input if any as a template to create new track  
 * no: disables template  

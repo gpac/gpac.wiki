@@ -18,6 +18,7 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
 <a id="nodisc">__nodisc__</a> (bool, default: _false_): ignore stream configuration changes while muxing, may result in broken streams  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="ffiles">__ffiles__</a> (bool, default: _false_): force complete files to be created for each segment in DASH modes  
+<a id="ffmt">__ffmt__</a> (str): force ffmpeg output format for the given URL  
 <a id="block_size">__block_size__</a> (uint, default: _4096_): block size used to read file when using avio context  
 <a id="*">__*__</a> (str):     any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffmx` and `gpac -hx ffmx:*`  
   
