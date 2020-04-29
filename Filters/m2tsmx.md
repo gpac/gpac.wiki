@@ -43,7 +43,11 @@ temi="#20#4,,#10#URL"
 ```  
 Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the third stream of program with ServiceID 10 (and nothing on second stream).  
   
+
+# Notes  
+  
 In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
+The filter  watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
   
   
 

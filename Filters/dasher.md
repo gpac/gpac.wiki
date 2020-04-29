@@ -52,7 +52,7 @@ Additional replacement strings (not DASH, not generic GPAC replacements but may 
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
-* $DS$ (Dash Suffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
+* $FS$ (FileSuffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
 _Note: these strings are replaced in the manifest templates elements._  
   
 

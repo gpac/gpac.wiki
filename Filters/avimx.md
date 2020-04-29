@@ -8,6 +8,11 @@ This filter may be automatically loaded during graph resolution.
   
 This filter multiplexes raw or compressed audio and video to produce an AVI output.  
   
+Unlike other multiplexing filters in GPAC, this filter is a sink filter and does not produce any PID to be redirected in the graph.  
+The filter can however use template names for its output, using the first input PID to resolve the final name.  
+The filter watches the property `FileNumber` on incoming packets to create new files.  
+  
+  
 
 # Options    
   

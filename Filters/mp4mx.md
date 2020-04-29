@@ -27,9 +27,9 @@ Example
 
 # Storage  
   
-The `store` mode allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
+The [store](#store) option allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
-The `vodcache` mode allows controling how DASH onDemand segments are generated:  
+The [vodcache](#vodcache) option allows controling how DASH onDemand segments are generated:  
 -  When disabled, SIDX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX.  
 - When enabled, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
     
@@ -51,6 +51,11 @@ src=source:1ItemID=1:#boxpatch=myfile.xml dst=mux.mp4
     
 The box patch is applied before writing the initial moov box in fragmented mode, or when writing the complete file otherwise.  
 The box patch can either be a filename or the full XML string.  
+    
+
+# Notes  
+  
+The filter  watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
   
   
 

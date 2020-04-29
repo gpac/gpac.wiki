@@ -167,6 +167,7 @@ NALUMaxSize | uint |  | Max size of NAL units in stream - changes are signaled t
 FileNumber | uint | P | Index of file when dumping to files | FNUM    
 FileName | str | P | Name of output file when dumping / dashing. Must be set on first packet belonging to new file | FNAM    
 IDXName | str | P | Name of index file when dashing MPEG-2 TS. Must be set on first packet belonging to new file | INAM    
+FileSuffix | str | P | File suffix name, replacement for $FS$ in tile templates | FSUF    
 EODS | bool | P | End of DASH segment | EODS    
 MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through pid_set_info (no reconfigure) | MFRS    
 AvgFrameSize | uint | D | Average size of frame in stream (isobmff only, static property) | AFRS    
