@@ -135,6 +135,18 @@ gpac -i source.mp4 cecrypt:cfile=DRM.xml @ -o protected.mp4
 gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4
 ```  
 
+File splitting has been replaced by a filter session used to split source file.
+
+```
+MP4Box -splitx 2:4 source.mp4 -out dest.mp4
+```  
+
+This is equivalent to  
+
+```
+gpac -i source.mp4 reframer:xround=closest:splitrange:xs=2000/1000:xe=2000/1000 @ -o dest.mp4
+```  
+
 
 All other functionalities of MP4Box are not available through a filter session. Some might make it one day (BIFS encoding for example), but most of them are not good candidates for filter-based processing and will only be available through MP4Box (track add/remove to existing file, image item add/remove to existing file, file hinting, ...).
 
