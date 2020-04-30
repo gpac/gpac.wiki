@@ -6,6 +6,12 @@ The following instructions will be based on Ubuntu and Debian. It should be easi
 
 To build only the MP4Box command line utility, you need to: 
 
+0. Install build tools
+
+```bash
+$ sudo apt-get install build-essential pkg-config git
+```
+
 1. Install zlib
 
 ```bash
