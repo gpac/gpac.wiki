@@ -11,7 +11,7 @@ This article explains the features of the log system and how to use it. For more
 
 The GPAC log system is based on two orthogonal concepts:
 
-*   **tools**: the theme of the log you want to listen to. For instance when playing a MPEG-TS file, you may want to hear about the container log; when player remote content, you may want to hear about the network log; when trying to find a deadlock (but there are obviously none in GPAC ;), you may want to hear about the mutex log. The complete list is provided below, in an appropriate section.
+*   **tools**: the category of the log you want to listen to. For instance when playing a MPEG-TS file, you may want to hear about the container log; when player remote content, you may want to hear about the network log; when trying to find a deadlock (but there are obviously none in GPAC ;), you may want to hear about the mutex log. The complete list is provided [here](core_logs).
 
 *   **levels**: the deepness of the log. You have to choose whether you want to know about errors only, or about any thing the developer thought right to signal for fellow developers.
 
@@ -25,50 +25,27 @@ The general syntax is:
 
 Concrete examples are given further in this article.
 
-# Available Tools
+# Example of available Tools
 
 ```
-GF_LOG_CORE      (core)     : log message from the core library
-                              (init, threads, network calls, etc)
-GF_LOG_CODING    (coding)   : log message from a raw media parser
-                              (BIFS, LASeR, A/V formats)
-GF_LOG_CONTAINER (container): log message from a bitstream parser
-                              (IsoMedia, MPEG-2 TS, OGG, ...)
-GF_LOG_NETWORK   (network)  : log message from the network/service
-                              stack (messages & co)
-GF_LOG_RTP       (rtp)      : log message from the RTP/RTCP stack
-                              (TS info) and packet structure & hinting (debug)
-GF_LOG_AUTHOR    (author)   : log message from authoring subsystem
-                              (file manip, import/export)
-GF_LOG_SYNC      (sync)     : log message from the sync layer of
-                              the terminal
+GF_LOG_CORE      (core)     : log message from the core library (init, threads, network calls, etc)
+GF_LOG_FILTERS    (filters) : log message from the filter session
+GF_LOG_CONTAINER (container): log message from a bitstream parser (IsoMedia, MPEG-2 TS, OGG, ...)
+GF_LOG_NETWORK   (network)  : log message from the network/service stack (messages & co)
+GF_LOG_RTP       (rtp)      : log message from the RTP/RTCP stack (TS info) and packet structure & hinting (debug)
+GF_LOG_AUTHOR    (author)   : log message from authoring subsystem (file manipulation, import/export)
 GF_LOG_CODEC     (codec)    : log message from a codec
-GF_LOG_PARSER    (parser)   : log message from any XML parser
-                              (context loading, etc)
-GF_LOG_MEDIA     (media)    : log message from the terminal/compositor,
-                              indicating media object state
-GF_LOG_SCENE     (scene)    : log message from the scene graph/
-                              scene_manager (handling of nodes and
-                              attribute modif, DOM core)
-GF_LOG_SCRIPT    (script)   : log message from the scripting engine
-                              APIs - does not cover alert() in the
+GF_LOG_PARSER    (parser)   : log message from any XML parser (context loading, etc)
+GF_LOG_COMPOSE   (compose)  : log message from compositor related to object drawing
+GF_LOG_MEDIA     (media)    : log message from the compositor related to media object playback
+GF_LOG_AUDIO     (audio)    : log message related to audio playback compositor
+GF_LOG_SCENE     (scene)    : log message from the scene graph/scene_manager (handling of nodes and attribute modif, DOM core)
+GF_LOG_MMIO      (mmio)     : log message from multimedia I/O devices (audio/video input/output, ...)
+GF_LOG_SCRIPT    (script)   : log message from the scripting engine APIs - does not cover alert() in the
                               script code itself
-GF_LOG_INTERACT  (interact) : log message from event handling
-GF_LOG_COMPOSE   (compose)  : log message from compositor
-GF_LOG_CACHE     (cache)    : log for video object cache
-GF_LOG_MMIO      (mmio)     : log message from multimedia I/O devices
-                              (audio/video input/output, ...)
-GF_LOG_RTI       (rti)      : log for runtime info (times, memory,
-                              CPU usage)
-GF_LOG_SMIL      (smil)     : log for SMIL timing and animation
-GF_LOG_MEMORY    (mem)      : log for memory tracker
-GF_LOG_AUDIO     (audio)    : log for audio compositor
-GF_LOG_MODULE    (module)   : generic Log for modules
-GF_LOG_MUTEX     (mutex)    : log for threads and mutexes
-GF_LOG_CONSOLE   (console)  : log for all messages coming from
-                              GF_Terminal or script alert()
-
-GF_LOG_ALL       (all)      : all previously listed logs
+GF_LOG_CONSOLE   (console)  : log for all messages coming from script alert()
+GF_LOG_APP       (app)      : log message for apps (MP4Box, gpac)
+GF_LOG_ALL       (all)      : all available logs
 ```
 
 # Available Levels
@@ -85,7 +62,7 @@ GF_LOG_DEBUG   (debug)  : log message is a debug info
 
 # Setting the log
 
-This section explains to the GPAC users the features of the default log implementation within the tools. If you're a developper you may also want to read the next section.
+This section explains to the GPAC users the features of the default log implementation within the tools. If you're a developer you may also want to read the next section.
 
 ## Default values
 
@@ -125,7 +102,7 @@ By default GPAC outputs its logs to stdout. However as you can see in the latest
 * `-log-file file`: sets output log file. Also works with `-lf`
 
 
-This behaviour depends on the application. It's up to you to implement this in your tools...
+This behavior is implemented by default in all applications in GPAC (MP4Box, gpac and MP4Client) and by any application forwarding their arguments to libgpac.
 
 # How to use the log
 
