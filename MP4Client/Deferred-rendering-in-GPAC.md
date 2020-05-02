@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**MP4Client**](MP4Client-Configuration) » Deferred rendering
 
-The GPAC compositor can render content in a special mode called "defer-debug". In this mode, only the rectangular regions of the window that have changed since the previous frame are drawn in each frame. 
+The GPAC compositor can render content in a special mode allowing to debug deferred rendering in 2D. In this mode, only the rectangular regions of the window that have changed since the previous frame are drawn in each frame. 
 
 To enable this mode, you need to modify the GPAC configuration file, by setting:
 - new arch: `mode2d` to `debug` in the `filter@compositor` section, or using `--mode2d=debug`
