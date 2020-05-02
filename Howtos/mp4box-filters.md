@@ -47,7 +47,8 @@ MP4Box -add source.aac:fstat -new file.mp4
 ```
 
 # Filtering input streams
-Assume you have an input file with several tracks/media streams, such as two video in AVC and HEVC, and audios in english and french, and you only want to import AVC and english audio from that source file.
+Assume you have an input file with several tracks/media streams, such as two videos in AVC and HEVC, and audios in english and french, and you only want to import AVC and english audio from that source file.
+
 With regular MP4Box usage, you would need to know the track IDs of the desired tracks. If you have a collection of such files with varying track IDs, you would need complex dumping and analyzing of the file tracks to extract their track IDs and import them.
 ```
 #get number of tracks
@@ -56,6 +57,7 @@ nbt=`MP4Box -tracks source.mp4`
 MP4Box -infon i source.mp4
 #grep AVC / eng / ... and decide if you want this track
 ```
+
 Thanks to the filter design and [link syntax](filters_general#expliciting-links-between-filters-link), you have a much simpler way to do this:
  
 ```
