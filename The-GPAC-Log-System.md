@@ -3,9 +3,9 @@
 
 # Introduction
 
-A log is a way of keeping record of what's happening when executing a software. The GPAC framework has log capabilities in order for you to see what's going on when packaging (MP4Box), or playing (MP4Client, Osmo4) your favorite multimedia content!
+A log is a way of keeping record of what's happening when executing a software. The GPAC framework has log capabilities in order for you to see what's going on when using MP4Box, gpac or MP4Client.
 
-This article explains the features embedded in the log system and how to use it.
+This article explains the features of the log system and how to use it. For more information on latest syntax and options, [check here](core_logs).
 
 # Overview
 
