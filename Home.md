@@ -1,8 +1,11 @@
-[[/images/gpac.png|align=center]]
-
+<p align="center">
+[[/images/gpac.png]]
+<br/>
 Welcome to the GPAC wiki.
+</p>
 
-Here you will find various information, documentation, and recipes on how to use and develop with GPAC. 
+
+You will find here various information, documentation, and recipes on how to use and develop with GPAC. 
 
 Additional resources not on this wiki:
 - current build status of GPAC: <a href="https://buildbot.gpac.io" target="_blank">buildbot.gpac.io</a>
