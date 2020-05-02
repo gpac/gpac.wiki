@@ -22,8 +22,7 @@
 
 [[GPAC Tests|GPAC_tests]]      
 
-**Developing**
+**Developing (old)**
 
 [[Basic Player Application|Basic Player Application using GPAC]]    
 [[MP4 demuxer examples]]    
-[[GPAC log system|The GPAC Log System]]  

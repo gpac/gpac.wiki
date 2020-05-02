@@ -1,5 +1,6 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos)
 
+[[Logging in GPAC|The GPAC Log System]]  
 [File Inspection](inspecting)  
 [Playback](Playback)  
 [Using RAW formats](raw-formats)  
