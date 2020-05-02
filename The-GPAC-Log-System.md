@@ -133,33 +133,7 @@ The code lies within the `src/utils/error.c` source file.
 
 The log system used in the GPAC open-source framework outputs to stdout.
 
-Exported functions are:
-
-```c
-/*log exits at first error assignment*/
-void gf_log_set_strict_error(Bool strict);
-
-/*gets string-formated log tools*/
-char *gf_log_get_tools_levels();
-
-/*log modules assignment*/
-void gf_log_set_tool_level(u32 tool, u32 level);
-
-/*assigns a user-defined callback for printing log messages*/
-gf_log_cbk gf_log_set_callback(void *usr_cbk, gf_log_cbk cbk);
-
-/*checks if a given tool is logged for the given level*/
-Bool gf_log_tool_level_on(u32 log_tool, u32 log_level);
-
-/*set log tools and levels according to the log_tools_levels string*/
-GF_Err gf_log_set_tools_levels(const char *log_tools_levels);
-
-/*modify log tools and levels*/
-GF_Err gf_log_modify_tools_levels(const char *val);
-
-/*set log level for a given tool*/
-void gf_log_set_tool_level(u32 tool, u32 level);
-```
+Check [libgpac doxygen](https://doxygen.gpac.io/group__log__grp.html) for available functions.
 
 ## Customizing your log
 
