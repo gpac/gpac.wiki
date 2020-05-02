@@ -100,5 +100,5 @@ This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
 gpac -gui
 gpac -gui source
 ```
-The main difference with the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
+The main difference with launching the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
 
