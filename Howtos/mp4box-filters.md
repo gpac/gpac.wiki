@@ -63,7 +63,14 @@ Thanks to the filter design and [link syntax](filters_general#expliciting-links-
 ```
 MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng -new dest.mp4
 ```
-This will assign option `SID=....` to the destination filter (the file muxer). The SID syntax in this example will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination muxer.
+This will assign option `SID=....` to the destination filter (the file muxer). The SID syntax in this example will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination muxer. 
+
+You can use any [property](filters_properties) defined in GPAC, and even check for multiple properties:
+
+```
+MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng#CodecID=aac -new dest.mp4
+```
+
 
 # Inserting a filter chain
  
