@@ -81,10 +81,24 @@ This is just a simple combine of the two
 
 The above command will play the first audio and first video tracks (and only these tracks) found in `source.mp4`.
 
-The gpac application comes with a set of default [aliases](gpac_general#using-aliases), one of which being `play`:
+The above command is equivalent to the default [alias](gpac_general#using-aliases) `-play`:
  
- ```gpac play source.mp4```
+ ```gpac -play source.mp4```
  
 As usual with gpac, you can also monitor the various filters used during the session at run time:
 
 ```gpac -r -i source.mp4 vout```
+
+# Media player
+The [GPAC player](MP4Client-Intro) being a simple wrapper around a filter session using the compositor as a sink, it can also be invoked using gpac application:
+
+```gpac compositor:player=gui```
+
+This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
+
+```
+gpac -gui
+gpac -gui source
+```
+The main difference with the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
+
