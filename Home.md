@@ -1,4 +1,4 @@
-[/images/gpac.png] Welcome to the GPAC wiki.
+[[/images/gpac.png]] Welcome to the GPAC wiki.
 
 Here you will find various information, documentation, and recipes on how to use and develop with GPAC. 
 
