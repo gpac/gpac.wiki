@@ -63,7 +63,7 @@ Thanks to the filter design and [link syntax](filters_general#expliciting-links-
 ```
 MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng -new dest.mp4
 ```
-This will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination muxer.
+This will assign option `SID=....` to the destination filter (the file muxer). The SID syntax in this example will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination muxer.
 
 # Inserting a filter chain
  
