@@ -2,7 +2,7 @@
 
 GPAC comes with a testsuite hosted [here](https://github.com/gpac/testsuite) and present as a submodule of GPAC main repository.
 
-If you did not clone GPAC using git `-recursive`options, you need to update the submodule:
+If you did not clone GPAC using git `-recursive` option, you need to update the submodule:
 ```
 git submodule update --init
 ```
