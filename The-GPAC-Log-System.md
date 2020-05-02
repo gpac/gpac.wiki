@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Log system
+[**HOME**](Home) » [**HOWTOs**](howtos) » Log system
 
 
 # Introduction
