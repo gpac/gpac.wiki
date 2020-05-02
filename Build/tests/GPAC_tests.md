@@ -2,6 +2,9 @@
 
 GPAC comes with a testsuite hosted [here](https://github.com/gpac/testsuite) and present as a submodule of GPAC main repository.
 
+The GPAC test suite is made of functionnal tests of MP4Box, gpac and MP4Client applications, and are a great source of examples for possible usage of GPAC.
+
+
 If you did not clone GPAC using git `-recursive` option, you need to update the submodule:
 ```
 git submodule update --init
