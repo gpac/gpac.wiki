@@ -39,11 +39,10 @@ GF_LOG_PARSER    (parser)   : log message from any XML parser (context loading, 
 GF_LOG_COMPOSE   (compose)  : log message from compositor related to object drawing
 GF_LOG_MEDIA     (media)    : log message from the compositor related to media object playback
 GF_LOG_AUDIO     (audio)    : log message related to audio playback compositor
-GF_LOG_SCENE     (scene)    : log message from the scene graph/scene_manager (handling of nodes and attribute modif, DOM core)
+GF_LOG_SCENE     (scene)    : log message from the scene graph/scene_manager (nodes and attribute modification, events)
 GF_LOG_MMIO      (mmio)     : log message from multimedia I/O devices (audio/video input/output, ...)
-GF_LOG_SCRIPT    (script)   : log message from the scripting engine APIs - does not cover alert() in the
-                              script code itself
-GF_LOG_CONSOLE   (console)  : log for all messages coming from script alert()
+GF_LOG_SCRIPT    (script)   : log message from the scripting engine bindings execution (not from scripts)
+GF_LOG_CONSOLE   (console)  : log for all messages coming from script alert() and print()
 GF_LOG_APP       (app)      : log message for apps (MP4Box, gpac)
 GF_LOG_ALL       (all)      : all available logs
 ```
