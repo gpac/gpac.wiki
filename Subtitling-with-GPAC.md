@@ -177,4 +177,5 @@ Rendering is automatically activated when using the compositor filter (e.g. in M
 It is also possible to render subtitles to image or video sequences:
 ```
 gpac -i source.vtt -o dump_$num$.png
+gpac -i source.vtt -o dump.264
 ```
