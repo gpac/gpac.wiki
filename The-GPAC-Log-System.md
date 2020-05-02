@@ -68,41 +68,43 @@ This section explains to the GPAC users the features of the default log implemen
 
 **The default GPAC implementation sets all the messages on, to the "warning" level**. The only exception is the `GF_LOG_CONSOLE` being set to `info` so that messages output by the user can be seen (for example you asked to write a message from your script to help you debug it).
 
-## Setting tools and levels on MP4Client
+## Setting tools and levels in GPAC
 
-MP4Client is the console-mode player of GPAC. Here is a screenshot of MP4Client executing with default logs:
+Here is a screenshot of MP4Client executing with default logs:
 
 ![](https://gpac.wp.imt.fr/files/2011/08/capture_log1.png)
 
 In this example GPAC says a PID from the MPEG2-TS stream is not supported (and therefore won't be decoded).
 
-MP4Client features several options related to logging:
+GPAC apps features several options related to logging:
 
 ```
--logs log_args: sets log tools and levels, formatted as a ':'-separated list of toolX[:toolZ]@levelX
+-logs=log_args: sets log tools and levels, formatted as a ':'-separated list of toolX[:toolZ]@levelX
 ```
 
 Here is an example, which sets all messages to the `warning` level (default level for all tools) except `core`, `audio` and `mem` that are set to the `debug` level, and `container` and `sync` that are set to the `error` level:
 
 ```
--logs core:audio:mem@debug:container:sync@error
+-logs=core:audio:mem@debug:container:sync@error
 ```
 
 Other log options are:
 
 * `-strict-error`:  exit when the player reports its first error
-* `-log-file file`: sets output log file. Also works with -lf
+* `-log-file=file`: sets output log file. Also works with -lf
 
 
-## Choosing an output channel
+## Choosing an output for logs
 
-By default GPAC outputs its logs to stdout. However as you can see in the latest example from the previous section, MP4Client features a `-log-file` option:
+By default GPAC outputs its logs to stdout. However as you can see in the latest example from the previous section, GPAC applications feature a `-log-file` option:
 
 
-* `-log-file file`: sets output log file. Also works with `-lf`
-
+* `-log-file=file`: sets output log file. Also works with `-lf`
 
 This behavior is implemented by default in all applications in GPAC (MP4Box, gpac and MP4Client) and by any application forwarding their arguments to libgpac.
+
+## Disabling color logs
+By default logs are colorized when output on stdout. You can disable this by using the `ncl` log keyword, e.g. `-logs=ncl` or `-logs=ncl:container:sync@error`.
 
 # How to use the log
 
