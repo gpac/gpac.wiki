@@ -27,35 +27,33 @@ Concrete examples are given further in this article.
 
 # Example of available Tools
 
-```
-GF_LOG_CORE      (core)     : log message from the core library (init, threads, network calls, etc)
-GF_LOG_FILTERS    (filters) : log message from the filter session
-GF_LOG_CONTAINER (container): log message from a bitstream parser (IsoMedia, MPEG-2 TS, OGG, ...)
-GF_LOG_NETWORK   (network)  : log message from the network/service stack (messages & co)
-GF_LOG_RTP       (rtp)      : log message from the RTP/RTCP stack (TS info) and packet structure & hinting (debug)
-GF_LOG_AUTHOR    (author)   : log message from authoring subsystem (file manipulation, import/export)
-GF_LOG_CODEC     (codec)    : log message from a codec
-GF_LOG_PARSER    (parser)   : log message from any XML parser (context loading, etc)
-GF_LOG_COMPOSE   (compose)  : log message from compositor related to object drawing
-GF_LOG_MEDIA     (media)    : log message from the compositor related to media object playback
-GF_LOG_AUDIO     (audio)    : log message related to audio playback compositor
-GF_LOG_SCENE     (scene)    : log message from the scene graph/scene_manager (nodes and attribute modification, events)
-GF_LOG_MMIO      (mmio)     : log message from multimedia I/O devices (audio/video input/output, ...)
-GF_LOG_SCRIPT    (script)   : log message from the scripting engine bindings execution (not from scripts)
-GF_LOG_CONSOLE   (console)  : log for all messages coming from script alert() and print()
-GF_LOG_APP       (app)      : log message for apps (MP4Box, gpac)
-GF_LOG_ALL       (all)      : all available logs
-```
+- GF_LOG_CORE      (core)     : log message from the core library (init, threads, network calls, etc)
+- GF_LOG_FILTERS    (filters) : log message from the filter session
+- GF_LOG_CONTAINER (container): log message from a bitstream parser (IsoMedia, MPEG-2 TS, OGG, ...)
+- GF_LOG_NETWORK   (network)  : log message from the network/service stack (messages & co)
+- GF_LOG_RTP       (rtp)      : log message from the RTP/RTCP stack (TS info) and packet structure & hinting (debug)
+- GF_LOG_AUTHOR    (author)   : log message from authoring subsystem (file manipulation, import/export)
+- GF_LOG_CODEC     (codec)    : log message from a codec
+- GF_LOG_PARSER    (parser)   : log message from any XML parser (context loading, etc)
+- GF_LOG_COMPOSE   (compose)  : log message from compositor related to object drawing
+- GF_LOG_MEDIA     (media)    : log message from the compositor related to media object playback
+- GF_LOG_AUDIO     (audio)    : log message related to audio playback compositor
+- GF_LOG_SCENE     (scene)    : log message from the scene graph/scene_manager (nodes and attribute modification, events)
+- GF_LOG_MMIO      (mmio)     : log message from multimedia I/O devices (audio/video input/output, ...)
+- GF_LOG_SCRIPT    (script)   : log message from the scripting engine bindings execution (not from scripts)
+- GF_LOG_CONSOLE   (console)  : log for all messages coming from script alert() and print()
+- GF_LOG_APP       (app)      : log message for apps (MP4Box, gpac)
+- GF_LOG_ALL       (all)      : all available logs
+
 
 # Available Levels
 
-```
-GF_LOG_QUIET   (quiet)  : disable all Log message
-GF_LOG_ERROR   (error)  : log message describes an error
-GF_LOG_WARNING (warning): log message describes a warning
-GF_LOG_INFO    (info)   : log message is informational (state, etc..)
-GF_LOG_DEBUG   (debug)  : log message is a debug info
-```
+- GF_LOG_QUIET   (quiet)  : disable all Log message
+- GF_LOG_ERROR   (error)  : log message describes an error
+- GF_LOG_WARNING (warning): log message describes a warning
+- GF_LOG_INFO    (info)   : log message is informational (state, etc..)
+- GF_LOG_DEBUG   (debug)  : log message is a debug info
+
 
 **/!\\ Note** that these levels apply to GPAC, not to the content being processed. For instance `GF_LOG_ERROR` is intended to signal GPAC has encountered a serious error. On the contrary, if you read an MPEG-TS files containing some errors that are correctly handled by GPAC, you should use the `GF_LOG_WARNING` channel.
 
