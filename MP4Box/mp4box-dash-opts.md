@@ -3,9 +3,8 @@
 # DASH Options  
   
 Also see:  
-- the [dasher `gpac -h dash`](dasher) filter documentation  
+- the [dasher `gpac -h dasher`](dasher) filter documentation  
 - [[online DASH Intro doc|DASH Introduction]].  
-- [[online MP4Box DASH support doc|DASH Support in MP4Box]].  
   
 
 # Specifying input files  

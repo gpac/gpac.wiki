@@ -339,8 +339,8 @@ aac | MPEG-4 AAC Audio
 aac,aac2m | MPEG-2 AAC Audio Main    
 aac,aac2l | MPEG-2 AAC Audio Low Complexity    
 aac,aac2s | MPEG-2 AAC Audio Scalable Sampling Rate    
-mp3,m2a | MPEG-2 Audio    
 mp3,m1a | MPEG-1 Audio    
+mp3,m2a | MPEG-2 Audio    
 h263 | H263 Video    
 h263 | H263 Video    
 hvt1 | HEVC tiles Video    
