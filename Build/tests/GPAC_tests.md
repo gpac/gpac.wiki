@@ -1,5 +1,31 @@
 [**HOME**](Home) » [**Build**](Build-Introduction) » Testing
 
-GPAC comes with a testsuite hosted [here](https://github.com/gpac/testsuite).
+GPAC comes with a testsuite hosted [here](https://github.com/gpac/testsuite) and present as a submodule of GPAC main repository.
 
+If you did not clone GPAC using git `-recursive`options, you need to update the submodule:
+```
+git submodule update --init
+```
 
+It is suggested to sync external media not hosted on github:
+```
+cd testsuite
+./make_tests.sh -sync-media -clean
+```
+
+You can then run the full test suite:
+```
+./make_tests.sh
+```
+
+or only a subset of the test suite for faster tests:
+```
+./make_tests.sh -quick
+```
+
+If you wish to run a particular test (eg; hls generation) and check the output files:
+```
+./make_tests.sh -tmp scripts/hls-gen.sh
+```
+
+For more information on the test suite, check [testsuite/README.md](https://github.com/gpac/testsuite).
