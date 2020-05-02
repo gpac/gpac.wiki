@@ -170,4 +170,11 @@ Note that it is also possible using a combination of those steps to convert TTXT
 
 As a consequence of the packaging, it is possible to create DASH content using those formats.
 
-Finally, GPAC's players support playback of text:tx3g (natively) and text:wvtt (through JavaScript conversion to SVG).
+# Rendering support
+GPAC support rendering of text:tx3g, text:wvtt and subt:stpp. The former is natively supported while the laters are supported through JavaScript by converting WebVTT or TTML samples to SVG.
+
+Rendering is automatically activated when using the compositor filter (e.g. in MP4Client or through `gpac -gui`).
+It is also possible to render subtitles to image or video sequences:
+```
+gpac -i source.vtt -o dump_$num$.png
+```
