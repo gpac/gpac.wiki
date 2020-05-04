@@ -3,7 +3,7 @@
 # DASH Options  
   
 Also see:  
-- the [dasher `gpac -h dasher`](dasher) filter documentation  
+- the [dasher `gpac -h dash`](dasher) filter documentation  
 - [[online DASH Intro doc|DASH Introduction]].  
   
 

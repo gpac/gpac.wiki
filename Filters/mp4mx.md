@@ -30,8 +30,10 @@ Example
 The [store](#store) option allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
 The [vodcache](#vodcache) option allows controling how DASH onDemand segments are generated:  
--  When disabled, SIDX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX.  
-- When enabled, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
+- If set to `on`, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
+- If set to `insert`, SIDX/SSIX will be injected upon completion of the file by shifting bytes in file. In this case, no padding is required but this might not be compatible with all output sinks and will take longer to write the file.  
+- If set to `replace`, SIDX/SSIX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX. If input pids have the properties `DSegs` set, this will be as the number of segments.  
+The `on` and `insert` modes will produce exactly the same file, while the mode `replace` may inject a `free` box before the sidx.  
     
 
 # Custom boxes  
@@ -109,7 +111,11 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 * none: pssh is discarded  
   
 <a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
-<a id="vodcache">__vodcache__</a> (bool, default: _false_): enable temp storage for VoD dash modes - see filter help  
+<a id="vodcache">__vodcache__</a> (enum, default: _replace_): enable temp storage for VoD dash modes - see filter help  
+* on: use temp storage of complete file for sidx and ssix injection  
+* insert: insert sidx and ssix by shifting bytes in output file  
+* replace: precompute pace requirements for sidx and ssix and rewrite file range at end  
+  
 <a id="noinit">__noinit__</a> (bool, default: _false_): do not produce initial moov, used for DASH bitstream switching mode  
 <a id="tktpl">__tktpl__</a> (enum, default: _yes_): use track box from input if any as a template to create new track  
 * no: disables template  
