@@ -13,14 +13,11 @@
 - [[Other Features|mp4box-other-opts]]  
 
 
-**Encryption XML Syntax**
+**Syntax for Internal XML Formats**
 
 [[Common Encryption]]  
 [[ISMACryp]]  
 [[OMA DRM]]  
-
-
-**GPAC Timed Text XML Syntax**
 [[TTXT Format|TTXT Format Documentation]]  
 
 
