@@ -19,14 +19,14 @@
 [[ISMACryp]]  
 [[OMA DRM]]  
 [[TTXT Format|TTXT Format Documentation]]  
-
-
-**Misc Features**
-
 [[XML Binary Format|XML-Binary]]  
 [[XML Box Patch Format|BoxPatch]]  
 [[NHML Format]]  
 [[NHNT Format]]  
+
+
+**Misc Features**
+
 [[SVC|SVC Support in MP4Box]]  
 [[HEVC|MPEG-HEVC Support in GPAC]]  
 [[HEIF|GPAC support for HEIF]]  
