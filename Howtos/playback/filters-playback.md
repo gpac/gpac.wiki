@@ -89,16 +89,3 @@ As usual with gpac, you can also monitor the various filters used during the ses
 
 ```gpac -r -i source.mp4 vout```
 
-# Media player
-The [GPAC player](MP4Client-Intro) being a simple wrapper around a filter session using the compositor as a sink, it can also be invoked using gpac application:
-
-```gpac compositor:player=gui```
-
-This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
-
-```
-gpac -gui
-gpac -gui source
-```
-The main difference with launching the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
-

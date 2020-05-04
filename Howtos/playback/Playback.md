@@ -2,11 +2,26 @@
 
 
 
+# Introduction player
 GPAC can playback content in two main ways:
 - through a dedicated [player](MP4Client-Intro), providing a hardcoded media pipeline for decoding and rendering interactive content.
 - through filter chains
 
-The client being a simple wrapper around a filter session, most of the operations done by the client can be integrated in a filter chain thanks to the [Compositor](compositor) filter.
-
 This section of the wiki discusses various use cases for content playback with GPAC.
+
+# Media player
+The [GPAC player](MP4Client-Intro) being a simple wrapper around a filter session using the  [Compositor](compositor) filter as a sink, most of the operations done by the client can also be integrated in a filter chain.
+ 
+The player can also be invoked using [gpac](gpac_general) application:
+
+```gpac compositor:player=gui```
+
+This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
+
+```
+gpac -gui
+gpac -gui source_url
+```
+
+The main difference with launching the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
 
