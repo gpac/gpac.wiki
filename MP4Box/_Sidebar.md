@@ -13,9 +13,8 @@
 - [[Other Features|mp4box-other-opts]]  
 
 
-**Encryption**
+**Encryption XML Syntax**
 
-[[Introduction|Encryption Introduction]]    
 [[Common Encryption]]  
 [[ISMACryp]]  
 [[OMA DRM]]  
