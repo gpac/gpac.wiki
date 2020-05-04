@@ -6,7 +6,6 @@
 [Encoding](encoding)  
 [Using data pipes](pipes)  
 [Using sockets](sockets)  
-[Overlay & Composition](olay-composition)  
 [MP4Box and filters](mp4box-filters)  
 [Custom ISOBMFF files](custom-boxes)
 [Simulating Real-Time sources](realtime)  
