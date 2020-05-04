@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » BT and XMT tips
+[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Scene Description**](SceneCodingIntro) » BT and XMT tips
 
 
 ## Minimal Stream Descriptors for MP4Box (BT and XMT)

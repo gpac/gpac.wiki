@@ -19,3 +19,7 @@
 [[DASH & HLS|DASH Introduction]]  
 
 [[Encryption|Encryption Introduction]]  
+
+[[Scene Description|SceneCodingIntro]]  
+
+[[Subtitles|Subtitling with GPAC]]  
