@@ -19,7 +19,7 @@ This will dump item 2 into `dump.hvc`.
 
 This however requires the item ID, hence an inspection of the file prior to extracting the item.
 
-To avoid this, another possibility is to use gpac, as follows:
+To avoid this, you can use gpac as follows:
 ```
 gpac -i source.mp4 -o dump_$ItemID$.hvc:clone
 ```
