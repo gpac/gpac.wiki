@@ -24,4 +24,6 @@
 
 [[Subtitles|Subtitling with GPAC]]  
 
+[[HEIF|GPAC support for HEIF]]  
+
 [[Archives|Archives]]  

@@ -27,5 +27,4 @@
 
 **Misc Features**
 
-[[HEIF|GPAC support for HEIF]]  
 [[Language tagging|Language tagging in GPAC]]  
