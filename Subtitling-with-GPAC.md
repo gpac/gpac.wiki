@@ -170,6 +170,15 @@ Note that it is also possible using a combination of those steps to convert TTXT
 
 As a consequence of the packaging, it is possible to create DASH content using those formats.
 
+Given that importers and exporters of MP4Box are simply wrappers on a filter session, the following syntaxes are also possible:
+```
+gpac -i subtitle.srt -o sub.mp4
+gpac -i subtitle.srt -o sub.vtt
+gpac -i sub.mp4 -o sub.vtt
+...
+```
+
+ 
 # Rendering support
 GPAC support rendering of text:tx3g, text:wvtt and subt:stpp. The former is natively supported while the laters are supported through JavaScript by converting WebVTT or TTML samples to SVG.
 
