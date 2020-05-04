@@ -27,7 +27,5 @@
 
 **Misc Features**
 
-[[SVC|SVC Support in MP4Box]]  
 [[HEIF|GPAC support for HEIF]]  
 [[Language tagging|Language tagging in GPAC]]  
-[[Dump TS streams|Use MP4Box to dump and analyze broadcast TS streams]]  
