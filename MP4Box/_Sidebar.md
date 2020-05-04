@@ -20,11 +20,8 @@
 [[OMA DRM]]  
 
 
-**Subtitles**
-
-[[Introduction|Subtitling with GPAC]]  
+**GPAC Timed Text XML Syntax**
 [[TTXT Format|TTXT Format Documentation]]  
-[[EBU-TTD|EBU-TTD support in GPAC]]  
 
 **Scene coding**
 

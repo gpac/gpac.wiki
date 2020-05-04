@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Subtitles**](Subtitling-with-GPAC) » EBU-TTD
+[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Subtitles**](Subtitling-with-GPAC) » EBU-TTD
 
 EBU released two specifications recently:
 
