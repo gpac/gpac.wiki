@@ -19,7 +19,13 @@ The player can also be invoked using [gpac](gpac_general) application:
 This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
 
 ```
+#help on GUI options
+gpac -gui -h
+
+#launching the GUI
 gpac -gui
+
+#launching the GUI with a target URL
 gpac -gui source_url
 ```
 
