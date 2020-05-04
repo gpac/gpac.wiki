@@ -15,8 +15,8 @@
 **Categories**
 - [[DASH & HLS|DASH Introduction]]  
 - [[Encryption|Encryption Introduction]]  
-- [[JavaScript Filters]](jsfilter)  
-- [[Playback]](Playback)  
+- [JavaScript Filters](jsfilter)  
+- [Playback](Playback)  
 - [[Scene Description|SceneCodingIntro]]  
 - [[Subtitles|Subtitling with GPAC]]  
 - [[HEIF|GPAC support for HEIF]]  
