@@ -2,7 +2,6 @@
 
 [[Logging in GPAC|The GPAC Log System]]  
 [File Inspection](inspecting)  
-[Playback](Playback)  
 [Using RAW formats](raw-formats)  
 [Encoding](encoding)  
 [Using data pipes](pipes)  
@@ -20,6 +19,7 @@
 
 [JavaScript Filters](jsfilter)  
 
+[Playback](filters-playback)  
 
 [[Scene Description|SceneCodingIntro]]  
 
