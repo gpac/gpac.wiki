@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**DASH**](DASH-Introduction) » Key-frame alignment
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » Key-frame alignment
 
 
 When packaging encoded content for DASH, a lot of issues come from misalignment of key-frames across the different encoded qualities. This page describes how to check key-frame alignment. 

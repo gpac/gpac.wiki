@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**DASH**](DASH-Introduction) » HEVC Tiling
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » HEVC Tiling
 
 
 GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walkthrough on how to build such sequences.

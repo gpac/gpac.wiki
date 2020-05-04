@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**DASH**](DASH-Introduction) » fmp4 HLS
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » fmp4 HLS
 
 Apple has announced during WWDC2016 the support for fragmented MP4 files in HLS:
 
