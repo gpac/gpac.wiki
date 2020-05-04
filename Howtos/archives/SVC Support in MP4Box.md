@@ -1,9 +1,9 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos) » [**Archives**](Archives) » SVC
 
-MP4Box can be used to import an Scalable Video Coding (SVC) bitstream into a ISO Base Media file.
+GPAC supports packaging and playback of Scalable Video Coding (SVC) and layered-HEVC (L-HEVC).
 
 
-### Splitting SVC layers into ISOBMF
+### Splitting SVC or L-HEVC layers into ISOBMF
 
 Base syntax:
 
@@ -11,7 +11,7 @@ Base syntax:
 MP4Box -add inputfile:svcmode=MODE outputname.mp4
 ```
 
-**`MODE`** is one of three values:
+The `svcmode` option defines how the SVC or L-HEVC bitstream is imported. **`MODE`** is one of three values:
 
 *   **merged** (default mode): the imported file has only one track containing the AVC base layer and all SVC enhancement layers.  
   
@@ -35,12 +35,17 @@ It is also possible to export the SVC tracks in raw format, using one of two bas
 
 ### MPEG-2 TS Encapsulation
 
-SVC can now be imported in MPEG-2 TS one PID per layer, using ISOBMF files where each SVC tracks are in different layers. No specific option is required for the MP42TS utility.
+SVC and L-HEVC can be imported in MPEG-2 TS one PID per layer, using ISOBMF files where each SVC or L-HEVC tracks are in different layers.
+
 
 ### RTP streaming and hinting Encapsulation
 
 SVC files can now be hinted or streamed over RTP according to the [IETF RFC](http://tools.ietf.org/html/rfc6190) using MP4Box, with one RTP stream PID per layer, using ISOBMF source files where each SVC tracks are in different layers. No specific option is required for the MP4Boxutility.
 
-### Improved SVC Playback
+Support for L-HEVC over RTP is experimental and has not been tested with third-party implementations.
 
-Thanks to the OpenSVC decoder, all these SVC transport modes are now supported for playback in GPAC. Switching between layers is achieved using ctrl+h (for high) and ctrl+l (low). SVC Switching now implies shutting down the associated network streams (stops multicast socket or PID filtering).
+### SVC and L-HEVC Playback
+
+The playback of SVC is done through the OpenSVC decoder, the playback of L-HEVC is done through the OpenHEVC decoder.
+
+All these scalable transport modes are supported for playback in GPAC. Switching between layers is achieved using ctrl+h (for high) and ctrl+l (low). This switching will automatically shut down the associated network streams (stops multicast socket or PID filtering).
