@@ -3,4 +3,4 @@
 
 [[Introduction|GPAC support for HEIF]]  
 [[Image extraction|heif-extraction]]  
-[[HEIF from video|heif-import]]  
+[[HEIF creation|heif-import]]  
