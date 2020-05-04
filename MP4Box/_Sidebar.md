@@ -24,7 +24,3 @@
 - [[NHML Format]]  
 - [[NHNT Format]]  
 
-
-**Misc Features**
-
-[[Language tagging|Language tagging in GPAC]]  
