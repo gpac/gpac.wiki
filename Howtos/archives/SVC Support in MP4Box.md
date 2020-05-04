@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » SVC
+[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Archives**](Archives) » SVC
 
 MP4Box can be used to import an Scalable Video Coding (SVC) bitstream into a ISO Base Media file.
 
