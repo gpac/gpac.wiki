@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » JS 2D Graphics
+[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JS 2D Graphics
 
 
 # Overview

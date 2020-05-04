@@ -9,9 +9,6 @@
 [Using sockets](sockets)  
 [Overlay & Composition](olay-composition)  
 [MP4Box and filters](mp4box-filters)  
-[JavaScript Filters](jsfilter)  
-[JS 2D Graphics](evg)  
-[JS 3D Graphics](webgl)  
 [Custom ISOBMFF files](custom-boxes)
 [Simulating Real-Time sources](realtime)  
  
@@ -19,6 +16,9 @@
 [[DASH & HLS|DASH Introduction]]  
 
 [[Encryption|Encryption Introduction]]  
+
+[JavaScript Filters](jsfilter)  
+
 
 [[Scene Description|SceneCodingIntro]]  
 
