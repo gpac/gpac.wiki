@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Encryption**](Encryption Introduction) » Encryption and Filters
+[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Encryption**](Encryption-Introduction) » Encryption and Filters
 
 
 # Overview
