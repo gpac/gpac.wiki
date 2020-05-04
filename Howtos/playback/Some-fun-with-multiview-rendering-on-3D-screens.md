@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Client**](MP4Client-Configuration) » Multiview rendering
+[**HOME**](Home) » [**HOWTOs**](howtos) » **Playback** » Multiview rendering
 
 GPAC can now support various output type and view number, but requires OpenGL to do so. 
 

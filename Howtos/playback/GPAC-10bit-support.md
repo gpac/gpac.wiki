@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Client**](MP4Client-Configuration) » 10bit support
+[**HOME**](Home) » [**HOWTOs**](howtos) » **Playback** » 10bit output support
 
 GPAC supports 10bit display and 10bit video decoding. 
 
