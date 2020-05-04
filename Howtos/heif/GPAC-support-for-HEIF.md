@@ -26,7 +26,7 @@ The following command line will do the same but for the next IDR frame after the
 MP4Box -add-image file.hvc:time=1.2:primary -ab heix -new image.heic
 ```
 
-Finally, the following command line will take a tiled HEVC stream (as described in [[this page|HEVC Tile-based adaptation guide]] and generate one item per tile and one item for the entire image.
+Finally, the following command line will take a tiled HEVC stream (as described in [[this page|HEVC Tile-based adaptation guide]]) and generate one item per tile and one item for the entire image.
 
 ```
 MP4Box -add-image tiled.hvc:split_tiles:primary -ab heic -new tiled.heic
