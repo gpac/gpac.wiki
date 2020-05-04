@@ -66,7 +66,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>subt:stpp</td>
 
-<td>Tracks containing samples whose payload are XML documents. This format is defined by MPEG. All samples carry one entire XML document and use the same XML language. Further information stored in the Sample Entry box (such as namespace) and possibly in the XML samples is required to precisely identify the XML languages of those subtitles. This is currently used to carry <a href="http://www.w3.org/TR/ttaf1-dfxp/">TTML</a>, <a href="https://www.smpte.org/sites/default/files/st2052-1-2010.pdf">SMPTE-TT</a> or <a href="https://tech.ebu.ch/docs/tech/tech3381.pdf">EBU-TT</a> (more on <a href="https://gpac.wp.imt.fr/2014/08/23/ebu-ttd-support-in-gpac/">GPAC support for EBU-TTD</a>) but may be used by any other XML format. A particular version of this format is adopted by DECE.</td>
+<td>Tracks containing samples whose payload are XML documents. This format is defined by MPEG. All samples carry one entire XML document and use the same XML language. Further information stored in the Sample Entry box (such as namespace) and possibly in the XML samples is required to precisely identify the XML languages of those subtitles. This is currently used to carry <a href="http://www.w3.org/TR/ttaf1-dfxp/">TTML</a>, <a href="https://www.smpte.org/sites/default/files/st2052-1-2010.pdf">SMPTE-TT</a> or <a href="https://tech.ebu.ch/docs/tech/tech3381.pdf">EBU-TT</a> (more on <a href="EBU-TTD-support-in-GPAC">GPAC support for EBU-TTD</a>) but may be used by any other XML format. A particular version of this format is adopted by DECE.</td>
 
 </tr>
 
@@ -97,7 +97,7 @@ _MP4Box subtitle import/export capabilities_
 
 The associated command lines using MP4Box are as follows:
 
-1.   Importing [GPAC Timed Text XML](https://gpac.wp.imt.fr/mp4box/ttxt-format-documentation/) as a 3GPP Timed Text track (text:tx3g):
+1.   Importing [GPAC Timed Text XML](TTXT-Format-Documentation) as a 3GPP Timed Text track (text:tx3g):
     
     ```
     MP4Box -add file.ttxt output.mp4
