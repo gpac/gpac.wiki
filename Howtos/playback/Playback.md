@@ -2,7 +2,7 @@
 
 
 
-# Introduction player
+# Introduction
 GPAC can playback content in two main ways:
 - through a dedicated [player](MP4Client-Intro), providing a hardcoded media pipeline for decoding and rendering interactive content.
 - through filter chains
