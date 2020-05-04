@@ -39,5 +39,16 @@ For more options, look at `MP4Box -h meta`.
 Playback of HEIF (avc and hevc codecs) is also possible using MP4Client, using the usual syntax:
 
 ```
-MP4Client url
+MP4Client heif_url
+```
+
+or using gpac:
+```
+gpac -i heif_url vout
+```
+
+for HEIF collections, the source can be played as a file sequence:
+```
+gpac -i heif_url:itt vout
+MP4Client heif_url --itt
 ```
