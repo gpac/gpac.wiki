@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » Scene Description
+[**HOME**](Home) » [**HOWTOs**](Howtos) » Scene Description
 
 # Multimedia scene description 
 
@@ -7,7 +7,7 @@ GPAC supports a variety of scene description languages:
 - MPEG-4 BIFS, in its binary form, [text](MPEG-4-BIFS-Textual-Format) form and [XML](MPEG-4-XMT-Format) form
 - Web3D VRML97 and X3D
 - SVG 1.2 Tiny profile
-- MPEG-4 ASeR
+- MPEG-4 LASeR
 - A subset of SWF (Adobe Flash)
 
 MP4Box supports encoding of BIFS and LASeR, as well as various conversions operations. A detailed list of supported operations is provided [here](mp4box-scene-opts).
