@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » [**DASH & HLS**]
+[**HOME**](Home) » [**HOWTOs**](Howtos) » DASH & HLS
 
 
 **DASH**
