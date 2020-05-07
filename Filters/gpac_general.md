@@ -83,7 +83,11 @@ The following libgpac core options allow customizing the filter session:
     
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
-<a id="no-block">__-no-block__</a>: disable blocking mode of filters  
+<a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
+* no: enable blocking mode  
+* fanout: disable blocking on fanout, unblocking the PID as soon as one of its destinations requires a packet  
+* all: disable blocking  
+  
 <a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
 <a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  

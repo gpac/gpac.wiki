@@ -110,6 +110,7 @@
 [[FLAC reframer (rfflac)|rfflac]]  
 [[ProRes reframer (rfprores)|rfprores]]  
 [[MPEG Transport Stream splitter (tssplit)|tssplit]]  
+[[COmpressed bitstream rewriter (bsrw)|bsrw]]  
 [[FFMPEG demuxer (ffdmx)|ffdmx]]  
 [[FFMPEG decoder (ffdec)|ffdec]]  
 [[FFMPEG AV Capture (ffavin)|ffavin]]  

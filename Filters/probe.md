@@ -12,7 +12,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 
 # Options    
   
-<a id="log">__log__</a> (str, default: _stderr_, minmax: fileName, stderr or stdout): set inspect log filename  
+<a id="log">__log__</a> (str, default: _stderr_, minmax: fileName, stderr or stdout, updatable): set inspect log filename  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
 * pck: dump full packet  
 * blk: dump packets before reconstruction  
@@ -20,22 +20,22 @@ The filter does not produce any output nor feedback, it is up to the app develop
 * raw: dump source packets without demuxing  
   
 <a id="interleave">__interleave__</a> (bool, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
-<a id="deep">__deep__</a> (bool, default: _false_): dump packets along with PID state change, implied when [fmt](#fmt) is set  
-<a id="props">__props__</a> (bool, default: _true_): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
+<a id="deep">__deep__</a> (bool, default: _false_, updatable): dump packets along with PID state change, implied when [fmt](#fmt) is set  
+<a id="props">__props__</a> (bool, default: _true_, updatable): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
 <a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_WARNING_ heavy!), ignored when [fmt](#fmt) is set (see filter help)  
 <a id="fmt">__fmt__</a> (str, updatable): set packet dump format (see filter help)  
 <a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$ 'or "pid."  
 <a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
-<a id="info">__info__</a> (bool, default: _false_): monitor PID info changes  
-<a id="pcr">__pcr__</a> (bool, default: _false_): dump M2TS PCR info  
+<a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
+<a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
-<a id="analyze">__analyze__</a> (bool, default: _false_): analyze sample content (NALU, OBU)  
-<a id="xml">__xml__</a> (bool, default: _false_): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
-<a id="fftmcd">__fftmcd__</a> (bool, default: _false_): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
-<a id="dtype">__dtype__</a> (bool, default: _false_): dump property type  
-<a id="test">__test__</a> (enum, default: _no_): skip predefined set of properties, used for test mode  
+<a id="analyze">__analyze__</a> (bool, default: _false_, updatable): analyze sample content (NALU, OBU)  
+<a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
+<a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
+<a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
+<a id="test">__test__</a> (enum, default: _no_, updatable): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
