@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » COmpressed bitstream rewriter
+[**HOME**](Home) » [**Filters**](Filters) » Compressed bitstream rewriter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# COmpressed bitstream rewriter  
+# Compressed bitstream rewriter  
   
 Register name used to load filter: __bsrw__  
 This filter is not checked during graph resolution and needs explicit loading.  

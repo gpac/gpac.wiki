@@ -5,6 +5,7 @@
   
 Register name used to load filter: __dasher__  
 This filter may be automatically loaded during graph resolution.  
+This filter requires the graph resolver to be activated.  
   
 
 # GPAC DASH and HLS segmenter  

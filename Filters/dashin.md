@@ -5,6 +5,7 @@
   
 Register name used to load filter: __dashin__  
 This filter may be automatically loaded during graph resolution.  
+This filter requires the graph resolver to be activated.  
   
 This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifests and produces media PIDs and frames.  
   
