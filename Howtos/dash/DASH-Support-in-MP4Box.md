@@ -54,7 +54,7 @@ For more details on what is DASH and HTTP streaming, please refer to [[this post
 
 **`-subdur DUR`** specifies maximum duration in ms of the input file to be dashed in LIVE or context mode. NOTE: This does not change the segment duration: dashing stops once segments produced exceeded the duration.
 
-**`-min-buffer TIME `**specifies MPD min buffer time in milliseconds.
+**`-min-buffer TIME`**specifies MPD min buffer time in milliseconds.
 
 **`-dash-scale SCALE`** specifies that timing for -dash and -frag are expressed in SCALE units per seconds.
 
