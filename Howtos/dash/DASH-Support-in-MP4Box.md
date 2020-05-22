@@ -100,7 +100,7 @@ The files may be assigned periods, descriptors and other options using the `[:OP
 
 **`#trackID=N`** only uses the track ID N from the source file  
 **`#video`** only uses the first video track from the source file  
-**`#audio`** only uses the first video track from the source file  
+**`#audio`** only uses the first audio track from the source file  
 **`:id=NAME`** sets the representation ID to NAME  
 **`:period=NAME`** sets the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option.  
 **`:BaseURL=NAME`** sets the BaseURL. Set multiple times for multiple BaseURLs.  
