@@ -300,6 +300,7 @@ The segmenter will add the following properties to the output PIDs:
 * closest: segment split at closest SAP to theoretical bound  
 * in: `TSS` is always in segment (`TSS` >= segment_start)  
   
-<a id="reschedule">__reschedule__</a> (bool): reschedule sources with no period ID assigned once done (dynamic mode only)  
+<a id="reschedule">__reschedule__</a> (bool, default: _false_): reschedule sources with no period ID assigned once done (dynamic mode only)  
 <a id="sreg">__sreg__</a> (bool, default: _false_): regulate the session when using subdur to only generate segments from the past up to live edge  
+<a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  
   

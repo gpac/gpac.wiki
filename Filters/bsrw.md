@@ -9,12 +9,11 @@ This filter is not checked during graph resolution and needs explicit loading.
 This filter rewrites some metadata of various bitstream formats.  
 The filter can currently modify the following properties in the bitstream:  
 * MPEG-4 Visual: aspect ratio and profile/level  
-* AVC|H264: aspect ratio  
+* AVC|H264: aspect ratio, profile, level, profile compatibility  
 * HEVC: aspect ratio  
 * ProRes: aspect ratio, color primaries, transfer characteristics and matrix coefficients  
     
 The filter can currently modify the following properties in the stream configuration but not in the bitstream:  
-* AVC|H264: profile, level, profile compatibility  
 * HEVC: profile IDC, profile space, general compatibility flags  
   
   
@@ -32,4 +31,5 @@ The filter can currently modify the following properties in the stream configura
 <a id="pidc">__pidc__</a> (sint, default: _-1_, updatable): profile IDC for HEVC  
 <a id="pspace">__pspace__</a> (sint, default: _-1_, updatable): profile space for HEVC  
 <a id="gpcflags">__gpcflags__</a> (sint, default: _-1_, updatable): general compatibility flags for HEVC  
+<a id="remsei">__remsei__</a> (bool, default: _false_, updatable): remove SEI messages from bitstream  
   

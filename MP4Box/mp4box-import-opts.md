@@ -139,6 +139,7 @@ __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in
   * nclx,p,t,m,r: same as `nclx` with r full range flag  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
+* :dv-profile=VAL: set the Dolby Vision profile  
 * :tc=VAL: inject a single QT timecode. `VAL` is formated as:  
   * [d]FPS[/FPS_den],h,m,s,f[,framespertick]: optional drop flag, framerate (integer or fractional), hours, minutes, seconds and frame number  
   * : `d` is an optional flag used to indicate that the counter is in drop-frame format  

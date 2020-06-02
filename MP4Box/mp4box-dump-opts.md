@@ -8,7 +8,7 @@ Options:
 <a id="raw">__-raw__</a> (string): extract given track in raw format when supported. Use `tkID:output=FileName` to set output file name  
 <a id="raws">__-raws__</a> (string): extract each sample of the given track to a file. Use `tkID:N`to extract the Nth sample  
 <a id="nhnt">__-nhnt__</a> (int): extract given track to [NHNT](nhntr) format  
-<a id="nhml">__-nhml__</a> (string): extract given track to [NHML](nhmlr) format. Use `tkID:full` for full NHML dump  
+<a id="nhml">__-nhml__</a> (string): extract given track to [NHML](nhmlr) format. Use `tkID:full` for full NHML dump with all packet properties  
 <a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `tkID:embedded` to include media data in the WebVTT file  
 <a id="single">__-single__</a> (int): extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int): extract given track as raw media in __experimental__ XML streaming instructions  
@@ -34,6 +34,7 @@ Options:
 <a id="diso">__-diso__</a>:    dump IsoMedia file boxes in XML output  
 <a id="dxml">__-dxml__</a>:    dump IsoMedia file boxes and known track samples in XML output  
 <a id="disox">__-disox__</a>:  dump IsoMedia file boxes except sample tables in XML output  
+<a id="keep-ods">__-keep-ods__</a>: do not translate ISOM ODs and ESDs tags (debug purpose only)  
 <a id="bt">__-bt__</a>:        dump scene to BT format  
 <a id="xmt">__-xmt__</a>:      dump scene to XMT format  
 <a id="wrl">__-wrl__</a>:      dump scene to VRML format  
