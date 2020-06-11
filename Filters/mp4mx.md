@@ -134,7 +134,7 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 * sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
   
-<a id="tkid">__tkid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
+<a id="trackid">__trackid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
 <a id="fragdur">__fragdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
 <a id="btrt">__btrt__</a> (bool, default: _true_): set btrt box in sample description  
 <a id="styp">__styp__</a> (str): set segment styp major brand to the given 4CC[.version]  
@@ -150,8 +150,6 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="maxchunk">__maxchunk__</a> (uint, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (bool, default: _false_): disable roll sample grouping  
 <a id="saio32">__saio32__</a> (bool, default: _false_): set single segment mode for dash  
-<a id="ctrn">__ctrn__</a> (bool, default: _false_): use compact track run (experimental)  
-<a id="ctrni">__ctrni__</a> (bool, default: _false_): use inheritance in compact track run for HEVC tile tracks (highly experimental)  
 <a id="compress">__compress__</a> (enum, default: _no_): set top-level box compression mode  
 * no: disable box compression  
 * moov: compress only moov box  
@@ -161,11 +159,7 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 * all: compress moov, moof, sidx and ssix boxes  
   
 <a id="fcomp">__fcomp__</a> (bool, default: _false_): force using compress box even when compressed size is larger than uncompressed  
-<a id="trun_inter">__trun_inter__</a> (enum, default: _no_): interleave samples in trun based on the temporal level, the lowest level are stored first  
-* no: disable sample interleaving  
-* runs: create multiple track runs to reorder sample (vanilla ISOBMFF)  
-* merge: create a single track run with a sample reorder map - EXPERIMENTAL  
-  
+<a id="trun_inter">__trun_inter__</a> (bool, default: _false_): interleave samples in trun based on the temporal level, the lowest level are stored first - this will create as many trun as required  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): target output block size, 0 for default internal value (10k)  
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
