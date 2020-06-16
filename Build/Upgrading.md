@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » GIT Upgrading
+[**HOME**](Home) » [**Build**](Build-Introduction) » Upgrading or Changing branch
 
 If you are a git user and build gpac yourself, here are a few important things you should know:
 - the build system will _ALWAYS_ use first system-wide include, then local-scope include directories

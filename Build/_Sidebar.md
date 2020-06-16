@@ -3,7 +3,7 @@
 
 **Building**
 
-[[GIT Upgrading|Upgrading]]      
+[[Upgrading or Changing Branch|Upgrading]]      
 [[Windows|GPAC Build Guide for Windows]]      
 [[Linux|GPAC Build Guide for Linux]]      
 [[OSX|GPAC Build Guide for OSX]]      
