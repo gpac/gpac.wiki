@@ -8,16 +8,20 @@ If you are a git user and build gpac yourself, here are a few important things y
 When upgrading your code base to a new version of GPAC, or when switching branches, unless you know exactly what you are doing, you should always:
 
 - uninstall any previous version: 
+
 `sudo make uninstall`
 
 - clean all dependencies and obj files - this will remove any local build files (obj) and configuration file (config.mak, config.log ...) 
+
 `make distclean`
 
 - reconfigure 
+
 `./configure` if building in source tree or  `SOMEPATH/configure` if building out of tree. 
 
 - build
-`./make-j`
+
+`make -j`
 
 
 To avoid the issue of compiling against a previously installed version and uninstalling at each upgrade or branch switch, it is safer to:
