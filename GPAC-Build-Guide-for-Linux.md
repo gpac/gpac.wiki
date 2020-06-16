@@ -113,6 +113,16 @@ Now that all the set up is done, we can build gpac by simply doing:
 <GPAC_ROOT_DIR>/gpac_public$ sudo make install
 ```
 
+### Upgrading from a previous version
+
+If you already have a gpac version installed, or if you have already built gpac in the same directoy, **especially going from a version below 1.0.0 to 1.0.0 and after**, you should run
+
+```bash
+<GPAC_ROOT_DIR>/gpac_public$ make uninstall
+<GPAC_ROOT_DIR>/gpac_public$ make distclean
+```
+**before** running `./configure`. 
+
 ### Install for developers
 
 If you want to use GPAC for development (in your own code for example), you can use `make install-lib`. 
