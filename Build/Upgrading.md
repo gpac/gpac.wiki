@@ -2,7 +2,7 @@
 
 # In source tree building
 If you build GPAC directly in the source tree (i.e., running `./configure && make` in the same directory as the configure script), _read this carefully_. 
-When upgrading your code base to a new version of GPAC, or when switching branches, unless you know exactly what you are doing (or next section) , you should always:
+When upgrading your code base to a new version of GPAC, or when switching branches, unless you know exactly what you are doing, you should always:
 
 - uninstall any previous version of GPAC (optional, the build system as of 1.0 is independent from the presence of ano other version of libgpac headers on the system)
 `make uninstall`
