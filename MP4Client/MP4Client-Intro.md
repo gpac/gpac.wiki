@@ -12,9 +12,9 @@ The core of the player uses:
 - the [Compositor](compositor) filter for media composition and interactivity, acting as a video sink
 - the [aout](aout) filter for audio output
 
-The GPAC player is supported on all GPAC supported plateforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
+The GPAC player is supported on all GPAC supported platforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
 
-The command-line documentation is availbable [here](mp4client).
+The command-line documentation is available [here](mp4client).
 
 When no URL is given, the player will load the file indicated in the `StartupFile` key of the `General` section of the configuration.
 With a default install and configuration, this loads a GUI (written in JavaScript and BIFS !).
