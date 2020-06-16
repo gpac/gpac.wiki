@@ -116,13 +116,13 @@ A section is declared as **_SectionName_**. Defined sections are:
 
 
 
-*   On Windows plateforms, this config file is called "GPAC.cfg" and is _usually_ located in C:\\\\Program Files\\\\GPAC. Note that Osmo4 will always create a config file in its own directory when none is found.
+*   On Windows platforms, this config file is called "GPAC.cfg" and is _usually_ located in C:\\\\Program Files\\\\GPAC. Note that Osmo4 will always create a config file in its own directory when none is found.
 
 
-*   On Windows CE plateform, this config file is called "GPAC.cfg" and is _usually_ located in \\\\Program Files\\\\GPAC. Note that Osmo4 / CE will always create a config file in its own directory when none is found.
+*   On Windows CE platform, this config file is called "GPAC.cfg" and is _usually_ located in \\\\Program Files\\\\GPAC. Note that Osmo4 / CE will always create a config file in its own directory when none is found.
 
 
-*   On GNU/Linux plateforms, this config file is called ".gpacrc" and is _always_ located at the root of the user home directory (for ex, /home/jean/.gpacrc).
+*   On GNU/Linux platforms, this config file is called ".gpacrc" and is _always_ located at the root of the user home directory (for ex, /home/jean/.gpacrc).
 
 
 
