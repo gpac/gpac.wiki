@@ -27,6 +27,8 @@ $ cd gpac_public
 
 3. Build
 
+_If you are upgrading from a previous version (especially going from below 1.0.0 to 1.0.0+) you should run `make uninstall ; make distclean` before running `./configure`._
+
 ```bash
 $ ./configure --static-mp4box
 $ make
