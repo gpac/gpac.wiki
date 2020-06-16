@@ -28,5 +28,5 @@ To avoid the issue of cleaning dependencies, it is safer to have one dedicated b
 -  `mkdir bin/master && cd bin/master && ../../configure && make -j`
 -  `mkdir bin/otherbranch && cd bin/master && git checkout somebranch && ../../configure && make -j`
 
-In this case, be aware that if you use `make lninstall`  you will need to run uninstall and lninstall whenever changing your build directory. 
+In this case, be aware that if you use `make lninstall`  you may need to run `make uninstall && make lninstall` whenever changing your build directory (uninstall to remove old symlinks, lninstall to set them to the new directory). 
 
