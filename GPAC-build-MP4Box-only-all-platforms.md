@@ -34,7 +34,9 @@ cd gpac
 make -j4
 ```
 
-Note: --use-zlib is optional, specify it only if you don't want support for zlib (compressed boxes, compressed files, ...).
+_Note_
+
+`--use-zlib` is optional, specify it only if you don't want support for zlib (compressed boxes, compressed files, ...).
 
 To execute MP4Box, assuming you are still in the same directory (i.e. the [root of the GPAC repository](https://github.com/gpac/gpac)), you will find the MP4Box executable at:
 
