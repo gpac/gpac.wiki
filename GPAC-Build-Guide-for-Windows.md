@@ -8,7 +8,7 @@ To build on Windows, you'll need:
  For a full build, other tools might be required, they will be mentioned at the time. 
 
 # NOTE FOR Windows XP Users
-Windows XP is no longer supported (by GPAC nor Microsoft) in our regular build system. See [this discussion](https://github.com/gpac/gpac/issues/1490) for further details.
+Windows XP is no longer supported (by GPAC nor Microsoft) in our regular build system. See [this discussion](https://github.com/gpac/gpac/issues/1490#issuecomment-649519836) for further details.
 
  # Build MP4Box only
 
