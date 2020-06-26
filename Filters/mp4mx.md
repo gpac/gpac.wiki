@@ -90,7 +90,7 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
   
 <a id="cdur">__cdur__</a> (dbl, default: _-1.0_): chunk duration for interleaving and fragmentation modes  
 * 0: no specific interleaving but moov first  
-* negative: defaults to 1.0 unless overriden by storage profile  
+* negative: defaults to 1.0 unless overridden by storage profile  
 <a id="moovts">__moovts__</a> (sint, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  
 <a id="moof_first">__moof_first__</a> (bool, default: _true_): generate fragments starting with moof then mdat  
 <a id="abs_offset">__abs_offset__</a> (bool, default: _false_): use absolute file offset in fragments rather than offsets from moof  

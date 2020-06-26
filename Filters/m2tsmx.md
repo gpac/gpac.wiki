@@ -9,11 +9,11 @@ This filter may be automatically loaded during graph resolution.
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
 Streams are grouped in programs based on input PID property ServiceID if present. If absent, stream will go in the program with service ID as indicated by [sid](#sid) option.  
-- [name](#name) option is overriden by input PID property `ServiceName`.  
-- [provider](#provider) option is overriden by input PID property `ServiceProvider`.  
-- [pcr_offset](#pcr_offset) option is overriden by input PID property `"tsmux:pcr_offset"`  
-- [first_pts](#first_pts) option is overriden by input PID property `"tsmux:force_pts"`  
-- [temi](#temi) option is overriden by input PID property `"tsmux:temi"`  
+- [name](#name) option is overridden by input PID property `ServiceName`.  
+- [provider](#provider) option is overridden by input PID property `ServiceProvider`.  
+- [pcr_offset](#pcr_offset) option is overridden by input PID property `"tsmux:pcr_offset"`  
+- [first_pts](#first_pts) option is overridden by input PID property `"tsmux:force_pts"`  
+- [temi](#temi) option is overridden by input PID property `"tsmux:temi"`  
   
 
 # Time and External Media Information (TEMI)  
@@ -21,12 +21,12 @@ Streams are grouped in programs based on input PID property ServiceID if present
 The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in streams of a program.  
 One or more TEMI timeline can be specified per PID.  
 The syntax is a comma-separated list of one or more TEMI description.  
-Each TEMI description is formated as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Options are:  
+Each TEMI description is formatted as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Options are:  
 * S`N`: gives number N indicating the target serviceID  
 * D`N`: set timescale to use (default: PID timescale)  
 * D`N`: set delay in ms between two TEMI url descriptors (default 1000)  
-* O`N`: set offset (max 64 bits) to add to TEMI timecodes (default 0). If timecale is not specified, offset value is in ms, otherwise in timescale units.  
-* I`N`: set initial value (max 64 bits) of TEMI timecodes. If not set, initial value will match first packet CTS. If timecale is not specified, value is in PID timescale units, otherwise in specified timescale units.  
+* O`N`: set offset (max 64 bits) to add to TEMI timecodes (default 0). If timescale is not specified, offset value is in ms, otherwise in timescale units.  
+* I`N`: set initial value (max 64 bits) of TEMI timecodes. If not set, initial value will match first packet CTS. If timescale is not specified, value is in PID timescale units, otherwise in specified timescale units.  
 * P`N`: indicate target PID in program. Possible values are  
   * `V`: only insert for video streams.  
   * `A`: only insert for audio streams.  
@@ -86,8 +86,8 @@ The filter watches the property `FileNumber` on incoming packets to create new f
   
 <a id="pmt_version">__pmt_version__</a> (uint, default: _200_): set version number of the PMT  
 <a id="disc">__disc__</a> (bool, default: _false_): set the discontinuity marker for the first packet of each stream  
-<a id="repeat_rate">__repeat_rate__</a> (uint, default: _0_): interval in ms between two carousel send for MPEG-4 systems. Is overriden by carousel duration PID property if defined  
-<a id="repeat_img">__repeat_img__</a> (uint, default: _0_): interval in ms between resending (as PES) of single-image streams. If 0, image data is sent once only  
+<a id="repeat_rate">__repeat_rate__</a> (uint, default: _0_): interval in ms between two carousel send for MPEG-4 systems. Is overridden by carousel duration PID property if defined  
+<a id="repeat_img">__repeat_img__</a> (uint, default: _0_): interval in ms between re-sending (as PES) of single-image streams. If 0, image data is sent once only  
 <a id="max_pcr">__max_pcr__</a> (uint, default: _100_): set max interval in ms between 2 PCR  
 <a id="nb_pack">__nb_pack__</a> (uint, default: _4_): pack N TS packets in output packets  
 <a id="pes_pack">__pes_pack__</a> (enum, default: _audio_): set AU to PES packing mode.  

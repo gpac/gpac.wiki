@@ -107,9 +107,9 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="async">__async__</a> (bool, default: _true_, updatable): audio resynchronization; if disabled, audio data is never dropped but may get out of sync  
 <a id="max_aspeed">__max_aspeed__</a> (dbl, default: _2.0_, updatable): silence audio if playback speed is greater than sepcified value  
 <a id="max_vspeed">__max_vspeed__</a> (dbl, default: _4.0_, updatable): move to i-frame only decoding if playback speed is greater than sepcified value  
-<a id="buf">__buf__</a> (uint, default: _3000_, updatable): playout buffer in ms. Overriden by BufferLenth property of input pid  
-<a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. Overriden by RebufferLenth property of input pid  
-<a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). Overriden by BufferMaxOccupancy property of input pid  
+<a id="buf">__buf__</a> (uint, default: _3000_, updatable): playout buffer in ms. overridden by BufferLenth property of input pid  
+<a id="rbuf">__rbuf__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. overridden by RebufferLenth property of input pid  
+<a id="mbuf">__mbuf__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). overridden by BufferMaxOccupancy property of input pid  
 <a id="ntpsync">__ntpsync__</a> (uint, default: _0_, updatable): ntp resync threshold (drops frame if their NTP is more than the given threshold above local ntp), 0 disables ntp drop  
 <a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
 <a id="noback">__noback__</a> (bool, default: _false_): ignore background nodes and viewport fill (usefull when dumping to PNG)  
