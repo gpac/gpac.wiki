@@ -9,45 +9,64 @@ This filter may be automatically loaded during graph resolution.
 GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
 Streams are grouped in programs based on input PID property ServiceID if present. If absent, stream will go in the program with service ID as indicated by [sid](#sid) option.  
-[name](#name) option is overriden by input PID property `ServiceName`.  
-[provider](#provider) option is overriden by input PID property `ServiceProvider`.  
+- [name](#name) option is overriden by input PID property `ServiceName`.  
+- [provider](#provider) option is overriden by input PID property `ServiceProvider`.  
+- [pcr_offset](#pcr_offset) option is overriden by input PID property `"tsmux:pcr_offset"`  
+- [first_pts](#first_pts) option is overriden by input PID property `"tsmux:force_pts"`  
+- [temi](#temi) option is overriden by input PID property `"tsmux:temi"`  
   
 
 # Time and External Media Information (TEMI)  
   
-The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in the program.  
-Only a single TEMI timeline can be specified per PID.  
-The syntax is a comma-separated list of one or more TEMI description, each of them separated by '#'  
-Each TEMI description is formated as #ServiceID#ID_OR_URL, with:  
-* ServiceID: optional, number indicating the target serviceID  
-* ID_OR_URL: If numbern indicates the TEMI ID to use for external timeline. Otherwise, gives the URL to insert  
-Each comma-separated description designs a stream index in the target service.  
+The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in streams of a program.  
+One or more TEMI timeline can be specified per PID.  
+The syntax is a comma-separated list of one or more TEMI description.  
+Each TEMI description is formated as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Options are:  
+* S`N`: gives number N indicating the target serviceID  
+* D`N`: set timescale to use (default: PID timescale)  
+* D`N`: set delay in ms between two TEMI url descriptors (default 1000)  
+* O`N`: set offset (max 64 bits) to add to TEMI timecodes (default 0). If timecale is not specified, offset value is in ms, otherwise in timescale units.  
+* I`N`: set initial value (max 64 bits) of TEMI timecodes. If not set, initial value will match first packet CTS. If timecale is not specified, value is in PID timescale units, otherwise in specified timescale units.  
+* P`N`: indicate target PID in program. Possible values are  
+  * `V`: only insert for video streams.  
+  * `A`: only insert for audio streams.  
+  * `T`: only insert for text streams.  
+  * N: only insert for stream with index N (0-based) in the program.  
+* L: always use 64bit timecode signaling (default false)  
+* N: insert NTP timestamp in TEMI timeline descriptor  
+* ID_OR_URL: If number, indicates the TEMI ID to use for external timeline. Otherwise, gives the URL to insert  
+    
 Example
 ```
 temi="url"
 ```  
-Iinserts a TEMI URL+timecode in the first stream of all programs.  
+Inserts a TEMI URL+timecode in the each stream of each program.  
 Example
 ```
-temi="url,4"
+temi="#P0#url,#P1#4"
 ```  
 Inserts a TEMI URL+timecode in the first stream of all programs and an external TEMI with ID 4 in the second stream of all programs.  
 Example
 ```
-temi="#20#4,#10#URL"
+temi="#P0#2,#P0#url,#P1#4"
 ```  
-Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the second stream of program with ServiceID 10.  
+Inserts a TEMI with ID 2 and a TEMI URL+timecode in the first stream of all programs, and an external TEMI with ID 4 in the second stream of all programs.  
 Example
 ```
-temi="#20#4,,#10#URL"
+temi="#S20#4,#S10#URL"
 ```  
-Inserts an external TEMI with ID 4 in the first stream of program with ServiceID 20 and a TEMI URL to the third stream of program with ServiceID 10 (and nothing on second stream).  
+Inserts an external TEMI with ID 4 in the each stream of program with ServiceID 20 and a TEMI URL in each stream of program with ServiceID 10.  
+Example
+```
+temi="#N#D500#PV#4"
+```  
+Inserts an external TEMI with ID 4, NTP injection and carousel of 500 ms in the video stream of all programs.  
   
 
 # Notes  
   
 In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
-The filter  watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
+The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
   
   
 
@@ -58,7 +77,8 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="rate">__rate__</a> (uint, default: _0_): target rate in bps of the multiplex. If not set, variable rate is used  
 <a id="pmt_rate">__pmt_rate__</a> (uint, default: _200_): interval between PMT in ms  
 <a id="pat_rate">__pat_rate__</a> (uint, default: _200_): interval between PAT in ms  
-<a id="pcr_offset">__pcr_offset__</a> (uint, default: _-1_): offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media  
+<a id="first_pts">__first_pts__</a> (luint, default: _0_): force PTS value of first packet, in 90kHz  
+<a id="pcr_offset">__pcr_offset__</a> (luint, default: _-1_): offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media  
 <a id="mpeg4">__mpeg4__</a> (enum, default: _none_): force usage of MPEG-4 signaling (IOD and SL Config).  
 * none: disables 4on2  
 * full: sends AUs as SL packets over section for OD, section/pes for scene (cf bifs_pes)  
@@ -89,9 +109,6 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="provider">__provider__</a> (str): set service provider name for the program - see filter help  
 <a id="sdt_rate">__sdt_rate__</a> (uint, default: _0_): interval in ms between two DVB SDT tables. If 0, SDT is disabled  
 <a id="temi">__temi__</a> (str): insert TEMI time codes in adaptation field - see filter help  
-<a id="temi_delay">__temi_delay__</a> (uint, default: _1000_): set delay in ms between two TEMI url descriptors  
-<a id="temi_offset">__temi_offset__</a> (uint, default: _0_): set offset in ms  to add to TEMI timecodes  
-<a id="temi_ntp">__temi_ntp__</a> (bool, default: _false_): insert NTP timestamp in TEMI timeline descriptor  
 <a id="log_freq">__log_freq__</a> (uint, default: _500_): delay between logs for realtime mux  
 <a id="latm">__latm__</a> (bool, default: _false_): use LATM AAC encapsulation instead of regular ADTS  
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx  

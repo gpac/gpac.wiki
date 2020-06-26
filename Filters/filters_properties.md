@@ -162,7 +162,7 @@ CENCPattern | frac |  | CENC crypt pattern, CENC pattern, skip as frac.num crypt
 CENCStore | uint |  | Storage location 4CC of SAI data | CSTR    
 CENCstsdMode | uint |  | Mode for CENC sample description when using clear samples:  <br/>* 0: single sample description is used  <br/>* 1: a clear clone of the sample description is created, inserted before the CENC sample description  <br/>* 2: a clear clone of the sample description is created, inserted after the CENC sample description | CSTM    
 AMRModeSet | uint |  | ModeSet for AMR and AMR-WideBand | AMST    
-SubSampleInfo | mem |  | Binary blob describing N subsamples of the sample, formatted as N [(u32)flags(u32)size(u32)reserved(u8)priority(u8) discardable] | SUBS    
+SubSampleInfo | mem |  | Binary blob describing N subsamples of the sample, formatted as N [(u32)flags(u32)size(u32)codec_param(u8)priority(u8) discardable]. Subsamples for a given flag MUST appear in order, however flags can be interleaved | SUBS    
 NALUMaxSize | uint |  | Max size of NAL units in stream - changes are signaled through pid_set_info (no reconfigure) | NALS    
 FileNumber | uint | P | Index of file when dumping to files | FNUM    
 FileName | str | P | Name of output file when dumping / dashing. Must be set on first packet belonging to new file | FNAM    

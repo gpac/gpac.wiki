@@ -19,4 +19,5 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="dst">__dst__</a> (cstr): location of destination file  
 <a id="fps">__fps__</a> (frac, default: _25/1_): default framerate if none indicated in stream  
 <a id="noraw">__noraw__</a> (bool, default: _false_): disable raw output in AVI, only compressed ones allowed  
+<a id="opendml_size">__opendml_size__</a> (luint, default: _0_): force opendml format when chunks are larger than this amount (0 means 1.9Gb max size in each riff chunk)  
   

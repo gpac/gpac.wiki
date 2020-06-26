@@ -163,4 +163,5 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="block_size">__block_size__</a> (uint, default: _10000_): target output block size, 0 for default internal value (10k)  
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
+<a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
   
