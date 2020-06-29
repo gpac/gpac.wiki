@@ -44,6 +44,8 @@ Name | type | Flags | Description | 4CC
 ID | uint |  | Stream ID | PIDI    
 ESID | uint | D | MPEG-4 ESID of pid | ESID    
 ItemID | uint |  | ID of image item in HEIF, same value as ID | ITID    
+ItemNumber | uint |  | Number (1-based) of image item in HEIF, in order of declaration in file | ITIX    
+TrackNumber | uint |  | Number (1-based) of track in order of declaration in file | PIDX    
 ServiceID | uint | D | ID of parent service | PSID    
 ClockID | uint | D | ID of clock reference pid | CKID    
 DependencyID | uint |  | ID of layer dependended on | DPID    
@@ -211,7 +213,7 @@ ColorMatrixCoef | uint | D | Indicate color matrix coeficient for a visual pid (
 FullRange | uint | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CFRA    
 ChromaLoc | uint | D | Indicate chrom location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
-TrackIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
+MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
 FragStart | uint | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | lfrac | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    

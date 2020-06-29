@@ -164,4 +164,5 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
 <a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
+<a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-conformant files)  
   
