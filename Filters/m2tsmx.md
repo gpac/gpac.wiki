@@ -23,7 +23,7 @@ One or more TEMI timeline can be specified per PID.
 The syntax is a comma-separated list of one or more TEMI description.  
 Each TEMI description is formatted as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Options are:  
 * S`N`: gives number N indicating the target serviceID  
-* D`N`: set timescale to use (default: PID timescale)  
+* T`N`: set timescale to use (default: PID timescale)  
 * D`N`: set delay in ms between two TEMI url descriptors (default 1000)  
 * O`N`: set offset (max 64 bits) to add to TEMI timecodes (default 0). If timescale is not specified, offset value is in ms, otherwise in timescale units.  
 * I`N`: set initial value (max 64 bits) of TEMI timecodes. If not set, initial value will match first packet CTS. If timescale is not specified, value is in PID timescale units, otherwise in specified timescale units.  
@@ -32,7 +32,10 @@ Each TEMI description is formatted as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Optio
   * `A`: only insert for audio streams.  
   * `T`: only insert for text streams.  
   * N: only insert for stream with index N (0-based) in the program.  
-* L: always use 64bit timecode signaling (default false)  
+* L`N`: set 64bit timecode signaling. Possible values are:  
+  * `A`: automatic switch between 32 and 64 bit depending on timecode value (default if not specified).  
+  * `Y`: use 64 bit signaling only.  
+  * `N`: use 32 bit signaling only and wrap around timecode value.  
 * N: insert NTP timestamp in TEMI timeline descriptor  
 * ID_OR_URL: If number, indicates the TEMI ID to use for external timeline. Otherwise, gives the URL to insert  
     
@@ -58,9 +61,12 @@ temi="#S20#4,#S10#URL"
 Inserts an external TEMI with ID 4 in the each stream of program with ServiceID 20 and a TEMI URL in each stream of program with ServiceID 10.  
 Example
 ```
-temi="#N#D500#PV#4"
+temi="#N#D500#PV#T30000#4"
 ```  
-Inserts an external TEMI with ID 4, NTP injection and carousel of 500 ms in the video stream of all programs.  
+Inserts an external TEMI with ID 4 and timescale 30000, NTP injection and carousel of 500 ms in the video stream of all programs.  
+  
+
+__Warning: multipliers (k,m,g) are not supported in TEMI options.__  
   
 
 # Notes  
