@@ -100,6 +100,6 @@ Note that in this example we loop the playlist, but as discussed [here](flist#pl
 Some output formats may perform their own real-time regulation, without needing the [reframer](reframer) filter: 
 - [RTP](rtpout) and [RTSP](rtspout) always stream in real-time.
 - [MPEG-2 TS multiplexer](m2tsmx) will perform real-time regulation when invoked with [realtime](m2tsmx#realtime) option.
-- [DASHing](dasher) in [dynamic mode](dasher#dmode) with [subdur](dasher#subdur) and [sreg](dasher#sreg) options set will perform regulation of segments, so no reframer is needed if you don't want low latency DASH.
+- [DASHing](dasher) in [dynamic mode](dasher#dmode) [sreg](dasher#sreg) option set will perform regulation of segments, so no reframer is needed if you don't want low latency DASH.
 - [socket](sockout) output may regulate its throughput using the [rate](sockout#rate) option.
 
