@@ -36,13 +36,14 @@ If the sort mode is `datex` and source files are images or single frame files, t
 The playlist mode is activated when opening a playlist file (extension txt or m3u).  
 In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
 The following directives, separated with space or comma, are supported:  
-* repeat=N: repeats N times the content (hence played N+1)  
-* start=T: tries to play the file from start time T seconds (double format only)  
-
-__Warning: This may not work with some files/formats not supporting seeking__  
+* repeat=N: repeats N times the content (hence played N+1).  
+* start=T: tries to play the file from start time T seconds (double format only). This may not work with some files/formats not supporting seeking.  
+* stop=T: stops source playback after T seconds (double format only). This works on any source (implemented independently from seek support).  
+* cat: specifies that the following entry should be concatenated to the previous source rather than opening a new source. This can optionnally specify a byte range if desired, otherwise the full file is concatenated.  
+* srange=T: when cat is set, indicates the start T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
+* send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
   
-* stop=T: stops source playback after T seconds (double format only)  
-This works on any source (implemented independently from seek support).  
+_Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO objects, the concatenation will be automatically detected._  
   
 The source lines follow the usual source syntax, see `gpac -h`.  
 Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  

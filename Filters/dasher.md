@@ -50,6 +50,7 @@ _Note: these strings are not replaced in the manifest templates elements._
   
 Additional replacement strings (not DASH, not generic GPAC replacements but may occur multiple times in template):  
 * $Init=NAME$: replaced by NAME for init segment, ignored otherwise  
+* $XInit=NAME$: complete replace by NAME for init segment, ignored otherwise  
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
@@ -163,11 +164,40 @@ __Warning: Cues shall be listed in decoding order.__
   
 
 ## Manifest Generation only mode  
-The segmenter can try to generate manifests from already fragmented ISOBMFF inputs using [sigfrag](#sigfrag).  
+The segmenter can be used to generate manifests from already fragmented ISOBMFF inputs using [sigfrag](#sigfrag).  
 In this case, segment boundaries are attached to each packet starting a segment and used to drive the segmentation.  
-This should only be used with single-track ISOBMFF sources. If onDemand [profile](#profile) is requested, sources have to be formatted as a DASH self-initializing media segment with the proper sidx.  
-This mode automatically disables templates and forces [sseg](#sseg) for all profiles except onDemand ones.  
+This can be used with single-track ISOBMFF sources, either single file or multi file.  
+For single file source:  
+- if onDemand [profile](#profile) is requested, sources have to be formatted as a DASH self-initializing media segment with the proper sidx.  
+- templates are disabled.  
+- [sseg](#sseg) is forced for all profiles except onDemand ones.  
+For multi files source:  
+- input shall be a playlist containing the initial file followed by the ordered list of segments.  
+- if no [template](#template) is provided, the full or main [profile](#profile) will be used  
+* if [-template]() is provided, it shall be correct: the filter will not try to guess one from the input file names and will not validate it either.  
+  
 The manifest generation-only mode supports both MPD and HLS generation.  
+  
+Example
+```
+-i ondemand_src.mp4 -o dash.mpd:sigfrag:profile=onDemand
+```  
+This will generate a DASH manifest for onDemand Profile based on the input file.  
+Example
+```
+-i ondemand_src.mp4 -o dash.m3u8:sigfrag
+```  
+This will generate a HLS manifest based on the input file.  
+Example
+```
+-i seglist.txt -o dash.mpd:sigfrag
+```  
+This will generate a DASH manifest in Main Profile based on the input files.  
+Example
+```
+-i seglist.txt:Template=$XInit=init$$q1/$Number$ -o dash.mpd:sigfrag:profile=live
+```  
+This will generate a DASH manifest in live Profile based on the input files. The input file will contain `init.mp4`, `q1/1.m4s`, `q1/2.m4s`...  
   
 
 ## Muxer development considerations  
@@ -194,7 +224,7 @@ The segmenter will add the following properties to the output PIDs:
 
 # Options    
   
-<a id="segdur">__segdur__</a> (dbl, default: _1.0_): target segment duration in seconds  
+<a id="segdur">__segdur__</a> (dbl, default: _0.0_): target segment duration in seconds. A value less than or equal to 0 means to 1.0 second  
 <a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
 <a id="stl">__stl__</a> (bool, default: _false_): use segment timeline (ignored in on_demand mode)  
 <a id="dmode">__dmode__</a> (enum, default: _static_, updatable): dash content mode  
