@@ -65,7 +65,8 @@ _Note: The `@` character can be used in place of the `*` character._
   - For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`.  
   - Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_).  
   - By default only basic filter options and description are shown. Use `-ha` to show advanced options capabilities, `-hx` for expert options, `-hh` for all options and filter capabilities including on filters disabled in this build.  
-* FNAME.OPT: print option `OPT` in filter `FNAME`  
+* FNAME.OPT: print option `OPT` in filter `FNAME`.  
+* OPT: look in filter names and options for `OPT` and suggest possible matches if none found  
   
 <a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Appending `:reload` to the profile name will force recreating a new configuration file  
 <a id="alias">__-alias__</a> (string): assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
