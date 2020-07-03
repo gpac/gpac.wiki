@@ -71,6 +71,7 @@ _Note: The `@` character can be used in place of the `*` character._
 <a id="alias">__-alias__</a> (string): assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optional). Can be specified several times  
 <a id="uncache">__-uncache__</a>: revert all items in GPAC cache directory to their original name and server path  
+<a id="js">__-js__</a> (string): specify javascript file to use as controller of filter session  
 <a id="wc">__-wc__</a>:        write all core options in the config file unless already set  
 <a id="we">__-we__</a>:        write all file extensions in the config file unless already set (useful to change some default file extensions)  
 <a id="wf">__-wf__</a>:        write all filter options in the config file unless already set  
