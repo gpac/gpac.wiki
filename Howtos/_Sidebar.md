@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos)
 
 **Various Topic**
-- [[Logging in GPAC|The GPAC Log System]]  
+- [Filters Quickstarter](filters-quickstart)  
 - [File Inspection](inspecting)  
 - [Using RAW formats](raw-formats)  
 - [Encoding](encoding)  
@@ -11,6 +11,7 @@
 - [Custom ISOBMFF files](custom-boxes)
 - [Simulating Real-Time sources](realtime)  
 - [[Language tagging|Language tagging in GPAC]]  
+- [[Logging in GPAC|The GPAC Log System]]  
  
 **Categories**
 - [[DASH & HLS|DASH Introduction]]  
