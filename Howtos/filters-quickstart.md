@@ -113,3 +113,5 @@ gpac -i counter.hvc -o t1.mp4:store=frag -o t2.mp4
 In this case, only `t1.mp4` will be fragmented.
 
  
+# To be continued
+
