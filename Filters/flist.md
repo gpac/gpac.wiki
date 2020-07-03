@@ -66,6 +66,7 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 <a id="fdur">__fdur__</a> (frac, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (bool, default: _false_): revert list of files (not playlist)  
 <a id="timescale">__timescale__</a> (uint, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  
+<a id="ka">__ka__</a> (uint, default: _0_): keep playlist alive (disable loop), waiting the for a new input to be added or `#end` to end playlist. The value specify the refresh rate in ms  
 <a id="fsort">__fsort__</a> (enum, default: _no_): sort list of files  
 * no: no sorting, use default directory enumeration of OS  
 * name: sort by alphabetical name  
