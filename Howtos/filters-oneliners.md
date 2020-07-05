@@ -31,14 +31,14 @@ Check if a file is supported and get quick information on the file - _see [filte
 Check if a file is supported and get all possible media stream states in the file (codec change & co)  - _see [filter](inspect), [howto](inspecting)_  
 `gpac -i source inspect:allp`
 
-Dump all packets info of a file - _see_ [inspect](inspect)  
-`gpac -i source inspect:deep`
+Dump all packets info of a file from 60 to 80 seconds, listing one stream after the other  - _see_ [inspect](inspect)  
+`gpac -i source inspect:deep:start=60:dur=20:interleave=false`
 
 Dump CTS, DTS, random access and size of packets of a file to a log file - _see [filter](inspect), [howto](inspecting)_  
  `gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf:log=mylogs.txt`
 
 Analyze packets of a file - _see [filter](inspect), [howto](inspecting)_  
- `gpac -i source.264 inspect:deep:analyze`
+`gpac -i source.264 inspect:deep:analyze`
 
 _Note_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-opts#dnal) option
 
