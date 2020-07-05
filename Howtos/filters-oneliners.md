@@ -25,11 +25,9 @@ GPAC filters can use either:
 
 # Source Inspection
 
-_What_ Check if a file is supported and get quick information on the file
+_What_ Check if a file is supported and get quick information on the file _See_ [inspect](inspect)
 
 _How_ `gpac -i source inspect`
-
-_See_ [inspect](inspect)
 
 
 _What_ Check if a file is supported and get all possible media stream states in the file (codec change & co)
