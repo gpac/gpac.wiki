@@ -35,7 +35,7 @@ Dump all packets info of a file from 60 to 80 seconds, listing one stream after 
 `gpac -i source inspect:deep:start=60:dur=20:interleave=false`
 
 Dump CTS, DTS, random access and size of packets of a file to a log file - _see [filter](inspect), [howto](inspecting)_  
- `gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf:log=mylogs.txt`
+ `gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf":log=mylogs.txt`
 
 Analyze packets of a file - _see [filter](inspect), [howto](inspecting)_  
 `gpac -i source.264 inspect:deep:analyze`
