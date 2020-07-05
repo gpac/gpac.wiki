@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos)
 
 **Various Topic**
-- [Filters Quickstarter](filters-quickstart)  
+- [Filters One-Liners](filters-oneliners)  
 - [File Inspection](inspecting)  
 - [Using RAW formats](raw-formats)  
 - [Encoding](encoding)  
