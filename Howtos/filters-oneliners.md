@@ -26,27 +26,39 @@ GPAC filters can use either:
 # Source Inspection
 
 _What_ Check if a file is supported and get quick information on the file
+
 _How_ `gpac -i source inspect`
+
 _See_ [inspect](inspect)
 
 
 _What_ Check if a file is supported and get all possible media stream states in the file (codec change & co)
+
 _How_ `gpac -i source inspect:allp`
+
 _See_ [inspect](inspect)
 
 
 _What_ Dump all packets info of a file
+
 _How_ `gpac -i source inspect:deep`
+
 _See_ [inspect](inspect)
 
+
 _What_ Dump CTS, DTS, random access and size of packets of a file to a log file
+
 _How_ `gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf:log=mylogs.txt`
+
 _See_ [inspect](inspect)
 
 
 _What_ Analyze packets of a file
+
 _How_ `gpac -i source.264 inspect:deep:analyze`
+
 _See_ [inspect](inspect)
+
 _Also_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-opts#dnal) option
 
 
