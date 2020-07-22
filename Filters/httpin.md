@@ -18,7 +18,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 <a id="block_size">__block_size__</a> (uint, default: _100000_): block size used to read file  
 <a id="cache">__cache__</a> (enum, default: _disk_): set cache mode  
 * disk: cache to disk,  discard once session is no longer used  
-* disk: cache to disk and keep  
+* keep: cache to disk and keep  
 * mem: stores to memory, discard once session is no longer used  
 * none: no cache  
   

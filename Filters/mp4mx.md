@@ -55,9 +55,18 @@ The box patch is applied before writing the initial moov box in fragmented mode,
 The box patch can either be a filename or the full XML string.  
     
 
+# Tagging  
+  
+When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming pid.  
+The built-in tag names are `album`, `artist`, `comment`, `complilation`, `composer`, `year`, `disk`, `tool`, `genre`, `contentgroup`, `title`, `tempo`, `track`, `tracknum`, `writer`, `encoder`, `album_artist`, `gapless`, `conductor`.  
+Other tag class may be specified using `tag_NAME` property names, and will be added if [tags](#tags) is set to `all` using:  
+- `NAME` as a box 4CC if `NAME` is four characters long  
+- the CRC32 of the `NAME` as a box 4CC if `NAME` is not four characters long  
+    
+
 # Notes  
   
-The filter  watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
+The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
   
   
 
@@ -165,4 +174,9 @@ The filter  watches the property `FileNumber` on incoming packets to create new 
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
 <a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
 <a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-conformant files)  
+<a id="tags">__tags__</a> (enum, default: _strict_): tag injection mode  
+* none: do not inject tags  
+* strict: only inject recognized itunes tags  
+* all: inject all possible tags  
+  
   

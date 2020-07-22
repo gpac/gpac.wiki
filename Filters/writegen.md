@@ -21,7 +21,7 @@ The writegen filter should usually not be explicetly loaded without a source ID 
 * sap: inserted at each SAP  
 * auto: selects between no and first based on media type  
   
-<a id="split">__split__</a> (bool, default: _false_): force one file per decoded frame.  
+<a id="split">__split__</a> (bool, default: _false_): force one file per decoded frame  
 <a id="frame">__frame__</a> (bool, default: _false_): force single frame dump with no rewrite. In this mode, all codecids are supported  
 <a id="sstart">__sstart__</a> (uint, default: _0_): start number of frame to forward. If 0, all samples are forwarded  
 <a id="send">__send__</a> (uint, default: _0_): end number of frame to forward. If less than start frame, all samples after start are forwarded  

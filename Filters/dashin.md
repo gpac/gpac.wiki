@@ -13,7 +13,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 # Options    
   
 <a id="auto_switch">__auto_switch__</a> (uint, default: _0_): switch quality every N segments, disabled if 0  
-<a id="store">__store__</a> (enum, default: _mem_): enable file caching  
+<a id="segstore">__segstore__</a> (enum, default: _mem_): enable file caching  
 * mem: all files are stored in memory, no disk IO  
 * file: files are stored to disk but discarded once played  
 * cache: all files are stored to disk and kept  
@@ -65,6 +65,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="noxlink">__noxlink__</a> (bool, default: _no_): disable xlink if period has both xlink and adaptation sets  
 <a id="query">__query__</a> (str): set query string (without initial '?') to append to xlink of periods  
 <a id="split_as">__split_as__</a> (bool, default: _no_): separate all qualities into different adaptation sets and stream all qualities  
+<a id="noseek">__noseek__</a> (bool, default: _no_): disable seeking of initial segment(s) in dynamic mode (useful when UTC clocks do not match)  
 <a id="lowlat">__lowlat__</a> (enum, default: _early_): segment scheduling policy in low latency mode  
 * no: disable low latency  
 * strict: strict respect of AST offset in low latency  
