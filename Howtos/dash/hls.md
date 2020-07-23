@@ -10,7 +10,7 @@ HLS generation is supported by both [MP4Box](MP4Box) and [gpac](gpac_general).
 Generating an HLS with one file per media segment is equivalent to dashing under the live profile.
 
 ```
-gpac -dash 1000 -profile live -out res/live.m3u8 source1 source2 
+MP4Box -dash 1000 -profile live -out res/live.m3u8 source1 source2 
 gpac -i source1 -i source2 -o res/live.m3u8:profile=live
 ```
 
