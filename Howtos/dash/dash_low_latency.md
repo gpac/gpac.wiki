@@ -48,7 +48,7 @@ The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and 
 
 
 __Note__  
-MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:
+__MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:
 
 ```MP4Box -dash 1000 -ast-offset 9000 -profile live [...]```
 
@@ -56,7 +56,7 @@ is equivalent to
 
 ```MP4Box --segdur=1000 --asto=9000 --profile=live [...]```
 
-
+__
 
 # DASH Low Latency setup
 
@@ -73,7 +73,7 @@ gpac -i source1 -i source2 -o DST_URL:segdur=10:cdur=1:profile=live
 This will DASH your content trying to use 10s segments, each made of 10 fragments of 1s. 
 
 __Note__   
-The fragments duration will vary depending on the duration of input frames, but in any case new fragments will be created as soon as the current fragment duration is equal to or greater than the desired duration.
+The fragments duration will vary depending on the duration of input frames, but in any case a new fragment will be created as soon as the current fragment duration is equal to or greater than the desired duration.
 
 
 You can now do a live (dynamic) DASH session:
