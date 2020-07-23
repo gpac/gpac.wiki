@@ -20,8 +20,8 @@ MP4Box -fgraph REST_OF_COMMAND
 And when using gpac, you can enable real-time reporting of filters activities using `gpac -r`.
 
 
-The `gpac` application can be used for DASHing whenever `MP4Box` is used, but the opposite is not true. Especially MP4Box cannot:
-- use complex custom filter chains while DASHing, such as transcoding in several qualities
+The `gpac` application can be used for dashing whenever `MP4Box` is used, but the opposite is not true. Especially MP4Box cannot:
+- use complex custom filter chains while dashing, such as transcoding in several qualities
 - produce two DASH sessions at the same time
 
 
@@ -37,7 +37,7 @@ MP4Box can accept filter options in each of the source URLs as well as in the de
 The equivalent syntax for gpac dashing is:  
 ```gpac -i source1:OPT2=VAL2 ... -i sourceN:OPTN=VALN -o file.mpd:profile=live:segdur=2:OPT1=VAL1```
  
-Options specified on a source or destination filter are inherited by any filter needed to link the source to the destination, as [explained here](filters_general#arguments-inheriting). When DASHing, options specified on the destination manifest (file.mpd) are also specified on the target segmented outputs.
+Options specified on a source or destination filter are inherited by any filter needed to link the source to the destination, as [explained here](filters_general#arguments-inheriting). When dashing, options specified on the destination manifest (file.mpd) are also specified on the target segmented outputs.
 
 MP4Box can accept filter chains for each source URLs.  
 ```MP4Box -dash SEGMENT_DUR -profile live -out file.mpd source1:@@cecrypt:cfile=drm1.xml ... sourceN:@@cecrypt:cfile=drmN.xml```
@@ -48,7 +48,7 @@ The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and 
 
 
 __Note__  
-_MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:_
+_MP4Box dashing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:_
 
 ```MP4Box -dash 1000 -ast-offset 9000 -profile live [...]```
 
@@ -62,7 +62,7 @@ _is equivalent to_
 In DASH low latency, you must decide the duration of your segment (produced file) and the duration of your fragment or `CMAF chunk` (sub-part of the produced segment).
 In GPAC, the dashing process only cares about segments and is unaware of the fragmentation of the segment, as this is a property of the underlying multiplexing format. For example, low latency DASH using MPEG-2 TS mux or raw elementary stream do not need to worry about fragment duration since packets of the mux are generated as soon as input packets are received.
 
-For  ISOBMFF (fmp4), each segment can be devided in one or more fragments. This is described by the [cdur](mp4mx#cdur) option, which in case of DASH will be set by default to the segment duration (hence one fragment per DASH segment).
+For  ISOBMFF (fmp4), each segment can be divided in one or more fragments. This is described by the [cdur](mp4mx#cdur) option, which in case of DASH will be set by default to the segment duration (hence one fragment per DASH segment).
 
 ```
 MP4Box -dash 10000 -frag 1000 -profile live -out DST_URL source1 ... source2
@@ -105,7 +105,7 @@ MP4Box -dash-live 10000 -frag 1000 -profile live -out res/live.mpd udp://IP:PORT
 gpac -i udp://IP:PORT -o res/live.mpd:segdur=10:cdur=1:profile=live:dmode=dynamic
 ```
 
-You now have low-latency producing of your DASH session, however in terms of DASH you may want to indicate to the client that if it is low-latency enabled, it may fetch segments earlier than advertised in the manifest. This is indicated by the `availbailityStartOffset` attribute which gives the amound of seconds a request can be sent ahead of time:
+You now have low-latency producing of your DASH session, however in terms of DASH you may want to indicate to the client that if it is low-latency enabled, it may fetch segments earlier than advertised in the manifest. This is indicated by the `availabilityStartOffset` attribute which gives the amount of seconds a request can be sent ahead of time:
 
 ```
 MP4Box -ast-offset 9000 -dash-live 10000 -frag 1000 -profile live -out res/live.mpd udp://IP:PORT
@@ -119,7 +119,7 @@ If `asto` is greater than `segdur + cdur`, this will results in 404; if is is le
 
 You now will want to distribute your DASH Low Latency over HTTP(S). The difficulty is that regular HTTP severs will usually not understand how to deliver a file while it is being produced without a great deal of tricks - for example, see our experimental node.js [low latency server](https://github.com/gpac/node-gpac-dash).
 
-To simplify this process, GPAC features a simple HTTP server that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout) for mor details.
+To simplify this process, GPAC features a simple HTTP server that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout) for more details.
 
 The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server that its read and write directories are the same (`outdir` in our example).
 
@@ -133,7 +133,7 @@ gpac -i source1 -i source2 reframer:rt=on
 	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:wdir=outdir
 ```
 
-Note that since this example ony uses a single DASH session, all options specified for the dasher can be set globally:
+Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
 ```
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://localhost:8080/live.mpd --rdirs=outdir --wdir=outdir source1 source2
@@ -202,8 +202,8 @@ gpac
 
 The `fintra`  parameter is used to force the encoders to generate an intra / IDR frame every one second, thus ensuring a proper segmentation of the result.
 
-In the above command, we have a  ultra-low latency setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoders are able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
+In the above command, we have a  ultra-low latency setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoders are able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the `asto, which will slightly increase the latency but keep pushing at the same rate. 
 
 __Note__  
-_The [rescaler](ffsws) filter will automatically move to passthrough mode if the input size and pixel format match the output ones (desired by the encoder)._
+_The [rescaler](ffsws) filter will automatically move to pass-through mode if the input size and pixel format match the output ones (desired by the encoder)._
 
