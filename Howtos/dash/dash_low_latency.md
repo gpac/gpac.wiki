@@ -111,7 +111,8 @@ You now have low-latency producing of your DASH session, however in terms of DAS
 MP4Box -ast-offset 9000 -dash-live 10000 -frag 1000 -profile live -out res/live.mpd udp://IP:PORT
 gpac -i udp://IP:PORT -o res/live.mpd:segdur=10:cdur=1:profile=live:dmode=dynamic:asto=9
 ```
-In the above example, we indicate the requests can be issued 9s (`asto` or `-ast-offset`) before the segment is fully produced. Your typical setup should have `cdur + asto = segdur`. A value too high will results in 404, a result too low will increase the client delay to the live edge.
+In the above example, we indicate the requests can be issued 9s (`asto` or `-ast-offset`) before the segment is fully produced. Your typical setup should have `cdur + asto = segdur`. 
+If `asto` is greter than `segdur + cdur`, this will results in 404; if is is less, this will increase the client delay to the live edge.
 
 
 # DASH Origin Server setup
