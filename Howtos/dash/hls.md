@@ -61,8 +61,8 @@ video.m3u8
 #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="MyAudio",NAME="2",LANGUAGE="eng",AUTOSELECT=YES,URI="audio_2.m3u8",CHANNELS="1"
 ```
 
-_Warning_
-_GPAC will not check if streams within a group have the same codec properties, you must only put in the same group streams with the same coding configurations, i.e. streams for which the `CODECS` parameter is the same._
+**Warning**
+**__GPAC will not check if streams within a group have the same codec properties, you must only put in the same group streams with the same coding configurations, i.e. streams for which the `CODECS` parameter is the same.__**
 
 ## Naming
 The component names are the DASH representation ID. By default this is an integer value, but it can be set to whatever suits you:
