@@ -37,7 +37,7 @@ MP4Box can accept filter options in each of the source URLs as well as in the de
 The equivalent syntax for gpac dashing is:  
 ```gpac -i source1:OPT2=VAL2 ... -i sourceN:OPTN=VALN -o file.mpd:profile=live:segdur=2:OPT1=VAL1```
  
-Options specified on a source or destination filter are inherited by any filter needed to link the source to the destination, as [explained here](filters_general#arguments-inheriting).
+Options specified on a source or destination filter are inherited by any filter needed to link the source to the destination, as [explained here](filters_general#arguments-inheriting). For the dasher, options specified on the destination manifest (file.mpd) are also specified on the target segmented outputs.
 
 MP4Box can accept filter chains for each source URLs.  
 ```MP4Box -dash SEGMENT_DUR -profile live -out file.mpd source1:@@cecrypt:cfile=drm1.xml ... sourceN:@@cecrypt:cfile=drmN.xml```
@@ -47,7 +47,7 @@ The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and 
 
 
 
-__Note__
+__Note__  
 MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:
 
 ```MP4Box -dash 1000 -ast-offset 9000 -profile live [...]```
