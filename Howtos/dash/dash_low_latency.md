@@ -126,20 +126,20 @@ The server will need a local directory where files are stored and can be deliver
 
 ```
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live 
-	-out http://localhost:8080/live.mpd:gpac:rdirs=res:wdir=res source1 source2
+	-out http://localhost:8080/live.mpd:gpac:rdirs=outdir:wdir=outdir source1 source2
 
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic
+	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:wdir=outdir
 ```
 
 Note that since this example ony uses a single DASH session, all options specified for the dasher can be set globally:
 ```
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
-	-out http://localhost:8080/live.mpd --rdirs=res --wdir=res source1 source2
+	-out http://localhost:8080/live.mpd --rdirs=outdir --wdir=outdir source1 source2
 
-gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://localhost:8080/live.mpd --segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9
+gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd
+	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9  --rdirs=outdir --wdir=outdir 
 ```
 
 
@@ -158,7 +158,7 @@ gpac -i source1 -i source2 reframer:rt=on
 	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push
 ```
 
-Note that since this example ony uses a single DASH session, all options specified for the dasher can be set globally:
+Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
 ```
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd --hmode=push source1 source2
