@@ -6,6 +6,7 @@
 [[Introduction|DASH Introduction]]  
 
 [[DASH Low Latency|dash_low_latency]]
+[[HLS Generation|hls]]
 
 [[Key-frame alignment|Check key-frame alignment with MP4Box]]  
 [[DASH Sequences]]  
