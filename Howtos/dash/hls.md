@@ -3,21 +3,21 @@
 # HLS Generation
 
 GPAC can be used to generate HLS rather than MPEG-DASH manifest formats, and can also be used to generate the two manifests in one pass.
-The guidelines on segmentation are the same as with general DASHing, please refer to the rest of the wiki for more info on this.
+The guidelines on segmentation are the same as with general dashing, please refer to the rest of the wiki for more info on this.
 
 ## HLS with one file per segment
 Generating an HLS with one file per media segment is equivalent to dashing under the live profile.
 
 ```gpac -i source1 -i source2 -o res/live.m3u8:profile=live```
 
-This will by default generate ISOBMFF / fmp4 files.  To generate MPEG-2 TS files, use:
+This will by default generate ISOBMFF / fmp4 files.  To generate MPEG-2 TS files, use:  
 ```gpac -i source1 -i source2 -o res/live.m3u8:profile=live:m2ts```
 
-Note that gpac will by default generate non-multiplexed outputs. To generate a multiplexed file, you need to flag inputs as belonging to the same quality , or `Representation` in DASH terminology:
+Note that gpac will by default generate non-multiplexed outputs. To generate a multiplexed file, you need to flag inputs as belonging to the same quality , or `Representation` in DASH terminology:  
 ```gpac -i video:#Representation=main -i audio:#Representation=main -o res/live.m3u8:profile=live:m2ts```
 
 ## HLS with a single file for all segments
-Generating an HLS with one file per media segment is equivalent to dashing under the ondemand profile.
+Generating an HLS with one file per quality is equivalent to dashing under the onDemand profile.
 
 ```gpac -i source1 -i source2 -o res/live.m3u8:profile=onDemand```
 
