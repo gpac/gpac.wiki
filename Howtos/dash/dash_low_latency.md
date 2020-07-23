@@ -121,7 +121,7 @@ You now will want to distribute your DASH Low Latency over HTTP(S). The difficul
 
 To simplify this process, GPAC features a simple HTTP server that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout) for mor details.
 
-The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server that its read and write directories are the same.
+The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server that its read and write directories are the same (`outdir` in our example).
 
 
 ```
@@ -145,7 +145,7 @@ gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd
 
 # DASH Origin PUSH setup
 
-An alternative way to the above is to use a regular HTTP server as your origin server, and have GPAC push segments to that server while they are being produced. Again, please read the documentation of the [HTTP Server](httpout).
+You may rather want to use a regular HTTP server as your origin server, and have GPAC push segments to that server while they are being produced. Again, please read the documentation of the [HTTP Server](httpout).
 
 In this case, the httpout filter does not work as a server but as an HTTP client issuing PUT or POST requests, and does not need any local directory.
 
@@ -176,23 +176,23 @@ Compared to what we have seen previously, we only need to modify the input part 
 - rescale the video  as 1080p and 720p 
 - encode the rescaled videos at 6 and 3 mbps 
 - encode the audio in aac at 128 kbps
-- feed the encoder outputs to the dasher
+- feed the encoders outputs to the dasher
 
 ```
 gpac 
-	#specifies the source
+	#specify the source
 	-i av://:FID=1
 
-	#specifies first rescaler and encoder for 1080p
+	#specify first rescaler and encoder for 1080p
 	ffsws:osize=1920x1080:SID=1 @ enc:c=avc:fintra=1:FID=EV1:b=6m
 
-	#specifies first rescaler and encoder for 720p
+	#specify second rescaler and encoder for 720p
 	ffsws:osize=1280x720:SID=1 @ enc:c=avc:fintra=1:FID=EV2:b=3m
 
-	#AAC encoding	
+	#specify AAC encoding	
 	enc:ffc=aac:SID=1:FID=EA:b=128k
 
-	#http push output in DASH, using only sources from video and audio encoders 
+	#specify http push output in DASH, using only sources from video and audio encoders 
 	-o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:SID=EV1,EV2,EA
 
 	#http and dash options specified globally
@@ -202,6 +202,6 @@ gpac
 
 The `fintra`  parameter is used to force the encoders to generate an intra / IDR frame every one second, thus ensuring a proper segmentation of the result. In the above command, we have a  ultra-low lateny setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoder is able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
 
-__Note__ 
+__Note__  
 _The [rescaler](ffsws) filter will autoamtically move to passthrough mode if the input size and pixel format match._
 
