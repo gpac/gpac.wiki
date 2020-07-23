@@ -48,7 +48,7 @@ The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and 
 
 
 __Note__  
-__MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:
+_MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters._
 
 ```MP4Box -dash 1000 -ast-offset 9000 -profile live [...]```
 
@@ -56,7 +56,6 @@ is equivalent to
 
 ```MP4Box --segdur=1000 --asto=9000 --profile=live [...]```
 
-__
 
 # DASH Low Latency setup
 
@@ -73,7 +72,7 @@ gpac -i source1 -i source2 -o DST_URL:segdur=10:cdur=1:profile=live
 This will DASH your content trying to use 10s segments, each made of 10 fragments of 1s. 
 
 __Note__   
-The fragments duration will vary depending on the duration of input frames, but in any case a new fragment will be created as soon as the current fragment duration is equal to or greater than the desired duration.
+_The fragments duration will vary depending on the duration of input frames, but in any case a new fragment will be created as soon as the current fragment duration is equal to or greater than the desired duration._
 
 
 You can now do a live (dynamic) DASH session:
@@ -190,5 +189,5 @@ gpac
 The `fintra`  parameter is used to force the encoders to generate an intra / IDR frame every one second, thus ensuring a proper segmentation of the result. In the above command, we have a  ultra-low lateny setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoder is able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
 
 __Note__ 
-The [rescaler](ffsws) filter will autoamtically move to passthrough mode if the input size and pixel format match. 
+_The [rescaler](ffsws) filter will autoamtically move to passthrough mode if the input size and pixel format match._
 
