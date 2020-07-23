@@ -23,7 +23,7 @@ Generating an HLS with one file per quality is equivalent to dashing under the o
 
 
 ## Specifying manifest names
-The sub playlist names are by default the manifest (master playlist) radical suffixed with `_1`,  `_2`  ...
+The child playlist names are by default the manifest (master playlist) radical suffixed with `_1`,  `_2`  ...
 This can be changed by using the PID property `HLSPL` :
 
 ```gpac -i source1:#HLSPL=video.m3u8 -i source2:#HLSPL=audio.m3u8 -o res/live.m3u8```
@@ -37,7 +37,7 @@ When several renditions are possible for a set of inputs, the default behaviour 
 - if video is present, it is used as the main content
 - otherwise, audio is used as the main content
 
-The main content is repeated for each compination of other content. For example with 1 video and 3 audios, you will have:
+The main content is repeated for each combination with other content. For example with 1 video and 3 audios, you will have:
 ```
 #EXT-X-STREAM-INF:BANDWIDTH=1000000,CODECS="avc1.42C01F,mp4a.40.2",RESOLUTION=1280x720,FRAME-RATE="25",AUDIO="audio1"
 video.m3u8
@@ -60,6 +60,9 @@ video.m3u8
 #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="MyAudio",NAME="1",LANGUAGE="fra",AUTOSELECT=YES,URI="audio_1.m3u8",CHANNELS="1"
 #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="MyAudio",NAME="2",LANGUAGE="eng",AUTOSELECT=YES,URI="audio_2.m3u8",CHANNELS="1"
 ```
+
+_Warning_
+_GPAC will not check if streams within a group have the same codec properties, you must only put in the same group streams with the same coding configurations, i.e. streams for which the `CODECS` parameter is the same._
 
 ## Naming
 The component names are the DASH representation ID. By default this is an integer value, but it can be set to whatever suits you:
