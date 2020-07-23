@@ -3,9 +3,9 @@
 # Foreword
 Please make sure you are familiar with [DASH terminology](DASH-Introduction) before reading. 
 
-In this howto, we will study various setups for DASH live streaming in low latency mode, using both [MP4Box](MP4Box-Introduction) and [gpac](gpac_general).
+In this howto, we will study various setups for DASH live streaming in low latency mode, using both [MP4Box](MP4Box) and [gpac](gpac_general).
 
-As a reminder, you can always get more info on option 'foo' in GPAC by using:
+As a reminder, you can always get more info on option `foo in GPAC by using:
 ```
 gpac -h foo
 MP4Box -h foo
@@ -21,29 +21,29 @@ And when using gpac, you can enable real-time reporting of filters activities us
 
 
 The `gpac` application can be used for DASHing whenever `MP4Box` is used, but the opposite is not true. Especially MP4Box cannot:
-- use complex custom filter chains while DASHing, which makes transcode in several qualities quite hard
-- produce two dash sessions at the same time
+- use complex custom filter chains while DASHing, such as transcoding in several qualities
+- produce two DASH sessions at the same time
 
 
-The basic syntax for MP4Box dashing is:
-```MP4Box -dash SEGMENT_DUR -profile live -out DST_URL source1 ... sourceN```
+The basic syntax for MP4Box dashing is:  
+```MP4Box -dash SEGMENT_DUR -profile live -out file.mpd source1 ... sourceN```
 
-The equivalent syntax for gpac dashing is:
-```gpac -i source1 ... -i sourceN -o DST_URL:profile=live:segdur=2```
+The equivalent syntax for gpac dashing is:  
+```gpac -i source1 ... -i sourceN -o file.mpd:profile=live:segdur=2```
 
-MP4Box can accept filter options in each of the source URLs as well as in the destination URL.
-```MP4Box -dash SEGMENT_DUR -profile live -out DST_URL:OPT1=VAL1[...] source1:OPT2=VAL2 ... sourceN:OPTN=VALN```
+MP4Box can accept filter options in each of the source URLs as well as in the destination URL.  
+```MP4Box -dash SEGMENT_DUR -profile live -out file.mpd:OPT1=VAL1[...] source1:OPT2=VAL2 ... sourceN:OPTN=VALN```
 
-The equivalent syntax for gpac dashing is:
-```gpac -i source1:OPT2=VAL2 ... -i sourceN:OPTN=VALN -o DST_URL:profile=live:segdur=2:OPT1=VAL1```
+The equivalent syntax for gpac dashing is:  
+```gpac -i source1:OPT2=VAL2 ... -i sourceN:OPTN=VALN -o file.mpd:profile=live:segdur=2:OPT1=VAL1```
  
 Options specified on a source or destination filter are inherited by any filter needed to link the source to the destination, as [explained here](filters_general#arguments-inheriting).
 
-MP4Box can accept filter chains for each source URLs.
-```MP4Box -dash SEGMENT_DUR -profile live -out DST_URL source1:@@cecrypt:cfile=drm1.xml ... sourceN:@@cecrypt:cfile=drmN.xml```
+MP4Box can accept filter chains for each source URLs.  
+```MP4Box -dash SEGMENT_DUR -profile live -out file.mpd source1:@@cecrypt:cfile=drm1.xml ... sourceN:@@cecrypt:cfile=drmN.xml```
 
-The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and source filtering (SID) on your filters:
-```gpac -i source1:FID=S1 cecrypt:cfile=drm1.xml:FID=C1:SID=S1 ... -i sourceN:FID=SN cecrypt:cfile=drm1.xml:FID=CN:SID=SN -o DST_URL:SID=C1,CN:profile=live:segdur=2```
+The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and source filtering (SID) on your filters:  
+```gpac -i source1:FID=S1 cecrypt:cfile=drm1.xml:FID=C1:SID=S1 ... -i sourceN:FID=SN cecrypt:cfile=drm1.xml:FID=CN:SID=SN -o file.mpd:SID=C1,CN:profile=live:segdur=2```
 
 
 
