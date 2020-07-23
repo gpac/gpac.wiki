@@ -4,11 +4,16 @@
 
 GPAC can be used to generate HLS rather than MPEG-DASH manifest formats, and can also be used to generate the two manifests in one pass.
 The guidelines on segmentation are the same as with general dashing, please refer to the rest of the wiki for more info on this.
+HLS generation is supported by both [MP4Box](MP4Box) and [gpac](gpac_general).
 
 ## HLS with one file per segment
 Generating an HLS with one file per media segment is equivalent to dashing under the live profile.
 
-```gpac -i source1 -i source2 -o res/live.m3u8:profile=live```
+```
+gpac -dash 1000 -profile live -out res/live.m3u8 source1 source2 
+gpac -i source1 -i source2 -o res/live.m3u8:profile=live
+```
+
 
 This will by default generate ISOBMFF / fmp4 files.  To generate MPEG-2 TS files, use:  
 ```gpac -i source1 -i source2 -o res/live.m3u8:profile=live:m2ts```
@@ -33,7 +38,7 @@ This will generate `live.m3u8`, `video.m3u8` and `audio.m3u8`
 
 # Renditions
 ## Grouping
-When several renditions are possible for a set of inputs, the default behaviour is as follows:
+When several renditions are possible for a set of inputs, the default behavior is as follows:
 - if video is present, it is used as the main content
 - otherwise, audio is used as the main content
 
@@ -48,7 +53,7 @@ video.m3u8
 #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio2",NAME="2",LANGUAGE="eng",AUTOSELECT=YES,URI="audio_2.m3u8",CHANNELS="1"
 ```
 
-This behviour can be changed by specifying a group for input streams using the PID property `HLSGroup` :
+This behavior can be changed by specifying a group for input streams using the PID property `HLSGroup` :
 ```gpac -i source1 -i audio1:#HLSGroup=MyAudio -i audio2:#HLSGroup=MyAudio -o res/live.m3u8```
 
 This will result in:
@@ -61,7 +66,7 @@ video.m3u8
 #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="MyAudio",NAME="2",LANGUAGE="eng",AUTOSELECT=YES,URI="audio_2.m3u8",CHANNELS="1"
 ```
 
-**Warning**
+**Warning**  
 **__GPAC will not check if streams within a group have the same codec properties, you must only put in the same group streams with the same coding configurations, i.e. streams for which the `CODECS` parameter is the same.__**
 
 ## Naming
