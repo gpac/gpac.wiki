@@ -205,5 +205,5 @@ The `fintra`  parameter is used to force the encoders to generate an intra / IDR
 In the above command, we have a  ultra-low latency setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoders are able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
 
 __Note__  
-_The [rescaler](ffsws) filter will automatically move to passthrough mode if the input size and pixel format match._
+_The [rescaler](ffsws) filter will automatically move to passthrough mode if the input size and pixel format match the output ones (desired by the encoder)._
 
