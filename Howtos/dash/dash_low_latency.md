@@ -112,27 +112,34 @@ MP4Box -ast-offset 9000 -dash-live 10000 -frag 1000 -profile live -out res/live.
 gpac -i udp://IP:PORT -o res/live.mpd:segdur=10:cdur=1:profile=live:dmode=dynamic:asto=9
 ```
 In the above example, we indicate the requests can be issued 9s (`asto` or `-ast-offset`) before the segment is fully produced. Your typical setup should have `cdur + asto = segdur`. 
-If `asto` is greter than `segdur + cdur`, this will results in 404; if is is less, this will increase the client delay to the live edge.
+If `asto` is greater than `segdur + cdur`, this will results in 404; if is is less, this will increase the client delay to the live edge.
 
 
 # DASH Origin Server setup
 
-You now will want to distribute your DASH Low Latency over HTTP(S). The difficulty is that regular GTTP severs will usually not understand how to deliver a file while it is being produced without a great deal of tricks - for example, see our experimental node.js [low latency server](https://github.com/gpac/node-gpac-dash).
+You now will want to distribute your DASH Low Latency over HTTP(S). The difficulty is that regular HTTP severs will usually not understand how to deliver a file while it is being produced without a great deal of tricks - for example, see our experimental node.js [low latency server](https://github.com/gpac/node-gpac-dash).
 
-The good news is that GPAC features a simple HTTP server stack that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout).
+To simplify this process, GPAC features a simple HTTP server that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout) for mor details.
 
 The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server that its read and write directories are the same.
 
 
 ```
-MP4Box  -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live -out http://localhost:8080/live.mpd:gpac:rdirs=res:wdir=res source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic
+MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live 
+	-out http://localhost:8080/live.mpd:gpac:rdirs=res:wdir=res source1 source2
+
+
+gpac -i source1 -i source2 reframer:rt=on
+	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic
 ```
 
 Note that since this example ony uses a single DASH session, all options specified for the dasher can be set globally:
 ```
-MP4Box  -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live -out http://localhost:8080/live.mpd --rdirs=res --wdir=res source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd --segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9
+MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
+	-out http://localhost:8080/live.mpd --rdirs=res --wdir=res source1 source2
+
+gpac -i source1 -i source2 reframer:rt=on
+	@ -o http://localhost:8080/live.mpd --segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9
 ```
 
 
@@ -144,14 +151,20 @@ In this case, the httpout filter does not work as a server but as an HTTP client
 
 
 ```
-MP4Box  -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live -out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:hmode=push source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push
+MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
+	-out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:hmode=push source1 source2
+
+gpac -i source1 -i source2 reframer:rt=on
+	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push
 ```
 
 Note that since this example ony uses a single DASH session, all options specified for the dasher can be set globally:
 ```
-MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live -out http://ORIG_SERVER_IP_PORT/live.mpd --hmode=push source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o http://ORIG_SERVER_IP_PORT/live.mpd --segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9 --hmode=push
+MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
+	-out http://ORIG_SERVER_IP_PORT/live.mpd --hmode=push source1 source2
+
+gpac -i source1 -i source2 reframer:rt=on @ -o http://ORIG_SERVER_IP_PORT/live.mpd 
+	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9 --hmode=push
 ```
 
 
