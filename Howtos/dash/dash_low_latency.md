@@ -48,11 +48,11 @@ The equivalent syntax for gpac dashing requires setting up filter IDs (FID) and 
 
 
 __Note__  
-_MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters._
+_MP4Box DASHing is a simple wrapper around a filter session running the [dasher](dasher) filter, with all MP4Box DASH options remapped to the filter. For backward compatibility reasons, the old options of GPAC 0.8 or below were  kept, but the syntax can also be migrated to GPAC filters:_
 
 ```MP4Box -dash 1000 -ast-offset 9000 -profile live [...]```
 
-is equivalent to
+_is equivalent to_
 
 ```MP4Box --segdur=1000 --asto=9000 --profile=live [...]```
 
@@ -80,17 +80,17 @@ You can now do a live (dynamic) DASH session:
 ```
 MP4Box -dash-live 10000 -subdur 10000 -frag 1000 -profile live -out DST_URL source1 ... source2
 ```
-This will generate a live session, dashing 10s (`-subdur`) of content into 10s (`-dash-live`) segments, each containing 10 fragments of 1s (`-frag`). If your sources are live, you don't need to specify the `-subdur`option since no source real-time regulation is needed. 
+This will generate a live session, dashing 10s (`-subdur`) of content into 10s (`-dash-live`) segments, each containing 10 fragments of 1s (`-frag`). If your sources are live, you don't need to specify the `-subdur`option since real-time regulation of source is not needed. 
 
 or
 
 ```
 gpac -i source1 -i source2 -o DST_URL:segdur=10:cdur=1:profile=live:dmode=dynamic:sreg
 ```
-This will generate a live session, dashing content into 10s (`segdur`) segments, each containing 10 fragments of 1s (`cdur`), performing real-time regulation after each segment generation (`sreg`). If your sources are live, you don't need to specify the `sreg`option since no source real-time regulation is needed. 
+This will generate a live session, dashing content into 10s (`segdur`) segments, each containing 10 fragments of 1s (`cdur`), performing real-time regulation after each segment generation (`sreg`). If your sources are live, you don't need to specify the `sreg`option since real-time regulation of source is not needed. 
 
 
-The above commands do not perform fragment regulation, which means that the content of each segment will be written at once by the file muxer. Obviously if your sources are live, this will not be the case and you can skip this next step:   
+The above commands do not perform fragment regulation, which means that the content of each segment will be written at once by the file muxer (if your sources are live, this will not be the case and you can skip this next step) :   
 
 ```
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live -out res/live.mpd source1 source2
