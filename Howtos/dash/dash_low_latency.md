@@ -170,7 +170,7 @@ gpac -i source1 -i source2 reframer:rt=on @ -o http://ORIG_SERVER_IP_PORT/live.m
 
 # DASH Low Latency live encoding
 
-We will now use a live source (webcam), encode it in two qualities and DASH the result. Please check the [encoding howto](encoding) first.
+We will now use a live source (webcam), encode it in two qualities, DASH the result and push it to a remote server. Please check the [encoding howto](encoding) first.
 Compared to what we have seen previously, we only need to modify the input part of the graph:
 - take as a live source the default audio video grabbed by the [libavdevice](ffavin) filter
 - rescale the video  as 1080p and 720p 
@@ -200,8 +200,10 @@ gpac
 
 ```
 
-The `fintra`  parameter is used to force the encoders to generate an intra / IDR frame every one second, thus ensuring a proper segmentation of the result. In the above command, we have a  ultra-low lateny setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoder is able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
+The `fintra`  parameter is used to force the encoders to generate an intra / IDR frame every one second, thus ensuring a proper segmentation of the result.
+
+In the above command, we have a  ultra-low latency setup where fragments are only 100ms for 1s segments. Note that this assumes that the encoders are able to always encode 100ms of data in less than 100ms, which can be problematic (intra / IDR are heavier to code). To avoid potential 404s, you can either increase the fragment duration or just only reduce the asto, which will slightly increase the latency but keep pushing at the same rate. 
 
 __Note__  
-_The [rescaler](ffsws) filter will autoamtically move to passthrough mode if the input size and pixel format match._
+_The [rescaler](ffsws) filter will automatically move to passthrough mode if the input size and pixel format match._
 
