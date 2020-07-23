@@ -202,6 +202,7 @@ StartNumber | uint | D | Start number to use for this pid - cf dasher help | DRS
 xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK    
 CDur | dbl | D | Max media duration to process from pid in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
+HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
 DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
 DSegs | uint | D | Number of DASH segments defined by the DASH cue info | DCNS    
 SingleScale | bool | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
