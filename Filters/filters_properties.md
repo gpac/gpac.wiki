@@ -205,6 +205,7 @@ HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
 DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
 DSegs | uint | D | Number of DASH segments defined by the DASH cue info | DCNS    
+Codec | str | D | codec parameter string to force. If starting with '.', appended to ISOBMF code point; otherwise replace the codec string | CODS    
 SingleScale | bool | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | bool | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | bool | D | Indicates this is a primary item in isobmf | PITM    
@@ -402,6 +403,8 @@ av1,ivf,obu,av1b | AOM AV1 Video
 vp8,ivf | VP8 Video    
 vp9,ivf | VP9 Video    
 vp10,ivf | VP10 Video    
+mpha | MPEG-H Audio    
+mhas | MPEG-H AudioMux    
 prores,apch | ProRes Video 422 HQ    
 prores,apco | ProRes Video 422 Proxy    
 prores,apcn | ProRes Video 422 STD    

@@ -67,7 +67,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="maxc">__maxc__</a> (uint, default: _100_): maximum number of connections  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (bool, default: _true_): close RTSP connection after each request, except when RTP over RTSP is used  
-<a id="loop">__loop__</a> (bool, default: _true_): loop all streams in session (not always possible depending on source type) - see filter help.  
+<a id="loop">__loop__</a> (bool, default: _true_): loop all streams in session (not always possible depending on source type) - see filter help  
 <a id="dynurl">__dynurl__</a> (bool, default: _false_): allow dynamic service assembly - see filter help.  
 <a id="mcast">__mcast__</a> (enum, default: _off_): control multicast setup of a session.  
 * off: clients are never allowed to create a multicast  

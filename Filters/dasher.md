@@ -14,15 +14,13 @@ This filter provides segmentation and manifest generation for MPEG-DASH and HLS 
 The segmenter currently supports:  
 - MPD and m3u8 generation (potentially in parallel)  
 - ISOBMFF, MPEG-2 TS, MKV and raw bitstream segment formats  
-- override of profiles and levels in manifest for common codecs (aac, hevc, vp9, av1, aac)  
+- override of profiles and levels in manifest for codecs  
 - most MPEG-DASH profiles  
 - static and dynamic (live) manifest offering  
 - context store and reload for batch processing of live/dynamic sessions  
   
-
-__Warning: the filter does not perform any real-time regulation, even in dynamic offering mode.__  
-  
-If your inputs are not real-time, insert a [reframer](reframer) before to perform real-time regulation.  
+The filter does can perform per-segment real-time regulation using [sreg](#sreg).  
+If you need per-frame real-time regulation on non-real-time inpus, insert a [reframer](reframer) before to perform real-time regulation.  
 Example
 ```
 src=file.mp4 reframer:rt=on @ -o live.mpd:dmode=dynamic
@@ -58,7 +56,7 @@ Additional replacement strings (not DASH, not generic GPAC replacements but may 
 _Note: these strings are replaced in the manifest templates elements._  
   
 
-## PID assignment  
+## PID assignment and configuration  
 To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input pid:  
 * Representation: assigns representation ID to input pid. If not set, the default behaviour is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
 * Period: assigns period ID to input pid. If not set, the default behaviour is to have all media in the same period with the same start time  
@@ -72,7 +70,7 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * Template: overrides segmenter [template](#template) for this PID  
 * DashDur: overrides segmenter segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
-* Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
+* Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced, Codec. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
     
 Example
 ```
@@ -211,7 +209,7 @@ Output muxers allowing segmented output must obey the following:
 - for muxers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
 - the following filter options are passed to muxers, which should declare them as arguments:  
  * noinit: disables output of init segment for the muxer (used to handle bitstream switching with single init in DASH)  
- * frag: indicates muxer shall used fragmented format (used for ISOBMFF mostly)  
+ * frag: indicates muxer shall use fragmented format (used for ISOBMFF mostly)  
  * subs_sidx=0: indicates an SIDX shall be generated - only added if not already specified by user  
  * xps_inband=all|no: indicates AVC/HEVC/... parameter sets shall be sent inband or out of band  
  * nofragdef: indicates fragment defaults should be set in each segment rather than in init segment  
@@ -244,7 +242,6 @@ The segmenter will add the following properties to the output PIDs:
   
 <a id="no_sar">__no_sar__</a> (bool, default: _false_): do not check for identical sample aspect ratio for adaptation sets  
 <a id="m2ts">__m2ts__</a> (bool, default: _false_): generate MPEG-2 TS output  
-<a id="forcep">__forcep__</a> (bool, default: _false_): force profile string for avc/hevc/aac  
 <a id="bs_switch">__bs_switch__</a> (enum, default: _def_): bitstream switching mode (single init segment)  
 * def: resolves to off for onDemand and inband for live  
 * off: disables BS switching  
@@ -253,11 +250,6 @@ The segmenter will add the following properties to the output PIDs:
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  
   
-<a id="avcp">__avcp__</a> (str): profile to use for AVC|H264 if no profile could be found. If forcep is set, enforces this profile  
-<a id="hvcp">__hvcp__</a> (str): profile to use for HEVC if no profile could be found. If forcep is set, enforces this profile  
-<a id="aacp">__aacp__</a> (str): profile to use for AAC if no profile could be found. If forcep is set, enforces this profile  
-<a id="av1p">__av1p__</a> (str): profile to use for AV1 if no profile could be found. If forcep is set, enforces this profile  
-<a id="vpxp">__vpxp__</a> (str): profile to use for VP8/9 if no profile could be found. If forcep is set, enforces this profile  
 <a id="template">__template__</a> (str): template string to use to generate segment name - see filter help  
 <a id="segext">__segext__</a> (str): file extension to use for segments  
 <a id="initext">__initext__</a> (str): file extension to use for the init segment  
