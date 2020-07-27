@@ -130,6 +130,7 @@ Options:
 <a id="decrypt">__-decrypt__</a> (string): decrypt the input file, potentially using the given `CryptFile`. If `CryptFile` is not given, will fail if the key management system is not supported  
 <a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri` is used  
 # Help Options
+<a id="hx">__-hx__</a> (string): look for given string in all possible options  
 <a id="nodes">__-nodes__</a>:  list supported MPEG4 nodes  
 <a id="node">__-node__</a> (string): get given MPEG4 node syntax and QP infolist  
 <a id="xnodes">__-xnodes__</a>: list supported X3D nodes  
