@@ -84,7 +84,7 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 <a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported.  
 <a id="timeout">__timeout__</a> (uint, default: _10000_, updatable): timeout in ms after which a source is considered dead  
 <a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
-<a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator.  
+<a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator  
 <a id="autofps">__autofps__</a> (bool, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
 <a id="vfr">__vfr__</a> (bool, default: _false_): only emit frames when changes are detected. Always true in player mode and when filter is dynamically loaded  
 <a id="dur">__dur__</a> (dbl, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  

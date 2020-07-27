@@ -43,7 +43,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="atsc_shift">__atsc_shift__</a> (sint, default: _0_): shift ATSC requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  
-<a id="timeshift">__timeshift__</a> (uint, default: _0_): set initial timshift in ms (if >0) or in %% of timeshift buffer (if <0)  
+<a id="init_timeshift">__init_timeshift__</a> (uint, default: _0_): set initial timshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
 <a id="tile_mode">__tile_mode__</a> (enum, default: _none_): tile adaptation mode  
 * none: bitrate is shared equaly accross all tiles  
 * rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  

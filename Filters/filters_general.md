@@ -68,6 +68,13 @@ Example
 This will extract the URL and options.  
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
   
+It is possible to disable option parsing (for string options) by duplicating the seperator.  
+Example
+```
+filter::opt1=UDP://IP:PORT/:someopt=VAL::opt2=VAL2
+```  
+This will pass `UDP://IP:PORT/:someopt=VAL` to `opt1` without inspecting it, and `VAL2` to `opt2`.  
+    
 A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
 
 ## Source and Sink filters  
