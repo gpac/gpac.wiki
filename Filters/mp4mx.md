@@ -74,7 +74,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
   
 <a id="m4sys">__m4sys__</a> (bool, default: _false_): force MPEG-4 Systems signaling of tracks  
 <a id="dref">__dref__</a> (bool, default: _false_): only references data from source file - not compatible with all media sources  
-<a id="ctmode">__ctmode__</a> (enum, default: _edit_): set composition offset mode for video tracks.  
+<a id="ctmode">__ctmode__</a> (enum, default: _edit_): set composition offset mode for video tracks  
 * edit: uses edit lists to shift first frame to presentation time 0  
 * noedit: ignore edit lists and does not shift timeline  
 * negctts: uses ctts v1 with possibly negative offsets and no edit lists  
@@ -82,8 +82,8 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="idur">__idur__</a> (frac, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
 <a id="pack3gp">__pack3gp__</a> (uint, default: _1_): pack a given number of 3GPP audio frames in one sample  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import progress  
-<a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for AVC/HEVC/...  
-<a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for AVC/HEVC/...  
+<a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  
+<a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for NALU-based video (AVC/HEVC/...)  
 * no: paramater sets are not inband, several sample descriptions might be created  
 * all: paramater sets are inband, no param sets in sample description  
 * both: paramater sets are inband, signaled as inband, and also first set is kept in sample descripton  

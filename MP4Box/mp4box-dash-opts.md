@@ -40,7 +40,7 @@ _Note: `@@f` must be placed after all other options._
 
 # Options  
   
-<a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD.  
+<a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD.    
 
 __Warning: This is not compatible with other DASH options and does not convert associated segments__  
   
@@ -55,14 +55,14 @@ __Warning: This is not compatible with other DASH options and does not convert a
 <a id="rap">__-rap__</a>:      ensure that segments begin with random access points, segment durations might vary depending on the source encoding  
 <a id="frag-rap">__-frag-rap__</a>: ensure that all fragments begin with random access points (duration might vary depending on the source encoding)  
 <a id="segment-name">__-segment-name__</a> (string): set the segment name for generated segments. If not set (default), segments are concatenated in output file except in `live` profile where `dash_%%s`. Supported replacement strings are:  
-- $Number[%%0Nd]$ is replaced by the segment number, possibly prefixed with 0.  
-- $RepresentationID$ is replaced by representation name.  
-- $Time$ is replaced by segment start time.  
-- $Bandwidth$ is replaced by representation bandwidth.  
-- $Init=NAME$ is replaced by NAME for init segment, ignored otherwise. May occur multiple times.  
-- $Index=NAME$ is replaced by NAME for index segments, ignored otherwise. May occur multiple times.  
-- $Path=PATH$ is replaced by PATH when creating segments, ignored otherwise. May occur multiple times.  
-- $Segment=NAME$ is replaced by NAME for media segments, ignored for init segments. May occur multiple times  
+- $Number[%%0Nd]$ is replaced by the segment number, possibly prefixed with 0  
+- $RepresentationID$ is replaced by representation name  
+- $Time$ is replaced by segment start time  
+- $Bandwidth$ is replaced by representation bandwidth  
+- $Init=NAME$ is replaced by NAME for init segment, ignored otherwise  
+- $Index=NAME$ is replaced by NAME for index segments, ignored otherwise  
+- $Path=PATH$ is replaced by PATH when creating segments, ignored otherwise  
+- $Segment=NAME$ is replaced by NAME for media segments, ignored for init segments  
   
 <a id="segment-ext">__-segment-ext__</a> (string, default: __m4s__): set the segment extension, `null` means no extension  
 <a id="init-segment-ext">__-init-segment-ext__</a> (string, default: __mp4__): set the segment extension for init, index and bitstream switching segments, `null` means no extension  
@@ -70,7 +70,7 @@ __Warning: This is not compatible with other DASH options and does not convert a
 <a id="segment-timeline">__-segment-timeline__</a>: use `SegmentTimeline` when generating segments  
 <a id="segment-marker">__-segment-marker__</a>  `MARK` (string): add a box of type `MARK` (4CC) at the end of each DASH segment  
 <a id="insert-utc">__-insert-utc__</a>: insert UTC clock at the beginning of each ISOBMF segment  
-<a id="base-url">__-base-url__</a> (string): set Base url at MPD level. Can be used several times.  
+<a id="base-url">__-base-url__</a> (string): set Base url at MPD level. Can be used several times.    
 
 __Warning: this does not  modify generated files location__  
   
@@ -90,7 +90,7 @@ __Warning: this does not  modify generated files location__
 <a id="ast-offset">__-ast-offset__</a> (int, default: __0__): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
 <a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash) and [-frag](#frag) are expressed in given timexale (units per seconds)  
 <a id="mem-frags">__-mem-frags__</a>: fragmentation happens in memory rather than on disk before flushing to disk  
-<a id="pssh=">__-pssh=__</a> (Enum): set pssh store mode.  
+<a id="pssh">__-pssh__</a> (Enum): set pssh store mode  
 * v: initial movie  
 * f: movie fragments  
 * m: MPD  
@@ -99,7 +99,7 @@ __Warning: this does not  modify generated files location__
   
 <a id="sample-groups-traf">__-sample-groups-traf__</a>: store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
 <a id="mvex-after-traks">__-mvex-after-traks__</a>: store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
-<a id="sdtp-traf">__-sdtp-traf__</a> (Enum): use `sdtp` box in `traf` (Smooth-like).  
+<a id="sdtp-traf">__-sdtp-traf__</a> (Enum): use `sdtp` box in `traf` (Smooth-like)  
 * no: do not use sdtp  
 * sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  

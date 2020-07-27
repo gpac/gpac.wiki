@@ -11,8 +11,8 @@
 <a id="log-utc">__-log-utc__</a>,__-lu__: log UTC time in ms before each log line  
 <a id="logs">__-logs__</a> (string): set log tools and levels.    
     
-You can independently log different tools involved in a session.  
-log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`  
+You can independently log different tools involved in a session.    
+log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`    
 `levelX` can be one of:  
 * quiet: skip logs  
 * error: logs only error messages  

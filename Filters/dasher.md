@@ -238,7 +238,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="ntp">__ntp__</a> (enum, default: _rem_): insert/override NTP clock at the begining of each segment  
 * rem: removes NTP from all input packets  
 * yes: inserts NTP at each segment start  
-* keep: leaves input packet NTP untouched.  
+* keep: leaves input packet NTP untouched  
   
 <a id="no_sar">__no_sar__</a> (bool, default: _false_): do not check for identical sample aspect ratio for adaptation sets  
 <a id="m2ts">__m2ts__</a> (bool, default: _false_): generate MPEG-2 TS output  
@@ -262,7 +262,7 @@ The segmenter will add the following properties to the output PIDs:
 * auto: guess format based on extension, default to mp4 if no extension  
   
 <a id="asto">__asto__</a> (dbl, default: _0_): availabilityStartTimeOffset to use in seconds. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
-<a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main.  
+<a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main  
 * auto: turns profile to live for dynamic and full for non-dynamic  
 * live: DASH live profile, using segment template  
 * onDemand: MPEG-DASH live profile  
@@ -299,7 +299,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="base">__base__</a> (strl): set base URLs of MPD  
 <a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
 <a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
-<a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration.  
+<a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration  
 <a id="ast">__ast__</a> (str): set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
 <a id="state">__state__</a> (str): path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
 <a id="loop">__loop__</a> (bool, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
@@ -323,7 +323,7 @@ The segmenter will add the following properties to the output PIDs:
 * in: `TSS` is always in segment (`TSS` >= segment_start)  
   
 <a id="reschedule">__reschedule__</a> (bool, default: _false_): reschedule sources with no period ID assigned once done (dynamic mode only)  
-<a id="sreg">__sreg__</a> (bool, default: _false_): regulate the session.  
+<a id="sreg">__sreg__</a> (bool, default: _false_): regulate the session  
 - when using subdur and context, only generate segments from the past up to live edge  
 - otherwise in dynamic mode without context, do not generate segments ahead of time  
 <a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  

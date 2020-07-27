@@ -85,8 +85,8 @@ Options:
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
 * refTrack=ID: ID of the track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  
-* criteria=string: list of space-separated 4CCs.  
-* trackID=ID: ID of the track to add to this group.  
+* criteria=string: list of space-separated 4CCs  
+* trackID=ID: ID of the track to add to this group  
     
 
 __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:trackID=2` is different from `criteria=lang:trackID=1:trackID=2`__  

@@ -87,7 +87,7 @@ __temporal__ (string):         `D` set HEVC/LHVC temporal sublayer import mode. 
 __subsamples__:                add SubSample information for AVC+SVC  
 __deps__:                      import sample dependency information for AVC and HEVC  
 __ccst__:                      add default HEIF ccst box to visual sample entry  
-__forcesync__:                 force non IDR samples with I slices to be marked as sync points (AVC GDR).  
+__forcesync__:                 force non IDR samples with I slices to be marked as sync points (AVC GDR)  
 
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
   
@@ -120,7 +120,7 @@ __keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might
 __font__ (string):             specify font name for text import (default `Serif`)  
 __size__ (int):                specify font size for text import (default `18`)  
 __text_layout__ (string):      specify the track text layout as WxHxXxY  
-  * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used.  
+  * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used  
   * if Y=-1: the layout is moved to the bottom of the track area  
   * X and Y can be omitted: `:layout=WxH`  
   
@@ -168,18 +168,18 @@ _Note: `sopt`, `dopt` and `@@f` must be placed after all other options._
 # Global import options  
   
 <a id="add">__-add__</a> (string): add given file tracks to file. Multiple inputs can be specified using `+`, eg `-add url1+url2`  
-<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`(eg `-cat url1+url2).`  
+<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`(eg `-cat url1+url2).  `  
 _Note: This aligns initial timestamp of the file to be concatenated_  
 <a id="catx">__-catx__</a> (string): same as [-cat](#cat) but new tracks can be imported before concatenation by specifying `+ADD_COMMAND` where `ADD_COMMAND` is a regular [-add](#add) syntax  
-<a id="catpl">__-catpl__</a> (string): concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).  
+<a id="catpl">__-catpl__</a> (string): concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).    
 _Note: Each listed file is concatenated as if called with -cat_  
 <a id="unalign-cat">__-unalign-cat__</a> (string): do not attempt to align timestamps of samples inbetween tracks  
-<a id="force-cat">__-force-cat__</a> (string): skip media configuration check when concatenating file.  
+<a id="force-cat">__-force-cat__</a> (string): skip media configuration check when concatenating file.    
 
 __Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__  
   
 <a id="keep-sys">__-keep-sys__</a>: keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
-<a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.  
+<a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.    
 _Note: Data referencing may fail on some files because it requires the framed data (eg an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
 <a id="no-drop">__-no-drop__</a>: force constant FPS when importing AVI video  
 <a id="packed">__-packed__</a>: force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  
@@ -188,11 +188,7 @@ _Note: Data referencing may fail on some files because it requires the framed da
 <a id="ps">__-ps__</a>:        backward compatible signaling of AAC-PS  
 <a id="psx">__-psx__</a>:      non-backward compatible signaling of AAC-PS  
 <a id="ovsbr">__-ovsbr__</a>:  oversample SBR import (SBR AAC, PS AAC and oversampled SBR cannot be detected at import time)  
-<a id="fps">__-fps__</a> (string, default: __25__): force frame rate for video and SUB subtitles import to the given value, expressed as a number or as `timescale-increment`.  
-_Note: For raw H263 import, default FPS is `15`, otherwise `25`_  
-
-__Warning: This is ignored for ISOBMFF import, use `:rescale` option for that__  
-  
+<a id="fps">__-fps__</a> (string, default: __25__): force frame rate for video and SUB subtitles import to the given value, expressed as a number or as `timescale-increment`.    
+_Note: For raw H263 import, default FPS is `15`, otherwise `25`. This is ignored for ISOBMFF import, use `:rescale` option for that_  
 <a id="mpeg4">__-mpeg4__</a>:  force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
-<a id="agg">__-agg__</a> (int): aggregate N audio frames in 1 sample (3GP media only).  
-_Note: Maximum value is 15_  
+<a id="agg">__-agg__</a> (int): aggregate N audio frames in 1 sample (3GP media only, maximum value is 15)  

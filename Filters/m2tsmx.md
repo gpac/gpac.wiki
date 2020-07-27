@@ -85,7 +85,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="pat_rate">__pat_rate__</a> (uint, default: _200_): interval between PAT in ms  
 <a id="first_pts">__first_pts__</a> (luint, default: _0_): force PTS value of first packet, in 90kHz  
 <a id="pcr_offset">__pcr_offset__</a> (luint, default: _-1_): offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media  
-<a id="mpeg4">__mpeg4__</a> (enum, default: _none_): force usage of MPEG-4 signaling (IOD and SL Config).  
+<a id="mpeg4">__mpeg4__</a> (enum, default: _none_): force usage of MPEG-4 signaling (IOD and SL Config)  
 * none: disables 4on2  
 * full: sends AUs as SL packets over section for OD, section/pes for scene (cf bifs_pes)  
 * scene: sends only scene streams as 4on2 but uses regular PES without SL for audio and video  
@@ -96,7 +96,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="repeat_img">__repeat_img__</a> (uint, default: _0_): interval in ms between re-sending (as PES) of single-image streams. If 0, image data is sent once only  
 <a id="max_pcr">__max_pcr__</a> (uint, default: _100_): set max interval in ms between 2 PCR  
 <a id="nb_pack">__nb_pack__</a> (uint, default: _4_): pack N TS packets in output packets  
-<a id="pes_pack">__pes_pack__</a> (enum, default: _audio_): set AU to PES packing mode.  
+<a id="pes_pack">__pes_pack__</a> (enum, default: _audio_): set AU to PES packing mode  
 * audio: will pack only multiple audio AUs in a PES  
 * none: make exactly one AU per PES  
 * all: will pack multiple AUs per PES for all streams  

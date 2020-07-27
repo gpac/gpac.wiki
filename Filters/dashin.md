@@ -55,7 +55,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * center: bitrate decreased for all tiles on the edge of the picture  
 * edges: bitrate decreased for all tiles on the center of the picture  
   
-<a id="tiles_rate">__tiles_rate__</a> (uint, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media.  
+<a id="tiles_rate">__tiles_rate__</a> (uint, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media  
 <a id="delay40X">__delay40X__</a> (uint, default: _500_): delay in millisconds to wait between two 40X on the same segment  
 <a id="exp_threshold">__exp_threshold__</a> (uint, default: _100_): delay in millisconds to wait after the segment AvailabilityEndDate before considering the segment lost  
 <a id="switch_count">__switch_count__</a> (uint, default: _1_): indicate how many segments the client shall wait before switching up bandwidth. If 0, switch will happen as soon as the bandwidth is enough, but this is more prone to network variations  

@@ -52,7 +52,7 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 
 # Options    
   
-<a id="aa">__aa__</a> (enum, default: _all_, updatable): set anti-aliasing mode for raster graphics - whether the setting is applied or not depends on the graphics module / graphic card.  
+<a id="aa">__aa__</a> (enum, default: _all_, updatable): set anti-aliasing mode for raster graphics; whether the setting is applied or not depends on the graphics module or graphic card  
 * none: no anti-aliasing  
 * text: anti-aliasing for text only  
 * all: complete anti-aliasing  
@@ -60,14 +60,14 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 <a id="hlfill">__hlfill__</a> (uint, default: _0x0_, updatable): set highlight fill color (ARGB)  
 <a id="hlline">__hlline__</a> (uint, default: _0xFF000000_, updatable): set highlight stroke color (ARGB)  
 <a id="hllinew">__hllinew__</a> (flt, default: _1.0_, updatable): set highlight stroke width  
-<a id="sz">__sz__</a> (bool, default: _true_, updatable): enable scalable zoom. When scalable zoom is enabled, resizing the output window will also recompute all vectorial objects. Otherwise only the final buffer is stretched.  
+<a id="sz">__sz__</a> (bool, default: _true_, updatable): enable scalable zoom. When scalable zoom is enabled, resizing the output window will also recompute all vectorial objects. Otherwise only the final buffer is stretched  
 <a id="bc">__bc__</a> (uint, default: _0_, updatable): default background color to use when displaying transparent images or video with no scene composition instructions  
 <a id="yuvhw">__yuvhw__</a> (bool, default: _true_, updatable): enable YUV hardware for 2D blits  
 <a id="blitp">__blitp__</a> (bool, default: _true_, updatable): partial hardware blits (if not set, will force more redraw)  
 <a id="softblt">__softblt__</a> (bool, default: _true_): enable software blit/stretch in 2D. If disabled, vector graphics rasterizer will always be used  
 <a id="stress">__stress__</a> (bool, default: _false_, updatable): enable stress mode of compositor (rebuild all vector graphics and texture states at each frame)  
 <a id="fast">__fast__</a> (bool, default: _false_, updatable): enable speed optimization - whether the setting is applied or not depends on the graphics module / graphic card  
-<a id="bvol">__bvol__</a> (enum, default: _no_, updatable): draw bounding volume of objects.  
+<a id="bvol">__bvol__</a> (enum, default: _no_, updatable): draw bounding volume of objects  
 * no: disable bounding box  
 * box: draws a rectangle (2D) or box (3D mode)  
 * aabb: draws axis-aligned bounding-box tree (3D only)  
@@ -77,23 +77,23 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 * never: never uses text textures  
 * always: always render text to texture before drawing  
   
-<a id="out8b">__out8b__</a> (bool, default: _false_, updatable): convert 10-bit video to 8 bit texture before GPU upload.  
+<a id="out8b">__out8b__</a> (bool, default: _false_, updatable): convert 10-bit video to 8 bit texture before GPU upload  
 <a id="drop">__drop__</a> (bool, default: _false_, updatable): drop late frame when drawing. By default frames are not droped until a heavy desync of 1 sec is observed  
 <a id="sclock">__sclock__</a> (bool, default: _false_, updatable): force synchronizing all streams on a single clock  
 <a id="sgaze">__sgaze__</a> (bool, default: _false_, updatable): simulate gaze events through mouse  
-<a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported.  
+<a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported  
 <a id="timeout">__timeout__</a> (uint, default: _10000_, updatable): timeout in ms after which a source is considered dead  
-<a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present).  
+<a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present)  
 <a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator  
 <a id="autofps">__autofps__</a> (bool, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
 <a id="vfr">__vfr__</a> (bool, default: _false_): only emit frames when changes are detected. Always true in player mode and when filter is dynamically loaded  
-<a id="dur">__dur__</a> (dbl, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done.  
+<a id="dur">__dur__</a> (dbl, default: _0_, updatable): duration of generation. Mostly used when no video input is present. Negative values mean number of frames, positive values duration in second, 0 stops as soon as all streams are done  
 <a id="fsize">__fsize__</a> (bool, default: _false_, updatable): force the scene to resize to the biggest bitmap available if no size info is given in the BIFS configuration  
 <a id="mode2d">__mode2d__</a> (enum, default: _defer_, updatable): specify whether immediate drawing should be used or not  
-* immediate: the screen is completely redrawn at each frame (always on if passthrough mode is detected).  
-* defer: object positioning is tracked from frame to frame and dirty rectangles info is collected in order to redraw the minimal amount of the screen buffer.  
+* immediate: the screen is completely redrawn at each frame (always on if passthrough mode is detected)  
+* defer: object positioning is tracked from frame to frame and dirty rectangles info is collected in order to redraw the minimal amount of the screen buffer  
 * debug: only renders changed areas, reseting other areas  
-Whether the setting is applied or not depends on the graphics module and player mode.  
+Whether the setting is applied or not depends on the graphics module and player mode  
   
 <a id="amc">__amc__</a> (bool, default: _true_): audio multichannel support; if disabled always downmix to stereo. Useful if the multichannel output does not work properly  
 <a id="asr">__asr__</a> (uint, default: _0_): force output sample rate - 0 for auto  
@@ -114,12 +114,12 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
 <a id="noback">__noback__</a> (bool, default: _false_): ignore background nodes and viewport fill (usefull when dumping to PNG)  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
-* auto: automatically decides betwwen on, off and hybrid based on content.  
-* off: disables OpenGL - 3D will not be rendered.  
-* on: uses OpenGL for all graphics - this will involve polygon tesselation and 2D graphics will not look as nice as 2D mode.  
-* hybrid: the compositor performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all 2D objects with textures and 3D objects.  
+* auto: automatically decides betwwen on, off and hybrid based on content  
+* off: disables OpenGL; 3D will not be rendered  
+* on: uses OpenGL for all graphics; this will involve polygon tesselation and 2D graphics will not look as nice as 2D mode  
+* hybrid: the compositor performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all 2D objects with textures and 3D objects  
   
-<a id="pbo">__pbo__</a> (bool, default: _false_, updatable): enable PixelBufferObjects to push YUV textures to GPU in OpenGL Mode. This may slightly increase the performances of the playback.  
+<a id="pbo">__pbo__</a> (bool, default: _false_, updatable): enable PixelBufferObjects to push YUV textures to GPU in OpenGL Mode. This may slightly increase the performances of the playback  
 <a id="nav">__nav__</a> (enum, default: _none_, updatable): override the default navigation mode of MPEG-4/VRML (Walk) and X3D (Examine)  
 * none: disables navigation  
 * walk: 3D world walk  
@@ -135,13 +135,13 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="epow2">__epow2__</a> (bool, default: _true_, updatable): emulate power-of-2 textures for openGL (old hardware). Ignored if OpenGL rectangular texture extension is enabled  
 * yes: video texture is not resized but emulated with padding. This usually speeds up video mapping on shapes but disables texture transformations  
 * no: video is resized to a power of 2 texture when mapping to a shape  
-<a id="paa">__paa__</a> (bool, default: _false_, updatable): indicate whether polygon antialiasing should be used in full antialiasing mode. If not set, only lines and points antialiasing are used.  
+<a id="paa">__paa__</a> (bool, default: _false_, updatable): indicate whether polygon antialiasing should be used in full antialiasing mode. If not set, only lines and points antialiasing are used  
 <a id="bcull">__bcull__</a> (enum, default: _on_, updatable): indicate whether backface culling shall be disable or not  
 * on: enables backface culling  
 * off: disables backface culling  
 * alpha: only enables backface culling for transparent meshes  
   
-<a id="wire">__wire__</a> (enum, default: _none_, updatable): wireframe mode.  
+<a id="wire">__wire__</a> (enum, default: _none_, updatable): wireframe mode  
 * none: objects are drawn as solid  
 * only: objects are drawn as wireframe only  
 * solid: objects are drawn as solid and wireframe is then drawn  
@@ -160,15 +160,15 @@ Whether the setting is applied or not depends on the graphics module and player 
 * strip: same as point but thins point set  
   
 <a id="nbviews">__nbviews__</a> (uint, default: _0_, updatable): number of views to use in stereo mode  
-<a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available.  
-* side: images are displayed side by side from left to right.  
-* top: images are displayed from top (laft view) to bottom (right view).  
-* hmd: same as side except that view aspect ratio is not changed.  
-* ana: standard color anaglyph (red for left view, green and blue for right view) is used (forces views=2).  
-* cols: images are interleaved by columns, left view on even columns and left view on odd columns (forces views=2).  
-* rows: images are interleaved by columns, left view on even rows and left view on odd rows (forces views=2).  
-* spv5: images are interleaved by for SpatialView 5 views display, fullscreen mode (forces views=5).  
-* alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8).  
+<a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available  
+* side: images are displayed side by side from left to right  
+* top: images are displayed from top (laft view) to bottom (right view)  
+* hmd: same as side except that view aspect ratio is not changed  
+* ana: standard color anaglyph (red for left view, green and blue for right view) is used (forces views=2)  
+* cols: images are interleaved by columns, left view on even columns and left view on odd columns (forces views=2)  
+* rows: images are interleaved by columns, left view on even rows and left view on odd rows (forces views=2)  
+* spv5: images are interleaved by for SpatialView 5 views display, fullscreen mode (forces views=5)  
+* alio8: images are interleaved by for Alioscopy 8 views displays, fullscreen mode (forces views=8)  
 * custom: images are interleaved according to the shader file indicated in [mvshader](#mvshader). The shader is exposed each view as uniform sampler2D gfViewX, where X is the view number starting from the left  
   
 <a id="mvshader">__mvshader__</a> (str, updatable): file path to the custom multiview interleaving shader  

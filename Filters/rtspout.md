@@ -54,7 +54,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="mtu">__mtu__</a> (uint, default: _1460_): size of RTP MTU in bytes  
 <a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for muticast packets. A value of 0 uses client requested TTL, or 1  
 <a id="ifce">__ifce__</a> (str): default network inteface to use  
-<a id="payt">__payt__</a> (uint, default: _96_, minmax: 96-127): payload type to use for dynamic configs.  
+<a id="payt">__payt__</a> (uint, default: _96_, minmax: 96-127): payload type to use for dynamic configs  
 <a id="mpeg4">__mpeg4__</a> (bool, default: _false_): send all streams using MPEG-4 generic payload format if posible  
 <a id="delay">__delay__</a> (sint, default: _0_): send delay for packet (negative means send earlier)  
 <a id="tt">__tt__</a> (uint, default: _1000_): time tolerance in microseconds. Whenever schedule time minus realtime is below this value, the packet is sent right away  
@@ -68,8 +68,8 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (bool, default: _true_): close RTSP connection after each request, except when RTP over RTSP is used  
 <a id="loop">__loop__</a> (bool, default: _true_): loop all streams in session (not always possible depending on source type) - see filter help  
-<a id="dynurl">__dynurl__</a> (bool, default: _false_): allow dynamic service assembly - see filter help.  
-<a id="mcast">__mcast__</a> (enum, default: _off_): control multicast setup of a session.  
+<a id="dynurl">__dynurl__</a> (bool, default: _false_): allow dynamic service assembly - see filter help  
+<a id="mcast">__mcast__</a> (enum, default: _off_): control multicast setup of a session  
 * off: clients are never allowed to create a multicast  
 * on: clients can create multicast sessions  
 * mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session  
