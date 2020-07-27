@@ -15,13 +15,13 @@ To select a desired media track from a source, a fragment identifier '#' can be 
 * `#auxv`: adds the first auxiliary video track found in source  
 * `#pict`: adds the first picture track found in source  
 * `#trackID=ID` or `#ID`: adds the specified track. For IsoMedia files, ID is the track ID. For other media files, ID is the value indicated by `MP4Box -info inputFile`  
-* #pid=ID: number of desired PID for MPEG-2 TS sources  
-* #prog_id=ID: number of desired program for MPEG-2 TS sources  
-* #program=NAME: name of desired program for MPEG-2 TS sources  
+* `#pid=ID`: number of desired PID for MPEG-2 TS sources  
+* `#prog_id=ID`: number of desired program for MPEG-2 TS sources  
+* `#program=NAME`: name of desired program for MPEG-2 TS sources  
     
-By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding input isobmf file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](#flat) option, but this disables media interleaving.  
+By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding original ISOBMF file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](mp4box-gen-opts/#flat) option, but this disables media interleaving.  
     
-If you wish to create an interleaved new file with no temporary storage, use the [-newfs](#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on muxer input scheduling (each execution might lead to a slightly different result). Additionally in this mode:   
+If you wish to create an interleaved new file with no temporary storage, use the [-newfs](mp4box-gen-opts/#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on muxer input scheduling (each execution might lead to a slightly different result). Additionally in this mode:   
  - Some muxing options (marked with `X` below) will be activated for all inputs (e.g it is not possible to import one AVC track with `xps_inband` and another without).  
  - Some muxing options (marked as `D` below) cannot be used as they require temporary storage for file edition.  
  - Usage of [-cat](#cat) is possible, but concatenated sources will not be interleaved in the output. If you wish to perforom more complex cat/add operations without temp file, use the [gpac application](Filters).  
