@@ -32,136 +32,136 @@ _Note: When importing SRT or SUB files, MP4Box will choose default layout option
     
 When importing several tracks/sources in one pass, all options will be applied if relevant to each source. These options are set for all imported streams. If you need to specify these options par stream, set per-file options using the syntax `-add stream[:opt1:...:optN]`. Allowed per-file options:  
   
-<a id="dur">__-dur__</a> (int): `X` import only the specified duration from the media. Value can be:  
+__dur__ (int):                 `X` import only the specified duration from the media. Value can be:  
   * positive float: specifies duration in seconds  
   * fraction: specifies duration as NUM/DEN fraction  
   * negative integer: specifies duration in number of coded frames  
   
-<a id="lang">__-lang__</a> (string): set imported media language code  
-<a id="delay">__-delay__</a> (int): set imported media initial delay in ms  
-<a id="par">__-par__</a> (string): set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
-<a id="clap">__-clap__</a> (string): set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
-<a id="mx">__-mx__</a> (string): set track matrix (see [-mx](mp4box-gen-opts/#mx) )  
-<a id="name">__-name__</a> (string): set track handler name  
-<a id="ext">__-ext__</a> (string): override file extension when importing  
-<a id="hdlr">__-hdlr__</a> (string): set track handler type to the given code point (4CC)  
-<a id="disable">__-disable__</a>: disable imported track(s)  
-<a id="group">__-group__</a> (int): add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked  
-<a id="fps">__-fps__</a> (string): same as [-fps](#fps)  
-<a id="rap">__-rap__</a>:      `D` import only RAP samples  
-<a id="refs">__-refs__</a>:    `D` import only reference pictures  
-<a id="trailing">__-trailing__</a>: keep trailing 0-bytes in AVC/HEVC samples  
-<a id="agg">__-agg__</a> (int): `X` same as [-agg](#agg)  
-<a id="dref">__-dref__</a>:    `X` same as [-dref](#dref)  
-<a id="keep_refs">__-keep_refs__</a>: keep track reference when importing a single track  
-<a id="nodrop">__-nodrop__</a>: same as [-nodrop](#nodrop)  
-<a id="packed">__-packed__</a>: `X` same as [-packed](#packed)  
-<a id="sbr">__-sbr__</a>:      same as [-sbr](#sbr)  
-<a id="sbrx">__-sbrx__</a>:    same as [-sbrx](#sbrx)  
-<a id="ovsbr">__-ovsbr__</a>:  same as [-ovsbr](#ovsbr)  
-<a id="ps">__-ps__</a>:        same as [-ps](#ps)  
-<a id="psx">__-psx__</a>:      same as [-psx](#psx)  
-<a id="asemode">__-asemode__</a> (string): `X` set the mode to create the AudioSampleEntry. Value can be:  
+__lang__ (string):             set imported media language code  
+__delay__ (int):               set imported media initial delay in ms  
+__par__ (string):              set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
+__clap__ (string):             set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
+__mx__ (string):               set track matrix (see [-mx](mp4box-gen-opts/#mx) )  
+__name__ (string):             set track handler name  
+__ext__ (string):              override file extension when importing  
+__hdlr__ (string):             set track handler type to the given code point (4CC)  
+__disable__:                   disable imported track(s)  
+__group__ (int):               add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked  
+__fps__ (string):              same as [-fps](#fps)  
+__rap__:                       `D` import only RAP samples  
+__refs__:                      `D` import only reference pictures  
+__trailing__:                  keep trailing 0-bytes in AVC/HEVC samples  
+__agg__ (int):                 `X` same as [-agg](#agg)  
+__dref__:                      `X` same as [-dref](#dref)  
+__keep_refs__:                 keep track reference when importing a single track  
+__nodrop__:                    same as [-nodrop](#nodrop)  
+__packed__:                    `X` same as [-packed](#packed)  
+__sbr__:                       same as [-sbr](#sbr)  
+__sbrx__:                      same as [-sbrx](#sbrx)  
+__ovsbr__:                     same as [-ovsbr](#ovsbr)  
+__ps__:                        same as [-ps](#ps)  
+__psx__:                       same as [-psx](#psx)  
+__asemode__ (string):          `X` set the mode to create the AudioSampleEntry. Value can be:  
   * v0-bs: use MPEG AudioSampleEntry v0 and the channel count from the bitstream (even if greater than 2) - default  
   * v0-2: use MPEG AudioSampleEntry v0 and the channel count is forced to 2  
   * v1: use MPEG AudioSampleEntry v1 and the channel count from the bitstream  
   * v1-qt: use QuickTime Sound Sample Description Version 1 and the channel count from the bitstream (even if greater than 2). This will also trigger using alis data references instead of url, even for non-audio tracks  
   
-<a id="audio_roll">__-audio_roll__</a> (int): add a roll sample group with roll_distance `N`  
-<a id="mpeg4">__-mpeg4__</a>:  `X` same as [-mpeg4](#mpeg4) option  
-<a id="nosei">__-nosei__</a>:  discard all SEI messages during import  
-<a id="svc">__-svc__</a>:      import SVC/LHVC with explicit signaling (no AVC base compatibility)  
-<a id="nosvc">__-nosvc__</a>:  discard SVC/LHVC data when importing  
-<a id="svcmode">__-svcmode__</a> (string): `D` set SVC/LHVC import mode. Value can be:  
+__audio_roll__ (int):          add a roll sample group with roll_distance `N`  
+__mpeg4__:                     `X` same as [-mpeg4](#mpeg4) option  
+__nosei__:                     discard all SEI messages during import  
+__svc__:                       import SVC/LHVC with explicit signaling (no AVC base compatibility)  
+__nosvc__:                     discard SVC/LHVC data when importing  
+__svcmode__ (string):          `D` set SVC/LHVC import mode. Value can be:  
   * split: each layer is in its own track  
   * merge: all layers are merged in a single track  
   * splitbase: all layers are merged in a track, and the AVC base in another  
   * splitnox: each layer is in its own track, and no extractors are written  
   * splitnoxib: each layer is in its own track, no extractors are written, using inband param set signaling  
   
-<a id="temporal">__-temporal__</a> (string): `D` set HEVC/LHVC temporal sublayer import mode. Value can be:  
+__temporal__ (string):         `D` set HEVC/LHVC temporal sublayer import mode. Value can be:  
   * split: each sublayer is in its own track  
   * splitbase: all sublayers are merged in a track, and the HEVC base in another  
   * splitnox: each layer is in its own track, and no extractors are written  
   
-<a id="subsamples">__-subsamples__</a>: add SubSample information for AVC+SVC  
-<a id="deps">__-deps__</a>:    import sample dependency information for AVC and HEVC  
-<a id="ccst">__-ccst__</a>:    add default HEIF ccst box to visual sample entry  
-<a id="forcesync">__-forcesync__</a>: force non IDR samples with I slices to be marked as sync points (AVC GDR).  
+__subsamples__:                add SubSample information for AVC+SVC  
+__deps__:                      import sample dependency information for AVC and HEVC  
+__ccst__:                      add default HEIF ccst box to visual sample entry  
+__forcesync__:                 force non IDR samples with I slices to be marked as sync points (AVC GDR).  
 
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
   
-<a id="xps_inband">__-xps_inband__</a>: `X` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
-<a id="xps_inbandx">__-xps_inbandx__</a>: `X` same as xps_inband and also keep first xPS in sample desciption  
-<a id="au_delim">__-au_delim__</a>: keep AU delimiter NAL units in the imported file  
-<a id="max_lid">__-max_lid__</a> (int): set HEVC max layer ID to be imported to `N` (by default imports all layers)  
-<a id="max_tid">__-max_tid__</a> (int): set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
-<a id="tiles">__-tiles__</a>:  add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks  
-<a id="split_tiles">__-split_tiles__</a>: `D` split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track  
-<a id="negctts">__-negctts__</a>: use negative CTS-DTS offsets (ISO4 brand)  
-<a id="chap">__-chap__</a>:    specify the track is a chapter track  
-<a id="chapter">__-chapter__</a> (string): add a single chapter (old nero format) with given name lasting the entire file  
-<a id="chapfile">__-chapfile__</a> (string): add a chapter file (old nero format)  
-<a id="layout">__-layout__</a> (string): specify the track layout as WxHxXxY  
+__xps_inband__:                `X` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
+__xps_inbandx__:               `X` same as xps_inband and also keep first xPS in sample desciption  
+__au_delim__:                  keep AU delimiter NAL units in the imported file  
+__max_lid__ (int):             set HEVC max layer ID to be imported to `N` (by default imports all layers)  
+__max_tid__ (int):             set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
+__tiles__:                     add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks  
+__split_tiles__:               `D` split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track  
+__negctts__:                   use negative CTS-DTS offsets (ISO4 brand)  
+__chap__:                      specify the track is a chapter track  
+__chapter__ (string):          add a single chapter (old nero format) with given name lasting the entire file  
+__chapfile__ (string):         add a chapter file (old nero format)  
+__layout__ (string):           specify the track layout as WxHxXxY  
   * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used  
   * if Y=-1: the layout is moved to the bottom of the track area  
   * X and Y can be omitted: `:layout=WxH`  
   
-<a id="rescale">__-rescale__</a> (int): force media timescale to TS !! changes the media duration  
-<a id="timescale">__-timescale__</a> (int): set imported media timescale to TS  
-<a id="moovts">__-moovts__</a> (int): set movie timescale to TS. A negative value picks the media timescale of the first track imported  
-<a id="noedit">__-noedit__</a>: `X` do not set edit list when importing B-frames video tracks  
-<a id="rvc">__-rvc__</a> (string): set RVC configuration for the media  
-<a id="fmt">__-fmt__</a> (string): override format detection with given format (cf BT/XMTA doc)  
-<a id="profile">__-profile__</a> (int): override AVC profile  
-<a id="level">__-level__</a> (int): override AVC level  
-<a id="novpsext">__-novpsext__</a>: remove VPS extensions from HEVC VPS  
-<a id="keepav1t">__-keepav1t__</a>: keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
-<a id="font">__-font__</a> (string): specify font name for text import (default `Serif`)  
-<a id="size">__-size__</a> (int): specify font size for text import (default `18`)  
-<a id="text_layout">__-text_layout__</a> (string): specify the track text layout as WxHxXxY  
+__rescale__ (int):             force media timescale to TS !! changes the media duration  
+__timescale__ (int):           set imported media timescale to TS  
+__moovts__ (int):              set movie timescale to TS. A negative value picks the media timescale of the first track imported  
+__noedit__:                    `X` do not set edit list when importing B-frames video tracks  
+__rvc__ (string):              set RVC configuration for the media  
+__fmt__ (string):              override format detection with given format (cf BT/XMTA doc)  
+__profile__ (int):             override AVC profile  
+__level__ (int):               override AVC level  
+__novpsext__:                  remove VPS extensions from HEVC VPS  
+__keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
+__font__ (string):             specify font name for text import (default `Serif`)  
+__size__ (int):                specify font size for text import (default `18`)  
+__text_layout__ (string):      specify the track text layout as WxHxXxY  
   * if W (resp H) = 0: the max width (resp height) of the tracks in the file are used.  
   * if Y=-1: the layout is moved to the bottom of the track area  
   * X and Y can be omitted: `:layout=WxH`  
   
-<a id="swf-global">__-swf-global__</a>: all SWF defines are placed in first scene replace rather than when needed  
-<a id="swf-no-ctrl">__-swf-no-ctrl__</a>: use a single stream for movie control and dictionary (this will disable ActionScript)  
-<a id="swf-no-text">__-swf-no-text__</a>: remove all SWF text  
-<a id="swf-no-font">__-swf-no-font__</a>: remove all embedded SWF Fonts (local playback host fonts used)  
-<a id="swf-no-line">__-swf-no-line__</a>: remove all lines from SWF shapes  
-<a id="swf-no-grad">__-swf-no-grad__</a>: remove all gradients from SWF shapes  
-<a id="swf-quad">__-swf-quad__</a>: use quadratic bezier curves instead of cubic ones  
-<a id="swf-xlp">__-swf-xlp__</a>: support for lines transparency and scalability  
-<a id="swf-ic2d">__-swf-ic2d__</a>: use indexed curve 2D hardcoded proto  
-<a id="swf-same-app">__-swf-same-app__</a>: appearance nodes are reused  
-<a id="swf-flatten">__-swf-flatten__</a> (number): complementary angle below which 2 lines are merged, `0` means no flattening  
-<a id="kind">__-kind__</a> (string): set kind for the track as `schemeURI=value`  
-<a id="txtflags">__-txtflags__</a> (int): set display flags (hexa number) of text track. Use `txtflags+=FLAGS` to add flags and `txtflags-=FLAGS` to remove flags  
-<a id="rate">__-rate__</a> (int): force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
-<a id="stz2">__-stz2__</a>:    use compact size table (for low-bitrates)  
-<a id="bitdepth">__-bitdepth__</a> (int): set bit depth to VAL for imported video content (default is 24)  
-<a id="colr">__-colr__</a> (string): set color profile for imported video content (see ISO/IEC 23001-8). Value is formatted as:  
+__swf-global__:                all SWF defines are placed in first scene replace rather than when needed  
+__swf-no-ctrl__:               use a single stream for movie control and dictionary (this will disable ActionScript)  
+__swf-no-text__:               remove all SWF text  
+__swf-no-font__:               remove all embedded SWF Fonts (local playback host fonts used)  
+__swf-no-line__:               remove all lines from SWF shapes  
+__swf-no-grad__:               remove all gradients from SWF shapes  
+__swf-quad__:                  use quadratic bezier curves instead of cubic ones  
+__swf-xlp__:                   support for lines transparency and scalability  
+__swf-ic2d__:                  use indexed curve 2D hardcoded proto  
+__swf-same-app__:              appearance nodes are reused  
+__swf-flatten__ (number):      complementary angle below which 2 lines are merged, `0` means no flattening  
+__kind__ (string):             set kind for the track as `schemeURI=value`  
+__txtflags__ (int):            set display flags (hexa number) of text track. Use `txtflags+=FLAGS` to add flags and `txtflags-=FLAGS` to remove flags  
+__rate__ (int):                force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
+__stz2__:                      use compact size table (for low-bitrates)  
+__bitdepth__ (int):            set bit depth to VAL for imported video content (default is 24)  
+__colr__ (string):             set color profile for imported video content (see ISO/IEC 23001-8). Value is formatted as:  
   * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
   * nclx,p,t,m,r: same as `nclx` with r full range flag  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
   
-<a id="dv-profile">__-dv-profile__</a> (int): set the Dolby Vision profile  
-<a id="tc">__-tc__</a> (string): inject a single QT timecode. Value is formated as:  
+__dv-profile__ (int):          set the Dolby Vision profile  
+__tc__ (string):               inject a single QT timecode. Value is formated as:  
   * [d]FPS[/FPS_den],h,m,s,f[,framespertick]: optional drop flag, framerate (integer or fractional), hours, minutes, seconds and frame number  
   * : `d` is an optional flag used to indicate that the counter is in drop-frame format  
   * : the `framespertick` is optional and defaults to round(framerate); it indicates the number of frames per counter tick  
   
-<a id="lastsampdur">__-lastsampdur__</a> (string): set duration of the last sample. Value is formated as:  
+__lastsampdur__ (string):      set duration of the last sample. Value is formated as:  
   * no value: use the previous sample duration  
   * integer: indicate the duration in milliseconds  
   * N/D: indicate the duration as fractional second  
   
-<a id="fstat">__-fstat__</a>:  print filter session stats after import  
-<a id="fgraph">__-fgraph__</a>: print filter session graph after import  
-<a id="sopt:[OPTS]">__-sopt:[OPTS]__</a>: set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-<a id="dopt:[OPTS]">__-dopt:[OPTS]__</a>: `X` set `OPTS` as additional arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-<a id="@@f1[:args][@@fN:args]">__-@@f1[:args][@@fN:args]__</a>: set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any Filter ID specified  
+__fstat__:                     print filter session stats after import  
+__fgraph__:                    print filter session graph after import  
+__sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
+__dopt:[OPTS]__:               `X` set `OPTS` as additional arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
+__@@f1[:args][@@fN:args]__:    set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any Filter ID specified  
   
 _Note: `sopt`, `dopt` and `@@f` must be placed after all other options._  
 
