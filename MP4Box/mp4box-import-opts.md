@@ -9,10 +9,15 @@ Syntax is [-add](#add) / [-cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`
 This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](mp4box-gen-opts/#new).  
 The supported input media types depend on your installation, check [filters documentation](Filters) for more info.  
     
-To select a desired media track, the following syntax is used:  
-* `-add inputFile#video`: adds the first video track in `inputFile`.  
-* `-add inputFile#audio`: adds the first audio track in `inputFile`.  
-* `-add inputFile#trackID=ID` or `-add inputFile#ID`: adds the specified track. For IsoMedia files, ID is the track ID. For other media files, ID is the value indicated by `MP4Box -info inputFile`.  
+To select a desired media track from a source, a fragment identifier '#' can be specified, bfore any other options. The following syntax is used:  
+* `#video`: adds the first video track found in source  
+* `#audio`: adds the first audio track found in source  
+* `#auxv`: adds the first auxiliary video track found in source  
+* `#pict`: adds the first picture track found in source  
+* `#trackID=ID` or `#ID`: adds the specified track. For IsoMedia files, ID is the track ID. For other media files, ID is the value indicated by `MP4Box -info inputFile`  
+* #pid=ID: number of desired PID for MPEG-2 TS sources  
+* #prog_id=ID: number of desired program for MPEG-2 TS sources  
+* #program=NAME: name of desired program for MPEG-2 TS sources  
     
 By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding input isobmf file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](#flat) option, but this disables media interleaving.  
     
@@ -23,11 +28,6 @@ If you wish to create an interleaved new file with no temporary storage, use the
     
 _Note: MP4Box cannot start importing from a random point in the input, it always import from the begining.  If you wish to import from another point in the source, use the [gpac application](Filters)._  
 _Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likelly not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). For more details, check [TTXT doc](Subtitling-with-GPAC)._  
-  
-Source URL may use a fragment identifier to select a subset of the source streams:  
-* #video, #audio: base import for most AV files  
-* #trackID=ID: track import for IsoMedia and other files  
-* #pid=ID: stream import from MPEG-2 TS  
     
 When importing several tracks/sources in one pass, all options will be applied if relevant to each source. These options are set for all imported streams. If you need to specify these options par stream, set per-file options using the syntax `-add stream[:opt1:...:optN]`. Allowed per-file options:  
   
