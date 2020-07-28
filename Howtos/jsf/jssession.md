@@ -8,9 +8,6 @@ The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in th
 
 The [JS FilterSession](https://doxygen.gpac.io/group__fsess__grp.html) provides JS bindings to the GPAC filter session object. It is recommended to also check the documentation of the [JS APIs](https://doxygen.gpac.io/group__jsf__grp.html) for more details. 
 
-__WARNING__
-The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JSFilter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, pids and so on on a given filter.
-
 
 The FilterSession JS bindings can be loaded in three different ways in GPAC.
 
@@ -34,6 +31,11 @@ if (typeof filter != "undefined") filter.disable();
 
  
 # Listing filters in a session
+
+
+__WARNING__  
+The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JavaScript Filter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, pids and so on on a given filter.
+
 
 Due to the dynamic nature of a filter session (multithreading, dynamic filter chain configuration), getting a listing of filters should be done in exclusive mode:
 ```
