@@ -1,0 +1,147 @@
+[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JavaScript Session
+
+
+# Overview
+
+We discuss here how to use gpac or the [JavaScript Filter](jsf) to query and control from JavaScript the filter session in GPAC.  
+The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
+
+The [JS FilterSession](https://doxygen.gpac.io/group__fsess__grp.html) provides JS bindings to the GPAC filter session object. It is recommended to also check the documentation of the [JS APIs](https://doxygen.gpac.io/group__jsf__grp.html) for more details. 
+
+__WARNING__
+The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JSFilter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, pids and so on on a given filter.
+
+
+The FilterSession JS bindings can be loaded in three different ways in GPAC.
+
+- A global controller script can be specified as an argument to gpac using [-js](gpac_general#js) option:
+```gpac -js=myscript.js` [OPTIONAL ARGS]```
+
+- available by default in [JavaScript Filters](jsf)
+
+- available by default in [JavaScript Compositor](https://doxygen.gpac.io/group__scenejs__grp.html) API
+
+The filter session object is exposed as a global variable named `session`.
+
+__Discussion__
+Since the session API is available in a JSFilter, you can load a script directly:
+```gpac script.js```
+
+This will however create a JSFilter inside the session, which might not be desired. You may however disable this filter from the script:
+```
+if (typeof filter != "undefined") filter.disable();
+```
+
+ 
+# Listing filters in a session
+
+Due to the dynamic nature of a filter session (multithreading, dynamic filter chain configuration), getting a listing of filters should be done in exclusive mode:
+```
+session.lock_filters(true);
+let nb_filters = session.nb_filters;
+
+for (let i=0; i<session.nb_filters; i++) {
+	let filter = session.get_filter();
+}
+session.lock_filters(false);
+```
+
+Each filter JS object is valid for the lifetime of the underlying filter.
+
+The filter session can be configured to check for filter creation and deletion through callbacks:
+
+```
+let all_filters = [];
+
+session.set_new_filter_fun( (f) => {
+	print("new filter " + f.name);
+	f.iname = "JS"+f.name;
+	all_filters.push(f);
+} ); 
+
+session.set_del_filter_fun( (f) => {
+	print("delete filter " + f.iname);
+	let idx = all_filters.indexOf(f);
+	if (idx>=0)
+		all_filters.splice (idx, 1);
+}); 
+
+```
+
+The specific property `iname` is a string identifier reserved for JS, and used to query a filter by name in the session:
+
+```
+let f = session.get_filter('my cool filter');
+```
+
+Note that in this case, there is no need to lock the session from javascript.
+
+
+# Getting notified during session execution
+
+The filter session is running through an internal task scheduler. You can post tasks to this scheduler for your script:
+
+```
+session.post_task( ()=> {
+	if (session.last_task) {
+		print("we are done ");
+		//the task will no longer be called 
+		return false;
+	}
+	all_filters.forEach( (f) => { print('Name: '+f.name)});
+	//call back in 1sec
+	return 1000;
+});
+
+```
+
+# Creating filters
+
+You can load any filter during the session, connecting it from any existing filter if needed. 
+- source filters must be loaded as `src=URL:opts`
+- destination filters must be loaded as `dst=URL:opts`
+
+__Note__
+Injecting a filter in the middle of a connected chain (i.e. going from A->B to A->newF->B) is currently not supported.
+
+
+```
+//load a source
+let src = session.add_filter("video.mp4");
+//load an inspect filter, getting its input only from src
+let f = session.add_filter("inspect", src);
+```
+
+All filter options valid in [GPAC](filters_general) can be used. This means that you can specify complex filter graphs using SID and FID syntax:
+
+```
+//load 3 sources
+let src1 = session.add_filter("video.mp4:FID=1");
+let src2 = session.add_filter("video.mp4:FID=2");
+let src3 = session.add_filter("video.mp4:FID=1");
+//load an inspect filter, getting its input only from src1 and src2
+let f = session.add_filter("inspect:SID=1,2");
+
+//load a ISOBMF mux filter, getting its input only from src2 and src3
+let f = session.add_filter("dst=mux.mp4:SID=2,3");
+```
+
+To insert a filter before or after a specific filter:
+```
+let f = session.get_filter('my cool filter');
+//insert a TS mux after a given filter
+f.insert("dst=mux.ts");
+```
+
+To remove a given filter:
+```
+let f = session.get_filter('my cool filter');
+f.remove();
+```
+
+To update a filter option:
+```
+let f = session.get_filter('my cool filter');
+f.update("opt_name", "opt_val");
+```
+
