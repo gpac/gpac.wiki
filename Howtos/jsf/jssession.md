@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JavaScript Session
+[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JavaScript FilterSession
 
 
 # Overview
@@ -14,14 +14,14 @@ The FilterSession JS bindings can be loaded in three different ways in GPAC.
 - A global controller script can be specified as an argument to gpac using [-js](gpac_general#js) option:
 ```gpac -js=myscript.js` [OPTIONAL ARGS]```
 
-- available by default in [JavaScript Filters](jsf)
+- available by default in [JavaScript Filters](https://doxygen.gpac.io/group__jsf__grp.html) API
 
 - available by default in [JavaScript Compositor](https://doxygen.gpac.io/group__scenejs__grp.html) API
 
 The filter session object is exposed as a global variable named `session`.
 
 __Discussion__  
-Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, and that filter can interfere with other filters loadedin the session, which might not be desired. You may disable this filter from the script:
+Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, and that filter can interfere with other filters loaded in the session, which might be undesirable. You can disable this filter from the script:
 ```
 if (typeof filter != "undefined") filter.disable();
 ```
@@ -67,6 +67,9 @@ session.set_del_filter_fun( (f) => {
 
 ```
 
+You can also check if a filter has not been destroyed by using `is_destroyed()` function. 
+
+
 The specific property `iname` is a string identifier reserved for JS, and used to query a filter by name in the session:
 
 ```
@@ -100,7 +103,7 @@ You can load any filter during the session, connecting it from any existing filt
 - source filters must be loaded as `src=URL:opts`
 - destination filters must be loaded as `dst=URL:opts`
 
-__Note__
+__Note__  
 Injecting a filter in the middle of a connected chain (i.e. going from A->B to A->newF->B) is currently not supported.
 
 
