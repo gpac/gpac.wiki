@@ -21,14 +21,11 @@ The FilterSession JS bindings can be loaded in three different ways in GPAC.
 The filter session object is exposed as a global variable named `session`.
 
 __Discussion__  
-Since the session API is available in a JSFilter, you can load a script directly:
-```gpac script.js```
-
-This will however create a JSFilter inside the session, which might not be desired. You may however disable this filter from the script:
+Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, and that filter can interfere with other filters loadedin the session, which might not be desired. You may disable this filter from the script:
 ```
 if (typeof filter != "undefined") filter.disable();
 ```
-
+This will prevent the filter from being used in the graph resolution, leaving it not connected.
  
 # Listing filters in a session
 
