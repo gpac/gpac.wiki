@@ -20,7 +20,7 @@ The FilterSession JS bindings can be loaded in three different ways in GPAC.
 
 The filter session object is exposed as a global variable named `session`.
 
-__Discussion__
+__Discussion__  
 Since the session API is available in a JSFilter, you can load a script directly:
 ```gpac script.js```
 
