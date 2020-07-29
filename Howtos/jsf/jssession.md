@@ -3,7 +3,7 @@
 
 # Overview
 
-We discuss here how to use gpac or the [JavaScript Filter](jsf) to query and control from JavaScript the filter session in GPAC.  
+We discuss here how to use [gpac](gpac_general) or the [JavaScript Filter](jsf) to query and control from JavaScript the filter session in GPAC.  
 The [JS scripts](https://github.com/gpac/testsuite/tree/filters/media/jsf) in the gpac test suite are also a good source of examples.
 
 The [JS FilterSession](https://doxygen.gpac.io/group__fsess__grp.html) provides JS bindings to the GPAC filter session object. It is recommended to also check the documentation of the [JS APIs](https://doxygen.gpac.io/group__jsf__grp.html) for more details. 
@@ -145,5 +145,61 @@ To update a filter option:
 ```
 let f = session.get_filter('my cool filter');
 f.update("opt_name", "opt_val");
+```
+
+# Querying filters
+All properties of a filter object are enumerable:
+
+```
+print("Filter properties:");
+for(let propertyName in f) {
+	print("f." + propertyName + " : " + f[propertyName]);
+}
+```
+
+You can query the number of input and output PIDs of a filter, and enumerate their properties:
+
+```
+//input pid
+print("Filter num input PIDs: " + f.nb_ipid);
+for (i=0; i<f.nb_ipid; i++) {
+	f.ipid_props(i, (name, type, val) => { print('input pid prop ' + name + ' type ' + type + ' val ' + val);})
+}
+
+//output pid
+print("Filter num output PIDs: " + f.nb_opid);
+for (i=0; i<f.nb_opid; i++) {
+	f.opid_props(i, (name, type, val) => { print('output pid prop ' + name + ' type ' + type + ' val ' + val);})
+}
+```
+
+You can query the source filter of a given input PID:
+
+```
+print("Filter sources: ");
+for (i=0; i<f.nb_ipid; i++) {
+	let s = f.ipid_source(i);
+	print("PID"+i+" source: " + s.name);
+}
+```
+
+You can query the filters connected to an output PID:
+
+```
+print("Filter destinations: ");
+for (i=0; i<f.nb_opid; i++) {
+	let sinks = f.opid_sinks(i);
+	print("PID"+i+" destinations:");
+	for (j=0; j<sinks.length; j++) {
+		print(" "+sinks[i].name);
+	}
+}
+```
+
+You can query the arguments defined on a filter:
+
+```
+let args = f.all_args();
+print("" + args.length + " arguments: " + JSON.stringify(args) );
 ```
 
