@@ -19,8 +19,8 @@ The segmenter currently supports:
 - static and dynamic (live) manifest offering  
 - context store and reload for batch processing of live/dynamic sessions  
   
-The filter does can perform per-segment real-time regulation using [sreg](#sreg).  
-If you need per-frame real-time regulation on non-real-time inpus, insert a [reframer](reframer) before to perform real-time regulation.  
+The filter does perform per-segment real-time regulation using [sreg](#sreg).  
+If you need per-frame real-time regulation on non-real-time inputs, insert a [reframer](reframer) before to perform real-time regulation.  
 Example
 ```
 src=file.mp4 reframer:rt=on @ -o live.mpd:dmode=dynamic
@@ -327,4 +327,6 @@ The segmenter will add the following properties to the output PIDs:
 - when using subdur and context, only generate segments from the past up to live edge  
 - otherwise in dynamic mode without context, do not generate segments ahead of time  
 <a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  
+<a id="utcs">__utcs__</a> (str): URL to use as time server / UTCTiming source. Special value `inband` enables inband UTC (same as publishTime), special prefix `xsd@` uses xsDateTime schemeURI rather than ISO  
+<a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be usefull in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  
   

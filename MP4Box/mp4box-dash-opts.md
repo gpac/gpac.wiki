@@ -108,9 +108,8 @@ __Warning: this does not  modify generated files location__
 <a id="no-cache">__-no-cache__</a>: disable file cache for dash inputs  
 <a id="no-loop">__-no-loop__</a>: disable looping content in live mode and uses period switch instead  
 <a id="hlsc">__-hlsc__</a>:    insert UTC in variant playlists for live HLS  
-<a id="bound">__-bound__</a>:  enable video segmentation with same method as audio (i.e.: always try to split before or at the segment boundary - not after)  
-  
-<a id="closest">__-closest__</a>: enable video segmentation closest to the segment boundary (before or after)  
+<a id="bound">__-bound__</a>:  segmentation will always try to split before or at, but never after, the segment boundary  
+<a id="closest">__-closest__</a>: segmentation will use the closest frame to the segment boundary (before or after)  
 <a id="subsegs-per-sidx">__-subsegs-per-sidx__</a> (int): set the number of subsegments to be written in each SIDX box  
 * 0: a single SIDX box is used per segment  
 * -1: no SIDX box is used  

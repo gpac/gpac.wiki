@@ -21,11 +21,10 @@ The FilterSession JS bindings can be loaded in three different ways in GPAC.
 The filter session object is exposed as a global variable named `session`.
 
 __Discussion__  
-Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, and that filter can interfere with other filters loaded in the session, which might be undesirable. You can disable this filter from the script:
-```
-if (typeof filter != "undefined") filter.disable();
-```
-This will prevent the filter from being used in the graph resolution, leaving it not connected.
+Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, but this filter will be automatically disabled (not used in the graph resolution, leaving it not connected) if the following conditions are met after initialization:
+- filter did not assign any capabilities
+- filter did not create any output pid
+- filter did not post any task using filter.post_task
  
 # Listing filters in a session
 
@@ -77,6 +76,7 @@ let f = session.get_filter('my cool filter');
 ```
 
 Note that in this case, there is no need to lock the session from javascript.
+The property `iname` is also shared with the [JavaScript Filter](https://doxygen.gpac.io/group__jsf__grp.html).
 
 
 # Getting notified during session execution
