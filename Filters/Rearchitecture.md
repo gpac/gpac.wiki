@@ -120,6 +120,8 @@ Setting the dash duration to something else than the default 1 second can be don
 
 ```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:dur=2.5```  
 
+__WARNING__
+The dasher filter is quite different from the old segmenter and the default algorithm will likely lead to different segmentation bounds. To have the same segmentation results, use [-bound](mp4box-dash-opts#bound) or [-closest](mp4box-dash-opts#closest) options.
 
 Encryption and decryption have been replaced by a filter session used to en/de-crypt a single file.
 
