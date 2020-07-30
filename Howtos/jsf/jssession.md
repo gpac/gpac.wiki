@@ -203,3 +203,27 @@ let args = f.all_args();
 print("" + args.length + " arguments: " + JSON.stringify(args) );
 ```
 
+# Remote interaction
+
+GPAC is by default compiled with [Remotery](https://github.com/Celtoys/Remotery) support, and can use the underlying websocket server of remotery to communicate with a web browser.
+
+You will need for this:
+- to launch GPAC with remotery activate by specifying [-rmt](core_options#rmt)
+- set a handler function to listen to messages from the web client using `session.set_rmt_fun`
+- send messsages to the web client using `session.rmt_send`
+
+The following is an example of using remotery in JS:
+
+```
+session.set_rmt_fun( (text)=> {
+	print("rmt message " + text);
+	//do something
+	
+	//reply, either at once or later
+	session.rmt_send("yep !");
+});
+
+```
+
+Since the remotery code in GPAC is not modified, only text messages can currently be sent. We recommend exchanging data through JSON.
+
