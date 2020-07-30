@@ -20,6 +20,9 @@ The FilterSession JS bindings can be loaded in three different ways in GPAC.
 
 The filter session object is exposed as a global variable named `session`.
 
+__WARNING__  
+The filter session API can only be loaded once per session. The implies that using both `-js` and the compositor, or `-js` and a JSFilter using this API will fail.
+
 __Discussion__  
 Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, but this filter will be automatically disabled (not used in the graph resolution, leaving it not connected) if the following conditions are met after initialization:
 - filter did not assign any capabilities
@@ -163,7 +166,11 @@ You can query the number of input and output PIDs of a filter, and enumerate the
 //input pid
 print("Filter num input PIDs: " + f.nb_ipid);
 for (i=0; i<f.nb_ipid; i++) {
+	//enum props
 	f.ipid_props(i, (name, type, val) => { print('input pid prop ' + name + ' type ' + type + ' val ' + val);})
+
+	//or direct query
+	let st = f.ipid_props(i, 'StreamType');
 }
 
 //output pid
@@ -172,6 +179,9 @@ for (i=0; i<f.nb_opid; i++) {
 	f.opid_props(i, (name, type, val) => { print('output pid prop ' + name + ' type ' + type + ' val ' + val);})
 }
 ```
+
+Reminder: The list of available properties is [`gpac -h props`](filters_properties).
+ 
 
 You can query the source filter of a given input PID:
 
@@ -203,6 +213,43 @@ let args = f.all_args();
 print("" + args.length + " arguments: " + JSON.stringify(args) );
 ```
 
+# Handling events
+
+The filter session can receive UI-related events global to the session.
+
+```
+session.set_event_fun( (evt) => {
+print("evt " + evt.name);
+if (evt.type != GF_FEVT_USER) return;
+
+if (evt.ui_type == GF_EVENT_SIZE) {
+	print('display size is ' + evt.width + 'x' + evt.height);
+	return false;
+}
+
+});
+
+```
+
+The filter session can also be used to fire events events on filters accepting UI events. 
+
+```
+let f_evt = new FilterEvent(GF_FEVT_USER);
+f_evt.ui_type = GF_EVENT_SET_CAPTION;
+f_evt.caption = "forced caption";
+session.fire_event(f_evt);
+```
+
+The filter session can also be used to fire non-UI related events on filters. You must be extra carefull when using this, as this might trigger unwanted behavior in the chain. Typically:
+- upstream events (towards sink) should only be fired on source filters (nb_ipid = 0)
+- downstream events (towards source) should only be fired on sink filters (nb_opid = 0)
+
+```
+let f_evt = new FilterEvent(GF_EVENT_STOP);
+session.fire_event(f_evt, target_filter);
+```
+
+
 # Remote interaction
 
 GPAC is by default compiled with [Remotery](https://github.com/Celtoys/Remotery) support, and can use the underlying websocket server of remotery to communicate with a web browser.
@@ -227,3 +274,16 @@ session.set_rmt_fun( (text)=> {
 
 Since the remotery code in GPAC is not modified, only text messages can currently be sent. We recommend exchanging data through JSON.
 
+By default, sampling times collecting is enabled in remotery. You can enable or disable at runtime this:
+
+```
+if (session.rmt_enabled)
+	print("disabling rmt sampling!");
+session.rmt_enabled = false;
+});
+
+```
+
+# Other tools
+
+Some GPAC core functions are made available through JS for prompt handling, bitstream parsing, file and directory IO, check [the documentation](https://doxygen.gpac.io/group__core__grp.html).
