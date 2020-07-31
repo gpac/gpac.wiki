@@ -14,7 +14,7 @@ The HTTP output filter can act as:
 - an HTTP server _source_  
     
 The server currently handles GET, HEAD, PUT, POST, DELETE methods.  
-Single or multiple byte ranges are supported for both GET and PUT/POST methods.  
+Single or multiple byte ranges are supported for both GET and PUT/POST methods, in all server modes.  
 - for GET, the resulting body is a single-part body formed by the concatenated byte ranges as requested (no overlap checking).  
 - for PUT/POST, the received data is pushed to the target file according to the byte ranges specified in the client request.  
     
@@ -75,7 +75,7 @@ In this mode, ICECast meta-data can be inserted using [ice](#ice). The default i
 The server will also look for any property called `ice-*` on the input pid and inject them.  
 Example
 ```
-gpac -i source.mp3:#ice-Genre=CoolRock -o http://IP/live.mp3:ice
+gpac -i source.mp3:#ice-Genre=CoolRock -o http://IP/live.mp3 --ice
 ```  
 This will inject the header `ice-Genre: CoolRock` in the response.    
 
@@ -83,13 +83,17 @@ This will inject the header `ice-Genre: CoolRock` in the response.
   
 In this mode, the filter will write input PIDs to files in the first read directory specified, acting as a file output sink.  
 The filter uses a read directory in this mode, which must be writable.  
-Upon client GET request, the server will check if the requested file matches the name of a file currently being written by the server.  
-If so, the server will keep refreshing the source size until the associated input file is closed.  
+Upon client GET request, the server will check if the requested URL matches the name of a file currently being written by the server.  
+- If so, the server will:  
+  - send the content using HTTP chunk transfer mode, starting with what is already written on disk  
+  - push remaining data to the client as soon as recieved while writing it to disk, until source file is done  
+- If not so, the server will simply send the file from the disk as a regular HHTP session, without chunk transfer.  
 This mode is typically used for origin server in HAS sessions where clients may request files while they are being produced (low latency DASH).  
 Example
 ```
-gpac -i SOURCE -o http://localhost/live.mpd --rdirs=temp
+gpac -i SOURCE reframer:rt=on @ -o http://localhost:8080/live.mpd --rdirs=temp --dmode=dynamic --cdur=0.1
 ```  
+In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputing files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     
 
 # HTTP client sink  
@@ -120,7 +124,7 @@ In this example, the filter will try to play uploaded files through video and au
   
 The server can run over TLS (https) for all the server modes. TLS is enabled by specifying [cert](#cert) and [pkey](#pkey) options.  
 Both certificate and key must be in PEM format.  
-_Note: the server currently only operates in either HTTPS or HTTP mode and cannot run both modes at the same time. You will need to use two httpout filters for this, one operating in HTTPS and one operating in HTTP._  
+The server currently only operates in either HTTPS or HTTP mode and cannot run both modes at the same time. You will need to use two httpout filters for this, one operating in HTTPS and one operating in HTTP.  
   
   
 

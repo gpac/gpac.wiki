@@ -10,9 +10,10 @@ _[options]_: one or more option strings, each starting with a `-` character.
   - an option using a single `-` indicates an option of gpac (see [gpac -hx](gpac_general#h)) or of libgpac (see [gpac -hx core](core_options))  
   - an option using `--` indicates a global filter option, for example `--block_size=1000` (see [gpac -h doc](core_config#global-filter-options))  
   - an option using `-+` indicates a global meta-filter filter (eg FFMPEG) option, for example `-+profile=Baseline` (see [gpac -h doc](core_config#global-filter-options))  
-  
-  Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.  
-boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `-src`, [-o](#o), `-dst` and [-h](#h) options.  
+    
+Filter declaration order may impact the link resolver which will try linking in declaration order. Most of the time for simple graphs, this has no impact. However, for complex graphs with no link declarations, this can lead to different results.    
+Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.    
+Boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `-src`, [-o](#o), `-dst` and [-h](#h) options.  
   
 The possible options for gpac are:  
   
@@ -58,6 +59,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs  
 * props: print the supported builtin PID and packet properties  
+* colors: print the builtin color names and their values  
 * links: print possible connections between each supported filters  
 * links FNAME: print sources and sinks for filter `FNAME` (either builtin or JS filter)  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given)  
