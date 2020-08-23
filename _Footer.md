@@ -1,0 +1,1 @@
+MP4Box video.mp4 -single 1 -out video_only.mp4
