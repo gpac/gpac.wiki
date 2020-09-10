@@ -16,7 +16,11 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 <a id="fps">__fps__</a> (frac, default: _0/1000_): import frame rate (0 default to FPS from bitstream or 25 Hz)  
 <a id="index">__index__</a> (dbl, default: _-1.0_): indexing window length. If 0, bitstream is not probed for duration. A negative value skips the indexing if the source file is larger than 100M (slows down importers) unless a play with start range > 0 is issued, otherwise uses the positive value  
 <a id="explicit">__explicit__</a> (bool, default: _false_): use explicit layered (SVC/LHVC) import  
-<a id="strict_poc">__strict_poc__</a> (bool, default: _false_): delay frame output of an entire GOP to ensure CTS info is correct when POC suddenly changes  
+<a id="strict_poc">__strict_poc__</a> (enum, default: _off_): delay frame output of an entire GOP to ensure CTS info is correct when POC suddenly changes  
+* off: disable GOP buffering  
+* on: enable GOP buffering, assuming no error in POC  
+* error: enable GOP buffering and try to detect lost frames  
+  
 <a id="nosei">__nosei__</a> (bool, default: _false_): remove all sei messages  
 <a id="nosvc">__nosvc__</a> (bool, default: _false_): remove all SVC/MVC/LHVC data  
 <a id="novpsext">__novpsext__</a> (bool, default: _false_): remove all VPS extensions  

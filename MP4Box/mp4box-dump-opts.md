@@ -58,8 +58,9 @@ Options:
 <a id="dsapp">__-dsapp__</a> (int): same as [-dsap](#dsap) but only print presentation time  
 <a id="dcr">__-dcr__</a>:      dump ISMACryp samples structure to XML output  
 <a id="dump-cover">__-dump-cover__</a>: extract cover art  
-<a id="dump-chap">__-dump-chap__</a>: extract chapter file  
+<a id="dump-chap">__-dump-chap__</a>: extract chapter file as TTXT format  
 <a id="dump-chap-ogg">__-dump-chap-ogg__</a>: extract chapter file as OGG format  
+<a id="dump-chap-zoom">__-dump-chap-zoom__</a>: extract chapter file as zoom format  
 <a id="dump-udta">__-dump-udta__</a>  `[tkID:]4cc` (string): extract udta for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
 <a id="mergevtt">__-mergevtt__</a>: merge vtt cues while dumping  
 <a id="ttxt">__-ttxt__</a> (int): convert input subtitle to GPAC TTXT format if no parameter. Otherwise, dump given text track to GPAC TTXT format  
