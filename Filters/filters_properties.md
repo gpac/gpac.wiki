@@ -413,3 +413,4 @@ prores,ap4x | ProRes Video 4444 XQ
 prores,ap4h | ProRes Video 4444    
 ffmpeg | FFMPEG unmapped codec    
 tmcd | QT TimeCode    
+vvc,266,h266 | VVC Video    
