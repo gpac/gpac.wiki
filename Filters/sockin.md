@@ -15,6 +15,10 @@ Data format can be specified by setting either [ext](#ext) or [mime](#mime) opti
 - UDP unix domain sockets are used for source URLs formatted as `udpu://NAME`  
 - TCP unix domain sockets are used for source URLs formatted as `tcpu://NAME`  
   
+When ports are specified in the URL and the default option separators are used (see `gpac -h doc`), the URL must either:  
+- have a trailing '/', eg `udp://localhost:1234/[:opts]`  
+- use `gpac` separator, eg `udp://localhost:1234[:gpac:opts]`  
+  
 On OSX with VM packet replay you will need to force multicast routing, eg: route add -net 239.255.1.4/32 -interface vboxnet0  
   
 

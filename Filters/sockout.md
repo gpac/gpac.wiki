@@ -17,6 +17,10 @@ If your sources are not real time, consider adding a real-time scheduler in the 
 - UDP unix domain sockets are used for destinations URLs formatted as `udpu://NAME`  
 - TCP unix domain sockets are used for destinations URLs formatted as `tcpu://NAME`  
   
+When ports are specified in the URL and the default option separators are used (see `gpac -h doc`), the URL must either:  
+- have a trailing '/', eg `udp://localhost:1234/[:opts]`  
+- use `gpac` '/', eg `udp://localhost:1234[:gpac:opts]`  
+  
 The socket output can be configured to drop or revert packet order for test purposes.  
 For both mode, a window size in packets is specified as the drop/revert fraction denominator, and the index of the packet to drop/revert is given as the numerator/  
 If the numerator is 0, a packet is randomly chosen in that window.  
