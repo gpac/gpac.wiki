@@ -21,7 +21,7 @@ The status of VRML/BIFS implementation in GPAC can be checked [here](BIFS-Imple
 
 The status of X3D implementation in GPAC can be checked [here](X3D-Implementation-Status).
 
-## MPEG-4 Systems specifc tools
+## MPEG-4 Systems specific tools
 - ObjectDescriptor decoding.
 - ObjectContentInformation and IPMPX decoding (disabled in default builds).
 - BIFS Command Decoder with quantization, proto, script and predictive MF Field decoding.
@@ -29,7 +29,7 @@ The status of X3D implementation in GPAC can be checked [here](X3D-Implementati
 
 ## Hardcoded EXTERNPROTO nodes
 
-GPAC extends VRML/BIFS node set through its hardcoded proto mechanism. These are protos with predefined URLs and interfaces, allowing BIFS compression without modifying the language syntax. These nodes are identified by a proto URN startin with `urn:inet:gpac:builtin:`.
+GPAC extends VRML/BIFS node set through its hardcoded proto mechanism. These are protos with predefined URLs and interfaces, allowing BIFS compression without modifying the language syntax. These nodes are identified by a proto URN starting with `urn:inet:gpac:builtin:`.
 
 The following hardcoded protos are available:
 - PlanarExtrusion: extrude a 2D shape (except text) along a 2D path
@@ -51,12 +51,12 @@ The following hardcoded protos are available:
 - Some SVG 1.1 Full extensions
 - XML events and SMIL animation for SVG content
 - uDOM (MicroDOM) ECMAScript support through  [QuickJS](https://bellard.org/quickjs/) engine
-- SAX Progressive loading of SVG files (text and gziped)
+- SAX Progressive loading of SVG files (text and gzipped)
 
 
 
 # Scene Renderer
-The media stream  composition (renderer) is performed by the [Compositor](compositor) filter interacting with the underlying filter session.
+The media stream composition (renderer) is performed by the [Compositor](compositor) filter interacting with the underlying filter session.
 
 ## Media Stream Management
  - Playback for audio, video, texts and scene codecs
@@ -66,12 +66,12 @@ The media stream  composition (renderer) is performed by the [Compositor](compos
  - Inline scene support (local or remote) with MediaControl/MediaSensor support
 
  ## Audio rendering
-- multichannel support
-- integer up/down sampling with mediaSpeed handling in 8, 16, 24, 32 bit or 32 floating point
-- multichannel to stereo mapper
+- Multichannel support
+- Integer up/down sampling with mediaSpeed handling in 8, 16, 24, 32 bit or 32 floating point
+- Multichannel to stereo mapper
 - N-sources, M-channels software mixing
-- per-channel volume support
-- lip-sync management
+- Per-channel volume support
+- Lip-sync management
 
 ## 2D Renderering
 - Complete and differential rendering
@@ -82,9 +82,9 @@ The media stream  composition (renderer) is performed by the [Compositor](compos
 
 ## 3D Renderering
 - Graphics backend: OpenGL and OpenGL-ES
-- alpha-blending (z-sorting), fast texturing when available (support for rectangular textures and non-power-of-2 textures), gradients, X3D RGBA colored meshes
-- frustum culling, ray-based node picking, decent collision detection through AABB tree, gravity
-- navigation in main screen and in 3D layers, viewpoint selection
+- Alpha-blending (z-sorting), fast texturing when available (support for rectangular textures and non-power-of-2 textures), gradients, X3D RGBA colored meshes
+- Frustum culling, ray-based node picking, decent collision detection through AABB tree, gravity
+- Navigation in main screen and in 3D layers, viewpoint selection
 - Text drawing in vectorial mode or textured mode (eg, supports NICE text under OpenGL!)
 
 
@@ -106,7 +106,7 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - AAC files and radio streams (icecast AAC-ADTS)
 - Subtitles (SRT/SUB/TeXML/TTXT/WebVTT formats)
 - MPEG-2 TS files and IP streams (and  experimental support for DVB for linux)
-- MPEG-DASH, HLS and Smooth. This includes
+- MPEG-DASH, HLS and Smooth. This includes:
   - playback from an HTTP(s) server or from local storage for test purposes.
   - media segments based on TS and ISOBMF, with 3GPP timed text support
   - static (on demand) and dynamic (live) sessions
