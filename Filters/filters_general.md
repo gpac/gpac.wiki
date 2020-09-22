@@ -68,7 +68,7 @@ Example
 This will extract the URL and options.  
 _Note: one trick to avoid the escape sequence is to declare the URLs option at the end, eg `f1:opt1=foo:url=http://bar`, provided you have only one URL parameter to specify on the filter._  
   
-It is possible to disable option parsing (for string options) by duplicating the seperator.  
+It is possible to disable option parsing (for string options) by duplicating the separator.  
 Example
 ```
 filter::opt1=UDP://IP:PORT/:someopt=VAL::opt2=VAL2
@@ -147,18 +147,18 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
   
 
 ## Quick links  
-Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates which filter previously specified at prompt should be link to the next filter listed. The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous delaration, ...).  
+Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter. The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous declaration, ...).  
 Only the last link directive occuring before a filter is used to setup links for that filter.  
 Example
 ```
 fA fB @1 fC
 ```  
-This indicates to direct `fA` outputs to `fC`.  
+This indicates that `fC` only accepts inputs from `fA`.  
 Example
 ```
 fA fB @1 @0 fC
 ```  
-This indicates to direct `fB` outputs to `fC`, `@1` is ignored.  
+This indicates that `fC` only accepts inputs from `fB`, `@1` is ignored.  
   
 If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
 
@@ -218,7 +218,7 @@ Example
 ```
 fA fB @1#video fC
 ```  
-This indicates to direct `fA` video outputs to `fC`.  
+This indicates that `fC` only accepts inputs from `fA`, and of type video.  
 Example
 ```
 src=img.heif @#ItemID=200 vout
@@ -253,18 +253,20 @@ src=vid.mp4 @#Width=640#Height+380 vout
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
 
-__Warning: If a filter PID gets connected to a loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
+__Warning: If a filter PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
   
 Example
 ```
 src=file.mp4 @ reframer dst=dump.mp4
 ```  
-This will link src `file.mp4` PID (type _file_) to dst `dump.mp4`filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
+This will link src `file.mp4` PID (type `file`) to dst `dump.mp4` filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
 Example
 ```
 src=file.mp4 reframer @ dst=dump.mp4
 ```  
 This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remux of the source file.  
+  
+_Note: the linker will prevent cycles in the graph, and a given filter can never have the same PID connected twice as an input, whether directly or through a filter chain._  
 
 # Arguments inheriting  
   

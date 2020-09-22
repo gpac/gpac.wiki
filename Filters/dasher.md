@@ -329,4 +329,5 @@ The segmenter will add the following properties to the output PIDs:
 <a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  
 <a id="utcs">__utcs__</a> (str): URL to use as time server / UTCTiming source. Special value `inband` enables inband UTC (same as publishTime), special prefix `xsd@` uses xsDateTime schemeURI rather than ISO  
 <a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be usefull in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  
+<a id="last_seg_merge">__last_seg_merge__</a> (bool, default: _false_): force merging last segment if less than half the target duration  
   

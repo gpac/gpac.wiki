@@ -144,3 +144,4 @@ __Warning: Do not use with multiple periods, nor when DASH duration is not a mul
   
 <a id="cues">__-cues__</a> (string): ignore dash duration and segment according to cue times in given XML file (tests/media/dash_cues for examples)  
 <a id="strict-cues">__-strict-cues__</a>: throw error if something is wrong while parsing cues or applying cue-based segmentation  
+<a id="merge-last-seg">__-merge-last-seg__</a>: merge last segment if shorter than half the target duration  
