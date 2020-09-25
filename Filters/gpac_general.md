@@ -79,7 +79,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 <a id="we">__-we__</a>:        write all file extensions in the config file unless already set (useful to change some default file extensions)  
 <a id="wf">__-wf__</a>:        write all filter options in the config file unless already set  
 <a id="wfx">__-wfx__</a>:      write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
-<a id="xopt">__-xopt__</a>:    do not throw error on any unrecognized options following this option - used to pass arguments to GUI  
+<a id="xopt">__-xopt__</a>:    unrecognized options and filters declaration following this option are ignored - used to pass arguments to GUI  
   
   
     

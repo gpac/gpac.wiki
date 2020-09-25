@@ -16,7 +16,7 @@ Each filter exposes a set of argument to configure itself, using property types 
   
 * boolean: formatted as `yes`|`true`|`1` or `no`|`false`|`0`  
 * enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
-*  1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x1000) or `m`|`M` (x1000000) or `g`|`G` (x1000000000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
+* 1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x1000) or `m`|`M` (x1000000) or `g`|`G` (x1000000000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
 * fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
 * unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
 * N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
@@ -422,8 +422,8 @@ Some specific keywords are replaced when processing filter options.
 __Warning: These keywords do not apply to PID properties. Multiple keywords cannot be defined for a single option.__  
   
 Defined keywords:  
-* $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share)  
-* $GJS: replaced by the first path specified by global config option [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
+* $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share/gpac)  
+* $GJS: replaced by the first path from global share directory and set through [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
 * $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
 * $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
 * $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created.  

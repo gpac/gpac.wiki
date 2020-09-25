@@ -121,3 +121,4 @@
 [[JavaScript filter (jsf)|jsf]]  
 [[DekTec SDIOut (dtout)|dtout]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
+[[AV Counter Generator (avgen)|avgen]]  

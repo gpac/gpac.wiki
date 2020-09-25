@@ -224,6 +224,9 @@ MoofTemplate | mem | D | Serialized moof box corresponding to the start of a mov
 RawGrab | bool | D | Indicate PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
 KeepAfterEOS | bool | D | Indicate the PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
 CoverArt | mem | D | Indicate PID cover art image data. If associated data is NULL, the data is carried in the PID | PCOV    
+BufferLength | uint | D | Indicate playout buffer in ms | PBPL    
+MaxBuffer | uint | D | Indicate maximum buffer occupancy in ms | PBMX    
+ReBuffer | uint | D | Indicate rebuffer threshold in ms, 0 disable rebuffering | PBRE    
 
 # Pixel formats  
   
