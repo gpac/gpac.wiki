@@ -74,7 +74,7 @@ MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng#CodecID=aac -new dest
 
 # Inserting a filter chain
  
-__ WARNING __
+__WARNING__
 MP4Box 1.0 used the syntax `@@` to identify filter chains. The syntax is still supported in later versions, but does not allow for complex paths in the filter chain. It is recommended to use the new syntax, as illustrated in this howto.
 
 
