@@ -140,7 +140,7 @@ The above command will invoke an encoding filter chain in AVC|H264 format with a
 ```
 MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@enc:c=avc:fintra=2:b=1M@@enc:c=avc:fintra=2:b=2M
 ```
-The above command will invoke two encoding filter chains in AVC|H264 format with a forced intra period of 2 seconds, and bitartes 1 mbps and 2 mbps.
+The above command will invoke two encoding filter chains in AVC|H264 format with a forced intra period of 2 seconds, and bitrates of 1 mbps and 2 mbps.
 
 
 __Discussion__   
