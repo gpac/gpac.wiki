@@ -74,9 +74,13 @@ MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng#CodecID=aac -new dest
 
 # Inserting a filter chain
  
+__ WARNING __
+MP4Box 1.0 used the syntax `@@` to identify filter chains. The syntax is still supported in later versions, but does not allow for complex paths in the filter chain. It is recommended to use the new syntax, as illustrated in this howto.
+
+
 It is possible to provide a filter chain to a source being imported in MP4Box.
 ```
-MP4Box -add source.264:@@reframer:sap=1 -new file.mp4
+MP4Box -add source.264:@reframer:sap=1 -new file.mp4
 ```
 
 The above command will invoke the [reframer](reframer) filter with the [sap](reframer#sap) option. The filter will be inserted between the source and the destination. 
@@ -84,15 +88,26 @@ The above command will invoke the [reframer](reframer) filter with the [sap](ref
 You can also play with [encoding](encoding):
  
 ```
-MP4Box -add source.264:@@enc:c=avc:fintra=2 -new file.mp4
+MP4Box -add source.264:@enc:c=avc:fintra=2 -new file.mp4
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds. The filter will be inserted between the source and the destination. 
  
 If your source is YUV (or PCM), you will have to insert source parameters using the `sopt`option:
 ```
-MP4Box -add source.yuv:sopt:size=320x240:fps=30000/1001:@@enc:c=avc:fintra=2 -new file.mp4
+MP4Box -add source.yuv:sopt:size=320x240:fps=30000/1001:@enc:c=avc:fintra=2 -new file.mp4
 ```
 The above command will load the source file as a YUV 420 8 bits 320x240 @ 29.97 Hz.
+
+
+ 
+You may also specify several paths for the filter chain:
+```
+MP4Box -add source.mp4:@ffsws:osize=160x120@enc:c=avc:fintra=2:b=100k@@ffsws:osize=320x240@enc:c=avc:fintra=2:b=200k -new file.mp4
+```
+The above command will the source and:
+- rescale it to 160x120 and encode it at 100 kbps
+- rescale it to 320x240 and encode it at 200 kbps
+
 
 __Discussion__   
 You may ask yourself whether using MP4Box or gpac is more efficient for such an operation:
@@ -106,20 +121,26 @@ You may ask yourself whether using MP4Box or gpac is more efficient for such an 
 
 It is possible to provide a filter chain to each source being DASHed with MP4Box.
 ```
-MP4Box -dash 1000 -profile live -out session.mpd source.mp4:@@reframer:sap=1 source.mp4
+MP4Box -dash 1000 -profile live -out session.mpd source.mp4:@reframer:sap=1 source.mp4
 ```
 The above command will invoke a reframer filter forwarding only IDR and discarding other frames, allowing to create a trick mode representation and a regular representation.
 
  
 ```
-MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@enc:c=avc:fintra=2
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds.
 
 ```
-MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@@enc:c=avc:fintra=2:@@cecrypt:cfile=drm.xml
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@enc:c=avc:fintra=2:@cecrypt:cfile=drm.xml
 ```
 The above command will invoke an encoding filter chain in AVC|H264 format with a forced intra period of 2 seconds, followed by an encryption driven by the file `drm.xml`.
+
+
+```
+MP4Box -dash 2000 -profile live -out session.mpd source.mp4:@enc:c=avc:fintra=2:b=1M@@enc:c=avc:fintra=2:b=2M
+```
+The above command will invoke two encoding filter chains in AVC|H264 format with a forced intra period of 2 seconds, and bitartes 1 mbps and 2 mbps.
 
 
 __Discussion__   
