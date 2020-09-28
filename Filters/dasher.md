@@ -258,6 +258,7 @@ The segmenter will add the following properties to the output PIDs:
 * ts: uses MPEG-2 TS format  
 * mkv: uses Matroska format  
 * webm: uses WebM format  
+* ogg: uses OGG format  
 * raw: uses raw media format (disables muxed representations)  
 * auto: guess format based on extension, default to mp4 if no extension  
   

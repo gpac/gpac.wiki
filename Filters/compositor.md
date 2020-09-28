@@ -161,6 +161,7 @@ Whether the setting is applied or not depends on the graphics module and player 
   
 <a id="nbviews">__nbviews__</a> (uint, default: _0_, updatable): number of views to use in stereo mode  
 <a id="stereo">__stereo__</a> (enum, default: _none_, updatable): stereo output type. If your graphic card does not support OpenGL shaders, only `top` and `side` modes will be available  
+* none: no stereo  
 * side: images are displayed side by side from left to right  
 * top: images are displayed from top (laft view) to bottom (right view)  
 * hmd: same as side except that view aspect ratio is not changed  

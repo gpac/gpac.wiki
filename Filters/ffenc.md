@@ -10,6 +10,8 @@ Encodes audio and video streams.
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
 _Note: if no codec is explicited through [ffc](#ffc) option and no pixel format is given, codecs will be enumerated to find a matching pixel format._  
   
+The encoder will look for property `TargetRate` on input PID to set the desired bitrate per PID.  
+  
 The encoder will force a closed gop boundary at each packet with a `FileNumber` property set.  
   
   

@@ -308,7 +308,7 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 * num: replaced by file number if defined, 0 otherwise  
 * PID: ID of the source PID  
 * URL: URL of source file  
-* File: path on disk for source file  
+* File: path on disk for source file; if not found, use URL if set, or PID name otherwise  
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
@@ -330,12 +330,17 @@ src=img.heif dst=dump_$ItemID$.jpg
 ```  
 In this case, only one item (likely the first declared in the file) will connect to the destination.  
 Other items will not be connected since the destination only accepts one input PID.  
-There is a special option `clone` allowing destination filters (__and only them__) to be cloned with the same arguments:  
+There is a special option `clone` allowing filters to be cloned with the same arguments. The cloned filters have the same ID as the original one.  
 Example
 ```
 src=img.heif dst=dump_$ItemID$.jpg:clone
 ```  
 In this case, the destination will be cloned for each item, and all will be exported to different JPEGs thanks to URL templating.  
+Example
+```
+src=vid.mpd enc:c=avc:FID=1:clone dst=transcode.mpd:SID=1
+```  
+In this case, the encoder will be cloned for each video PIDs in the source, and the destination will only use PIDs coming from the encoders.  
 
 # Templating filter chains  
   
@@ -437,5 +442,5 @@ This will dump first service in dump_10.ts, second service in dump_12.ts, etc...
 
 # External filters  
   
-GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in folders listed in [-mod-dirs](core_options/#mod-dirs) option. The files shall be named `gf_*` and shall export a single function returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
+GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in default module folder or folders listed in [-mod-dirs](core_options/#mod-dirs) option. The files shall be named `gf_*` and shall export a single function `RegisterFilter` returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
   

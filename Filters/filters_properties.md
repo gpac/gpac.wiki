@@ -32,6 +32,8 @@ cmem | const data buffer
 ptr | 32 or 64 bit pointer    
 strl | UTF-8 string list    
 uintl | unsigned 32 bit integer list    
+sintl | signed 32 bit integer list    
+v2il | 2D 32-bit integer vector list    
 
 ## Built-in properties for PIDs and packets, pixel formats and audio formats  
     
@@ -111,6 +113,7 @@ SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as
 Alpha | bool |  | Indicates the video in this pid is an alpha map | VALP    
 Bitrate | uint |  | Bitrate in bps | RATE    
 Maxrate | uint |  | Max bitrate in bps | MRAT    
+TargetRate | uint |  | Target bitrate in bps, used to setup encoders | TBRT    
 DBSize | uint |  | Decode buffer size in bytes | DBSZ    
 MediaDataSize | luint | D | Size in bytes of media data | MDSZ    
 DataRef | bool | D | Data referencing is possible (each compressed frame is a continuous set of bytes in source, with no transformation) | DREF    
@@ -227,6 +230,7 @@ CoverArt | mem | D | Indicate PID cover art image data. If associated data is NU
 BufferLength | uint | D | Indicate playout buffer in ms | PBPL    
 MaxBuffer | uint | D | Indicate maximum buffer occupancy in ms | PBMX    
 ReBuffer | uint | D | Indicate rebuffer threshold in ms, 0 disable rebuffering | PBRE    
+ViewIdx | uint | D | Indicate view index for multiview (1 being left) | VIDX    
 
 # Pixel formats  
   

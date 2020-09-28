@@ -8,7 +8,7 @@
 <a id="quiet">__-quiet__</a>:  disable all messages, including errors  
 <a id="strict-error">__-strict-error__</a>,__-se__: exit after the first error is reported  
 <a id="store-dir">__-store-dir__</a> (string): set storage directory  
-<a id="mod-dirs">__-mod-dirs__</a> (string list): set module directories  
+<a id="mod-dirs">__-mod-dirs__</a> (string list): set additional module directories as a semi-colon `;` separated list  
 <a id="js-dirs">__-js-dirs__</a> (string list): set javascript directories  
 <a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
 <a id="ifce">__-ifce__</a> (string): set default multicast interface through interface IP address  

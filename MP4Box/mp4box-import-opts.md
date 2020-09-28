@@ -161,9 +161,9 @@ __fstat__:                     print filter session stats after import
 __fgraph__:                    print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 __dopt:[OPTS]__:               `X` set `OPTS` as additional arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-__@@f1[:args][@@fN:args]__:    set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). If several filters are set, they will be chained in the given order. The last filter shall not have any Filter ID specified  
+__@f1[:args][@fN:args]__:      set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). A `@@` separator starts a new chain (see DASH help). The last filter in each chain shall not have any ID specified  
   
-_Note: `sopt`, `dopt` and `@@f` must be placed after all other options._  
+_Note: `sopt`, `dopt` and `@f` must be placed after all other options._  
 
 # Global import options  
   

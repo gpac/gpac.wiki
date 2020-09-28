@@ -33,9 +33,21 @@ __Warning: This does not modify generated files location (see segment template).
 * :desc_rep=VALUE: add a descriptor at the Representation level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
 * :sscale: force movie timescale to match media timescale of the first track in the segment.  
 * :trackID=N: only use the track ID N from the source file  
-* @@f1[:args][@@fN:args]: set a filter chain to insert between the source and the dasher. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](filters_general). If several filters are set, they will be chained in the given order.  
+* @f1[:args][@fN:args][@@fK:args]: set a filter chain to insert between the source and the dasher. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](filters_general). If several filters are set:  
+  - they will be chained in the given order if separated by a single `@`  
+  - a new filter chain will be created if separated by a double `@@`  
+Example
+```
+source.mp4:@enc:c=avc:b=1M@@enc:c=avc:b=500k
+```  
+This will load a filter chain with two encoders connected to the source and to the dasher.  
+Example
+```
+source.mp4:@enc:c=avc:b=1M@enc:c=avc:b=500k
+```  
+This will load a filter chain with the second encoder connected to the output of the first (!!).  
   
-_Note: `@@f` must be placed after all other options._  
+_Note: `@f` must be placed after all other options._  
   
 
 # Options  

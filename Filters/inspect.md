@@ -81,6 +81,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
 <a id="analyze">__analyze__</a> (bool, default: _false_, updatable): analyze sample content (NALU, OBU)  
 <a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
+<a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of packets, NALU and OBU  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
 <a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
 <a id="test">__test__</a> (enum, default: _no_, updatable): skip predefined set of properties, used for test mode  
