@@ -28,12 +28,13 @@ A size can be specified more than once, resulting in packet references when [-co
 Target encoding bitrates can be assigned to each output using [rates](#rates). This can be usefull when generating dash:  
 Example
 ```
-gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:FID=1 enc:c=264:FID=2:clone @ -o live.mpd:SID=1,2
+gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:FID=1 enc:c=264:FID=2:clone -o live.mpd:SID=1,2
 ```  
   
 
 # Multiview generation  
   
+In multiview mode, only the animated counter will move in depth backward and forward, as indicated by the [disparity](#disparity) value.  
 When [pack](#pack) is set, a packed stereo couple is generated for each video packet.  
 Otherwise, when [views](#views) is greater than 2, each view is generated on a dedicated output pid with the property `ViewIdx` set in [1, views].  
 Multi-view output forces usage of [copy](#copy) mode.  

@@ -144,6 +144,39 @@ The segmenter can also be configured to:
 - ignore SAP on non-video streams when segmenting using [strict_sap](#strict_sap).  
   
 
+## Dynamic (real-time live) Mode  
+The dasher does not perform real-time regulation by default.  
+For regular segmentation, you should enable segment regulation [sreg](#sreg) if your sources are not real-time.  
+Example
+```
+gpac -i source.mp4 -o live.mpd:segdur=2:profile=live:dmode=dynamic:sreg
+```  
+For low latency segmentation with fMP4, you will need to specify the following options:  
+* cdur: set the fMP4 fragment duration  
+* asto: set the availability time offset. This value should be equal or slightly greater than segment duration minus cdur  
+If your sources are not real-time, insert a reframer filter with real-time regulation  
+Example
+```
+gpac -i source.mp4 reframer:rt=on @ -o live.mpd:segdur=2:cdur=0.2:asto=1.8:profile=live:dmode=dynamic
+```  
+This will create DASH segments of 2 seconds made of fragments of 200 ms and indicate to the client that requests can be made 1.8 seconds earlier than segment complete availability on server.  
+_Note: Low latency HLS is not yet supported._  
+  
+For DASH, the filter will use the local clock for UTC anchor points in DASH.  
+The filter can fetch and signal clock in other ways using [utcs](#utcs).  
+Example
+```
+[opts]:utcs=inband
+```  
+This will use the local clock and insert in the MPD a UTCTiming descriptor containing the local clock.  
+Example
+```
+[opts]::utcs=http://time.akamai.com[::opts]
+```  
+This will fetch time from `http://time.akamai.com`, use it as the UTC reference for segment generation and insert in the MPD a UTCTiming descriptor containing the time server URL.  
+_Note: if not set as a global option using `--utcs=`, you must escape the url using double `::` or use other separators._  
+  
+
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
 Cue files can be specified for the entire segmenter, or per PID using DashCue property.  
@@ -272,6 +305,7 @@ The segmenter will add the following properties to the output PIDs:
 * hbbtv1.5.live: HBBTV 1.5 DASH profile  
 * dashavc264.live: DASH-IF live profile  
 * dashavc264.onDemand: DASH-IF onDemand profile  
+* dashif.ll: DASH IF low-latency profile (set UTC server to time.akamai.com if none set)  
   
 <a id="profX">__profX__</a> (str): list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
 <a id="cp">__cp__</a> (enum, default: _set_): content protection element location  
@@ -331,4 +365,9 @@ The segmenter will add the following properties to the output PIDs:
 <a id="utcs">__utcs__</a> (str): URL to use as time server / UTCTiming source. Special value `inband` enables inband UTC (same as publishTime), special prefix `xsd@` uses xsDateTime schemeURI rather than ISO  
 <a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be usefull in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  
 <a id="last_seg_merge">__last_seg_merge__</a> (bool, default: _false_): force merging last segment if less than half the target duration  
+<a id="mha_compat">__mha_compat__</a> (enum, default: _no_): adaptation set generation mode for compatible MPEG-H Audio profile  
+* no: only generate the adaptation set for the main profile  
+* comp: only generate the adaptation sets for all compatible profiles  
+* all: generate the adaptation set for the main profile and all compatible profiles  
+  
   

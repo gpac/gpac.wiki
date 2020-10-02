@@ -14,7 +14,7 @@ Input media files to dash can use the following modifiers
 * #N: only use the track ID N from the source file (mapped to [-tkid](mp4dmx/#tkid))  
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
-* :id=NAME: set the representation ID to NAME. Reserved value `NULL` disables representation ID for multiplexed inputs  
+* :id=NAME: set the representation ID to NAME. Reserved value `NULL` disables representation ID for multiplexed inputs. If not set, a default value is computed and all selected tracks from the source will be in the same output mux.  
 * :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
 * :period=NAME: set the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
@@ -35,7 +35,7 @@ __Warning: This does not modify generated files location (see segment template).
 * :trackID=N: only use the track ID N from the source file  
 * @f1[:args][@fN:args][@@fK:args]: set a filter chain to insert between the source and the dasher. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](filters_general). If several filters are set:  
   - they will be chained in the given order if separated by a single `@`  
-  - a new filter chain will be created if separated by a double `@@`  
+  - a new filter chain will be created if separated by a double `@@`. In this case, no representation ID is assigned to the source.  
 Example
 ```
 source.mp4:@enc:c=avc:b=1M@@enc:c=avc:b=500k
@@ -62,7 +62,7 @@ __Warning: This is not compatible with other DASH options and does not convert a
 <a id="frag">__-frag__</a> (number): specify the fragment duration in ms. If not set, this is the DASH duration (one fragment per segment)  
 <a id="out">__-out__</a> (string): specify the output MPD file name  
 <a id="tmp">__-tmp__</a> (string): specify directory for temporary file creation  
-<a id="profile">__-profile__</a> (string, values: _onDemand|live|main|simple|full|hbbtv1.5:live|dashavc264:live|dashavc264:onDemand_): specify the target DASH profile, and set default options to ensure conformance to the desired profile. Default profile is `full` in static mode, `live` in dynamic mode  
+<a id="profile">__-profile__</a> (string, values: _onDemand|live|main|simple|full|hbbtv1.5.live|dashavc264.live|dashavc264.onDemand|dashif.ll_): specify the target DASH profile, and set default options to ensure conformance to the desired profile. Default profile is `full` in static mode, `live` in dynamic mode (old syntax using `:live` instead of `.live` as separator still possible)  
 <a id="profile-ext">__-profile-ext__</a> (string): specify a list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
 <a id="rap">__-rap__</a>:      ensure that segments begin with random access points, segment durations might vary depending on the source encoding  
 <a id="frag-rap">__-frag-rap__</a>: ensure that all fragments begin with random access points (duration might vary depending on the source encoding)  

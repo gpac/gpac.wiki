@@ -220,6 +220,7 @@ ChromaLoc | uint | D | Indicate chrom location for a visual pid (see ISO/IEC 230
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
+MHAProfiles | uintl | D | Indicate a list of compatible profiles for this MPEG-H Audio object | MHCP    
 FragStart | uint | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | lfrac | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
 SIDXRange | lfrac | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
@@ -410,7 +411,7 @@ av1,ivf,obu,av1b | AOM AV1 Video
 vp8,ivf | VP8 Video    
 vp9,ivf | VP9 Video    
 vp10,ivf | VP10 Video    
-mpha | MPEG-H Audio    
+mhas | MPEG-H Audio    
 mhas | MPEG-H AudioMux    
 prores,apch | ProRes Video 422 HQ    
 prores,apco | ProRes Video 422 Proxy    
