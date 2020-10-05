@@ -44,9 +44,22 @@ If 3D graphics are used or display driver is forced, OpenGL will be used on offs
 
 # Specific URL syntaxes  
   
-The compositor accepts any URL type supported by GPAC. It also accepts the following syntaxes for URLs:  
-* views: creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.  
-* mosaic: creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
+The compositor accepts any URL type supported by GPAC. It also accepts the following schemes for URLs:  
+* views:// : creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.  
+* mosaic:// : creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
+  
+The compositor can act as a source filter when the [src](#src) option is explicitly set:  
+Example
+```
+gpac compositor:src=source.mp4 vout
+```  
+  
+The compositor can act as a source filter when the source url uses one of the compositor buildin protocol schemes:  
+Example
+```
+gpac -i mosaic://URL1:URL2 vout
+```  
+  
   
   
 
@@ -212,4 +225,5 @@ Whether the setting is applied or not depends on the graphics module and player 
 * yes: always loads a graphics driver. Output pixel format will be RGB  
 * auto: decides based on the loaded content  
   
+<a id="src">__src__</a> (cstr): location of source content  
   
