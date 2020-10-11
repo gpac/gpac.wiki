@@ -52,7 +52,7 @@ The special keyword `ncl` can be set to disable color logs.
 The special keyword `strict` can be set to exit at first error.    
 Example
 ```
--logs=all@info:dash@debug:ncl
+-logs all@info:dash@debug:ncl
 ```  
 This moves all log to info level, dash to debug level and disable color logs  
   

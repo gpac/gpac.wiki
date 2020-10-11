@@ -46,7 +46,12 @@ Options:
 <a id="ab">__-ab__</a> (string): add given brand to file's alternate brand list  
 <a id="rb">__-rb__</a> (string): remove given brand to file's alternate brand list  
 <a id="cprt">__-cprt__</a> (string): add copyright string to file  
-<a id="chap">__-chap__</a> (string): set chapter information from given file  
+<a id="chap">__-chap__</a> (string): set chapter information from given file. The following formats are supported (but cannot be mixed) in the chapter text file:  
+  * ZoomPlayer: `AddChapter(nb_frames,chapter name)`, `AddChapterBySeconds(nb_sec,chapter name)` and `AddChapterByTime(h,m,s,chapter name)` with 1 chapter per line  
+  * Time codes: `h:m:s chapter_name`, `h:m:s:ms chapter_name` and `h:m:s.ms chapter_name` with 1 chapter per line  
+  * SMPTE codes: `h:m:s;nb_f/fps chapter_name` and `h:m:s;nb_f chapter_name` with `nb_f` the number of frames and `fps` the framerate with 1 chapter per line  
+  * Common syntax: `CHAPTERX=h:m:s[:ms or .ms]` on first line and `CHAPTERXNAME=name` on next line (reverse order accepted)  
+  
 <a id="chapqt">__-chapqt__</a> (string): set chapter information from given file, using QT signaling for text tracks  
 <a id="set-track-id">__-set-track-id__</a>  `id1:id2` (string): change id of track with id1 to id2  
 <a id="swap-track-id">__-swap-track-id__</a>  `id1:id2` (string): swap the id between tracks with id1 to id2  
@@ -108,6 +113,7 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 * box=base64,DATA: base64 encoded udta data, formatted as serialized boxes  
 * src=FILE: location of the udta data (will be stored in a single box of type CODE)  
 * src=base64,DATA: base64 encoded udta data (will be stored in a single box of type CODE)  
+* str=STRING: use the given string as payload for the udta box  
 _Note: If no source is set, UDTA of type CODE will be removed_  
   
   
