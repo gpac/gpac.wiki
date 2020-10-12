@@ -30,6 +30,10 @@ MP4Box can be used to repackage existing content to compliant ISO Media Files (M
 
     <pre>MP4Box -add file.avi new_file.mp4</pre>
 
+*   Remove specific track/streams from an MP4 file (this removes the third and fourth streams):
+
+    <pre>MP4Box -rem 3 -rem 4 file.mp4</pre>
+
 *   Adding a secondary audio track to the previous file:
 
     <pre>MP4Box -add audio2.mp3 new_file.mp4</pre>
