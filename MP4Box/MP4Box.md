@@ -48,7 +48,7 @@ MP4Box can be used to repackage existing content to compliant ISO Media Files (M
 
     <pre>MP4Box -add file.mpg#audio:dur=10 new_file.mp4</pre>
 
-*   To adjust/correct an video stream with an incorrect aspect ratio (DAR = SAR x PAR):
+*   To adjust/correct a video stream with an incorrect aspect ratio (DAR = SAR x PAR):
 
     <pre>MP4Box -par 1=4:3 file.mp4</pre>
 
