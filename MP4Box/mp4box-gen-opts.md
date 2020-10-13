@@ -5,7 +5,7 @@ MP4Box [option] input [option] [other_dash_inputs]
 
 # General Options  
   
-MP4Box is a multimedia packager, with a vast number of functionalities: conversion, splitting, hinting, dumping, DASH-ing, encryption and others.  
+MP4Box is a multimedia packager, with a vast number of functionalities: conversion, splitting, hinting, dumping, DASH-ing, encryption, transcoding and others.  
 MP4Box provides a large set of options, classified by categories (see [-h](#h)). These options do not follow any particular ordering.  
 MP4Box performs in-place rewrite of IsoMedia files (the input file is overwritten). You can change this behaviour by using the [-out](#out) option.  
 MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov`...) at the beginning, making it suitable for HTTP streaming. This may however takes longer to store the file, use [-flat](#flat) to change this behaviour.  
@@ -13,14 +13,6 @@ MP4Box usually generates a temporary file when creating a new IsoMedia file. The
 _Note: Track operations identify tracks through their ID (usually refered as tkID in the help), not their order._  
 Option values:  
 Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.    
-
-# File Splitting and Concatenation  
-  
-MP4Box can split IsoMedia files by size, duration or extract a given part of the file to new IsoMedia file(s). This process requires that at most one track in the input file has non random-access points (typically one video track at most). This process will also ignore all MPEG-4 Systems tracks and hint tracks, but will try to split private media tracks.  
-_Note: The input file must have enough random access points in order to be split. This may not be the case with some video files where only the very first sample of the video track is a key frame (many 3GP files with H263 video are recorded that way). In order to split such files you will have to use a real video editor and re-encode the content._  
-_Note: You can add media to a file and split it in the same pass. In this case, the destination file (the one which would be obtained without spliting) will not be stored._  
-    
-Options:  
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="p">__-p__</a>:          use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  
@@ -79,14 +71,6 @@ Options:
 <a id="name">__-name__</a>  `tkID=NAME` (string): set track handler name to NAME (UTF-8 string)  
 <a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [-tag-list](#tag-list)  
 <a id="tag-list">__-tag-list__</a>: print the set of supported iTunes tags  
-<a id="split">__-split__</a> (string): split in files of given max duration  
-<a id="split-size">__-split-size__</a>,__-splits__ (string): split in files of given max size (in kb)  
-<a id="split-rap">__-split-rap__</a>,__-splitr__ (string): split in files at each new RAP  
-<a id="split-chunk">__-split-chunk__</a>,__-splitx__  VAL (string): extract a new file from source. `VAL` can be formated as:  
-* `S:E`: `S` (number of seconds) to `E` with `E` a number (in seconds), `end` or `end-N`, N  number of seconds before the end  
-* `S-E`: start and end dates, each formatted as `HH:MM:SS.ms` or `MM:SS.ms`  
-  
-<a id="splitz">__-splitz__</a>  `S:E` (string): same as -split-chunk, but adjust the end time to be before the last RAP sample  
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
 * refTrack=ID: ID of the track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  

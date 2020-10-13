@@ -174,6 +174,7 @@ FileName | str | P | Name of output file when dumping / dashing. Must be set on 
 IDXName | str | P | Name of index file when dashing MPEG-2 TS. Must be set on first packet belonging to new file | INAM    
 FileSuffix | str | P | File suffix name, replacement for $FS$ in tile templates | FSUF    
 EODS | bool | P | End of DASH segment | EODS    
+CueStart | bool | P | Set on packets marking the begining of a DASH/HLS segment for cue-driven segmentation - see dasher help | PCUS    
 MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through pid_set_info (no reconfigure) | MFRS    
 AvgFrameSize | uint | D | Average size of frame in stream (isobmff only, static property) | AFRS    
 MaxTSDelta | uint | D | Maximum DTS delta between frames (isobmff only, static property) | MTSD    
@@ -232,6 +233,7 @@ BufferLength | uint | D | Indicate playout buffer in ms | PBPL
 MaxBuffer | uint | D | Indicate maximum buffer occupancy in ms | PBMX    
 ReBuffer | uint | D | Indicate rebuffer threshold in ms, 0 disable rebuffering | PBRE    
 ViewIdx | uint | D | Indicate view index for multiview (1 being left) | VIDX    
+FragURL | str | D | Indicate fragment URL (without '#') of original URL (used by dash demux to set the property on media PIDs) | OFRA    
 
 # Pixel formats  
   
@@ -243,12 +245,12 @@ yuv422 | yuv2 | Planar YUV 422 8 bit
 yuv422_10 | yp2l | Planar YUV 422 10 bit    
 yuv444 | yuv4 | Planar YUV 444 8 bit    
 yuv444_10 | yp4l | Planar YUV 444 10 bit    
-uyvy | uyvy | Planar UYVY 422 8 bit    
-vyuy | vyuy | Planar VYUV 422 8 bit    
-yuyv | yuyv | Planar YUYV 422 8 bit    
-yvyu | yvyu | Planar YVYU 422 8 bit    
-nv12 | nv12 | Semi-planar YUV 420 8 bit, Y plane and UV plane    
-nv21 | nv21 | Semi-planar YUV 420 8 bit, Y plane and VU plane    
+uyvy | uyvy | Packed UYVY 422 8 bit    
+vyuy | vyuy | Packed VYUV 422 8 bit    
+yuyv | yuyv | Packed YUYV 422 8 bit    
+yvyu | yvyu | Packed YVYU 422 8 bit    
+nv12 | nv12 | Semi-planar YUV 420 8 bit, Y plane and UV packed plane    
+nv21 | nv21 | Semi-planar YUV 420 8 bit, Y plane and VU packed plane    
 nv1l | nv1l | Semi-planar YUV 420 10 bit, Y plane and UV plane    
 nv2l | nv2l | Semi-planar YUV 420 8 bit, Y plane and VU plane    
 yuva | yuva | Planar YUV+alpha 420 8 bit    

@@ -74,4 +74,5 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 * date: sort by increasing modification time  
 * datex: sort by increasing modification time - see filter help  
   
+<a id="sigcues">__sigcues__</a> (bool, default: _false_): inject CueStart property at each source begin (new or repeated) for DASHing  
   

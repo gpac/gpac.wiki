@@ -178,12 +178,14 @@ _Note: if not set as a global option using `--utcs=`, you must escape the url us
   
 
 ## Cue-driven segmentation  
-The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries.  
-Cue files can be specified for the entire segmenter, or per PID using DashCue property.  
+The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries. Cues can be set through XML files or injected in input packets.  
+  
+Cue files can be specified for the entire segmenter, or per PID using `DashCue` property.  
 Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are one or more &lt;Stream&gt; elements, with attributes:  
 * id: integer for stream/track/pid ID  
 * timescale: integer giving the units of following timestamps  
 * mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied) otherwise they are in media time  
+* ts_offset: integer giving a value (in timescale) to substract to the DTS/CTS values listed  
   
 The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attributes:  
 * sample: integer giving the sample/frame number of a sample at which spliting shall happen  
@@ -193,6 +195,12 @@ The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attrib
 __Warning: Cues shall be listed in decoding order.__  
   
   
+If the `DashCue` property of a PID equals `inband`, the PID will be segmented according to the `CueStart` property of input packets.  
+This feature is typically combined with a list of files as input:  
+Example
+```
+-i list.m3u:sigcues -o res/live.mpdThis will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.
+```  
 
 ## Manifest Generation only mode  
 The segmenter can be used to generate manifests from already fragmented ISOBMFF inputs using [sigfrag](#sigfrag).  
