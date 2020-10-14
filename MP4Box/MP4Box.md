@@ -26,13 +26,13 @@ This page only lists very basic but common usage of MP4Box. For more information
 
 MP4Box can be used to repackage existing content to compliant ISO Media Files (MP4, 3GP, 3G2, OMA DCF). Note however that MP4Box prior to 0.9.0 does NOT re-encode audio, video and still image content, external tools shall be used for this purpose. With MP4Box 0.9.0 or above, MP4Box can be used in combination with encoding filters to [transcode the content](mp4box-filters).
 
-*   Transforming a DivX file to an MP4 file:
-
-    <pre>MP4Box -add file.avi new_file.mp4</pre>
-
 *   Remove specific track/streams from an MP4 file (this removes the third and fourth streams):
 
     <pre>MP4Box -rem 3 -rem 4 file.mp4</pre>
+
+*   Transforming a DivX file to an MP4 file:
+
+    <pre>MP4Box -add file.avi new_file.mp4</pre>
 
 *   Adding a secondary audio track to the previous file:
 
@@ -56,7 +56,7 @@ MP4Box can be used to repackage existing content to compliant ISO Media Files (M
 
     <pre>MP4Box -par 1=4:3 file.mp4</pre>
 
-*   To label/differentiate audio or subtitle tracks (uses udta "name" atom, shown by players like vlc):
+*   To replace the label on an audio or subtitle track (uses udta "name" atom, shown by players like vlc):
 
     <pre>MP4Box -udta 3:type=name -udta 3:type=name:str="Director Commentary" file.mp4</pre>
 
