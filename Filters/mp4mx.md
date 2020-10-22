@@ -112,7 +112,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="tfdt">__tfdt__</a> (lfrac, default: _0_): set TFDT of first traf  
 <a id="tfdt_traf">__tfdt_traf__</a> (bool, default: _false_): set TFDT in each traf  
 <a id="nofragdef">__nofragdef__</a> (bool, default: _false_): disable default flags in fragments  
-<a id="straf">__straf__</a> (bool, default: _false_): use a single traf per moov (smooth streaming and co)  
+<a id="straf">__straf__</a> (bool, default: _false_): use a single traf per moof (smooth streaming and co)  
 <a id="strun">__strun__</a> (bool, default: _false_): use a single trun per traf (smooth streaming and co)  
 <a id="psshs">__psshs__</a> (enum, default: _moov_): set PSSH boxes store mode  
 * moof: in first moof of each segments  

@@ -17,8 +17,8 @@ This filter outputs a single uncompressed audio PID to a soundcard.
 <a id="threaded">__threaded__</a> (bool, default: _true_): force dedicated thread creation if sound card driver is not threaded  
 <a id="dur">__dur__</a> (frac, default: _0_): only play the specified duration  
 <a id="clock">__clock__</a> (bool, default: _true_): hint audio clock for this stream (reports system time and CTS), for other filters to use  
-<a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="speed">__speed__</a> (dbl, default: _1.0_, updatable): set playback speed. If speed is negative and start is 0, start is set to -1  
+<a id="start">__start__</a> (dbl, default: _0.0_, updatable): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="vol">__vol__</a> (uint, default: _100_, minmax: 0-100, updatable): set default audio volume, as a percentage between 0 and 100  
 <a id="pan">__pan__</a> (uint, default: _50_, minmax: 0-100, updatable): set stereo pan, as a percentage between 0 and 100, 50 being centered  
 <a id="buffer">__buffer__</a> (uint, default: _200_): set buffer in ms  

@@ -12,7 +12,7 @@ _Note: if no codec is explicited through [ffc](#ffc) option and no pixel format 
   
 The encoder will look for property `TargetRate` on input PID to set the desired bitrate per PID.  
   
-The encoder will force a closed gop boundary at each packet with a `FileNumber` property set.  
+The encoder will force a closed gop boundary at each packet with a `FileNumber` property set or a `CueStart` property set to true.  
   
   
 

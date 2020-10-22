@@ -21,16 +21,16 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
   
 <a id="drv">__drv__</a> (cstr): video driver name  
 <a id="vsync">__vsync__</a> (bool, default: _true_): enable video screen sync  
-<a id="drop">__drop__</a> (bool, default: _false_): enable droping late frames  
+<a id="drop">__drop__</a> (bool, default: _false_, updatable): enable droping late frames  
 <a id="disp">__disp__</a> (enum, default: _gl_): display mode  
 * gl: OpenGL  
 * pbo: OpenGL with PBO  
 * blit: 2D hardware blit  
 * soft: software blit  
   
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_, updatable): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="dur">__dur__</a> (lfrac, default: _0_): only play the specified duration  
-<a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
+<a id="speed">__speed__</a> (dbl, default: _1.0_, updatable): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
 <a id="hold">__hold__</a> (dbl, default: _1.0_): number of seconds to hold display for single-frame streams. A negative value force a hold on last frame for single or multi-frames streams  
 <a id="linear">__linear__</a> (bool, default: _false_): use linear filtering instead of nearest pixel for GL mode  
 <a id="back">__back__</a> (uint, default: _0x808080_): back color for transparent images  
@@ -38,8 +38,9 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="wpos">__wpos__</a> (v2di, default: _-1x-1_): default position (0,0 top-left)  
 <a id="vdelay">__vdelay__</a> (frac, default: _0_, updatable): set delay in sec, positive value displays after audio clock  
 <a id="hide">__hide__</a> (bool, default: _false_): hide output window  
-<a id="fullscreen">__fullscreen__</a> (bool, default: _false_): use fullcreen  
+<a id="fullscreen">__fullscreen__</a> (bool, default: _false_, updatable): use fullcreen  
 <a id="buffer">__buffer__</a> (uint, default: _100_): set buffer in ms  
 <a id="dumpframes">__dumpframes__</a> (uintl): ordered list of frames to dump, 1 being first frame - see filter help. Special value 0 means dump all frames  
 <a id="out">__out__</a> (str, default: _dump_): radical of dump frame filenames. If no extension is provided, frames are exported as $OUT_%d.PFMT  
+<a id="owsize">__owsize__</a> (v2di): output window size (readonly)  
   

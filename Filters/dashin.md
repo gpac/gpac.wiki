@@ -18,7 +18,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * file: files are stored to disk but discarded once played  
 * cache: all files are stored to disk and kept  
   
-<a id="algo">__algo__</a> (enum, default: _gbuf_): adaptation algorithm to use  
+<a id="algo">__algo__</a> (str, default: _gbuf_, minmax: none|grate|gbuf|bba0|bolaf|bolab|bolau|bolao|JS): adaptation algorithm to use  
 * none: no adaptation logic  
 * grate: GAPC legacy algo based on available rate  
 * gbuf: GAPC legacy algo based on buffer occupancy  
@@ -27,6 +27,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * bolab: BOLA Basic  
 * bolau: BOLA-U  
 * bolao: BOLA-O  
+* JS: use file JS (either with specified path or in $GSHARE/scripts/) for algo (.js extension may be omitted)  
   
 <a id="start_with">__start_with__</a> (enum, default: _max_bw_): initial selection criteria  
 * min_q: start with lowest quality  
@@ -43,7 +44,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="atsc_shift">__atsc_shift__</a> (sint, default: _0_): shift ATSC requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  
-<a id="init_timeshift">__init_timeshift__</a> (uint, default: _0_): set initial timshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
+<a id="init_timeshift">__init_timeshift__</a> (sint, default: _0_): set initial timshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
 <a id="tile_mode">__tile_mode__</a> (enum, default: _none_): tile adaptation mode  
 * none: bitrate is shared equaly accross all tiles  
 * rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  
