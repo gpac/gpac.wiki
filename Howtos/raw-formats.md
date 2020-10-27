@@ -50,11 +50,36 @@ The link directive `@` is used to prevent the decoded YUV/RGB data PID to link a
 
 The simplest way to resize a video in GPAC at the current time is to use the ffmpeg-based [rescaler](ffsws).
 
+The [writegen](writegen) filter used in the extraction process can be used to specify an extraction range using its [start](writegen#start) and [dur](writegen#dur) options:
+
+```gpac -i source.mp4 ffsws:osize=128x128 @ -o test.yuv:start=10:dur=5```
+
+This will resize and extract the video from start time 10s until end range 15s.
+
 ## Extracting multiple raw videos from a file
 
 ```gpac -i source.mp4 -o dump_$ID$.yuv:clone```
 
-The above command will dump each video track from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`, thanks to [URL templating](filters_general#url-templating). The `clone`directive is needed to instantiate 2 output filters, as [explained here](filters_general#cloning-filters).
+The above command will dump each video track from `source.mp4` into a YUV420 8-bits  `dump_N.yuv` with `N` the video track ID, thanks to [URL templating](filters_general#url-templating). The `clone` directive is needed to instantiate 2 output filters, as [explained here](filters_general#cloning-filters).
+
+## Extracting Frames from a file
+
+```gpac -i source.mp4 -o dump_$num$.yuv```
+
+The above command will dump each video frame  from `source.mp4` into a YUV420 8-bits  `test_N.yuv`, with `N`the frame number.
+
+You can also simply extract to compressed formats by changing destination type (here dump to PNG):
+```gpac -i source.mp4 -o dump_$num$.png```
+
+Resizing images while extracting is similar as previously:
+
+```gpac -i source.mp4 ffsws:osize=128x128 @ -o dump_$num$.png```
+
+The [writegen](writegen) filter used in the extraction process can be used to specify an extraction range using its [start](writegen#start) and [dur](writegen#dur) options:
+
+```gpac -i source.mp4 ffsws:osize=128x128 @ -o dump_$num$.png:start=10:dur=5```
+
+This will resize and extract the video frames from start time 10s until end range 15s.
 
 
 ## Using raw video input
