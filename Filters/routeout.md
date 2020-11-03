@@ -1,0 +1,155 @@
+[**HOME**](Home) » [**Filters**](Filters) » ROUTE output
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+
+# ROUTE output  
+  
+Register name used to load filter: __routeout__  
+This filter may be automatically loaded during graph resolution.  
+  
+The ROUTE output filter is used to distribute a live file-based session using ROUTE.  
+The filter supports DASH and HLS inputs, ATSC3.0 signaling and generic ROUTE signaling.  
+  
+The filter is identified using the following URL schemes:  
+* `atsc://`: session is a full ATSC 3.0 session  
+* `route://IP:port`: session is a ROUTE session running on given multicast IP and port  
+  
+The filter only accepts input PIDs of type `FILE`. A PID without `OrigStreamType` property set is delivered as a raw file.  
+For such PIDs, the filter will look for the following properties:  
+* `ROUTEName`: set resource name. If not found, uses basename of URL  
+* `ROUTECarousel`: set repeat period. If not found, uses [carousel](#carousel). If 0, the file is only sent once  
+* `ROUTEUpload`: set resource upload time. If not found, uses [carousel](#carousel). If 0, the file will be sent as fast as possible.  
+  
+When DASHing for ROUTE or single service ATSC, a file extension, either in [dst](#dst) or in [ext](#ext), may be used to identify the HAS session type (DASH or HLS).  
+Example
+```
+"route://IP:PORT/manifest.mpd", "route://IP:PORT/:ext=mpd"
+```  
+  
+When DASHing for multi-service ATSC, forcing an extension will force all service to use the same formats  
+Example
+```
+"atsc://:ext=mpd", "route://IP:PORT/manifest.mpd"
+```  
+If multiple services with different formats are needed, you will need to explicit your filters:  
+Example
+```
+gpac -i DASH_URL:#ServiceID=1 @ dashin:filemode:FID=1 -i HLS_URL:#ServiceID=2 @ dashin:filemode:FID=2 -o atsc://:SID=1,2
+```  
+Example
+```
+gpac -i MOVIE1:#ServiceID=1 @ dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID=2 @ dasher:FID=2:mname=manifest.m3u8 -o atsc://:SID=1,2
+```  
+  
+
+__Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
+  
+  
+By default, all streams in a service are assigned to a single route session, and differentiated by ROUTE TSI (see [splitltc](#splitltc)).  
+TSI are assigned as follows:  
+- signaling TSI is always 0  
+- raw files are assigned TSI 1 and increasing number of TOI  
+- otherwise, the first PID found is assigned TSI 10, the second TSI 20 etc ...  
+  
+Init segments and HLS subplaylists are sent before each new segment, independently of [carousel](#carousel).  
+
+# ATSC 3.0 mode  
+  
+In this mode, the filter allows multiple service multiplexing.  
+By default, a single multicast IP is used for route sessions, each service will be assigned a different port.  
+The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PID. If not found, the default [ip](#ip) and [port](#port) will be used.  
+  
+
+# ROUTE mode  
+  
+In this mode, only a single service can be distributed by the ROUTE session.  
+_Note: [ip](#ip) is ignored, and [first_port](#first_port) is used if no port is specified in [dst](#dst)._  
+The ROUTE session will include a multi-part MIME unsigned package containing manifest and S-TSID, sent on TSI=0.  
+  
+
+# Low latency mode  
+  
+When using low-latency mode, the input media segments are not re-assembled in a single packet but are instead sent as they are received.  
+In order for the real-time scheduling of data chunks to work, each fragment of the segment should have a CTS and timestamp describing its timing.  
+If this is not the case (typically when used with an existing DASH session in file mode), the scheduler will estimate CTS and duration based on the stream bitrate and segment duration. The indicated bitrate is increased by [brinc](#brinc) percent for safety.  
+If this fails, the muxer will trigger warnings and send as fast as possible.  
+  
+
+# Examples  
+  
+Since the ROUTE filter only consummes files, it is required to insert:  
+- the dash demuxer in filemode when loading a DASH session  
+- the dash muxer when creating a DASH session  
+  
+Muxing an existing DASH session in route:  
+Example
+```
+gpac -i source.mpd dashin:filemode @ -o route://225.1.1.0:6000/
+```  
+Muxing an existing DASH session in atsc:  
+Example
+```
+gpac -i source.mpd dashin:filemode @ -o atsc://
+```  
+Dashing and muxing in route:  
+Example
+```
+gpac -i source.mp4 dasher:profile=live @ -o route://225.1.1.0:6000/manifest.mpd
+```  
+Dashing and muxing in route Low Latency (experimental):  
+Example
+```
+gpac -i source.mp4 dasher @ -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
+```  
+  
+Sending a single file in ROUTE using half a second upload time, 2 seconds carousel:  
+Example
+```
+gpac -i URL:#ROUTEUpload=0.5:#ROUTECarousel=2 -o route://225.1.1.0:6000/
+```  
+  
+Common mistakes  
+Example
+```
+gpac -i source.mpd -o route://225.1.1.0:6000/
+```  
+This will only send the manifest file as a regular object and will not load the dash session.  
+Example
+```
+gpac -i source.mpd dasher @ -o route://225.1.1.0:6000/
+```  
+Example
+```
+gpac -i source.mpd dasher @ -o route://225.1.1.0:6000/manifest.mpd
+```  
+These will load the dash session, instantiate a new dasher filter (hence a new DASH manifest), sending the output of the dasher to ROUTE  
+Example
+```
+gpac -i source.mpd dashin:filemode @ -o route://225.1.1.0:6000/manifest.mpd
+```  
+This will force the ROUTE muxer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
+  
+  
+
+# Options    
+  
+<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
+<a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
+<a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
+<a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
+<a id="carousel">__carousel__</a> (uint, default: _1000_): carousel period in ms for repeating signaling and raw file data - see filter help  
+<a id="first_port">__first_port__</a> (uint, default: _6000_): port number of first ROUTE session in ATSC mode  
+<a id="ip">__ip__</a> (str, default: _225.1.1.0_): mulicast IP address for ROUTE session in ATSC mode  
+<a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for multicast packets  
+<a id="bsid">__bsid__</a> (uint, default: _800_): ID for ATSC broadcast stream  
+<a id="mtu">__mtu__</a> (uint, default: _1472_): size of LCT MTU in bytes  
+<a id="splitlct">__splitlct__</a> (enum, default: _off_): split mode for LCT channels  
+* off: all streams are in the same LCT channel  
+* type: each new stream type results in a new LCT channel  
+* all: all streams are in dedicated LCT channel, the first stream being used for STSID signaling  
+  
+<a id="korean">__korean__</a> (bool, default: _false_): use korean version of ATSC 3.0 spec instead of US  
+<a id="llmode">__llmode__</a> (bool, default: _false_): use low-latency mode  
+<a id="brinc">__brinc__</a> (uint, default: _10_): bitrate increase in percent when estimating timing in low latency mode - see filter help  
+<a id="noreg">__noreg__</a> (bool, default: _false_): disable rate regulation for media segments, pushing them as fast as received  
+<a id="runfor">__runfor__</a> (uint, default: _0_): run for the given time in ms  
+  

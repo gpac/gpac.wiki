@@ -11,7 +11,7 @@
 <a id="mod-dirs">__-mod-dirs__</a> (string list): set additional module directories as a semi-colon `;` separated list  
 <a id="js-dirs">__-js-dirs__</a> (string list): set javascript directories  
 <a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
-<a id="ifce">__-ifce__</a> (string): set default multicast interface through interface IP address  
+<a id="ifce">__-ifce__</a> (string): set default multicast interface through interface IP address (default is 127.0.0.1)  
 <a id="lang">__-lang__</a> (string): set preferred language  
 <a id="cfg">__-cfg__</a>,__-opt__ (string): set configuration file value. The string parameter can be formatted as:  
 * `section:key=val`: set the key to a new value  

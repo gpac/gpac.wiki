@@ -20,8 +20,8 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
   
 <a id="algo">__algo__</a> (str, default: _gbuf_, minmax: none|grate|gbuf|bba0|bolaf|bolab|bolau|bolao|JS): adaptation algorithm to use  
 * none: no adaptation logic  
-* grate: GAPC legacy algo based on available rate  
-* gbuf: GAPC legacy algo based on buffer occupancy  
+* grate: GPAC legacy algo based on available rate  
+* gbuf: GPAC legacy algo based on buffer occupancy  
 * bba0: BBA-0  
 * bolaf: BOLA Finite  
 * bolab: BOLA Basic  
@@ -41,7 +41,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="abort">__abort__</a> (bool, default: _false_): allow abort during a segment download  
 <a id="use_bmin">__use_bmin__</a> (bool, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
 <a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock in ms  
-<a id="atsc_shift">__atsc_shift__</a> (sint, default: _0_): shift ATSC requests time by given ms  
+<a id="route_shift">__route_shift__</a> (sint, default: _0_): shift ROUTE requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  
 <a id="init_timeshift">__init_timeshift__</a> (sint, default: _0_): set initial timshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
@@ -67,9 +67,12 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="query">__query__</a> (str): set query string (without initial '?') to append to xlink of periods  
 <a id="split_as">__split_as__</a> (bool, default: _no_): separate all qualities into different adaptation sets and stream all qualities  
 <a id="noseek">__noseek__</a> (bool, default: _no_): disable seeking of initial segment(s) in dynamic mode (useful when UTC clocks do not match)  
+<a id="bwcheck">__bwcheck__</a> (uint, default: _5_): minimum time in milliseconds between two bandwidth checks when allowing segment download abort  
 <a id="lowlat">__lowlat__</a> (enum, default: _early_): segment scheduling policy in low latency mode  
 * no: disable low latency  
 * strict: strict respect of AST offset in low latency  
 * early: allow fetching segments earlier than their AST in low latency when input demux is empty  
   
+<a id="filemode">__filemode__</a> (bool, default: _no_): do not demux files and forward them as file pids (imply `segstore=mem`)  
+<a id="fmodefwd">__fmodefwd__</a> (bool, default: _yes_): forward packet rather than copy them in [filemode](#filemode). Packet copy might improve performances in low latency mode  
   

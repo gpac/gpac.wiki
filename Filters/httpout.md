@@ -86,7 +86,7 @@ The filter uses a read directory in this mode, which must be writable.
 Upon client GET request, the server will check if the requested URL matches the name of a file currently being written by the server.  
 - If so, the server will:  
   - send the content using HTTP chunk transfer mode, starting with what is already written on disk  
-  - push remaining data to the client as soon as recieved while writing it to disk, until source file is done  
+  - push remaining data to the client as soon as received while writing it to disk, until source file is done  
 - If not so, the server will simply send the file from the disk as a regular HTTP session, without chunk transfer.  
     
 This mode is typically used for origin server in HAS sessions where clients may request files while they are being produced (low latency DASH).  

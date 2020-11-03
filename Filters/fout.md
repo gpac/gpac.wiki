@@ -22,7 +22,11 @@ The ouput file name can use gpac templating mechanism, see `gpac -h doc`.The fil
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
-<a id="cat">__cat__</a> (bool, default: _false_): cat each file of input pid rather than creating one file per filename  
+<a id="cat">__cat__</a> (enum, default: _none_): cat each file of input pid rather than creating one file per filename  
+* none: never cat files  
+* auto: only cat if files have same names  
+* all: always cat regardless of file names  
+  
 <a id="ow">__ow__</a> (bool, default: _true_): overwrite output if existing  
 <a id="mvbk">__mvbk__</a> (uint, default: _8192_): block size used when moving parts of the file around in patch mode  
 <a id="redund">__redund__</a> (bool, default: _false_): keep redundant packet in output file  

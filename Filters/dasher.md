@@ -378,4 +378,5 @@ The segmenter will add the following properties to the output PIDs:
 * comp: only generate the adaptation sets for all compatible profiles  
 * all: generate the adaptation set for the main profile and all compatible profiles  
   
+<a id="mname">__mname__</a> (str): output manifest name for ATSC3 muxing  
   

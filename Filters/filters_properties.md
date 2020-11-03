@@ -85,7 +85,7 @@ BPS | uint |  | Number of bits per sample in compressed source | ABPS
 ChannelLayout | luint |  | Channel Layout mask | CHLO    
 AudioFormat | afmt |  | Audio sample format | AFMT    
 AudioPlaybackSpeed | dbl | D | Audio playback speed, only used for audio output reconfiguration | ASPD    
-Delay | sint |  | Delay of presentation compared to composition timestamps, in media timescale. Positive value imply holding (delaying) the stream. Negative value imply skipping the beginning of stream | MDLY    
+Delay | lsint |  | Delay of presentation compared to composition timestamps, in media timescale. Positive value imply holding (delaying) the stream. Negative value imply skipping the beginning of stream | MDLY    
 CTSShift | uint |  | CTS offset to apply in case of negative ctts | MDTS    
 Width | uint |  | Visual Width (video / text / graphics) | WIDT    
 Height | uint |  | Visual Height (video / text / graphics) | HEIG    
@@ -201,10 +201,10 @@ ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet c
 ASCDesc | strl | D | List of common descriptors for the DASH AdaptationSet containing this pid | AADS    
 RDesc | strl | D | List of descriptors for the DASH Representation containing this pid | RDES    
 BUrl | strl | D | List of base URLs for this pid | BURL    
-Template | str | D | Template to use for DASH generation for this pid | DTPL    
-StartNumber | uint | D | Start number to use for this pid - cf dasher help | DRSN    
+Template | str |  | Template to use for DASH generation for this pid | DTPL    
+StartNumber | uint |  | Start number to use for this pid - cf dasher help | DRSN    
 xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK    
-CDur | dbl | D | Max media duration to process from pid in DASH mode | DCMD    
+ClampDur | dbl | D | Max media duration to process from pid in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
 DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
@@ -222,10 +222,11 @@ SrcMagic | luint | D | Indicate a magic number to store in the track, only used 
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
 MHAProfiles | uintl | D | Indicate a list of compatible profiles for this MPEG-H Audio object | MHCP    
-FragStart | uint | D | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
-FragRange | lfrac | D | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
-SIDXRange | lfrac | D | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
-MoofTemplate | mem | D | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
+FragStart | uint | DP | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
+FragRange | lfrac | DP | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
+SIDXRange | lfrac | DP | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
+MoofTemplate | mem | DP | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
+InitSeg | bool | P | Set to true if packet is a complete DASH init segment file | PCKI    
 RawGrab | bool | D | Indicate PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
 KeepAfterEOS | bool | D | Indicate the PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
 CoverArt | mem | D | Indicate PID cover art image data. If associated data is NULL, the data is carried in the PID | PCOV    
@@ -234,6 +235,11 @@ MaxBuffer | uint | D | Indicate maximum buffer occupancy in ms | PBMX
 ReBuffer | uint | D | Indicate rebuffer threshold in ms, 0 disable rebuffering | PBRE    
 ViewIdx | uint | D | Indicate view index for multiview (1 being left) | VIDX    
 FragURL | str | D | Indicate fragment URL (without '#') of original URL (used by dash demux to set the property on media PIDs) | OFRA    
+ROUTEIP | str | D | Indicate ROUTE session IP address | RSIP    
+ROUTEPort | uint | D | Indicate ROUTE session port number | RSPN    
+ROUTEName | str | D | Name (location) of raw file to advertise in ROUTE session | RSFN    
+ROUTECarousel | frac | D | Carousel period in seconds of raw file in ROUTE session | RSCR    
+ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | RSST    
 
 # Pixel formats  
   
@@ -424,3 +430,4 @@ prores,ap4h | ProRes Video 4444
 ffmpeg | FFMPEG unmapped codec    
 tmcd | QT TimeCode    
 vvc,266,h266 | VVC Video    
+usac,xheaac | xHEAAC / USAC Audio    

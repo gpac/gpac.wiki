@@ -36,6 +36,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 <a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of packets, NALU and OBU  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
 <a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
+<a id="buffer">__buffer__</a> (uint, default: _0_): set buffer in ms (mostly used for testing DASH algo)  
 <a id="test">__test__</a> (enum, default: _no_, updatable): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on pid are skipped, only packets are dumped  

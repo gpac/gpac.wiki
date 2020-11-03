@@ -76,6 +76,9 @@ filter::opt1=UDP://IP:PORT/:someopt=VAL::opt2=VAL2
 This will pass `UDP://IP:PORT/:someopt=VAL` to `opt1` without inspecting it, and `VAL2` to `opt2`.  
     
 A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
+    
+A filter may be assigned a tag (any string) using `:TAG=name` option. This tag does not need to be unique, and can be used to exclude filter in link resolution.  
+    
 
 ## Source and Sink filters  
 Source and sink filters do not need to be addressed by the filter name, specifying `src=` or `dst=` instead is enough. You can also use the syntax `-src URL` or `-i URL` for sources and `-dst URL` or `-o URL` for destination, this allows prompt completion in shells.  
@@ -192,13 +195,14 @@ A sourceID name can be further extended using fragment identifier (`#` by defaul
 * name#PIDNAME: accepts only PID(s) with name `PIDNAME`  
 * name#TYPE: accepts only PIDs of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
 * name#TYPEN: accepts only `N`th PID of matching type from source  
+* name#TAG=VAL: accepts the PID if its parent filter has no tag or a tag matching `VAL`  
 * name#P4CC=VAL: accepts only PIDs with property matching `VAL`.  
 * name#PName=VAL: same as above, using the builtin name corresponding to the property.  
 * name#AnyName=VAL: same as above, using the name of a non built-in property.  
 * name#Name=OtherPropName: compares the value with the value of another property of the PID. The matching will fail if the value to compare to is not present or different from the value to check. The property to compare with shall be a built-in property.  
 If the property is not defined on the PID, the property is matched. Otherwise, its value is checked against the given value.  
   
-The following modifiers for comparisons are allowed (for both `P4CC=`, `PName=` and `AnyName=`):  
+The following modifiers for comparisons are allowed (for any fragment format using `=`):  
 * name#P4CC=!VAL: accepts only PIDs with property NOT matching `VAL`.  
 * name#P4CC-VAL: accepts only PIDs with property strictly less than `VAL` (only for 1-dimension number properties).  
 * name#P4CC+VAL: accepts only PIDs with property strictly greater than `VAL` (only for 1-dimension number properties).  
