@@ -244,7 +244,7 @@ ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | R
 # Pixel formats  
   
 Name | File extensions | QT 4CC | Description    
- --- | --- | ---    
+ --- | --- |  --- | ---    
 yuv420 | yuv | j420 | Planar YUV 420 8 bit    
 yvu420 | yvu | yv12 | Planar YVU 420 8 bit    
 yuv420_10 | yuvl |  | Planar YUV 420 10 bit    
