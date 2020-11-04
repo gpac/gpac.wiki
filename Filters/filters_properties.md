@@ -243,46 +243,54 @@ ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | R
 
 # Pixel formats  
   
-Name | File extensions | Description    
+Name | File extensions | QT 4CC | Description    
  --- | --- | ---    
-yuv420 | yuv | Planar YUV 420 8 bit    
-yuv420_10 | yuvl | Planar YUV 420 10 bit    
-yuv422 | yuv2 | Planar YUV 422 8 bit    
-yuv422_10 | yp2l | Planar YUV 422 10 bit    
-yuv444 | yuv4 | Planar YUV 444 8 bit    
-yuv444_10 | yp4l | Planar YUV 444 10 bit    
-uyvy | uyvy | Packed UYVY 422 8 bit    
-vyuy | vyuy | Packed VYUV 422 8 bit    
-yuyv | yuyv | Packed YUYV 422 8 bit    
-yvyu | yvyu | Packed YVYU 422 8 bit    
-nv12 | nv12 | Semi-planar YUV 420 8 bit, Y plane and UV packed plane    
-nv21 | nv21 | Semi-planar YUV 420 8 bit, Y plane and VU packed plane    
-nv1l | nv1l | Semi-planar YUV 420 10 bit, Y plane and UV plane    
-nv2l | nv2l | Semi-planar YUV 420 8 bit, Y plane and VU plane    
-yuva | yuva | Planar YUV+alpha 420 8 bit    
-yuvd | yuvd | Planar YUV+depth  420 8 bit    
-yuv444a | yp4a | Planar YUV+alpha 444 8 bit    
-grey | grey | Greyscale 8 bit    
-algr | algr | Alpha+Grey 8 bit    
-gral | gral | Grey+Alpha 8 bit    
-rgb4 | rgb4 | RGB 444, 12 bits (16 stored) / pixel    
-rgb5 | rgb5 | RGB 555, 15 bits (16 stored) / pixel    
-rgb6 | rgb6 | RGB 555, 16 bits / pixel    
-rgba | rgba | RGBA 32 bits (8 bits / component)    
-argb | argb | ARGB 32 bits (8 bits / component)    
-bgra | bgra | BGRA 32 bits (8 bits / component)    
-abgr | abgr | ABGR 32 bits (8 bits / component)    
-rgb | rgb | RGB 24 bits (8 bits / component)    
-bgr | bgr | BGR 24 bits (8 bits / component)    
-xrgb | xrgb | xRGB 32 bits (8 bits / component)    
-rgbx | rgbx | RGBx 32 bits (8 bits / component)    
-xbgr | xbgr | xBGR 32 bits (8 bits / component)    
-bgrx | bgrx | BGRx 32 bits (8 bits / component)    
-rgbd | rgbd | RGB+depth 32 bits (8 bits / component)    
-rgbds | rgbds | RGB+depth+bit shape (8 bits / RGB component, 7 bit depth (low bits) + 1 bit shape)    
-rgbs | rgbs | RGB 24 bits stereo (side-by-side) - to be removed  <br/>    
-rgbas | rgbas | RGBA 32 bits stereo (side-by-side) - to be removed  <br/>    
-extgl | extgl | External OpenGL texture of unknown format, to be used with samplerExternalOES  <br/>    
+yuv420 | yuv | j420 | Planar YUV 420 8 bit    
+yvu420 | yvu | yv12 | Planar YVU 420 8 bit    
+yuv420_10 | yuvl |  | Planar YUV 420 10 bit    
+yuv422 | yuv2 |  | Planar YUV 422 8 bit    
+yuv422_10 | yp2l |  | Planar YUV 422 10 bit    
+yuv444 | yuv4 |  | Planar YUV 444 8 bit    
+yuv444_10 | yp4l |  | Planar YUV 444 10 bit    
+uyvy | uyvy | 2vuy | Packed UYVY 422 8 bit    
+vyuy | vyuy |  | Packed VYUV 422 8 bit    
+yuyv | yuyv | yuv2 | Packed YUYV 422 8 bit    
+yvyu | yvyu | YVYU | Packed YVYU 422 8 bit    
+uyvl | uyvl | v216 | Packed UYVY 422 10->16 bit    
+vyul | vyul |  | Packed VYUV 422 10->16 bit    
+yuyl | yuyl |  | Packed YUYV 422 10->16 bit    
+yvyl | yvyl |  | Packed YVYU 422 10->16 bit    
+nv12 | nv12 |  | Semi-planar YUV 420 8 bit, Y plane and UV packed plane    
+nv21 | nv21 |  | Semi-planar YUV 420 8 bit, Y plane and VU packed plane    
+nv1l | nv1l |  | Semi-planar YUV 420 10 bit, Y plane and UV plane    
+nv2l | nv2l |  | Semi-planar YUV 420 8 bit, Y plane and VU plane    
+yuva | yuva |  | Planar YUV+alpha 420 8 bit    
+yuvd | yuvd |  | Planar YUV+depth  420 8 bit    
+yuv444a | yp4a |  | Planar YUV+alpha 444 8 bit    
+yuv444p | yv4p | v308 | Packed YUV 444 8 bit    
+yuv444ap | y4ap | v408 | Packed YUV+alpha 444 8 bit    
+yuv444p_10 | y4lp | v410 | Packed YUV 444 10 bit    
+grey | grey |  | Greyscale 8 bit    
+algr | algr |  | Alpha+Grey 8 bit    
+gral | gral |  | Grey+Alpha 8 bit    
+rgb4 | rgb4 |  | RGB 444, 12 bits (16 stored) / pixel    
+rgb5 | rgb5 |  | RGB 555, 15 bits (16 stored) / pixel    
+rgb6 | rgb6 |  | RGB 555, 16 bits / pixel    
+rgba | rgba | RGBA | RGBA 32 bits (8 bits / component)    
+argb | argb |  | ARGB 32 bits (8 bits / component)    
+bgra | bgra |  | BGRA 32 bits (8 bits / component)    
+abgr | abgr | ABGR | ABGR 32 bits (8 bits / component)    
+rgb | rgb | raw  | RGB 24 bits (8 bits / component)    
+bgr | bgr |  | BGR 24 bits (8 bits / component)    
+xrgb | xrgb |  | xRGB 32 bits (8 bits / component)    
+rgbx | rgbx |  | RGBx 32 bits (8 bits / component)    
+xbgr | xbgr |  | xBGR 32 bits (8 bits / component)    
+bgrx | bgrx |  | BGRx 32 bits (8 bits / component)    
+rgbd | rgbd |  | RGB+depth 32 bits (8 bits / component)    
+rgbds | rgbds |  | RGB+depth+bit shape (8 bits / RGB component, 7 bit depth (low bits) + 1 bit shape)    
+rgbs | rgbs |  | RGB 24 bits stereo (side-by-side) - to be removed  <br/>    
+rgbas | rgbas |  | RGBA 32 bits stereo (side-by-side) - to be removed  <br/>    
+extgl | extgl |  | External OpenGL texture of unknown format, to be used with samplerExternalOES  <br/>    
 
 # Audio formats  
   
@@ -431,3 +439,4 @@ ffmpeg | FFMPEG unmapped codec
 tmcd | QT TimeCode    
 vvc,266,h266 | VVC Video    
 usac,xheaac | xHEAAC / USAC Audio    
+v210 | v210 YUV 422 10 bits    

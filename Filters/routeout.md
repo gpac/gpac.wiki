@@ -44,7 +44,7 @@ gpac -i MOVIE1:#ServiceID=1 @ dasher:FID=1:mname=manifest.mpd -i MOVIE2:#Service
 __Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
   
   
-By default, all streams in a service are assigned to a single route session, and differentiated by ROUTE TSI (see [splitltc](#splitltc)).  
+By default, all streams in a service are assigned to a single route session, and differentiated by ROUTE TSI (see [splitlct](#splitlct)).  
 TSI are assigned as follows:  
 - signaling TSI is always 0  
 - raw files are assigned TSI 1 and increasing number of TOI  
