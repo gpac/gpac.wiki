@@ -54,7 +54,7 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="disable">__-disable__</a> (int): disable given track  
 <a id="timescale">__-timescale__</a> (int, default: __600__): set movie timescale to given value (ticks per second)  
 <a id="lang">__-lang__</a>  `[tkID=]LAN` (string): set language. LAN is the BCP-47 code (eng, en-UK, ...). If no track ID is given, sets language to all tracks  
-<a id="delay">__-delay__</a>  `tkID=TIME` (string): set track start delay in ms  
+<a id="delay">__-delay__</a>  `tkID=TIME` (string): set track start delay in ms or in fractional seconds (`N/D`)  
 <a id="par">__-par__</a>  `tkID=PAR` (string): set visual track pixel aspect ratio. PAR is:  
   * N:D: set PAR to N:D in track, do not modify the bitstream  
   * wN:D: set PAR to N:D in track and try to modify the bitstream  
@@ -84,13 +84,9 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
   
 <a id="group-rem-track">__-group-rem-track__</a> (int): remove given track from its group  
 <a id="group-rem">__-group-rem__</a> (int): remove the track's group  
-  
 <a id="group-clean">__-group-clean__</a>: remove all group information from all tracks  
-  
 <a id="ref">__-ref__</a>  `id:XXXX:refID` (string): add a reference of type 4CC from track ID to track refID  
-  
 <a id="keep-utc">__-keep-utc__</a>: keep UTC timing in the file after edit  
-  
 <a id="udta">__-udta__</a>  tkID:[OPTS] (string): set udta for given track or movie if tkID is 0. OPTS is a colon separated list of:  
 * type=CODE: 4CC code of the UDTA (not needed for `box=` option)  
 * box=FILE: location of the udta data, formatted as serialized boxes  
@@ -102,12 +98,21 @@ _Note: If no source is set, UDTA of type CODE will be removed_
   
   
 <a id="patch">__-patch__</a>  [tkID=]FILE (string): apply box patch described in FILE, for given trackID if set  
-  
 <a id="bo">__-bo__</a>:        freeze the order of boxes in input file  
-  
 <a id="init-seg">__-init-seg__</a> (string): use the given file as an init segment for dumping or for encryption  
-  
 <a id="zmov">__-zmov__</a>:    compress movie box according to ISOBMFF box compression  
+<a id="edits">__-edits__</a>  tkID=EDITS (int): set edit list. The following syntax is used (no separators between entries):  
+ * `r`: removes all edits  
+ * `eSTART`: add empty edit with given start time (fractional or milliseconds). START can be  
+   - `VAL`: start time in milliseconds (media duration used as edit duration)  
+   - `VAL-DUR`: start time and duration in milliseconds  
+   - `VAL/NUM`: start time as fractionnal seconds (media duration used as edit duration)  
+   - `VAL-DUR/NUM`: start time and duration as fractionnal seconds  
+ * `eSTART,MEDIA[,RATE]`: add regular edit with given start, media start time (ms or fraction) and rate (fraction or INT/1000)  
+ * Examples:   
+   - `-edits=re0-5/1e5-3/1,100/25`: remove edits, add empty edit at 0s for 5s, then add regular edit at 5s for 3s starting at 4s in media track  
+   - `-edits=re0-4/1,0,2/1`: remove edits, add single edit at 0s for 4s starting at 0s in media track and playing at speed 2  
+  
   
 
 # Encryption/Decryption Options  

@@ -34,6 +34,9 @@ strl | UTF-8 string list
 uintl | unsigned 32 bit integer list    
 sintl | signed 32 bit integer list    
 v2il | 2D 32-bit integer vector list    
+cprm | color primaries, string or int value from ISO/IEC 23091-2    
+ctfc | color transfer characteristics, string or int value from ISO/IEC 23091-2    
+cmxc | color matrix coefficients, string or int value from ISO/IEC 23091-2    
 
 ## Built-in properties for PIDs and packets, pixel formats and audio formats  
     
@@ -213,10 +216,10 @@ Codec | str | D | codec parameter string to force. If starting with '.', appende
 SingleScale | bool | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | bool | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | bool | D | Indicates this is a primary item in isobmf | PITM    
-ColorPrimaries | uint | D | Indicate color primaries for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CPRM    
-ColorTransfer | uint | D | Indicate color transfer characteristics for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CTRC    
-ColorMatrixCoef | uint | D | Indicate color matrix coeficient for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CMXC    
-FullRange | uint | D | Indicate color full range flag for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CFRA    
+ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
+ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
+ColorMatrix | cmxc | D | Indicate color matrix coeficient for a visual pid  | CMXC    
+FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
 ChromaLoc | uint | D | Indicate chrom location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    

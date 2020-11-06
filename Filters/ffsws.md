@@ -20,4 +20,10 @@ See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more detail
   
 <a id="p1">__p1__</a> (dbl, default: _+I_): scaling algo param1 - see filter info  
 <a id="p2">__p2__</a> (dbl, default: _+I_): scaling algo param2 - see filter info  
+<a id="ofr">__ofr__</a> (bool, default: _false_): force output full range  
+<a id="brightness">__brightness__</a> (bool, default: _0_): 16.16 fixed point brightness correction, 0 means use default  
+<a id="contrast">__contrast__</a> (uint, default: _0_): 16.16 fixed point brightness correction, 0 means use default  
+<a id="saturation">__saturation__</a> (uint, default: _0_): 16.16 fixed point brightness correction, 0 means use default  
+<a id="otable">__otable__</a> (sintl): the yuv2rgb coefficients describing the output yuv space, normally ff_yuv2rgb_coeffs[x], use default if not set  
+<a id="itable">__itable__</a> (sintl): the yuv2rgb coefficients describing the input yuv space, normally ff_yuv2rgb_coeffs[x], use default if not set  
   

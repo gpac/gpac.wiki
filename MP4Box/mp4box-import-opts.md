@@ -38,7 +38,7 @@ __dur__ (int):                 `X` import only the specified duration from the m
   * negative integer: specifies duration in number of coded frames  
   
 __lang__ (string):             set imported media language code  
-__delay__ (int):               set imported media initial delay in ms  
+__delay__ (int):               set imported media initial delay in ms or as fractionnal seconds (`N/D`)  
 __par__ (string):              set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
 __clap__ (string):             set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
 __mx__ (string):               set track matrix (see [-mx](mp4box-gen-opts/#mx) )  
@@ -113,8 +113,9 @@ __moovts__ (int):              set movie timescale to TS. A negative value picks
 __noedit__:                    `X` do not set edit list when importing B-frames video tracks  
 __rvc__ (string):              set RVC configuration for the media  
 __fmt__ (string):              override format detection with given format (cf BT/XMTA doc)  
-__profile__ (int):             override AVC profile  
-__level__ (int):               override AVC level  
+__profile__ (int):             override AVC profile. Integer value, or `high444`, `high`, `extended`, `main`, `baseline`  
+__level__ (int):               override AVC level, if value < 6, interpreted as decimal expression  
+__compat__ (int):              force the profile compatibity flags for the H.264 content  
 __novpsext__:                  remove VPS extensions from HEVC VPS  
 __keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
 __font__ (string):             specify font name for text import (default `Serif`)  
@@ -141,17 +142,23 @@ __rate__ (int):                force average rate and max rate to VAL (in bps) i
 __stz2__:                      use compact size table (for low-bitrates)  
 __bitdepth__ (int):            set bit depth to VAL for imported video content (default is 24)  
 __colr__ (string):             set color profile for imported video content (see ISO/IEC 23001-8). Value is formatted as:  
-  * nclc,p,t,m: with p colour primary, t transfer characteristics and m matrix coef  
-  * nclx,p,t,m,r: same as `nclx` with r full range flag  
+  * nclc,p,t,m: with p colour primary (int or string), t transfer characteristics (int or string) and m matrix coef (int or string)  
+  * nclx,p,t,m,r: same as `nclx` with r full range flag (`yes`, `on` or `no`, `off`)  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
   
 __dv-profile__ (int):          set the Dolby Vision profile  
+__fullrange__ (string):        force the video fullrange type in VUI for the AVC|H264 content (value `yes`, `on` or `no`, `off`)  
+__videofmt__ (string):         force the video format in VUI for AVC|H264 and HEVC content, value can be `component`, `pal`, `ntsc`, `secam`, `mac`, `undef`  
+__colorprim__ (string):        force the colour primaries in VUI for AVC|H264 and HEVC (int or string, cf `-h cicp`)  
+__colortfc__ (string):         force transfer characteristics in VUI for AVC|H264 and HEVC (int or string, cf `-h cicp`)  
+__colormx__ (string):          force the matrix coefficients in VUI for the AVC|H264 and HEVC content (int or string, cf `-h cicp`)  
 __tc__ (string):               inject a single QT timecode. Value is formated as:  
   * [d]FPS[/FPS_den],h,m,s,f[,framespertick]: optional drop flag, framerate (integer or fractional), hours, minutes, seconds and frame number  
   * : `d` is an optional flag used to indicate that the counter is in drop-frame format  
   * : the `framespertick` is optional and defaults to round(framerate); it indicates the number of frames per counter tick  
   
+__edits__ (string):            override edit list, same syntax as [-edits](#edits)  
 __lastsampdur__ (string):      set duration of the last sample. Value is formated as:  
   * no value: use the previous sample duration  
   * integer: indicate the duration in milliseconds  
