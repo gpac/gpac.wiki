@@ -25,7 +25,7 @@ Example
 "route://IP:PORT/manifest.mpd", "route://IP:PORT/:ext=mpd"
 ```  
   
-When DASHing for multi-service ATSC, forcing an extension will force all service to use the same formats  
+When DASHing for multi-service ATSC, forcing an extension will force all service to use the same formats.  
 Example
 ```
 "atsc://:ext=mpd", "route://IP:PORT/manifest.mpd"
@@ -76,7 +76,7 @@ If this fails, the muxer will trigger warnings and send as fast as possible.
 
 # Examples  
   
-Since the ROUTE filter only consummes files, it is required to insert:  
+Since the ROUTE filter only consumes files, it is required to insert:  
 - the dash demuxer in filemode when loading a DASH session  
 - the dash muxer when creating a DASH session  
   
@@ -107,7 +107,7 @@ Example
 gpac -i URL:#ROUTEUpload=0.5:#ROUTECarousel=2 -o route://225.1.1.0:6000/
 ```  
   
-Common mistakes  
+Common mistakes:  
 Example
 ```
 gpac -i source.mpd -o route://225.1.1.0:6000/
@@ -132,7 +132,7 @@ This will force the ROUTE muxer to only accept .mpd files, and will drop all seg
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
+<a id="dst">__dst__</a> (cstr): destination URL - see filter help  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
@@ -147,7 +147,7 @@ This will force the ROUTE muxer to only accept .mpd files, and will drop all seg
 * type: each new stream type results in a new LCT channel  
 * all: all streams are in dedicated LCT channel, the first stream being used for STSID signaling  
   
-<a id="korean">__korean__</a> (bool, default: _false_): use korean version of ATSC 3.0 spec instead of US  
+<a id="korean">__korean__</a> (bool, default: _false_): use Korean version of ATSC 3.0 spec instead of US  
 <a id="llmode">__llmode__</a> (bool, default: _false_): use low-latency mode  
 <a id="brinc">__brinc__</a> (uint, default: _10_): bitrate increase in percent when estimating timing in low latency mode - see filter help  
 <a id="noreg">__noreg__</a> (bool, default: _false_): disable rate regulation for media segments, pushing them as fast as received  

@@ -56,7 +56,7 @@ The pipe input can be created in blocking mode or non-blocking mode. If the filt
 
 # Options    
   
-<a id="src">__src__</a> (cstr): location of source content  
+<a id="src">__src__</a> (cstr): name of source pipe  
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to read pipe  
 <a id="ext">__ext__</a> (str): indicate file extension of pipe data  
 <a id="mime">__mime__</a> (str): indicate mime type of pipe data  

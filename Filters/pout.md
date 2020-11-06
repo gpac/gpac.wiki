@@ -31,7 +31,7 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination file  
+<a id="dst">__dst__</a> (cstr): name of destination pipe  
 <a id="ext">__ext__</a> (str): indicate file extension of pipe data  
 <a id="mime">__mime__</a> (str): indicate mime type of pipe data  
 <a id="dynext">__dynext__</a> (bool, default: _false_): indicate the file extension is set by filter chain, not dst  

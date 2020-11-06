@@ -40,7 +40,7 @@ This reverts the send order of one random packet in each 100 packet window.
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination file  
+<a id="dst">__dst__</a> (cstr): URL of destination - see filter help  
 <a id="sockbuf">__sockbuf__</a> (uint, default: _65536_): block size used to read file  
 <a id="port">__port__</a> (uint, default: _1234_): default port if not specified  
 <a id="ifce">__ifce__</a> (cstr): default multicast interface  

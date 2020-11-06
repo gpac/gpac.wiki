@@ -48,7 +48,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
+<a id="dst">__dst__</a> (cstr): location of destination resource - see filter help  
 <a id="port">__port__</a> (uint, default: _554_): server port  
 <a id="firstport">__firstport__</a> (uint, default: _6000_): port for first stream in session  
 <a id="mtu">__mtu__</a> (uint, default: _1460_): size of RTP MTU in bytes  

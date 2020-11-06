@@ -225,5 +225,5 @@ Whether the setting is applied or not depends on the graphics module and player 
 * yes: always loads a graphics driver. Output pixel format will be RGB  
 * auto: decides based on the loaded content  
   
-<a id="src">__src__</a> (cstr): location of source content  
+<a id="src">__src__</a> (cstr): URL of source content  
   

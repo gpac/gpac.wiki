@@ -94,7 +94,7 @@ Example
 ```
 gpac -i SOURCE reframer:rt=on @ -o http://localhost:8080/live.mpd --rdirs=temp --dmode=dynamic --cdur=0.1
 ```  
-In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputing files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
+In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputting files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     
 
 # HTTP client sink  
@@ -131,7 +131,7 @@ The server currently only operates in either HTTPS or HTTP mode and cannot run b
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
+<a id="dst">__dst__</a> (cstr): location of destination resource - see filter help  
 <a id="port">__port__</a> (uint, default: _80_): server port  
 <a id="ifce">__ifce__</a> (str): default network inteface to use  
 <a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read - see filter help  

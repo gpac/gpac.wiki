@@ -24,7 +24,7 @@ This filter decodes MPEG-2, MPEG-4 Part 2, AVC|H264 and HEVC streams through NVi
   
 <a id="fmode">__fmode__</a> (enum, default: _gl_): frame output mode  
 * copy: each frame is copied and dispatched  
-* single: frame data is only retrieved when used, single memory space for all frames (not safe if multiple consummers)  
+* single: frame data is only retrieved when used, single memory space for all frames (not safe if multiple consumers)  
 * gl: frame data is mapped to an OpenGL texture  
   
   

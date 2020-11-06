@@ -8,7 +8,7 @@ This filter may be automatically loaded during graph resolution.
   
 This filter is a receiver for ROUTE sessions (ATSC 3.0 and generic ROUTE).  
 - ATSC 3.0 mode is identified by the URL `atsc://`.  
-- generic ROUTE mode is identified by the URL `route://IP:PORT`.  
+- Generic ROUTE mode is identified by the URL `route://IP:PORT`.  
   
 The filter can work in cached mode, source mode or standalone mode.  
 
@@ -61,7 +61,7 @@ In case of losses or incomplete segment reception (during tune-in), the files ar
 * MPEG-2 TS: all lost ranges are adjusted to 188-bytes boundaries, and transformed into NULL TS packets.  
 * ISOBMFF: all top-level boxes are scanned, and incomplete boxes are transformed in `free` boxes, except mdat kept as is if [repair](#repair) is set to simple.  
   
-If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are delivered while downloaded, cirrupted files will be kept.  
+If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are delivered while downloaded, corrupted files will be kept.  
   
 
 # Interface setup  
@@ -82,7 +82,7 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 
 # Options    
   
-<a id="src">__src__</a> (cstr): location of source content - see filter help  
+<a id="src">__src__</a> (cstr): URL of source content - see filter help  
 <a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
 <a id="gcache">__gcache__</a> (bool, default: _true_): indicate the files should populate GPAC HTTP cache - see filter help  
 <a id="tunein">__tunein__</a> (sint, default: _-2_): service ID to bootstrap on for ATSC 3.0 mode. 0 means tune to no service, -1 tune all services -2 means tune on first service found  
@@ -95,10 +95,10 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 <a id="stats">__stats__</a> (uint, default: _1000_): log statistics at the given rate in ms (0 disables stats)  
 <a id="tsidbg">__tsidbg__</a> (uint, default: _0_): gather only objects with given TSI (debug)  
 <a id="max_segs">__max_segs__</a> (uint, default: _0_): maximum number of segments to keep on disk  
-<a id="odir">__odir__</a> (str): output directory for stand-alone mode - see filter help  
+<a id="odir">__odir__</a> (str): output directory for standalone mode - see filter help  
 <a id="reorder">__reorder__</a> (bool, default: _false_): ignore order flag in ROUTE/LCT packets, avoiding considering object done when TOI changes  
 <a id="rtimeout">__rtimeout__</a> (uint, default: _5000_): default timeout in ms to wait when gathering out-of-order packets  
-<a id="fullseg">__fullseg__</a> (bool, default: _false_): only dispatch full segments in cache mode (always true for other modes)  
+<a id="fullseg">__fullseg__</a> (bool, default: _false_): only dispatch full segments in cache mode (always true for other modes (source, standalone))  
 <a id="repair">__repair__</a> (enum, default: _simple_): repair mode for corrupted files (see filter help)  
 * no: no repair is performed  
 * simple: simple repair is performed (incomplete mdat boxes will be kept)  
