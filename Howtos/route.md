@@ -4,13 +4,13 @@
 
 GPAC supports both sending and receiving data using the ROUTE (Real-time Object delivery over Unidirectional Transport) protocol.
 
-In the media field ROUTE typically allows to broadcast local filesystems. This is useful to transport a DASH session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
+In the media field ROUTE typically allows to broadcast local filesystems. This is useful to transport a [DASH](https://github.com/gpac/gpac/wiki/DASH-Introduction) session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
 
-Receiving ROUTE implies to dump the local filesystem described in the ROUTE session. GPAC allows to either dump files on disk or expose them through the GPAC embedded HTTP server. This behaviour of re-exposing the data using another protocol is commonly named "Gateway".
+Receiving ROUTE implies to dump the local filesystem described in the ROUTE session. GPAC allows to process this input, including (but not limited to) dumping the files on disk or exposing them through the GPAC embedded HTTP server. This behaviour of re-exposing the data using another protocol is commonly named "Gateway".
 
-Sending ROUTE means starting a ROUTE server. This server listens for input data to be broadcast. It then exposes the data as a ROUTE server with a ROUTE URL (```route://``` or ```atsc://```).
+Sending ROUTE means starting a ROUTE server. This server listens for input data that it will broadcast. It then exposes the data using the ROUTE protocol via a ROUTE URL (in GPAC: ```route://``` or ```atsc://```).
 
-GPAC has been tested with both DASH and HLS sessions. The versions of the protocols used for the implementation are [ATSC/A331 2017](https://www.atsc.org/wp-content/uploads/2017/12/A331-2017-Signaling-Deivery-Sync-FEC-3.pdf) and 2019. Both the Korean and US ATSC3 are supported (addressed with ```atsc://```), as well as a generic ROUTE implementation (addressed with ```route://```).
+The GPAC ROUTE implementation has been tested with both DASH and HLS sessions. The versions of the protocols used for the implementation are [ATSC/A331 2017](https://www.atsc.org/wp-content/uploads/2017/12/A331-2017-Signaling-Deivery-Sync-FEC-3.pdf) and 2019. Both the Korean and US flavours of ATSC3 are supported (both addressed with ```atsc://```), as well as a generic ROUTE implementation (addressed with ```route://```).
 
 ## Setup a ROUTE server
 
@@ -26,7 +26,7 @@ You also need a pair of IP address and UDP port. Let's consider ```225.1.1.0:600
 gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000
 ```
 
-NB: if your session is ATSC-compliant, replace ```route://``` by ```atsc://```. [routeout#atsc-30-mode](Additional options are available in this mode (in particular multiple services and US versus Korean flavour)).
+NB: if your session is ATSC-compliant, replace ```route://``` by ```atsc://```. [Additional options are available in this mode (in particular multiple services and US versus Korean flavour](https://github.com/gpac/gpac/wiki/routeout#atsc-30-mode)).
 
 ### Enabling low latency
 
@@ -35,11 +35,11 @@ Add the ```llmode``` option:
 gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000:llmode
 ```
 
-Technical details are available [routeout#low-latency-mode](here).
+Technical details are available [here](https://github.com/gpac/gpac/wiki/routeout#low-latency-mode).
 
 ### Technical documentation
 
-See [the route_out filter documentation](route_out) for technical details.
+See [the route_out filter documentation](https://github.com/gpac/gpac/wiki/route_out) for technical details.
 
 ## Setup ROUTE playback and gateway
 
@@ -50,7 +50,7 @@ To play a ROUTE session back:
 gpac -i route://225.1.1.0:6000 aout vout
 ```
 
-The suffix [aout](```aout```) plays the audio. The suffix [vout](```vout```) plays the video. Both are automatically synchronized, read [filters-playback](more on GPAC playback capabilities here).
+The suffix [```aout```](https://github.com/gpac/gpac/wiki/aout) plays the audio. The suffix [```vout```](https://github.com/gpac/gpac/wiki/vout) plays the video. Both are automatically synchronized, read [filters-playback](more on GPAC playback capabilities here).
 
 ### ROUTE gateway
 
@@ -88,7 +88,7 @@ gpac -i route://225.1.1.0:6000:odir=dump_route
 
 ```
 
-If your session is ATSC and contains several services ([https://github.com/gpac/gpac/wiki/routein#source-mode](details here)):
+If your session is ATSC and contains several services ([details here](https://github.com/gpac/gpac/wiki/routein#source-mode)):
 
 ```
 gpac -i atsc://225.1.1.0:6000:gcache=false -o $ServiceID$/$File$:dynext
@@ -96,7 +96,7 @@ gpac -i atsc://225.1.1.0:6000:gcache=false -o $ServiceID$/$File$:dynext
 
 ### Technical documentation
 
-See [the route_in filter documentation](route_in) for technical details.
+See [the route_in filter documentation](https://github.com/gpac/gpac/wiki/route_in) for technical details.
 
 ## Troubleshooting
 
