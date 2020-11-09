@@ -1,7 +1,6 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos)
 
 **Various Topic**
-- [Filters One-Liners](filters-oneliners)  
 - [File Inspection](inspecting)  
 - [Using RAW formats](raw-formats)  
 - [Encoding](encoding)  
@@ -14,6 +13,7 @@
 - [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
 - [GPAC and Python](python)  
+- [Filters One-Liners](filters-oneliners)  
  
 **Categories**
 - [[DASH & HLS|DASH Introduction]]  
