@@ -81,7 +81,7 @@ gpac.set_logs("dash@info")
 To create a filter session, the simplest way is to use all defaults value, creating a single-threaded blocking session:
 
 ```
-fs = gpac.FilterSession(0)
+fs = gpac.FilterSession()
 ```
 
 You can then add your filters as usual. 
@@ -447,7 +447,7 @@ class MyFilterSession(gpac.FilterSession):
 		print("del filter " + f.name);
 
 #create a session
-fs = MyFilterSession(0)
+fs = MyFilterSession()
 
 #create a source, here to TelecomParis DASH test sequences
 f1 = fs.load_src("https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-onDemand/mp4-onDemand-mpd-V.mpd")
