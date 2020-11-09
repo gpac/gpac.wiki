@@ -102,7 +102,7 @@ f2 = fs.load_dst("test.ts")
 fs.run()
 ```
 
-Once you are done, you must explicetly destroy the filter session and uninit libgpac to cleanup all resources. 
+Once you are done, you must explicitly destroy the filter session and uninit libgpac to cleanup all resources. 
 
 ```
 fs.delete()
@@ -170,7 +170,7 @@ f_reframe = fs.load('reframer')
 f_dst.set_source(reframer)
 ```
 
-You can specify the usual link filtering as an optional argument to set_source:
+You can specify the usual link filtering as an optional argument to `set_source`:
 ```
 f_dst.set_source(reframer, "#PID=1")
 ```
@@ -179,7 +179,7 @@ This will instruct that the destination only accepts PIDs coming from the refram
 
 ## Inspecting filters
 
-You can query the number of input and output PIDs of a filter, its possible options, the source filter of an input PID, the destination filters of an output PID, ...
+You can query the number of input and output PIDs of a filter, the source filter of an input PID, the destination filters of an output PID, their possible options, update options, send events, ...
 
 Please check the  [API documentation](https://doxygen.gpac.io/group__pyapi__grp.html) and refer to the [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
 
@@ -193,9 +193,9 @@ Note that some properties (as in GPAC JS) are not exposed as their native types 
 
 # Custom Filters
 
-You can define your own filter to interact with the media pipeline. As usual in GPAC filters, your filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
+You can define your own filter(s) to interact with the media pipeline. As usual in GPAC filters, a custim filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
 
-Your filter must derive from the FIlterCustom class, and must provide a `process` method.
+Your filter must derive from the FilterCustom class, and must provide a `process` method.
 
 ## Custom Sink example
 
@@ -292,8 +292,7 @@ class MyFilter(gpac.FilterCustom):
 	#process
 	def process(self):
 		for pid in self.ipids:
-			#we still have the last packet not full processed by the pipeline, wait for its destruction
-			#this is optionnal, yoiu may dispatch packets without having to worry when they are consummed
+			#we still have our last send packet not fully processed by the pipeline, wait for its destruction - see case 4 below
 			if pid.opid.pck_ref:
 				continue
 
@@ -331,12 +330,13 @@ class MyFilter(gpac.FilterCustom):
 				if gpac.numpy_support:
 					numpy.copyto(odata, data)
 				opck.send()
-			#test new data ref
+			#test new packet using shared data (data owned by the filter) - in this case our shared data is the data from the source packet, wo we need to track
+			#when our new packet is consumed before releasing the source packet, and keep a reference to the source until our new packet is alive
+			#In this mode, the associated filter MUST have a `packet_release` callback function
 			elif self.nb_pck==4:
-				#for this one to work, the associated filter MUST have a `packet_release` callback function
 				opck = pid.opid.new_pck_shared(data)
 				opck.copy_props(pck)
-				#we dispatch internal data (in this case, a data reference from another packet): keep reference to source until we destroy the packet 
+				#keep a reference to our source, so that drop_packet() below does not destroy it
 				pid.opid.pck_ref = pck
 				pid.opid.pck_ref.ref()
 				opck.send()
@@ -352,6 +352,7 @@ class MyFilter(gpac.FilterCustom):
 				opck.send()
 				self.nb_pck = 0
 
+			#we can drop the input packet
 			pid.drop_packet()
 		return 0
 
