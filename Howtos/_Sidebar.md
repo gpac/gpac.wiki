@@ -13,6 +13,7 @@
 - [ROUTE & ATSC3.0 services](route)  
 - [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
+- [GPAC and Python](python)  
  
 **Categories**
 - [[DASH & HLS|DASH Introduction]]  
