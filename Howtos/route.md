@@ -10,7 +10,7 @@ Receiving ROUTE implies to dump the local filesystem described in the ROUTE sess
 
 Sending ROUTE means starting a ROUTE server. This server listens for input data that it will broadcast. It then exposes the data using the ROUTE protocol via a ROUTE URL (in GPAC: ```route://``` or ```atsc://```).
 
-The GPAC ROUTE implementation has been tested with both DASH and HLS sessions. The versions of the protocols used for the implementation are [ATSC/A331 2017](https://www.atsc.org/wp-content/uploads/2017/12/A331-2017-Signaling-Deivery-Sync-FEC-3.pdf) and 2019. Both the Korean and US flavours of ATSC3 are supported (both addressed with ```atsc://```), as well as a generic ROUTE implementation (addressed with ```route://```).
+The GPAC ROUTE implementation has been tested with both DASH and HLS sessions. The versions of the protocols used for the implementation are [ATSC/A331 2017](https://www.atsc.org/wp-content/uploads/2017/12/A331-2017-Signaling-Deivery-Sync-FEC-3.pdf) and [2019](https://www.atsc.org/wp-content/uploads/2017/12/A331-2019-Signaling-Deivery-Sync-FEC-2.pdf). Both the Korean and US flavours of ATSC3 are supported (both addressed with ```atsc://```), as well as a generic ROUTE implementation (addressed with ```route://```).
 
 ## Setup a ROUTE server
 
@@ -28,7 +28,8 @@ You also need a pair of IP address and UDP port. Let's consider ```225.1.1.0:600
 gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000
 ```
 
-NB: if your session is ATSC-compliant, replace ```route://``` by ```atsc://```. [Additional options are available in this mode (in particular multiple services and US versus Korean flavour](https://github.com/gpac/gpac/wiki/routeout#atsc-30-mode)).
+_Note_
+If your session is ATSC-compliant, replace ```route://``` by ```atsc://```. [Additional options are available in this mode (in particular multiple services and US versus Korean flavour](https://github.com/gpac/gpac/wiki/routeout#atsc-30-mode)).
 
 ### Enabling low latency
 
