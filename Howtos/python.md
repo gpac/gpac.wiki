@@ -27,11 +27,11 @@ The Python module handler is furthermore very likely not configured to look at t
 
 ```
 import sys
-sys.path.append('/usr/share/gpac/python'
+sys.path.append('/usr/share/gpac/python')
 import libgpac
 ```
 
-The GPAC python bindings will try to import `numpy` by default to allow easy packet data access, but can run without numpy. Check everything is in place by printing GPAC version :
+The GPAC python bindings will try to import [numpy](https://numpy.org/) by default to allow easy packet data access, but can run without it. Check everything is in place by printing GPAC version :
 
 
 ```
@@ -44,9 +44,9 @@ print("Welcome to GPAC Python !\nVersion: " + gpac.version)
 
 Running this should print your current GPAC version.
  
-# Tuneing up GPAC
+# Tuning up GPAC
 
-The first thing to to is to initialize libgpac. This is not done while importing the bindings in order to let the pythion script decides if it wants to enable mem tracking.
+The first thing to to is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable mem tracking.
 
 Initialize without memory tracking:
 ```
@@ -65,7 +65,7 @@ gpac.init(2)
 Before starting any filter session, you may also need to pass some global configuration options to GPAC:
 ```
 opts = [];
-opts.append("-no-block")
+#for example, blacklist some filters
 opts.append("-blacklist=filters_you_do_not_want")
 opts.append("-no-block"")
 gpac.set_args(opts)
@@ -85,7 +85,7 @@ gpac.set_logs("dash@info")
 # Setting up filter sessions
 ## Simple sessions
 
-To create a filter session, the simplest thing is to use all defaults value, creating a single-threaded blocking session:
+To create a filter session, the simplest way is to use all defaults value, creating a single-threaded blocking session:
 
 ```
 fs = gpac.FilterSession(0)
@@ -128,7 +128,7 @@ while True:
 	#do things
 
 	#call session
-	gpac.run_step()
+	fs.run_step()
 
 	#if last task, GPAC session is done
 	if fs.last_task:
@@ -144,7 +144,9 @@ Alternatively, you may run the session in blocking mode, but request for being c
 
 #custom task callback 
 #- returns -1: indicates the task is done, it will no longer get called and will be destroyed
-#- returns >=0 (None handled as 0): inidcates the task is still active and should be called again in the returned number of milliseconds
+#- returns >=0 (None handled as 0): indicates the task is still active and should be
+#called again in the returned number of milliseconds
+#
 def my_exec(self):
 	if (self.session.last_task):
 		print("No more tasks, we are done")
