@@ -111,7 +111,7 @@ gpac.close()
 
 ## Non-blocking sessions
 
-A non-blocking session will need to be called on regular basis to process pending filter tasks. It is usefull if you need to do other tasks while the session is running and do not want to use callbacks from GPAC for that.
+A non-blocking session will need to be called on regular basis to process pending filter tasks. It is useful if you need to do other tasks while the session is running and do not want to use callbacks from GPAC for that.
 
 ```
 fs = gpac.FilterSession(gpac.GF_FS_FLAG_NO_MAIN_THREAD)
@@ -156,12 +156,12 @@ fs.post(task)
 #run as usual
 ```
   
-Tasks can be created at any time, either at the begining or in a callback function (e.g., another task).
+Tasks can be created at any time, either at the beginning or in a callback function (e.g., another task).
 
 
 ## Linking filters
 
-In order to link filters when desired, you must explicitly do this using `set_source` of the destination filter. For example, when inserting a reframer in a chain:
+In order to link filters when desired, you must explicitly do this using `set_source` of the destination filter. For example, when inserting a [reframer](reframer) in a chain:
 
 ```
 f_src = fs.load_src('source.mp4')
@@ -193,7 +193,7 @@ Note that some properties (as in GPAC JS) are not exposed as their native types 
 
 # Custom Filters
 
-You can define your own filter(s) to interact with the media pipeline. As usual in GPAC filters, a custim filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
+You can define your own filter(s) to interact with the media pipeline. As usual in GPAC filters, a custum filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
 
 Your filter must derive from the FilterCustom class, and must provide a `process` method.
 
@@ -367,13 +367,14 @@ class MyFilter(gpac.FilterCustom):
 
 #load a source filter
 src=fs.load_src("source.mp4")
+
 #load a custom filter
 my_filter = MyFilter(fs)
 
 #load a destination filter
 dst=fs.load("vout")
 
-#we need to indicate that vout only gets its input from our custom filter !
+#we need to indicate that our destination only gets its input from our custom filter !
 dst.set_source(my_filter)
 
 # and run
