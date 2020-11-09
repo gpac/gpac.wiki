@@ -16,7 +16,9 @@ The GPAC ROUTE implementation has been tested with both DASH and HLS sessions. T
 
 ### Parameters
 
-First you need an input content. This can be any input supported by GPAC e.g. a file or a live URL. Let's consider the ```https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd``` URL as an example.
+First you need an input content.  This can be any input supported by GPAC e.g. a file or a live URL, and you most likely want an adaptive streaming source (DASH, HLS).
+
+ Let's consider the ```https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd``` URL as an example.
 
 You also need a pair of IP address and UDP port. Let's consider ```225.1.1.0:6000``` as an example.
 
@@ -45,18 +47,20 @@ See [the route_out filter documentation](https://github.com/gpac/gpac/wiki/route
 
 ### Local playback
 
-To play a ROUTE session back:
+To play a ROUTE session back, simply do:
+
 ```
-gpac -i route://225.1.1.0:6000 aout vout
+gpac -play route://225.1.1.0:6000
 ```
 
-The suffix [```aout```](https://github.com/gpac/gpac/wiki/aout) plays the audio. The suffix [```vout```](https://github.com/gpac/gpac/wiki/vout) plays the video. Both are automatically synchronized, read [filters-playback](more on GPAC playback capabilities here).
+See the [playback](Playback) howto for more details on content playback with GPAC.
+
 
 ### ROUTE gateway
 
 #### Using the GPAC HTTP server
 
-Alternately you may want to re-expose a ROUTE session as HTTP (typically to be played back by a third-party player). The gpac application now acts as a gateway.
+You may want to re-expose a ROUTE session as HTTP (typically to be played back by a third-party player), having gpac act as a gateway.
 
 Let's consider a HTTP local server address and port at 127.0.0.1:8080.
 
@@ -64,9 +68,18 @@ Let's consider a HTTP local server address and port at 127.0.0.1:8080.
 gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:filemode @ httpout:port=10000 --rdirs=temp --reqlog=* --cors
 ```
 
-NB: the ```:max_segs=4``` option limits the number of segments on disk. This is useful to avoid exhausting storage when the received stream is unreliable. 
+__Discussion__
+- the [dashin](dashin) filter is required here to indicate we process the ROUTE+DASH session in file mode (no demultiplexing of content). Pushing files using [gcache=false](routein#gcache) is possible but more complex and limited to full segments only for the time being (no low-latency push).  
+- The  [max_segs](routein#max_segs) option limits the number of segments kept on disk, set it to 0 to store the entire session. The number of segments stored on disk is currently NOT derived from the timeshift buffer information of the session. 
 
-NB: you can repush to any output format supported by GPAC, not only HTTP!
+
+
+You can also repush to any output format supported by GPAC, not only DASH/HTTP. For example sending it as an MPEG-2 Transport Stream:
+
+```
+gpac -i route://225.1.1.0:6000/ -o udp://225.1.1.10:1234/:ext=ts
+```
+
 
 #### Repushing to any HTTP ingest/origin
 
@@ -74,34 +87,36 @@ NB: you can repush to any output format supported by GPAC, not only HTTP!
 gpac -i route://225.1.1.0:6000 dashin:filemode @ -o http://127.0.0.1:8080/live.mpd --hmode=push
 ```
 
-To test locally, you can start the GPAC HTTP server as standalone:
+To test locally, you can start the GPAC HTTP server as standalone, in this example enabling CORS (e.g. for DASH.js access) and logging PUT requests:
 ```
-gpac httpout:port=8080:rdirs=$TEMP_DIR:wdir=$TEMP_DIR:reqlog=PUT
+gpac httpout:port=8080:rdirs=$TEMP_DIR:wdir=$TEMP_DIR:reqlog=PUT:cors
 ```
 
 ### ROUTE dumping session
 
-To dump a ROUTE session to the ```dump_route``` folder:
+To dump a ROUTE session to the ```dump_route``` folder in standalone mode:
 
 ```
 gpac -i route://225.1.1.0:6000:odir=dump_route
 
 ```
 
-If your session is ATSC and contains several services ([details here](https://github.com/gpac/gpac/wiki/routein#source-mode)):
+The results will be in folder `dump_route/servceN` with N the service ID of the session: 1 for pure ROUTE or the ATSC service ID  for  ATSC 3.0 and contains several services ([details here](routein#source-mode)):
 
+
+You can also forward files to receiving filters and use file templating:
 ```
 gpac -i atsc://225.1.1.0:6000:gcache=false -o $ServiceID$/$File$:dynext
 ```
 
 ### Technical documentation
 
-See [the route_in filter documentation](https://github.com/gpac/gpac/wiki/route_in) for technical details.
+See [the routein](routein)  filter documentation for technical details.
 
 ## Troubleshooting
 
 As this is complex technology, small changes can make a big difference in how your system behaves:
 
 - If your session is ATSC-compliant, replace ```route://``` by ```atsc://```.
-- If no data is seen on the network, your system may require some [routein#interface-setup](multicast routing indications). In this case do not forget to [route#starting-the-server](restart your ROUTE server).
+- If no data is seen on the network, your system may require some [multicast routing indications](routein#interface-setup).
 - You can improve logging by adding ```-logs=dash:route@info``` (or even more verbose: ```-logs=dash:route@debug```) to your command-lines.

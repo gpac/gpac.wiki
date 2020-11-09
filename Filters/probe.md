@@ -33,7 +33,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
 <a id="analyze">__analyze__</a> (bool, default: _false_, updatable): analyze sample content (NALU, OBU)  
 <a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
-<a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of packets, NALU and OBU  
+<a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of NALU/OBU/... when analyzing  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
 <a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
 <a id="buffer">__buffer__</a> (uint, default: _0_): set buffer in ms (mostly used for testing DASH algo)  
@@ -44,5 +44,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 * netx: same as network but skip track duration and templates (used for hashing progressive load of fmp4)  
 * encode: same as network plus skip decoder config (used for hashing encoding results)  
 * encx: same as encode and skip bitrates, media data size and co  
+* nocrc: disable packet CRC dump  
+* nobr: skip bitrate  
   
   

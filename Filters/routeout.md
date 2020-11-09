@@ -13,8 +13,12 @@ The filter is identified using the following URL schemes:
 * `atsc://`: session is a full ATSC 3.0 session  
 * `route://IP:port`: session is a ROUTE session running on given multicast IP and port  
   
-The filter only accepts input PIDs of type `FILE`. A PID without `OrigStreamType` property set is delivered as a raw file.  
-For such PIDs, the filter will look for the following properties:  
+The filter only accepts input PIDs of type `FILE`.  
+- HAS Manifests files are detected by file extension and/or MIME types, and sent as part of the signaling bundle or as LCT object files for HLS subplaylists.  
+- HAS Media segments are detected using the `OrigStreamType` property, and send as LCT object files using the DASH template string.  
+- A PID without `OrigStreamType` property set is delivered as a regular LCT object file (called `raw` hereafter).  
+    
+For `raw` file PIDs, the filter will look for the following properties:  
 * `ROUTEName`: set resource name. If not found, uses basename of URL  
 * `ROUTECarousel`: set repeat period. If not found, uses [carousel](#carousel). If 0, the file is only sent once  
 * `ROUTEUpload`: set resource upload time. If not found, uses [carousel](#carousel). If 0, the file will be sent as fast as possible.  
@@ -54,7 +58,7 @@ Init segments and HLS subplaylists are sent before each new segment, independent
 
 # ATSC 3.0 mode  
   
-In this mode, the filter allows multiple service multiplexing.  
+In this mode, the filter allows multiple service multiplexing, identified through the `ServiceID` property.  
 By default, a single multicast IP is used for route sessions, each service will be assigned a different port.  
 The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PID. If not found, the default [ip](#ip) and [port](#port) will be used.  
   
@@ -72,6 +76,7 @@ When using low-latency mode, the input media segments are not re-assembled in a 
 In order for the real-time scheduling of data chunks to work, each fragment of the segment should have a CTS and timestamp describing its timing.  
 If this is not the case (typically when used with an existing DASH session in file mode), the scheduler will estimate CTS and duration based on the stream bitrate and segment duration. The indicated bitrate is increased by [brinc](#brinc) percent for safety.  
 If this fails, the muxer will trigger warnings and send as fast as possible.  
+_Note: The LCT objects are sent with no length (TOL header) assigned until the final segment size is known, potentially leading to a final 0-size LCT fragment signaling only the final size._  
   
 
 # Examples  

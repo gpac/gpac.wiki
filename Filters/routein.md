@@ -48,7 +48,7 @@ If [max_segs](#max_segs) is set, file deletion event will be triggered in the fi
 In standalone mode, the filter does not produce any output pid and writes received files to the [odir](#odir) directory.  
 Example
 ```
-gpac -i atsc://odir=output
+gpac -i atsc://:odir=output
 ```  
 This will grab the files and write them to `output` directory.  
   
