@@ -200,7 +200,7 @@ Note that some properties (as in GPAC JS) are not exposed as their native types 
 
 # Custom Filters
 
-You can define your own filter to interact with the media pipeline. As usual in GPAC filters, your filter can be a source, a sink or any other filter.
+You can define your own filter to interact with the media pipeline. As usual in GPAC filters, your filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
 
 Your filter must derive from the FIlterCustom class, and must provide a `process` method.
 
@@ -268,7 +268,7 @@ fs.run()
 
 ## Custom Forwarding example
 
-The following defines a custom filter doing packet forwarding in the middle of the pipeline , exercicng all possible packet creation mode (new, clone, copy, forward by ref, forward data by ref).
+The following defines a custom filter doing packet forwarding in the middle of the pipeline , exercising all possible packet creation mode (new, clone, copy, forward by ref, forward data by ref).
 ```
 #define a custom filter
 class MyFilter(gpac.FilterCustom):
@@ -382,4 +382,96 @@ dst.set_source(my_filter)
 # and run
 fs.run()
 ```
+
+# Custom GPAC callbacks
+Some callbacks from libgpac are made available in Python
+
+## Remotery interaction
+
+GPAC is by default compiled with [Remotery](https://github.com/Celtoys/Remotery) support for remote profiling. 
+You can interact with Remotery websocket server by sending messages to the remote browser, or receiving messages from it:
+
+```
+class MyRemotery:
+	def on_rmt_event(self, text):
+		print('Remotery got message ' + text)
+		gpac.rmt_send('Some response text')
+
+my_rmt = MyRemotery()
+gpac.set_rmt_fun(my_rmt)
+
+```
+
+
+## DASH Client
+
+You can override the default algorithm used by the DASH client with your own algorithm. See [the documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html#a05de5bc6b3cb9a3573e00d9f4ccfc056) for further details.
+
+__Warning__ This is still work in progress (tiling adaptation is not yet exposed)
+
+```
+class MyCustomDASHAlgo:
+	#get notifications when a DASH period starts or ends 
+	def on_period_reset(self, type):
+		print('period reset type ' + str(type))
+
+	#get notification when a new group (i.e., set of adaptable qualities, `AdaptationSet`in DASH) is created. Some groups may be left unexposed by the DASH client 
+	#the qualities are sorted for min bandwidth/quality to max bandwidth/quality
+	def on_new_group(self, group):
+		print('new group ' + str(group.idx) + ' qualities ' + str(len(group.qualities)) + ' codec ' + group.qualities[0].codec);
+
+	#perform adaptation logic - return value is the new quality index, or -1 to postpone adaptation 
+	
+	def on_rate_adaptation(self, group, base_group, force_low_complexity, stats):
+		print('We are adapting on group ' + str(group.idx) )
+		print('' + str(stats))
+		#in this example we always return quality index 0 (min quality)
+		return 0
+
+	# this callback is optional, use it only if your algo may abort a running transfer (this can be very costly as it will require closing and reopening the HTTP connection for HTTP 1.1  )
+	#	-1 to continue download
+	#	or -2 to abort download but without retrying to downloading the same segment at lower quality
+	#	or the index of the new quality to download for the same segment index (same time)
+	def on_download_monitor(self, group, stats):
+		print('download monitor group ' + str(group.idx) + ' stats ' + str(stats) );
+		return -1
+
+
+#create an instance of the algo
+mydash = MyCustomDASHAlgo()
+
+#define a custom filter session monitoring the creation of new filters
+class MyFilterSession(gpac.FilterSession):
+	def __init__(self, flags=0, blacklist=None, nb_threads=0, sched_type=0):
+		gpac.FilterSession.__init__(self, flags, blacklist, nb_threads, sched_type)
+
+	def on_filter_new(self, f):
+		print("new filter " + f.name);
+		#bind the dashin filter to our algorithm object
+		if f.name == "dashin":
+			f.bind(mydash);
+
+	def on_filter_del(self, f):
+		print("del filter " + f.name);
+
+#create a session
+fs = MyFilterSession(0)
+
+#create a source, here to TelecomParis DASH test sequences
+f1 = fs.load_src("https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-onDemand/mp4-onDemand-mpd-V.mpd")
+if not f1:
+    raise Exception('Failed to load source')
+
+#load a sink, here video out
+f2 = fs.load("vout")
+if not f2:
+    raise Exception('Failed to load sink')
+
+#run the session in blocking mode
+fs.run()
+
+
+
+```
+
 
