@@ -29,7 +29,7 @@ gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource
 ```
 
 _Note_
-If your session is ATSC-compliant, replace ```route://``` by ```atsc://```. [Additional options are available in this mode (in particular multiple services and US versus Korean flavour](https://github.com/gpac/gpac/wiki/routeout#atsc-30-mode)).
+If your session is ATSC-compliant, replace ```route://``` by ```atsc://```.  Additional options are available in this mode, in particular multiple services and US versus Korean flavour, as [described here](routeout#atsc-30-mode).
 
 ### Enabling low latency
 
@@ -38,11 +38,11 @@ Add the ```llmode``` option:
 gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000:llmode
 ```
 
-Technical details are available [here](https://github.com/gpac/gpac/wiki/routeout#low-latency-mode).
+Technical details are [available here](routeout#low-latency-mode).
 
 ### Technical documentation
 
-See [the route_out filter documentation](https://github.com/gpac/gpac/wiki/route_out) for technical details.
+See [the route_out filter documentation](route_out) for technical details.
 
 ## Setup ROUTE playback and gateway
 
@@ -102,12 +102,12 @@ gpac -i route://225.1.1.0:6000:odir=dump_route
 
 ```
 
-The results will be in folder `dump_route/servceN` with N the service ID of the session: 1 for pure ROUTE or the ATSC service ID  for  ATSC 3.0 and contains several services ([details here](routein#source-mode)):
+The results will be in folder `dump_route/servceN` with N the service ID of the session: 1 for pure ROUTE or the ATSC service ID  for  ATSC 3.0  ([details here](routein#source-mode)):
 
 
-You can also forward files to receiving filters and use file templating:
+You can also forward files to receiving filters and use file templating. The following command will forward received ROUTE files to [fout](fout), writing to `ATSCN_rec/` folders, with `N`the ATSC service ID:
 ```
-gpac -i atsc://225.1.1.0:6000:gcache=false -o $ServiceID$/$File$:dynext
+gpac -i atsc://225.1.1.0:6000:gcache=false -o ATSC$ServiceID$_rec/$File$:dynext
 ```
 
 ### Technical documentation
