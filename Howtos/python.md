@@ -46,19 +46,12 @@ Running this should print your current GPAC version.
  
 # Tuning up GPAC
 
-The first thing to to is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable mem tracking.
+The first thing to to is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable memory tracking or a custom configuration profile.
 
-Initialize without memory tracking:
+You will most of the time want neither of these, so just do:
+
 ```
-gpac.init(0)
-```
-Initialize with simple memory tracking:
-```
-gpac.init(1)
-```
-Initialize with memory and call stack tracking (quite slow):
-```
-gpac.init(2)
+gpac.init()
 ```
 
 
@@ -421,7 +414,6 @@ class MyCustomDASHAlgo:
 		print('new group ' + str(group.idx) + ' qualities ' + str(len(group.qualities)) + ' codec ' + group.qualities[0].codec);
 
 	#perform adaptation logic - return value is the new quality index, or -1 to postpone adaptation 
-	
 	def on_rate_adaptation(self, group, base_group, force_low_complexity, stats):
 		print('We are adapting on group ' + str(group.idx) )
 		print('' + str(stats))
