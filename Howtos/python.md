@@ -21,8 +21,8 @@ The GPAC Python bindings are using [ctypes](https://docs.python.org/3/library/ct
 
 You __must__:
 - use the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
-- use a regular GPAC build, not a static library version (so python bindings are not compatible with mp4box-only build)
-- make sure the libgpac shared library is known to your dynmaic library loader
+- use a regular GPAC build, not a static library version (so python bindings are not compatible with mp4box-only build).
+- make sure the libgpac shared library is known to your dynamic library loader.
 
 
 The binding is called libgpac.py, and is by default available in GPAC share folder, for example `/usr/share/gpac/python`. It is hosted in GPAC [source tree](https://github.com/gpac/gpac/blob/master/share/python/libgpac.py).
@@ -40,7 +40,7 @@ The GPAC python bindings will try to import [numpy](https://numpy.org/) by defau
 
 ```
 import sys
-sys.path.append('/usr/share/gpac/python'
+sys.path.append('/usr/share/gpac/python')
 import libgpac as gpac
 
 print("Welcome to GPAC Python !\nVersion: " + gpac.version)
@@ -265,7 +265,7 @@ fs.run()
 
 ## Custom Forwarding example
 
-The following defines a custom filter doing packet forwarding in the middle of the pipeline , exercising all possible packet creation mode (new, clone, copy, forward by ref, forward data by ref).
+The following defines a custom filter doing packet forwarding in the middle of the pipeline, exercising all possible packet creation modes (new, clone, copy, forward by ref, forward data by ref).
 ```
 #define a custom filter
 class MyFilter(gpac.FilterCustom):
