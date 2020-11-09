@@ -5,16 +5,21 @@
 
 We discuss here how to use [GPAC Filters](Filters) in Python. 
 
-This GPAC Python API provides Pythin bindings to the GPAC filter session object. The design is closely inspired from the [JS FilterSession](jssession) API used in GPAC.
+This GPAC Python API provides Python bindings to GPAC filter session. The design is closely inspired from the [JS FilterSession](jssession) API used in GPAC.
 The GPAC Python API is [documented here](https://doxygen.gpac.io/group__pyapi__grp.html).
 
 You can also have a look at the  [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
+
+
 __Warning__
+
 GPAC Python bindings are only available starting from GPAC 1.1-DEV.
 
 # Before you begin
    
-The GPAC Python bindings are using ctypes for interfacing with libgpac filter session. You __must use__ the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
+The GPAC Python bindings are using [ctypes](https://docs.python.org/3/library/ctypes.html) for interfacing with libgpac filter session, while providing an object-oriented wrapper hiding all ctypes internals and GPAC C design.
+
+You __must use__ the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
 
 The binding is called libgpac.py, and is by default available in GPAC share folder, for example `/usr/share/gpac/python`. It is hosted in GPAC [source tree](https://github.com/gpac/gpac/blob/master/share/python/libgpac.py).
 
