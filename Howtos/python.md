@@ -330,8 +330,11 @@ class MyFilter(gpac.FilterCustom):
 				if gpac.numpy_support:
 					numpy.copyto(odata, data)
 				opck.send()
-			#test new packet using shared data (data owned by the filter) - in this case our shared data is the data from the source packet, wo we need to track
-			#when our new packet is consumed before releasing the source packet, and keep a reference to the source until our new packet is alive
+			#test new packet using shared data (data owned by the filter) 
+			#in this case our shared data is the data from the source packet, 
+			#so we need to track when our new packet is consumed before
+			#releasing the source packet, and keep a reference to the source
+			#until our new packet is alive
 			#In this mode, the associated filter MUST have a `packet_release` callback function
 			elif self.nb_pck==4:
 				opck = pid.opid.new_pck_shared(data)
