@@ -19,7 +19,11 @@ GPAC Python bindings are only available starting from GPAC 1.1-DEV.
    
 The GPAC Python bindings are using [ctypes](https://docs.python.org/3/library/ctypes.html) for interfacing with libgpac filter session, while providing an object-oriented wrapper hiding all ctypes internals and GPAC C design.
 
-You __must use__ the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
+You __must__:
+- use the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
+- use a regular GPAC build, not a static library version (so python bindings are not compatible with mp4box-only build)
+- make sure the libgpac shared library is known to your dynmaic library loader
+
 
 The binding is called libgpac.py, and is by default available in GPAC share folder, for example `/usr/share/gpac/python`. It is hosted in GPAC [source tree](https://github.com/gpac/gpac/blob/master/share/python/libgpac.py).
 
