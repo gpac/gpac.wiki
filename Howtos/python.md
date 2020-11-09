@@ -166,7 +166,7 @@ fs.post(task)
 Tasks can be created at any time, either at the begining or in a callback function (e.g., another task).
 
 
-# Linking filters
+## Linking filters
 
 In order to link filters when desired, you must explicitly do this using `set_source` of the destination filter. For example, when inserting a reframer in a chain:
 
@@ -184,8 +184,202 @@ f_dst.set_source(reframer, "#PID=1")
 This will instruct that the destination only accepts PIDs coming from the reframer filter, and with ID 1.
 
 
-# Inspecting filters
+## Inspecting filters
 
 You can query the number of input and output PIDs of a filter, its possible options, the source filter of an input PID, the destination filters of an output PID, ...
 
 Please check the  [API documentation](https://doxygen.gpac.io/group__pyapi__grp.html) and refer to the [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
+
+Note that some properties (as in GPAC JS) are not exposed as their native types but as string (see [here](https://doxygen.gpac.io/group__pyapi__grp.html#details)). This is the case for these important types:
+
+- StreamType: string containing the streamtype name
+- CodecID: string containing the codec name
+- PixelFormat: string containing the pixel format name
+- AudioFormat: string containing the audio format name
+
+
+# Custom Filters
+
+You can define your own filter to interact with the media pipeline. As usual in GPAC filters, your filter can be a source, a sink or any other filter.
+
+Your filter must derive from the FIlterCustom class, and must provide a `process` method.
+
+## Custom Sink example
+
+The following defines a custom filter doing simple inspection of the pipeline (sink filter) 
+```
+#define a custom filter
+class MyFilter(gpac.FilterCustom):
+	def __init__(self, session):
+		gpac.FilterCustom.__init__(self, session, "PYnspect")
+		#indicate what we accept and produce - this can be done ether in the constructor or after, but before running the session
+		#here we only accept video streams as input, and do not produce any output
+		self.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT)
+
+	#callbacks must be defined before instantiating an object from this class
+
+	#we accept one or more input video pid, we must configure them
+	def configure_pid(self, pid, is_remove):
+		if is_remove:
+			return 0
+		#pid is aplready registered with our filter, this is a reconfiguration
+		if pid in self.ipids:
+			print('PID reconfigured')
+		#otherwise this is our first confgiure
+		else:
+			print('PID configured - props:')
+			
+			#enumerate all props using ourselves as the callback, getting called back in `on_prop_enum` below
+			pid.enum_props(self)
+			#we are a sink, we MUST fire a play event
+			evt = gpac.FilterEvent(gpac.GF_FEVT_PLAY)
+			pid.send_event(evt)
+		return 0
+
+	#process
+	def process(self):
+		for pid in self.ipids:
+			pck = pid.get_packet()
+			if pck==None:
+				break
+
+			pck.ref()
+			pid.drop_packet()
+			print('Got Packet DTS ' + str(pck.dts) + ' CTS ' + str(pck.cts) + ' SAP ' + str(pck.sap) + ' dur ' + str(pck.dur) + ' size ' + str(pck.size))
+			pck.unref()
+		return 0
+
+	def on_prop_enum(self, pname, pval):
+		print('Property ' + pname + ' value: ' + str(pval))
+
+#load a source
+my_src = fs.load_src("source.mp4")
+
+#load a custom filter
+my_filter = MyFilter(fs)
+
+#if needed, setup links between filters (in this example, only 2 filters explicitly loaded, no need for links)
+
+#run the session
+fs.run()
+
+
+```
+
+## Custom Forwarding example
+
+The following defines a custom filter doing packet forwarding in the middle of the pipeline , exercicng all possible packet creation mode (new, clone, copy, forward by ref, forward data by ref).
+```
+#define a custom filter
+class MyFilter(gpac.FilterCustom):
+	def __init__(self, session):
+		gpac.FilterCustom.__init__(self, session, "PYnspect")
+		#indicate what we accept and produce - here, video in and out
+		self.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT_OUTPUT)
+		self.nb_pck=0
+
+	#configure input pids
+	def configure_pid(self, pid, is_remove):
+		if is_remove:
+			return 0
+		if pid in self.ipids:
+			print('PID reconfigured')
+		else:
+			print('New PID !')
+			#create associated output pid
+			opid = self.new_pid()
+			#copy properties - this should always be done unless you have a good reason not to 
+			opid.copy_props(pid)
+			#and set a bitrate property
+			opid.set_prop('Bitrate', 500000)
+			pid.opid = opid
+			opid.pck_ref = None
+		return 0
+
+	#process
+	def process(self):
+		for pid in self.ipids:
+			#we still have the last packet not full processed by the pipeline, wait for its destruction
+			#this is optionnal, yoiu may dispatch packets without having to worry when they are consummed
+			if pid.opid.pck_ref:
+				continue
+
+			pck = pid.get_packet()
+			if pck==None:
+				if pid.eos:
+					pid.opid.eos = True
+				break
+
+			size = pck.size
+			print('Got Packet DTS ' + str(pck.dts) + ' CTS ' + str(pck.cts) + ' SAP ' + str(pck.sap) + ' dur ' + str(pck.dur) + ' size ' + str(size))
+			data = pck.data
+			#if numpy support, you can access the packet data as NPArray 
+			if gpac.numpy_support:
+				print("packet buffer class " + data.__class__.__name__ + " size " + str(len(data) ) )
+			else:
+				print("packet buffer class " + data.__class__.__name__ )
+
+			#test forward
+			self.nb_pck += 1
+
+		if self.nb_pck==1:
+				pid.opid.forward(pck)
+			#test new ref
+			elif self.nb_pck==2:
+				opck = pid.opid.new_pck_ref(pck)
+				opck.copy_props(pck)
+				opck.send()
+			#test new alloc
+			elif self.nb_pck==3:
+				opck = pid.opid.new_pck(size)
+				opck.copy_props(pck)
+				odata = opck.data
+				#copy array
+				if gpac.numpy_support:
+					numpy.copyto(odata, data)
+				opck.send()
+			#test new data ref
+			elif self.nb_pck==4:
+				#for this one to work, the associated filter MUST have a `packet_release` callback function
+				opck = pid.opid.new_pck_shared(data)
+				opck.copy_props(pck)
+				#we dispatch internal data (in this case, a data reference from another packet): keep reference to source until we destroy the packet 
+				pid.opid.pck_ref = pck
+				pid.opid.pck_ref.ref()
+				opck.send()
+			#test packet copy
+			elif self.nb_pck==5:
+				opck = pid.opid.new_pck_copy(pck)
+				opck.copy_props(pck)
+				opck.send()
+			#test packet clone
+			elif self.nb_pck==6:
+				opck = pid.opid.new_pck_clone(pck)
+				opck.copy_props(pck)
+				opck.send()
+				self.nb_pck = 0
+
+			pid.drop_packet()
+		return 0
+
+	#a shared packet is destroyed, unreference the source packet we used for it
+	def packet_release(self, opid, pck):
+		if opid.pck_ref:
+			opid.pck_ref.unref()
+			opid.pck_ref = None
+
+#load a source filter
+src=fs.load_src("source.mp4")
+#load a custom filter
+my_filter = MyFilter(fs)
+
+#load a destination filter
+dst=fs.load("vout")
+
+#we need to indicate that vout only gets its input from our custom filter !
+dst.set_source(my_filter)
+
+# and run
+fs.run()
+```
+
