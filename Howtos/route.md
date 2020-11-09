@@ -102,7 +102,7 @@ gpac -i route://225.1.1.0:6000:odir=dump_route
 
 ```
 
-The results will be in folder `dump_route/servceN` with N the service ID of the session: 1 for pure ROUTE or the ATSC service ID  for  ATSC 3.0  ([details here](routein#source-mode)):
+The results will be in folder `dump_route/serviceN` with N the service ID of the session: 1 for pure ROUTE or the ATSC service ID  for  ATSC 3.0  ([details here](routein#source-mode)):
 
 
 You can also forward files to receiving filters and use file templating. The following command will forward received ROUTE files to [fout](fout), writing to `ATSCN_rec/` folders, with `N`the ATSC service ID:
