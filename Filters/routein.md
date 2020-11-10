@@ -67,12 +67,12 @@ If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg)
 # Interface setup  
   
 On some systems (OSX), when using VM packet replay, you may need to force multicast routing on your local interface.  
-You will have to do this for the base ROUTE multicast (224.0.23.60):  
+For ATSC, you will have to do this for the base signaling multicast (224.0.23.60):  
 Example
 ```
 route add -net 224.0.23.60/32 -interface vboxnet0
 ```  
-and on each service multicast:  
+Then for each ROUTE service in the multicast:  
 Example
 ```
 route add -net 239.255.1.4/32 -interface vboxnet0

@@ -50,7 +50,7 @@ Running this should print your current GPAC version.
  
 # Tuning up GPAC
 
-The first thing to to is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable memory tracking or a custom configuration profile.
+The first thing to do is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable memory tracking or a custom configuration profile.
 
 You will most of the time want neither of these, so just do:
 
@@ -185,7 +185,7 @@ This will instruct that the destination only accepts PIDs coming from the refram
 
 You can query the number of input and output PIDs of a filter, the source filter of an input PID, the destination filters of an output PID, their possible options, update options, send events, ...
 
-Please check the  [API documentation](https://doxygen.gpac.io/group__pyapi__grp.html) and refer to the [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
+Please check the  [API documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html) and refer to the [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
 
 Note that some properties (as in GPAC JS) are not exposed as their native types but as string (see [here](https://doxygen.gpac.io/group__pyapi__grp.html#details)). This is the case for these important types:
 
@@ -338,7 +338,7 @@ class MyFilter(gpac.FilterCustom):
 			#in this case our shared data is the data from the source packet, 
 			#so we need to track when our new packet is consumed before
 			#releasing the source packet, and keep a reference to the source
-			#until our new packet is alive
+			#for as long as our new packet is alive
 			#In this mode, the associated filter MUST have a `packet_release` callback function
 			elif self.nb_pck==4:
 				opck = pid.opid.new_pck_shared(data)
@@ -403,6 +403,10 @@ my_rmt = MyRemotery()
 gpac.set_rmt_fun(my_rmt)
 
 ```
+
+You will need to enable Remotery in GPAC by setting the option `-rmt`, as this cannot be enabled or disabled at run time.
+
+You can however enable or disable Remotery profiler using `gpac.rmt_enable(True)`.
 
 
 ## DASH Client

@@ -55,4 +55,5 @@ This reverts the send order of one random packet in each 100 packet window.
 <a id="rate">__rate__</a> (uint, default: _0_): set send rate in bps, disabled by default (as fast as possible)  
 <a id="pckr">__pckr__</a> (frac, default: _0/0_): reverse packet every N - see filter help  
 <a id="pckd">__pckd__</a> (frac, default: _0/0_): drop packet every N - see filter help  
+<a id="ttl">__ttl__</a> (uint, default: _0_, minmax: 0-127): multicast TTL  
   
