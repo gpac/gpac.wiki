@@ -296,8 +296,10 @@ You can create your own custom filters in a JS session using `new_filter`. The r
 ```
 
 let my_filter = session.new_filter("MyFilter");
+
 //let the filter accept any input of type video
 my_filter.set_cap({id: "StreamType", value: "Visual"});
+
 //check input connections
 my_filter.configure_pid = function(pid)
 {
