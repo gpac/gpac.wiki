@@ -48,7 +48,7 @@ The compositor accepts any URL type supported by GPAC. It also accepts the follo
 * views:// : creates an auto-stereo scene of N views from `views://v1:.:vN`. vN can be any type of URL supported by GPAC.  
 * mosaic:// : creates a mosaic of N views from `mosaic://v1:.:vN`. vN can be any type of URL supported by GPAC.  
   
-The compositor can act as a source filter when the [src](#src) option is explicitly set:  
+The compositor can act as a source filter when the [src](#src) option is explicitly set, independently from the operating mode:  
 Example
 ```
 gpac compositor:src=source.mp4 vout
@@ -200,8 +200,12 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="iod">__iod__</a> (flt, default: _6.4_, updatable): inter-occular distance (eye separation) in cm (distance between the cameras).   
 <a id="rview">__rview__</a> (bool, default: _false_, updatable): reverse view order  
 <a id="tvtn">__tvtn__</a> (uint, default: _30_, updatable): number of point sampling for tile visibility algo  
-<a id="tvtt">__tvtt__</a> (uint, default: _0_, updatable): number of points above which the tile is considered visible  
-<a id="tvtd">__tvtd__</a> (bool, default: _false_, updatable): disable the tile having full coverage of the SRD, only displaying partial tiles  
+<a id="tvtt">__tvtt__</a> (uint, default: _8_, updatable): number of points above which the tile is considered visible  
+<a id="tvtd">__tvtd__</a> (enum, default: _off_, updatable): debug tiles and full coverage SRD  
+* off: regular draw  
+* partial: only displaying partial tiles, not the full sphere video  
+* full: only display the full sphere video  
+  
 <a id="tvtf">__tvtf__</a> (bool, default: _false_, updatable): force all tiles to be considered visible, regardless of viewpoint  
 <a id="fov">__fov__</a> (flt, default: _1.570796326794897_, updatable): default field of view for VR  
 <a id="vertshader">__vertshader__</a> (str): path to vertex shader file  

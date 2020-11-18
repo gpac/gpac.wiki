@@ -21,6 +21,7 @@ This filter outputs a single uncompressed audio PID to a soundcard.
 <a id="start">__start__</a> (dbl, default: _0.0_, updatable): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="vol">__vol__</a> (uint, default: _100_, minmax: 0-100, updatable): set default audio volume, as a percentage between 0 and 100  
 <a id="pan">__pan__</a> (uint, default: _50_, minmax: 0-100, updatable): set stereo pan, as a percentage between 0 and 100, 50 being centered  
-<a id="buffer">__buffer__</a> (uint, default: _200_): set buffer in ms  
+<a id="buffer">__buffer__</a> (uint, default: _200_): set playout buffer in ms  
+<a id="mbuffer">__mbuffer__</a> (uint, default: _0_): set max buffer occupancy in ms (if less than buffer, use buffer)  
 <a id="adelay">__adelay__</a> (frac, default: _0_, updatable): set audio delay in sec  
   

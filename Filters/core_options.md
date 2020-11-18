@@ -13,10 +13,12 @@
 <a id="no-js-mods">__-no-js-mods__</a> (string list): disable javascript module loading  
 <a id="ifce">__-ifce__</a> (string): set default multicast interface through interface IP address (default is 127.0.0.1)  
 <a id="lang">__-lang__</a> (string): set preferred language  
-<a id="cfg">__-cfg__</a>,__-opt__ (string): set configuration file value. The string parameter can be formatted as:  
+<a id="cfg">__-cfg__</a>,__-opt__ (string): get or set configuration file value. The string parameter can be formatted as:  
 * `section:key=val`: set the key to a new value  
 * `section:key=null`, `section:key`: remove the key  
-* `section:*=null`: remove the section  
+* `section:*=null`: remove the section- no argument: print the entire configuration file  
+* `section`: print the given section  
+* `section:key`: print the given `key` in `section` (section can be set to `*`)- `*:key`: print the given `key` in all sections  
   
 <a id="no-save">__-no-save__</a>: discard any changes made to the config file upon exit  
 <a id="mod-reload">__-mod-reload__</a>: unload / reload module shared libs when no longer used  

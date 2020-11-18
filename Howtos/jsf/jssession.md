@@ -284,6 +284,30 @@ session.rmt_enabled = false;
 
 ```
 
+# Creating custom filters
+
+You can create your own custom filters in a JS session using `new_filter`. The returned object will be a  [JavaScript Filter](jsf) withe the following limitations:
+- no custom arguments for the filter can be set
+- the initialized function is no called
+- the filter cannot be cloned
+- the filter cannot be used as source as source of filters loading a source filter graph dynamically, such as the dashin filter.
+- the filter cannot be used as destination of filters loading a destination filter graph dynamically, such as the dasher filter.
+
+```
+
+let my_filter = session.new_filter("MyFilter");
+my_filter.set_cap({id: "StreamType", value: "Visual"});
+my_filter.configure_pid = function(pid)
+{
+}
+
+my_filter.process = function()
+{
+}
+
+```
+
+
 # Other tools
 
 Some GPAC core functions are made available through JS for prompt handling, bitstream parsing, file and directory IO, check [the documentation](https://doxygen.gpac.io/group__core__grp.html).
