@@ -286,7 +286,7 @@ session.rmt_enabled = false;
 
 # Creating custom filters
 
-You can create your own custom filters in a JS session using `new_filter`. The returned object will be a  [JavaScript Filter](jsf) withe the following limitations:
+You can create your own custom filters in a JS session using `new_filter`. The returned object will be a  [JavaScript Filter](jsfilter) withe the following limitations:
 - no custom arguments for the filter can be set
 - the initialized function is no called
 - the filter cannot be cloned
