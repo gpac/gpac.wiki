@@ -89,3 +89,12 @@ As usual with gpac, you can also monitor the various filters used during the ses
 
 ```gpac -r -i source.mp4 vout```
 
+# GUI output
+The default configuration includes the `-gui` alias, which is strictly equivalent to the filter chain used by MP4Client. The only difference is that gpac will by default use a single process and no additionnal threads, while MP4Client will use 2 extra threads by default. In other words:
+
+
+```MP4Client -gui $SRC_URL```
+
+is equivalent to 
+
+```gpac -threads=2 -gui $SRC_URL```

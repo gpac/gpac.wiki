@@ -11,6 +11,8 @@
 [[Key-frame alignment|Check key-frame alignment with MP4Box]]  
 [[DASH Sequences]]  
 
+[Custom DASH Algorithms](jsdash)  
+
 **DASH 360 Tiling**
 
 [[HEVC Tile-based adaptation|HEVC Tile-based adaptation guide]]       

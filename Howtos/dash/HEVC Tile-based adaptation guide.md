@@ -1,7 +1,11 @@
 [**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » HEVC Tiling
 
 
-GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walkthrough on how to build such sequences.
+GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walkthrough on how to build and play such sequences.
+
+# Content Preparation
+
+You can check GPAC test suite [HEVC Tiling examples](https://github.com/gpac/testsuite/blob/filters/scripts/dash-srd-hevc.sh) for some example content, prepared following the following guidelines.
 
 ## Encoding your video
 
@@ -31,9 +35,13 @@ You can check the motion constrained is well respected by removing a tile track 
 MP4Box -rem 3 video_tiled.mp4 -out test_tile_lost.mp4
 ```
 
-It is not recommended to discard the first tile track, as playback may be broken depending on which version of the OpenHEVC decoder is shiped with your GPAC install (we will fix that soon). You should then see a video with a clean cut, green area in place of the removed tile:
+You should then see a video with a clean cut, green area in place of the removed tile:
+
 
 [![](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile-300x177.png)](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile.png)
+
+__Note__
+It is not recommended to discard the first tile track, as playback may be broken with most decoders (except OpenHEVC decoder). 
 
 ## DASHing your video
 
@@ -43,7 +51,12 @@ Your video can be DASHed as any other video with MP4Box, for example
 MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4
 ```
 
-The MPD will contain as many adaptation sets as there are tile tracks and tile base tracks in the source file. Note that the current representation of tiled HEVC representations is still in discussion at MPEG and could change in the near future.
+or with gpac:
+```
+gpac -i video_tiled.mp4 -o dash_tiled.mpd
+```
+
+The MPD will contain as many adaptation sets as there are tile tracks and tile base tracks in the source file. 
 
 _NOTE:_ If you want to perform tile-based adaptation, you will need to encode several motion constrained tiled videos at various qualities, and DASH them as usual. Note however that GPAC support for HEVC tiles adaptation is for now limited to videos encoded with the same configuration (same SPS/PPS/VPS), so do not  change your encoder settings too much except for the bitrate (especially, do not change the QP)  and always work with the same source video resolution/bit depth and tiling grid.
 
@@ -51,18 +64,38 @@ The resulting MPD will contain as many adaptation sets are there are tile tracks
 
 You can now playback your MPD using GPAC, and have fun with the different adaptation modes for tiling (through the GUI or through the configuration file).
 
+
+# Content Playback
+
+
 ## 360 Video with HEVC tiling
 
 If you want to experiment with DASH adaptation for 360 video in GPAC, you will need to follow the above guide using an equi-rectangular projection video, and play the resulting MPD as follows:
 
 ```
-MP4Client [-gui] DASH_URL#LIVE360
+MP4Client [-gui] DASH_URL#VR
+```
+or
+```
+gpac -gui DASH_URL#VR
 ```
 
-If you open a URL through the GUI, add #LIVE360 at the end of the URL. If you open a file through the GUI, long-click on the file and then select "View as 360".
+If you open a URL through the GUI, add `#VR` at the end of the URL. If you open a file through the GUI, long-click on the file and then select "View as 360".
 
 In 360 navigation when the DASH `TileAdaptation` option is set to `none`, the DASH engine will select the tile quality based on the visible part of the 360 sphere.
 
 _NOTE: projection signalling in MP4 files or DASH MPD is still a hot debate at MPEG, this will likely be updated in the near future. We may also introduce other projection formats, such as cube maps._
 
  
+## Gaze adaptation
+
+The compositor can use gaze information to automatically decrease the quality of the tiles not below the gaze. 
+The gaze information can be:
+- emulated via mouse using [--sgaze](compositor#sgaze) option.
+- signaled through filter updates on the [gazer_enabled](compositor#gazer_enabled) [gaze_x](compositor#gaze_x) [gaze_y](compositor#gaze_y) 
+
+
+## Custom tiling adaptation
+
+You can devise your own custom tiling adaptation logic by using the general DASH [custom algorithm](jsdash).
+ 
