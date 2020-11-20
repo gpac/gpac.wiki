@@ -95,6 +95,10 @@ The gaze information can be:
 - signaled through filter updates on the [gazer_enabled](compositor#gazer_enabled) [gaze_x](compositor#gaze_x) [gaze_y](compositor#gaze_y) 
 
 
+## Debugging the tile selection
+The default behaviour of GPAC's adaptation logic is to select the lowest quality for tiles that are not completely visible. In order to debug the content (especially when qualities are visually too close), you can skip fetching and decoding the hidden tiles by using the option [--skip_lqt](dashin#skip_lqt).
+
+
 ## Custom tiling adaptation
 
 You can devise your own custom tiling adaptation logic by using the general DASH [custom algorithm](jsdash).
