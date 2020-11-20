@@ -413,8 +413,12 @@ You can however enable or disable Remotery profiler using `gpac.rmt_enable(True)
 
 You can override the default algorithm used by the DASH client with your own algorithm. See [the documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html#a05de5bc6b3cb9a3573e00d9f4ccfc056) for further details.
 
-__Warning__ This is still work in progress (tiling adaptation is not yet exposed)
-
+The principle is as follows:
+- the script can get notification when a period start/end to reset your stats and setup live vs on demand cases
+- the script can get notified of each created group (AdaptationSet in DASH, Variant Stream in HLS) with its various qualities. For HEVC tiling, each tile will be declared as a group, plus the base tile track
+- the script is notified after each segment download on which quality to pickup next
+- the script can get notified while downloading a segment to decide if the download should be aborted
+ 
 ```
 class MyCustomDASHAlgo:
 	#get notifications when a DASH period starts or ends 
@@ -431,6 +435,7 @@ class MyCustomDASHAlgo:
 		print('We are adapting on group ' + str(group.idx) )
 		print('' + str(stats))
 		#in this example we always return quality index 0 (min quality)
+		# you could check group.SRD to perform spatial adaptation
 		return 0
 
 	# this callback is optional, use it only if your algo may abort a running transfer (this can be very costly as it will require closing and reopening the HTTP connection for HTTP 1.1  )
