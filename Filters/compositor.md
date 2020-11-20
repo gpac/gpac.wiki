@@ -230,4 +230,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * auto: decides based on the loaded content  
   
 <a id="src">__src__</a> (cstr): URL of source content  
+<a id="gaze_x">__gaze_x__</a> (sint, default: _0_, updatable): horizontal gaze coordinate (0=left, width=right)  
+<a id="gaze_y">__gaze_y__</a> (sint, default: _0_, updatable): vertical gaze coordinate (0=top, height=bottom)  
+<a id="gazer_enabled">__gazer_enabled__</a> (bool, default: _false_, updatable): enable gaze event dispatch  
   
