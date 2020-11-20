@@ -415,7 +415,7 @@ You can override the default algorithm used by the DASH client with your own alg
 
 The principle is as follows:
 - the script can get notification when a period start/end to reset your stats and setup live vs on demand cases
-- the script can get notified of each created group (AdaptationSet in DASH, Variant Stream in HLS) with its various qualities. For HEVC tiling, each tile will be declared as a group, plus the base tile track
+- the script can get notified of each created group (AdaptationSet in DASH, Variant Stream in HLS) with its various qualities. For HEVC tiling, each tile will be declared as a group, as well as the base tile track
 - the script is notified after each segment download on which quality to pickup next
 - the script can get notified while downloading a segment to decide if the download should be aborted
  
@@ -430,7 +430,7 @@ class MyCustomDASHAlgo:
 	def on_new_group(self, group):
 		print('new group ' + str(group.idx) + ' qualities ' + str(len(group.qualities)) + ' codec ' + group.qualities[0].codec);
 
-	#perform adaptation logic - return value is the new quality index, or -1 to postpone adaptation 
+	#perform adaptation logic - return value is the new quality index, or -1 to keep as current, -2 to discard  (debug, segments won't be fetched/decoded)
 	def on_rate_adaptation(self, group, base_group, force_low_complexity, stats):
 		print('We are adapting on group ' + str(group.idx) )
 		print('' + str(stats))
