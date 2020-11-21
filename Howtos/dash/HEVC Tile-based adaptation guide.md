@@ -67,6 +67,11 @@ You can now playback your MPD using GPAC, and have fun with the different adapta
 
 # Content Playback
 
+In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH demuxer are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future. 
+
+
+In regular DASH+SRD mode (i.e., each video is an independently decodable stream), each video is exposed at the player and can be inspected independently in the GUI.
+
 
 ## 360 Video with HEVC tiling
 
@@ -82,10 +87,12 @@ gpac -gui DASH_URL#VR
 
 If you open a URL through the GUI, add `#VR` at the end of the URL. If you open a file through the GUI, long-click on the file and then select "View as 360".
 
-In 360 navigation when the DASH `TileAdaptation` option is set to `none`, the DASH engine will select the tile quality based on the visible part of the 360 sphere.
+In 360 navigation when the DASH [tile_mode](dashin#tile_mode) option is set to `none`, the DASH engine will select the tile quality based on the visible part of the 360 sphere.
 
 _NOTE: projection signalling in MP4 files or DASH MPD is still a hot debate at MPEG, this will likely be updated in the near future. We may also introduce other projection formats, such as cube maps._
 
+## 2D Tile adaptation
+In 2D playback, the tile adaptation logic (for ROI for example)  is controlled by the  [tile_mode](dashin#tile_mode) and  [tiles_rate](dashin#tiles_rate) options. They can be changed through the GUI. As said above in the case of HEVC tiling, a single object will be shown by the player, but tile adaptation policy can still be modified.
  
 ## Gaze adaptation
 
@@ -94,9 +101,11 @@ The gaze information can be:
 - emulated via mouse using [--sgaze](compositor#sgaze) option.
 - signaled through filter updates on the [gazer_enabled](compositor#gazer_enabled) [gaze_x](compositor#gaze_x) [gaze_y](compositor#gaze_y) 
 
+Gaze adaptation works for both 360 (ray hit to partial sphere) and regular 2D modes (mouse over rectangle).
 
 ## Debugging the tile selection
 The default behaviour of GPAC's adaptation logic is to select the lowest quality for tiles that are not completely visible. In order to debug the content (especially when qualities are visually too close), you can skip fetching and decoding the hidden tiles by using the option [--skip_lqt](dashin#skip_lqt).
+In HEVC tile mode, this will result in having a video where only the selected tiles are updated, the rest of the image showing the content of the associated reference frames at last decode (this may vary dependingon the decoder implementation, i.e. whether the reference frames memory are reset to 0 at each new GOP or not).
 
 
 ## Custom tiling adaptation
