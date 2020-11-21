@@ -107,6 +107,7 @@ Gaze adaptation works for both 360 (ray hit to partial sphere) and regular 2D mo
 The default behaviour of GPAC's adaptation logic is to select the lowest quality for tiles that are not completely visible. In order to debug the content (especially when qualities are visually too close), you can skip fetching and decoding the hidden tiles by using the option [--skip_lqt](dashin#skip_lqt).
 In HEVC tile mode, this will result in having a video where only the selected tiles are updated, the rest of the image showing the content of the associated reference frames at last decode (this may vary dependingon the decoder implementation, i.e. whether the reference frames memory are reset to 0 at each new GOP or not).
 
+For regular (not HEVC tiles) tiling with a full coverage video and tiles, you can also use the compositor [tvtd](compositor#tvtd) to debug the tiling.
 
 ## Custom tiling adaptation
 
