@@ -76,4 +76,5 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 <a id="filemode">__filemode__</a> (bool, default: _no_): do not demux files and forward them as file pids (imply `segstore=mem`)  
 <a id="fmodefwd">__fmodefwd__</a> (bool, default: _yes_): forward packet rather than copy them in [filemode](#filemode). Packet copy might improve performances in low latency mode  
 <a id="skip_lqt">__skip_lqt__</a> (bool, default: _no_): disable decoding of tiles with highest degradation hints (not visible, not gazed at) for debug purposes  
+<a id="llhls_merge">__llhls_merge__</a> (bool, default: _yes_): merge LL-HLS byte range parts into a single open byte range request  
   

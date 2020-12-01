@@ -16,8 +16,8 @@ At each new source, the filter tries to remap input PIDs to already declared out
 
 # Source list mode  
   
-The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enum.  
-The syntax for directory enum is:  
+The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enumerate.  
+The syntax for directory enumeration is:  
 * dir/*: enumerates everything in dir  
 * foo/*.png: enumerates all files with extension png in foo  
 * foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  

@@ -158,6 +158,6 @@ The server currently only operates in either HTTPS or HTTP mode and cannot run b
 <a id="dlist">__dlist__</a> (bool, default: _false_): enable HTML listing for GET requests on directories  
 <a id="sutc">__sutc__</a> (bool, default: _false_): insert server UTC in response headers as `Server-UTC: VAL_IN_MS`  
 <a id="cors">__cors__</a> (bool, default: _false_): insert CORS header allowing all domains  
-<a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings  
+<a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC`logs file writing start/end  
 <a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode - see filter help  
   

@@ -151,16 +151,33 @@ Example
 ```
 gpac -i source.mp4 -o live.mpd:segdur=2:profile=live:dmode=dynamic:sreg
 ```  
+  
 For low latency segmentation with fMP4, you will need to specify the following options:  
 * cdur: set the fMP4 fragment duration  
-* asto: set the availability time offset. This value should be equal or slightly greater than segment duration minus cdur  
+* asto: set the availability time offset for DASH. This value should be equal or slightly greater than segment duration minus cdur  
+* llhls: enable low latency for HLS  
 If your sources are not real-time, insert a reframer filter with real-time regulation  
 Example
 ```
 gpac -i source.mp4 reframer:rt=on @ -o live.mpd:segdur=2:cdur=0.2:asto=1.8:profile=live:dmode=dynamic
 ```  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and indicate to the client that requests can be made 1.8 seconds earlier than segment complete availability on server.  
-_Note: Low latency HLS is not yet supported._  
+Example
+```
+gpac -i source.mp4 reframer:rt=on @ -o live.m3u8:segdur=2:cdur=0.2:llhls=br:dmode=dynamic
+```  
+This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using byte ranges in the final segment.  
+Example
+```
+gpac -i source.mp4 reframer:rt=on @ -o live.m3u8:segdur=2:cdur=0.2:llhls=sf:dmode=dynamic
+```  
+This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using dedicated files.  
+  
+You can combine LL-HLS and DASH-LL generation:  
+Example
+```
+gpac -i source.mp4 reframer:rt=on @ -o live.mpd:dual:segdur=2:cdur=0.2:asto=1.8:llhls=br:profile=live:dmode=dynamic
+```  
   
 For DASH, the filter will use the local clock for UTC anchor points in DASH.  
 The filter can fetch and signal clock in other ways using [utcs](#utcs).  
@@ -263,7 +280,7 @@ The segmenter will add the following properties to the output PIDs:
 
 # Options    
   
-<a id="segdur">__segdur__</a> (dbl, default: _0.0_): target segment duration in seconds. A value less than or equal to 0 means to 1.0 second  
+<a id="segdur">__segdur__</a> (frac, default: _0/0_): target segment duration in seconds. A value less than or equal to 0 means to 1.0 second  
 <a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
 <a id="stl">__stl__</a> (bool, default: _false_): use segment timeline (ignored in on_demand mode)  
 <a id="dmode">__dmode__</a> (enum, default: _static_, updatable): dash content mode  
@@ -379,4 +396,9 @@ The segmenter will add the following properties to the output PIDs:
 * all: generate the adaptation set for the main profile and all compatible profiles  
   
 <a id="mname">__mname__</a> (str): output manifest name for ATSC3 muxing  
+<a id="llhls">__llhls__</a> (enum, default: _off_): HLS low latency type  
+* off: do not use LL-HLS  
+* br: use LL-HLS with byte-range for segment parts, pointing to full segment (DASH-LL compatible)  
+* sf: use separated files for segment parts  
+  
   

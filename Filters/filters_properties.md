@@ -197,7 +197,7 @@ Representation | str | D | ID of DASH representation | DRID
 ASID | uint | D | ID of parent DASH AS | DAID    
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by muxer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
-DashDur | dbl | D | DASH target segment duration in seconds to muxer if any, set by dasher | DDUR    
+DashDur | frac | D | DASH target segment duration in seconds to muxer if any, set by dasher | DDUR    
 Role | strl | D | List of roles for this pid | ROLE    
 PDesc | strl | D | List of descriptors for the DASH period containing this pid | PDES    
 ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
