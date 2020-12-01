@@ -94,6 +94,7 @@
 [[MPEG-2 TS muxer (m2tsmx)|m2tsmx]]  
 [[DASH and HLS segmenter (dasher)|dasher]]  
 [[HEVC tile aggregator (tileagg)|tileagg]]  
+[[HEVC tile bitstream spliter (tilesplit)|tilesplit]]  
 [[pipe input (pin)|pin]]  
 [[pipe output (pout)|pout]]  
 [[GSF Muxer (gsfmx)|gsfmx]]  
