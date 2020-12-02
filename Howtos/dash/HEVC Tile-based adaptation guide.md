@@ -131,7 +131,10 @@ gpac -i video://
  -o live.mpd:SID=1,2:dmode=dynamic
 ```
 
-The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both Kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
+The resulting filter graph is quite fun (use `-graph` to check it) and shows:
+- only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both Kvazaar instances
+- all tile PIDs (and only them) connecting to the dasher filter
+- 21 output PIDs of the dasher: one for MPD, 2 x (1+3x3) media PIDs.
 
 __Warning__
 - You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
