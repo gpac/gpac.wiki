@@ -26,6 +26,10 @@ You will need to package your raw HEVC bitstream with MP4Box, instructing it to 
 ```
 MP4Box -add video_tiled.hvc:split_tiles -new video_tiled.mp4
 ```
+Or using gpac [tilesplit](tilesplit) filter:
+```
+gpac -i video_tiled.hvc tilesplit @ -o video_tiled.mp4
+```
 
 For a NxM tiling, the resulting file will contain 1+NxM video tracks, a "base tile track" of type hvc2/hev2 containing parameter sets and/or SEI messages, if any, and NxM tile track of type hvt1 containing tile data.
 
@@ -37,8 +41,12 @@ MP4Box -rem 3 video_tiled.mp4 -out test_tile_lost.mp4
 
 You should then see a video with a clean cut, green area in place of the removed tile:
 
-
 [![](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile-300x177.png)](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile.png)
+
+You can also do this in one pass using gpac by combining  [tilesplit](tilesplit)  and  [tileagg](tileagg) filters:
+```
+gpac -i video_tiled.hvc tilesplit:tiledrop=2 @ tileagg @ -o test_tile_lost.mp4
+```
 
 __Note__
 It is not recommended to discard the first tile track, as playback may be broken with most decoders (except OpenHEVC decoder). 
@@ -54,6 +62,8 @@ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4
 or with gpac:
 ```
 gpac -i video_tiled.mp4 -o dash_tiled.mpd
+#alternative version spliting tiles and tiling from raw bitstream in one pass
+gpac -i video_tiled.hvc tilesplit @ -o dash_tiled.mpd
 ```
 
 The MPD will contain as many adaptation sets as there are tile tracks and tile base tracks in the source file. 
@@ -76,6 +86,7 @@ GPAC does not have a direct wrapper for Kvazaar, but you can either:
 - use a FFmpeg build with kvazaar enabled (`--enable-libkvazaar` in ffmpeg configure) - check GPAC support using `gpac -h ffenc:libkvazaar`
 - use an external grab+kvazaar encoding and pipe its output into GPAC.
 
+### Piping encoder output
 Using external kvazaar encoding, you will need to pipe its output into GPAC and inject a tilesplit filter before the dasher:
 ```
 MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit 
@@ -83,8 +94,9 @@ MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit
 gpac -i source_pipe tilesplit @ -o live.mpd 
 
 ```
+The drawback of this approach is that making multiple quality encodings becomes quite tricky and heavy.
 
-
+### Kvazaar as a GPAC filter
 When using FFmpeg kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
 
 You can then setup a filter chain (here a 1mbps encoding):
@@ -97,7 +109,7 @@ You can split the output of the encoder directly:
 gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ tilesplit @ -o dest
 ```
 
-The following is an example of a live tiled encoding from webcam using 2 qualities.
+The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
 
 ```
 gpac -i video:// 
@@ -114,7 +126,7 @@ gpac -i video://
  @ -o live.mpd:SID=1,2:dmode=dynamic
 ```
 
-The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain, all and only tile PIDs connecting to the dasher filter, with 21 output PIDs (one for MPD, 2 x 10 media PIDs).
+The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
 
 
 
