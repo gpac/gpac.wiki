@@ -9,8 +9,13 @@ This filter is not checked during graph resolution and needs explicit loading.
 This filter splits an HEVC tiled stream into tiled HEVC streams (`hvt1` or `hvt2` in isobmff).  
 The filter will move to passthrough mode if the bitstream is not tiled.  
 If the `Bitrate` property is set on the input PID, the output tile PIDs will have a bitrate set to `(Bitrate - 10k)/nb_opids`, 10 kbps being reserved for the base.  
+  
 
 __Warning: The filter does not check if tiles are independently-coded (MCTS) !__  
+  
+  
+
+__Warning: Support for dynamic changes of tiling grid has not been tested !__  
   
   
   
