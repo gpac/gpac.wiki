@@ -121,16 +121,16 @@ You now will want to distribute your DASH Low Latency over HTTP(S). The difficul
 
 To simplify this process, GPAC features a simple HTTP server that understands DASH low latency and is able to push segments while they are being produced, without any file system monitoring. Please read the documentation of the [HTTP Server](httpout) for more details.
 
-The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server that its read and write directories are the same (`outdir` in our example).
+The server will need a local directory where files are stored and can be delivered to clients behind the live edge. This is done by indicating to the server a read directory.
 
 
 ```
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live 
-	-out http://localhost:8080/live.mpd:gpac:rdirs=outdir:wdir=outdir source1 source2
+	-out http://localhost:8080/live.mpd:gpac:rdirs=outdir source1 source2
 
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:wdir=outdir
+	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:asto=9
 ```
 
 Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
@@ -139,7 +139,7 @@ MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://localhost:8080/live.mpd --rdirs=outdir --wdir=outdir source1 source2
 
 gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd
-	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9  --rdirs=outdir --wdir=outdir 
+	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9  --rdirs=outdir
 ```
 
 
@@ -155,7 +155,7 @@ MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:hmode=push source1 source2
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push
+	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:asto=9:profile=live:dmode=dynamic:hmode=push
 ```
 
 Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
