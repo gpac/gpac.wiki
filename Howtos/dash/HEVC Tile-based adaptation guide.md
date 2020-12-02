@@ -129,8 +129,9 @@ gpac -i video://
 
 The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
 
-_Note_
-You need to specify `rc-algorithm` option for kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` kvazar option as part of the `kvazar-params`, thus preventing mutualizing global Kvazaar options.
+__Warning__
+- You need to specify `rc-algorithm` option for kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` kvazar option as part of the `kvazar-params`, thus preventing mutualizing global Kvazaar options.
+- You MUST specify `rc` option for GOPs to be properly enforced in time, kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires decoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to kvazaar options.
 
 
 # Content Playback
