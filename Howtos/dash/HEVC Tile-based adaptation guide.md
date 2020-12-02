@@ -128,7 +128,7 @@ gpac -i video://
  enc:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
 
  #dasher in dynamic mode, consuming only PIDs from tile spliters
- @ -o live.mpd:SID=1,2:dmode=dynamic
+ -o live.mpd:SID=1,2:dmode=dynamic
 ```
 
 The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both Kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
