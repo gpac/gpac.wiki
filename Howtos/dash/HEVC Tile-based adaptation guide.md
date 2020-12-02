@@ -111,6 +111,7 @@ gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-c
 
 The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
 
+
 ```
 gpac -i video:// 
  #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
@@ -128,7 +129,8 @@ gpac -i video://
 
 The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
 
-
+_Note_
+You need to specify `rc-algorithm` option for kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` kvazar option as part of the `kvazar-params`, thus preventing mutualizing global Kvazaar options.
 
 
 # Content Playback
