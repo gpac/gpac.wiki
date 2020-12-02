@@ -6,14 +6,20 @@
 Register name used to load filter: __ffavin__  
 This filter may be automatically loaded during graph resolution.  
   
+Reads from audio/video capture devices using FFMPEG.  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
+To list all supported grabbers for your GPAC build, use `gpac -h ffavin:*`.  
+  
+
+# Device identification  
+  
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
   
 Typical device name can be the webcam name:  
-`FaceTime HD Camera` on OSX, device name on windows, `/dev/video0` on linux  
-`screen-capture-recorder`, see http://screencapturer.sf.net/ on windows  
-`Capture screen 0` on OSX (0=first screen), or `screenN` for short  
-X display name (eg `:0.0`) on linux  
-See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
+- `FaceTime HD Camera` on OSX, device name on windows, `/dev/video0` on linux  
+- `screen-capture-recorder`, see http://screencapturer.sf.net/ on windows  
+- `Capture screen 0` on OSX (0=first screen), or `screenN` for short  
+- X display name (eg `:0.0`) on linux  
   
 
 # Options    

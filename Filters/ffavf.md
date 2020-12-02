@@ -6,7 +6,9 @@
 Register name used to load filter: __ffavf__  
 This filter is not checked during graph resolution and needs explicit loading.  
   
-This filter provides libavfilter raw audio and video tools. See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
+This filter provides libavfilter raw audio and video tools.  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
+To list all supported avfilters for your GPAC build, use `gpac -h ffavf:*`.  
   
 
 # Declaring a filter  

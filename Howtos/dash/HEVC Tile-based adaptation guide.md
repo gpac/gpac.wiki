@@ -65,6 +65,60 @@ The resulting MPD will contain as many adaptation sets are there are tile tracks
 You can now playback your MPD using GPAC, and have fun with the different adaptation modes for tiling (through the GUI or through the configuration file).
 
 
+## Live setup
+__Warning__ This part is still in development in GPAC, please use the latest git version.
+
+If you want to produce a live feed of tiled video, you can either:
+- produce short segments, package them and dash them using `-dash-live`, `dash-ctx` and `-subdur`, see discussion [here](https://github.com/gpac/gpac/issues/1648)
+- produce a live session with a [tilesplit](tilesplit) filter.
+
+GPAC does not have a direct wrapper for Kvazaar, but you can either:
+- use a FFmpeg build with kvazaar enabled (`--enable-libkvazaar` in ffmpeg configure) - check GPAC support using `gpac -h ffenc:libkvazaar`
+- use an external grab+kvazaar encoding and pipe its output into GPAC.
+
+Using external kvazaar encoding, you will need to pipe its output into GPAC and inject a tilesplit filter before the dasher:
+```
+MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit 
+
+gpac -i source_pipe tilesplit @ -o live.mpd 
+
+```
+
+
+When using FFmpeg kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
+
+You can then setup a filter chain (here a 1mbps encoding):
+```
+gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ -o dest
+```
+
+You can split the output of the encoder directly:
+```
+gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ tilesplit @ -o dest
+```
+
+The following is an example of a live tiled encoding from webcam using 2 qualities.
+
+```
+gpac -i video:// 
+ #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
+ -+kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
+ 
+ #first encoding at 1 mbps with tile spliter, forcing intra every second (option 'rc' is required for GOP to be properly enforced)
+ enc:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
+ 
+ #second encoding at 200 kbps with tile spliter, forcing intra every second (option 'rc' is required for GOP to be properly enforced)
+ enc:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
+
+ #dasher in dynamic mode, consuming only PIDs from tile spliters
+ @ -o live.mpd:SID=1,2:dmode=dynamic
+```
+
+The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain, all and only tile PIDs connecting to the dasher filter, with 21 output PIDs (one for MPD, 2 x 10 media PIDs).
+
+
+
+
 # Content Playback
 
 In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH demuxer are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future. 

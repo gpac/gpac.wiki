@@ -6,10 +6,10 @@
 Register name used to load filter: __ffmx__  
 This filter may be automatically loaded during graph resolution.  
   
-FFMPEG output for files and streamers.  
-See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
-  
-_Note: Some URL formats may not be sufficient to derive the multiplexing format, you must then use [ffmt](#ffmt) to specify the desired format._  
+Muxes files and open output protocols using FFMPEG.  
+See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
+To list all supported demuxers for your GPAC build, use `gpac -h ffmx:*`.  
+Some URL formats may not be sufficient to derive the multiplexing format, you must then use [ffmt](#ffmt) to specify the desired format.  
   
 Unlike other multiplexing filters in GPAC, this filter is a sink filter and does not produce any PID to be redirected in the graph.  
 The filter can however use template names for its output, using the first input PID to resolve the final name.  

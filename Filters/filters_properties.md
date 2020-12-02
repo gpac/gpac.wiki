@@ -58,6 +58,7 @@ SubLayer | bool |  | pid is a sublayer of the stream depended on rather than an 
 PlaybackMode | uint | D | Playback mode supported:  <br/>* 0: no time control  <br/>* 1: play/pause/seek,speed=1  <br/>* 2: play/pause/seek,speed>=0  <br/>* 3: play/pause/seek, reverse playback | PBKM    
 Scalable | bool |  | Scalable stream | SCAL    
 TileBase | bool |  | Tile base stream | SABT    
+TileID | uint |  | ID of the tile for hvt1/hvt2 PIDs | PTID    
 Language | cstr |  | Language code: ISO639 2/3 character code or RFC 4646 | LANG    
 ServiceName | str | D | Name of parent service | SNAM    
 ServiceProvider | str | D | Provider of parent service | SPRO    
