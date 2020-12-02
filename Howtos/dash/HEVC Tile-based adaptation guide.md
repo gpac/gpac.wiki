@@ -136,6 +136,8 @@ The resulting filter graph is quite fun (use `-graph` to check it) and shows:
 - all tile PIDs (and only them) connecting to the dasher filter
 - 21 output PIDs of the dasher: one for MPD, 2 x (1+3x3) media PIDs.
 
+Obviously the output does not need to ba a file, you can output as HTTP server or as a HTTP PUT sink, as discussed [here](dash_low_latency).
+
 __Warning__
 - You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
 - You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to Kvazaar options.
