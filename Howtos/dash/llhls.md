@@ -11,7 +11,7 @@ In this howto, we will study various setups for HLS live streaming in low latenc
 The same setup for configuring segments and CMAF chunks is used as the [DASH low latency](dash_low_latency#dash-low-latency-setup) setup.
 
 When you have low-latency producing of your HLS media segments, you need to indicate to the client how to access LL-HLS `parts` (CMAF chunks) while they are produced. LL-HLS offers two possibilities to descibe these parts in the manifest:
-- file mode: advertise the chunks as dedicated files, eg each chunk will create its own file. This requires double storage for segments close to the live edge, and might not be very practical if you setup a PUSH origin (twice the bandwidth is required)
+- file mode: advertise the chunks as dedicated files, i.e. each chunk will create its own file. This requires double storage for segments close to the live edge, and might not be very practical if you setup a PUSH origin (twice the bandwidth is required)
 - byterange mode: advertise the chunks as byte range of a media file. If that media file is the full segment being produced (usually the case), no bandwidth increase is needed.
   
 GPAC can work in both modes, and always use byte-range in the segment being produced for the second mode.
