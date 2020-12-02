@@ -99,14 +99,18 @@ The drawback of this approach is that making multiple quality encodings becomes 
 ### Kvazaar as a GPAC filter
 When using FFmpeg Kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
 
-You can then setup a filter chain (here a 1mbps encoding):
+You can then setup a filter chain (here a 1 mbps encoding):
 ```
-gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ -o dest
+gpac -i source
+ enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda
+ @ -o dest
 ```
 
 You can split the output of the encoder directly:
 ```
-gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ tilesplit @ -o dest
+gpac -i source
+ enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda
+ @ tilesplit @ -o dest
 ```
 
 The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change Kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
@@ -174,7 +178,7 @@ Gaze adaptation works for both 360 (ray hit to partial sphere) and regular 2D mo
 
 ## Debugging the tile selection
 The default behaviour of GPAC's adaptation logic is to select the lowest quality for tiles that are not completely visible. In order to debug the content (especially when qualities are visually too close), you can skip fetching and decoding the hidden tiles by using the option [--skip_lqt](dashin#skip_lqt).
-In HEVC tile mode, this will result in having a video where only the selected tiles are updated, the rest of the image showing the content of the associated reference frames at last decode (this may vary dependingon the decoder implementation, i.e. whether the reference frames memory are reset to 0 at each new GOP or not).
+In HEVC tile mode, this will result in having a video where only the selected tiles are updated, the rest of the image showing the content of the associated reference frames at last decode (this may vary depending on the decoder implementation, i.e. whether the reference frames memory are reset to 0 at each new GOP or not).
 
 For regular (not HEVC tiles) tiling with a full coverage video and tiles, you can also use the compositor [tvtd](compositor#tvtd) to debug the tiling.
 
