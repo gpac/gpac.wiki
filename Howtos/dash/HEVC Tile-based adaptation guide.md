@@ -121,10 +121,10 @@ gpac -i video://
  #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
  -+kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
  
- #first encoding at 1 mbps with tile spliter, forcing intra every second (option 'rc' is required for GOP to be properly enforced)
+ #first encoding at 1 mbps with tile spliter, forcing intra every second (see below)
  enc:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
  
- #second encoding at 200 kbps with tile spliter, forcing intra every second (option 'rc' is required for GOP to be properly enforced)
+ #second encoding at 200 kbps with tile spliter, forcing intra every second (see below)
  enc:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
 
  #dasher in dynamic mode, consuming only PIDs from tile spliters
