@@ -83,11 +83,11 @@ If you want to produce a live feed of tiled video, you can either:
 - produce a live session with a [tilesplit](tilesplit) filter.
 
 GPAC does not have a direct wrapper for Kvazaar, but you can either:
-- use a FFmpeg build with kvazaar enabled (`--enable-libkvazaar` in ffmpeg configure) - check GPAC support using `gpac -h ffenc:libkvazaar`
-- use an external grab+kvazaar encoding and pipe its output into GPAC.
+- use a FFmpeg build with Kvazaar enabled (`--enable-libkvazaar` in ffmpeg configure) - check GPAC support using `gpac -h ffenc:libkvazaar`
+- use an external grab+Kvazaar encoding and pipe its output into GPAC.
 
 ### Piping encoder output
-Using external kvazaar encoding, you will need to pipe its output into GPAC and inject a tilesplit filter before the dasher:
+Using external Kvazaar encoding, you will need to pipe its output into GPAC and inject a tilesplit filter before the dasher:
 ```
 MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit 
 
@@ -97,7 +97,7 @@ gpac -i source_pipe tilesplit @ -o live.mpd
 The drawback of this approach is that making multiple quality encodings becomes quite tricky and heavy.
 
 ### Kvazaar as a GPAC filter
-When using FFmpeg kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
+When using FFmpeg Kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
 
 You can then setup a filter chain (here a 1mbps encoding):
 ```
@@ -109,7 +109,7 @@ You can split the output of the encoder directly:
 gpac -i source enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda @ tilesplit @ -o dest
 ```
 
-The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
+The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change Kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
 
 
 ```
@@ -127,11 +127,11 @@ gpac -i video://
  @ -o live.mpd:SID=1,2:dmode=dynamic
 ```
 
-The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
+The resulting filter graph is quite fun (use `-graph` to check it) and shows that only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both Kvazaar instances, and all and only tile PIDs connecting to the dasher filter, with 21 output PIDs: one for MPD, 2 x (1+3x3) media PIDs.
 
 __Warning__
-- You need to specify `rc-algorithm` option for kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` kvazar option as part of the `kvazar-params`, thus preventing mutualizing global Kvazaar options.
-- You MUST specify `rc` option for GOPs to be properly enforced in time, kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires decoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to kvazaar options.
+- You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
+- You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to Kvazaar options.
 
 
 # Content Playback
