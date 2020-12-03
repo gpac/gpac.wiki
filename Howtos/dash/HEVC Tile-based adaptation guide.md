@@ -118,14 +118,17 @@ The following is an example of a live tiled encoding from webcam using 2 qualiti
 
 ```
 gpac -i video:// 
+ #setup a video rescaler for pixel format conversion (see below)
+ ffsws:FID=S
+ 
  #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
  -+kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
  
  #first encoding at 1 mbps with tile spliter, forcing intra every second (see below)
- enc:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
+ enc:SID=S:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
  
  #second encoding at 200 kbps with tile spliter, forcing intra every second (see below)
- enc:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
+ enc:SID=S:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
 
  #dasher in dynamic mode, consuming only PIDs from tile spliters
  -o live.mpd:SID=1,2:dmode=dynamic
@@ -136,11 +139,15 @@ The resulting filter graph is quite fun (use `-graph` to check it) and shows:
 - all tile PIDs (and only them) connecting to the dasher filter
 - 21 output PIDs of the dasher: one for MPD, 2 x (1+3x3) media PIDs.
 
-Obviously the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](dash_low_latency), or even to a [ROUTE](route) session :).
+_Note_
+In the above command, the `ffsws` filter is injected to make sure a single video conversion will be used. If not set, the PID capability negotiation will create a dedicated adaptation chain for each connection, resulting in two `ffsws` instances (working but less efficient).  
+
+As usual, the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](dash_low_latency), or even to a [ROUTE](route) session :).
 
 __Warning__
 - You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
 - You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to Kvazaar options.
+
 
 
 # Content Playback
