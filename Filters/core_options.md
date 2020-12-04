@@ -91,6 +91,7 @@
 <a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
 <a id="rescan-fonts">__-rescan-fonts__</a>: indicate the font directory must be rescanned  
 <a id="wait-fonts">__-wait-fonts__</a>: wait for SVG fonts to be loaded before displaying frames  
+<a id="webvtt-hours">__-webvtt-hours__</a>: force writing hour when serializing WebVTT  
 <a id="rmt">__-rmt__</a>:      enable profiling through [Remotery](https://github.com/Celtoys/Remotery). A copy of Remotery visualizer is in gpac/share/vis, usually installed in _/usr/share/gpac/vis_ or _Program Files/GPAC/vis_  
 <a id="rmt-port">__-rmt-port__</a> (int, default: __17815__): set remotery port  
 <a id="rmt-reuse">__-rmt-reuse__</a>: allow remotery to reuse port  

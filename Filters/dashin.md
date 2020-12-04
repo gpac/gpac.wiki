@@ -7,7 +7,84 @@ Register name used to load filter: __dashin__
 This filter may be automatically loaded during graph resolution.  
 This filter requires the graph resolver to be activated.  
   
-This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifests and produces media PIDs and frames.  
+This filter reads MPEG-DASH, HLS and MS Smooth manifests and produce media output according to its mode.  
+  
+
+# Regular mode  
+  
+This is the default mode, in which the filter produces media PIDs and frames from sources indicated in the manifest.  
+The default behaviour is to perform adaptation according to [algo](#algo), but the filter can:  
+- run with no adaptation, to grab maximum quality.  
+Example
+```
+gpac -i MANIFEST_URL:algo=none:start_with=max_bw -o dest.mp4
+```  
+- run with no adaptation, fetching all qualities.  
+Example
+```
+gpac -i MANIFEST_URL:split_as fout:dst=$File$.mp4:clone
+```  
+  
+
+# File mode  
+  
+When [forward](#forward) is set to `file`, the client forwards media files without demultiplexing them.  
+This is mostly used to expose the DASH session to a file server such as ROUTE or HTTP.  
+In this mode, the manifest is forwarded as an output PID.  
+
+__Warning: This mode cannot be set through inheritance as it changes the link capabilities of the filter. The filter MUST be explicitely declared.__  
+  
+  
+To expose a live DASH session to route:  
+Example
+```
+gpac -i MANIFEST_URL dashin:forward=file @ -o route://225.0.0.1:8000/
+```  
+  
+_Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
+  
+
+# Segment bound modes  
+  
+When [forward](#forward) is set to `segs` or `mani`, the client forwards media frames (after demux) together with segment and fragment boundaries of source files.  
+  
+This mode can be used to process media data and regenerating the same manifest/segmentation.  
+  
+Example
+```
+gpac -i MANIFEST_URL:forward=man cecrypt:cfile=DRM.xml @ -o encrypted/live.mpd:pssh=mv
+```  
+This will encrypt an existing DASH session, inject PSSH in manifest and segments.  
+  
+Example
+```
+gpac -i MANIFEST_URL:forward=segb cecrypt:cfile=DRM.xml @ -o encrypted/live.m3u8
+```  
+This will encrypt an existing DASH session and republish it as HLS, using same segment names and boundaries.  
+  
+This mode will force [noseek](#noseek) to `true` to ensure the first segment fetched is complete, and [split_as](#split_as) to `true`to fetch all qualities.  
+  
+Each first packet of a segment will have the following properties attached:  
+* `CueStart`: to indicate this is a segment start (set by demuxer if it offers `sigfrag` option)  
+* `FileNumber`: current segment number  
+* `FileName`: current segment file name without manifest base url  
+  
+If [forward](#forward) is set to `mani`, the first packet of a segment dispatched after a manifest update will also carry the manifest payload as a property:  
+* `DFManifest`: contains main manifest (MPD, M3U8 master)  
+* `DFVariant`: contains list of HLS child playlists as strings for the given quality  
+* `DFVariantName`: contains list of associated HLS child playlists name  
+  
+Each output PID will have the following properties assigned:  
+* `DFMode`: set to 1 for `segb` or 2 for `mani`  
+* `DCue`: set to `inband`  
+* `DFPStart`: set to current period start value  
+* `FileName`: set to associated init segment if any  
+* `Representation`: set to the associated representation ID in the manifest  
+* `DashDur`: set to the average segment duration as advertized in the manifest  
+  
+When the [dasher](dasher) is used together with this mode, this will force all generated segments to have the same name, duration and fragmentation properties as the input ones.  
+It is therefore not recommended for sessions stored/generated on local storage to generate the output in the same directory.  
+  
   
 
 # Options    
@@ -73,8 +150,12 @@ This filter reads MPEG-DASH, HLS and MS Smooth (on demand only for now) manifest
 * strict: strict respect of AST offset in low latency  
 * early: allow fetching segments earlier than their AST in low latency when input demux is empty  
   
-<a id="filemode">__filemode__</a> (bool, default: _no_): do not demux files and forward them as file pids (imply `segstore=mem`)  
-<a id="fmodefwd">__fmodefwd__</a> (bool, default: _yes_): forward packet rather than copy them in [filemode](#filemode). Packet copy might improve performances in low latency mode  
+<a id="forward">__forward__</a> (enum, default: _none_): segment forwarding mode  -see filter help- none: regular DASH read  
+* file: do not demux files and forward them as file pids (imply `segstore=mem`)  
+* segb: turn on [split_as](#split_as), segment and fragment bounds signaling and DASH cue insertion  
+* mani: same as `segb` and also forward manifests  
+  
+<a id="fmodefwd">__fmodefwd__</a> (bool, default: _yes_): forward packet rather than copy them in `file` forward mode. Packet copy might improve performances in low latency mode  
 <a id="skip_lqt">__skip_lqt__</a> (bool, default: _no_): disable decoding of tiles with highest degradation hints (not visible, not gazed at) for debug purposes  
 <a id="llhls_merge">__llhls_merge__</a> (bool, default: _yes_): merge LL-HLS byte range parts into a single open byte range request  
   

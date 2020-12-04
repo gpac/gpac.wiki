@@ -19,20 +19,29 @@ These information can be stored at the file root level, as is the case for HEIF/
 * mime=mtype: item mime type  
 * encoding=enctype: item content-encoding type  
 * id=ID: item ID  
-* ref=4cc,id: reference of type 4cc to an other item  
+* ref=4cc,id: reference of type 4cc to an other item (can be set multiple times)  
+* group=id,type: indicate the id and type of an alternate group for this item  
   
 <a id="add-image">__-add-image__</a> (string): add the given file as HEIF image item, with parameter syntax `file_path[:opt1:optN]`  
 * name, id, ref: see [-add-item](#add-item)  
 * primary: indicate that this item should be the primary item  
 * time=t: use the next sync sample after time t (float, in sec, default 0). A negative time imports ALL frames as items  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  
+* image-size=wxh: force setting the image size and ignoring the bitstream info, used for grid images also  
 * rotation=a: set the rotation angle for this image to 90*a degrees anti-clockwise  
+* mirror-axis=axis: set the mirror axis: vertical, horizontal  
+* clap=Wn,Wd,Hn,Hd,HOn,HOd,VOn,VOd: see track clap  
 * hidden: indicate that this image item should be hidden  
 * icc_path: path to icc data to add as color info  
 * alpha: indicate that the image is an alpha image (should use ref=auxl also)  
 * tk=tkID: indicate the track ID of the source sample  
 * samp=N: indicate the sample number of the source sample. If `file_path` is `ref`, do not copy the data but refer to the final sample location. If `file_path` is `self`, `this` or not set, copy data from the track sample  
 - any other options will be passed as options to the media importer, see [-add](#add)  
+  
+<a id="add-image-grid">__-add-image-grid__</a> (string): create an image grid item, with parameter syntax `grid[:opt1:optN]`  
+* image-grid-size=rxc: set the number of rows and colums of the grid  
+- any other options from [-add-image](#add-image) can be used  
+  
   
 <a id="rem-item">__-rem-item__</a>  `item_ID[:tk=tkID]` (string): remove resource from meta  
 <a id="set-primary">__-set-primary__</a>  `item_ID[:tk=tkID]` (string): set item as primary for meta  

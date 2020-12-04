@@ -217,6 +217,11 @@ Codec | str | D | codec parameter string to force. If starting with '.', appende
 SingleScale | bool | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | bool | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | bool | D | Indicates this is a primary item in isobmf | PITM    
+DFMode | uint | D | Indicates that forward mode is used for this PID. If 2, indicates the manifest is also carried in packet propery | DFWD    
+DFManifest | str | D | Value of manifest in forward mode | DMPD    
+DFVariant | strl | D | Value of variant playlist in forward mode | DHLV    
+DFVariantName | strl | D | Value of variant playlist name in forward mode | DHLN    
+DFPStart | luint | D | Value of active period start time in forward mode | DPST    
 ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
 ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
 ColorMatrix | cmxc | D | Indicate color matrix coeficient for a visual pid  | CMXC    

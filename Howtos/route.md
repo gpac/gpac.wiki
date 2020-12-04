@@ -25,17 +25,21 @@ You also need a pair of IP address and UDP port. Let's consider ```225.1.1.0:600
 ### Starting the server
 
 ```
-gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000
+gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:forward=file @ -o route://225.1.1.0:6000
 ```
 
 _Note_
 If your session is ATSC-compliant, replace ```route://``` by ```atsc://```.  Additional options are available in this mode, in particular multiple services and US versus Korean flavour, as [described here](routeout#atsc-30-mode).
 
+_Note_
+Older version of the [dashin](dashin) filter used `:filemode` instead of the [forward](dashin#forward) option; this is still supported in the current code, but we strongly encourage to update your scripts as it might get deprecated when releasing GPAC 1.1.
+
+
 ### Enabling low latency
 
 Add the ```llmode``` option:
 ```
-gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:filemode @ -o route://225.1.1.0:6000:llmode
+gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd dashin:forward=file @ -o route://225.1.1.0:6000:llmode
 ```
 
 Technical details are [available here](routeout#low-latency-mode).
@@ -66,7 +70,7 @@ You may want to re-expose a ROUTE session as HTTP (typically to be played back b
 Let's consider a HTTP local server address and port at 127.0.0.1:8080.
 
 ```
-gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:filemode @ httpout:port=10000 --rdirs=temp --reqlog=* --cors
+gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file @ httpout:port=10000 --rdirs=temp --reqlog=* --cors
 ```
 
 __Discussion__
@@ -85,7 +89,7 @@ gpac -i route://225.1.1.0:6000/ -o udp://225.1.1.10:1234/:ext=ts
 #### Repushing to any HTTP ingest/origin
 
 ```
-gpac -i route://225.1.1.0:6000 dashin:filemode @ -o http://127.0.0.1:8080/live.mpd --hmode=push
+gpac -i route://225.1.1.0:6000 dashin:forward=file @ -o http://127.0.0.1:8080/live.mpd --hmode=push
 ```
 
 To test locally, you can start the GPAC HTTP server as standalone, in this example enabling CORS (e.g. for DASH.js access) and logging PUT requests:

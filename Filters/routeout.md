@@ -37,7 +37,7 @@ Example
 If multiple services with different formats are needed, you will need to explicit your filters:  
 Example
 ```
-gpac -i DASH_URL:#ServiceID=1 @ dashin:filemode:FID=1 -i HLS_URL:#ServiceID=2 @ dashin:filemode:FID=2 -o atsc://:SID=1,2
+gpac -i DASH_URL:#ServiceID=1 @ dashin:forward=file:FID=1 -i HLS_URL:#ServiceID=2 @ dashin:forward=file:FID=2 -o atsc://:SID=1,2
 ```  
 Example
 ```
@@ -82,18 +82,18 @@ _Note: The LCT objects are sent with no length (TOL header) assigned until the f
 # Examples  
   
 Since the ROUTE filter only consumes files, it is required to insert:  
-- the dash demuxer in filemode when loading a DASH session  
+- the dash demuxer in file forwarding mode when loading a DASH session  
 - the dash muxer when creating a DASH session  
   
 Muxing an existing DASH session in route:  
 Example
 ```
-gpac -i source.mpd dashin:filemode @ -o route://225.1.1.0:6000/
+gpac -i source.mpd dashin:forward=file @ -o route://225.1.1.0:6000/
 ```  
 Muxing an existing DASH session in atsc:  
 Example
 ```
-gpac -i source.mpd dashin:filemode @ -o atsc://
+gpac -i source.mpd dashin:forward=file @ -o atsc://
 ```  
 Dashing and muxing in route:  
 Example
@@ -129,7 +129,7 @@ gpac -i source.mpd dasher @ -o route://225.1.1.0:6000/manifest.mpd
 These will load the dash session, instantiate a new dasher filter (hence a new DASH manifest), sending the output of the dasher to ROUTE  
 Example
 ```
-gpac -i source.mpd dashin:filemode @ -o route://225.1.1.0:6000/manifest.mpd
+gpac -i source.mpd dashin:forward=file @ -o route://225.1.1.0:6000/manifest.mpd
 ```  
 This will force the ROUTE muxer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
   
