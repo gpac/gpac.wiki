@@ -52,7 +52,7 @@ This mode can be used to process media data and regenerating the same manifest/s
   
 Example
 ```
-gpac -i MANIFEST_URL:forward=man cecrypt:cfile=DRM.xml @ -o encrypted/live.mpd:pssh=mv
+gpac -i MANIFEST_URL:forward=mani cecrypt:cfile=DRM.xml @ -o encrypted/live.mpd:pssh=mv
 ```  
 This will encrypt an existing DASH session, inject PSSH in manifest and segments.  
   
