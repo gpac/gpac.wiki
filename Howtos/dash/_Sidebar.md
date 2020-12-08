@@ -15,6 +15,8 @@
 
 [Custom DASH Algorithms](jsdash)  
 
+[Complex DASH/HLS use cases](HAS-advanced)  
+
 **DASH 360 Tiling**
 
 [[HEVC Tile Adaptation Guide|HEVC Tile-based adaptation guide]]       
