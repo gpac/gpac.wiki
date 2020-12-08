@@ -16,32 +16,37 @@ Record the session in fragmented MP4
 ```
 gpac -i $HAS_URL -o grab/record.mp4:frag
 ```
-Note that we specify frag option for the generated MP4 so that:
+Note that we specify [frag](mp4mx#store) option for the generated MP4 so that:
 - we don't have a long muxing process at the end 
-- if anything goes wrong, we at least have all media until the last fragment on disk. 
+- if anything goes wrong (crash / attery dead / ...), we still have a file containg all media until the last written fragment. 
 
 Record the session, max quality with no adaptation in fragmented MP4 and TS
 ```
-gpac -i $HAS_URL --algo=none --start_ith=max_q -o grab/record.mp4:frag -o record.ts
+gpac -i $HAS_URL --algo=none --start_with=max_q -o grab/record.mp4:frag -o record.ts
+```
+
+HAS to Multicast TS
+```
+gpac -i $HAS_URL --algo=none --start_with=max_q -o udp://224.0.0.1:1234/:ext=ts
 ```
 
 
 ## Quality splitting
 The [DASH demuxer](dashin) can be configured through [-split_as](dashin#split_as)  to consider each quality in a HAS  manifest to be an independent media rather than part of an adaptation bundle.
-This can be used for example to grab all qualities of a HAS session. For live cases, you will need to have enough bandwith or a quite large server timehift buffer !
+This can be used for example to grab all qualities of a HAS session. For live cases, you will need to have enough bandwith or a quite large server timeshift buffer !
 
 For single file recording of all qualities:
 ```
 gpac -i $HAS_URL:split_as -o grab/record.mp4:frag
 ```
 
-For one file per source media recording of all qualities, using PID templating and dynamic instantiation:
+For one file per source media recording of all qualities, using [filter chain templating](filters_general#templating-filter-chains):
 ```
 gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:frag:SID=#PID=
 ```
-We must use PID templating here since the MP4 muxer would accept any number of input PIDs.
+We must use chain templating here since the MP4 muxer would accept any number of input PIDs.
 
-If your sources were multiplexed AV and you want to store a multiplex, simply use the `Representation` property instead of the PID, since AV streams were par of the same representation (mux):
+If your sources were multiplexed AV and you want to store a multiplex, simply use the `Representation` property instead of the `PID` property, since AV streams were par of the same representation (mux):
 ```
 gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:SID=#Representation=
 ```
@@ -86,7 +91,8 @@ Take for example:
 ```
 gpac -i $HAS_URL reframer @ -o re_has.mpd
 ```
-This will read the HAS session and invoke a dash muxer which will operate with the default settings, i.e. 1s dash duration, ignoring completely the source.
+This will read the HAS session and invoke a dash muxer which will operate with the default settings, i.e. 1s dash duration, ignoring completely the segmentation properties of the source.
+
 _Note_ The reframer filter is only present to avoid a direct copy of the manifest.
 
 When forcing segment boundaries signaling:
@@ -102,12 +108,13 @@ By replacing the reframer with a media processor, for example an encrypter:
 gpac -i $HAS_URL --forward:segb cecrypt:cfile=DRM.xml @ -o encrypted_has.mpd
 ```
 
-this creates a DASH/HLS encryption gateway. And as usual, the output can be a ROUTE session a HTTP server or an HTTP push sink.
+this creates a DASH/HLS encryption gateway. And, as usual, the output can be a ROUTE session, a HTTP server or an HTTP push sink.
 
 
 In this mode, the dasher will however recreate its own manifest. If the source manifest had extensions or features not handled by GPAC, they will get lost in the process.
 To avoid this, the `mani` mode can then be used to tell the dasher to use the source manifest, patch it and republish it.
-__WARNING__ This work under development, is lilely instable and mostly tested for MPD (no HLS rewrite yet).
+
+__WARNING This work under development, is lilely instable and mostly tested for MPD (no HLS rewrite yet).__ 
  
 ```
 gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml @ -o encrypted_dash.mpd
@@ -120,7 +127,7 @@ gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml @ -o encrypted_dash.mpd
 If you have already encoded your media in an optimized way, you will likely have variable segment durations not compatible with regular dashing. 
 You may also have IDR in the middle of your segments, but still do not want the dasher to cut there (for example because these in-between IDRs are not there for all qualities).
 
-You can instruct the dasher to follow a list of cues telling it when to start a new segment.  The following shows a cue file listing the segment boundaries by sample (frame) number:
+You can instruct the dasher to follow a list of cues telling it when to start a new segment.  The following shows a cue file listing the segment boundaries by sample (frame) number (details [here](dasher#cue-driven-segmentation):
 ```
 ?xml version="1.0" encoding="UTF-8"?>
 <DASHCues xmlns="urn:gpac:dash:schema:cues:2018">
@@ -135,6 +142,7 @@ You can instruct the dasher to follow a list of cues telling it when to start a 
 </DASHCues>
 ```
 
+
 This is then used as follows:
 ```
 gpac -i source.mp4:#DCue=cues.xml -o dash.mpd:profile=ondemand
@@ -142,11 +150,11 @@ gpac -i source.mp4:#DCue=cues.xml -o dash.mpd:profile=live:stl
 gpac -i source.mp4:#DCue=cues.xml -o hls.m3u8
 ```
 
-If using DASH but not an on-demand profile,  you will need to specify the segment timeline is used as the segment duration will vary a lot.
+If using DASH but not an on-demand profile,  you will need to use segment timeline ([stl](dasher#stl) option, since the segment durations will likely vary a lot.
 
 
 ## Implicit cue-driven segmentation 
-We have covered in the previous section usage of cues with the segment forward mode. 
+We have covered in the previous section usage of cues with the segment forward mode of the HAS demuxer. 
 
 The `flist` filter also offers the same possibility, by inserting cues at each new file. You should however make sure your files have the same codecs !
 
