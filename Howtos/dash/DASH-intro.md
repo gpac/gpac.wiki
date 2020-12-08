@@ -4,12 +4,16 @@
 
 GPAC has extended support for MPEG-DASH and HLS content generation and playback. 
 
+Basics concets and terminology of MPEG-DASH are explained [here](DASH-basics) and, and the same terms are usually used in GPAC for both DASH and HLS.
+
 For more information on content generation:
 - read MP4Box [DASH options](mp4box-dash-opts)
 - read the [dasher](dasher) filter help
 - check the dash and HLS scripts in the GPAC [test suite](https://github.com/gpac/testsuite/tree/filters/scripts)
 
-For more information on content playback, read the  [dashin](dashin) filter help, used whenever a DASH or HLS session is read.
+For more information on content playback:
+- read the  [dashin](dashin) filter help, used whenever a DASH or HLS session is read.
+- check the dash and HLS scripts in the GPAC [test suite](https://github.com/gpac/testsuite/tree/filters/scripts)
 
 
 ## Content Generation
@@ -21,6 +25,14 @@ GPAC can be used to generate both static and live DASH/HLS content. For live cas
 - through its own HTTP server
 - by pushing them to a remote HTTP server
 
-We recommend reading the [HTTP server](httpout) filter help, and looking at the [DASH](dash_low_latency) and [HLS](llhls) low latency HowTos.
+We recommend reading the [HTTP server](httpout) filter help, and looking at the [DASH](dash_low_latency) anom rate d [HLS](llhls) low latency HowTos.
 
 
+## Content Playback
+GPAC comes with a various set of adaptation algorithms:
+- BBA0, BOLA, basic throughput (called `conventional` in the literature)
+- Customizable throughput-based (`gbuf`) and buffer-based (`grate`) algorithms
+
+The algorithm can be replaced by your own algo in [JS](/jsdash) or [Python](python#custom-gpac-callbacks).
+ 
+Low-Latency DASH, and HLS starting from GPAC 1.1,  streaming is supported. 
