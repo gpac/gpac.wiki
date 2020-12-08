@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction)
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-basics)
 
 ## DASH Basics: MPD and Segments
 
@@ -83,22 +83,15 @@ MP4Box -dash 10000 -segment-name mysegs_%s -url-template
          -out final.mpd file1.mp4 ... fileN.mp
 ```
 
-## Osmo4 Playback
+## Playback
 
-You can test DASH playback in GPAC using Osmo4/MP4Client. The player supports a good part of the technology:
+You can test DASH playback in GPAC using MP4Client or `gpac`. The [DASH/HLS demuxer](dashin) supports a good part of the technology:
 
 *   playback from an HTTP server or from local storage for test purposes.
 *   Media segments based on TS and ISOBMF
 *   independent component download (one adaptation set for audio, one for video)
-*   most MPD syntax is supported
-*   (some) bitstream switching. ISOBMF is not complete, multiple SampleDescription are not supported yet
+*   most MPD syntax
+*   bitstream switching
 *   manual quality switching by using ctrl+h and ctrl+l
-*   basic automatic quality switching when playing HTTP urls
+*   multiple algorithms for automatic quality switching when playing HTTP urls
 
-## Some guidelines
-
-DASH is still quite new, and few players support it. The main problematic, especially with ISOBMF, is to address the bitstream switching scenario while not breaking existing implementations. We would therefore recommend:
-
-*   do NOT mix codecs in your various representations of the media streams (whether multiplexed or not). This is not supported by existing players and will break seemless switching in most cases. And there is no point doing so, so don't do it
-*   for AVC video, use dedicated SPS and PPS IDs for your different streams. This can even be done with x264 using --sps-id option. This will ensure that the produced files can still be played by most implementations supporting movie fragments.
-*   Obey the specification: use the same codec for each media in an adaptation set.

@@ -3,7 +3,8 @@
 
 **DASH**
 
-[[Introduction|DASH Introduction]]  
+[[Introduction|DASH-intro]]  
+[[MPEG-DASH basics|DASH-basics]]  
 
 [[DASH Low Latency|dash_low_latency]]  
 [[HLS Generation|hls]]  
