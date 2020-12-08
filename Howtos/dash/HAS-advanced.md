@@ -100,7 +100,7 @@ When forcing segment boundaries signaling:
 gpac -i $HAS_URL --forward:segb reframer @ -o re_has.mpd
 ```
 
-then the dasher will operate in [cue-driven mode](dasher#cue-driven-segmentation) and will reproduce the same boundaries as the input, using the input default segment duration. 
+then the dasher will operate in [cue-driven mode](dasher#cue-driven-segmentation) and will reproduce the same boundaries as the input, using the input default segment duration. It will also use the same file name for segments as the source ones.
 
 By replacing the reframer with a media processor, for example an encrypter:
 
