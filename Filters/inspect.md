@@ -79,7 +79,11 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
-<a id="analyze">__analyze__</a> (bool, default: _false_, updatable): analyze sample content (NALU, OBU)  
+<a id="analyze">__analyze__</a> (enum, default: _off_, updatable): analyze sample content (NALU, OBU)- off: no analyzing  
+* on: simple analyzing  
+* bs: log bitstream syntax (all elements read from bitstream)  
+* full: log bitstream syntax and bit sizes signaled as `(N)` after field value, except 1-bit fields (ommited)  
+  
 <a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
 <a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of NALU/OBU/... when analyzing  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  

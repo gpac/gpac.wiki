@@ -31,6 +31,7 @@ And any filter chain can be inspected. For example, the following inspects the d
 gpac -i source1.h264 reframer:raw @ inspect
 ```
 
+
 # Packet inspection
 
 ```
@@ -45,6 +46,13 @@ To force separate reporting per pid, use
 gpac -i source.mp4 inspect:deep:interleave=false
 ```
 
+
+The start and duration of the inspection can be modified:
+
+```
+gpac -i source.mp4 inspect:deep:start=10:dur=1
+```
+This will for ce inspecting from start time 10 second (or previous access point) for 1 second.
 
 # Filtering the inspection
 
@@ -75,15 +83,28 @@ PCK2 DTS=1 CTS=1 SAP=0 size=10
 
 # Analysing a source
 
+It is possible to use the filter to produce a detailed trace of the media frames, in XML:
 ```
-gpac -i source.mp4 inspect:interleave=false:analyze
-gpac -i source.mp4 inspect:interleave=false:deep:analyze
+gpac -i source.mp4 inspect:interleave=false:analyze=on
+gpac -i source.mp4 inspect:interleave=false:deep:analyze=on
 ```
 
-The above command will open the given `source.mp4` file and create an XML dump of all PID properties (and all packets properties if [deep](inspect#deep) is set). It will analyse the payload of the decoder configuration (parameter sets)  and the payload of each packet of supported media types:
-- AVC, HEVC
+The above command will open the given `source.mp4` file and create an XML dump of all PID media-specific info and all packets media-specific info if [deep](inspect#deep) is set. 
+
+The anayse mode will check the payload of the decoder configuration (parameter sets)  and the payload of each packet. Supported bitstream formats for analysis are:
+- AVC, HEVC, VVC video
 - AV1
+- VP8,VP9
 - MPEG1/2/4 video
+- ProRes video
 - MPEG1/2 audio
+- AC3 / EAC3 audio
+- MPEG4 AAC and USAC audio: configuration only
+- Timecodes tracks and some subtitles (XML, text)
 
-This is still a work in progress, more media types need to be added and deeper analysis of the packets should be done. It however helps you check consistency of systems layer information (timing, SAP, dependency information) with frame properties.
+
+Using the mode `analyse=bs` will give, for supported media types, the fields read from the bitstream, and  `analyse=full` will also give the number of bits for each field.
+
+This is still a work in progress, more media types need to be added and deeper analysis of the packets should be done (for now only the slice headers are parsed).
+
+This should however help you check consistency of systems layer information (timing, SAP, dependency information) with frame properties.
