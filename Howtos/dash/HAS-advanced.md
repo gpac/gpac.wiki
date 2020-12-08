@@ -150,7 +150,7 @@ gpac -i source.mp4:#DCue=cues.xml -o dash.mpd:profile=live:stl
 gpac -i source.mp4:#DCue=cues.xml -o hls.m3u8
 ```
 
-If using DASH but not an on-demand profile,  you will need to use segment timeline ([stl](dasher#stl) option, since the segment durations will likely vary a lot.
+If using DASH but not an on-demand profile,  you will need to use segment timeline [stl](dasher#stl) option, since the segment durations will likely vary a lot.
 
 
 ## Implicit cue-driven segmentation 
