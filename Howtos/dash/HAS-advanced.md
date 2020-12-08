@@ -127,7 +127,7 @@ gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml @ -o encrypted_dash.mpd
 If you have already encoded your media in an optimized way, you will likely have variable segment durations not compatible with regular dashing. 
 You may also have IDR in the middle of your segments, but still do not want the dasher to cut there (for example because these in-between IDRs are not there for all qualities).
 
-You can instruct the dasher to follow a list of cues telling it when to start a new segment.  The following shows a cue file listing the segment boundaries by sample (frame) number (details [here](dasher#cue-driven-segmentation):
+You can instruct the dasher to follow a list of cues telling it when to start a new segment.  The following shows a cue file listing the segment boundaries by sample (frame) number:
 ```
 ?xml version="1.0" encoding="UTF-8"?>
 <DASHCues xmlns="urn:gpac:dash:schema:cues:2018">
@@ -142,6 +142,7 @@ You can instruct the dasher to follow a list of cues telling it when to start a 
 </DASHCues>
 ```
 
+The XML syntax for cue files is detailed [here](dasher#cue-driven-segmentation).
 
 This is then used as follows:
 ```
