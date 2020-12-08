@@ -183,4 +183,4 @@ gpac --sigcues -i pl_low.txt -i pl_mid.txt -i pl_high.txt -o dash.mpd:profile=on
 
 ## Manifest-only generation
 
-The dasher can operate in manifest-only generation, reading pre-fragmented input files and outputing DASH or HLS manifest. Look [here](asher#manifest-generation-only-mode) for more details about this mode.
+The dasher can operate in manifest-only generation, reading pre-fragmented input files and outputing DASH or HLS manifest. Look [here](dasher#manifest-generation-only-mode) for more details about this mode.
