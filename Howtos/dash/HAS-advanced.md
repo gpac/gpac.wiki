@@ -108,13 +108,13 @@ By replacing the reframer with a media processor, for example an encrypter:
 gpac -i $HAS_URL --forward:segb cecrypt:cfile=DRM.xml @ -o encrypted_has.mpd
 ```
 
-this creates a DASH/HLS encryption gateway. And, as usual, the output can be a ROUTE session, a HTTP server or an HTTP push sink.
+this creates a DASH/HLS encryption gateway. And, as usual, the output can be a ROUTE session, an HTTP server or an HTTP push sink.
 
 
 In this mode, the dasher will however recreate its own manifest. If the source manifest had extensions or features not handled by GPAC, they will get lost in the process.
 To avoid this, the `mani` mode can then be used to tell the dasher to use the source manifest, patch it and republish it.
 
-__WARNING This work under development, is lilely instable and mostly tested for MPD (no HLS rewrite yet).__ 
+__WARNING This work under development, is lilely not stable and mostly tested for MPD (no HLS rewrite yet).__ 
  
 ```
 gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml @ -o encrypted_dash.mpd
@@ -179,3 +179,8 @@ You can prepare one playlist per quality, and then dash everything (here using a
 ```
 gpac --sigcues -i pl_low.txt -i pl_mid.txt -i pl_high.txt -o dash.mpd:profile=ondemand
 ```
+
+
+## Manifest-only generation
+
+The dasher can operate in manifest-only generation, reading pre-fragmented input files and outputing DASH or HLS manifest. Look [here](asher#manifest-generation-only-mode) for more details about this mode.
