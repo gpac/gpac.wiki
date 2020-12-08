@@ -4,7 +4,7 @@
   
 Also see:  
 - the [dasher `gpac -h dash`](dasher) filter documentation  
-- [[online DASH Intro doc|DASH Introduction]].  
+- [[DASH wiki|DASH-intro]].  
   
 
 # Specifying input files  

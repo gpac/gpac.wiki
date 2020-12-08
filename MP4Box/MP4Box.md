@@ -13,7 +13,7 @@ In short, MP4Box can be used for:
 *   performing encryption of streams
 *   attaching metadata to individual streams or to the whole ISO file to produce MPEG-21 compliant or hybrid MPEG-4/MPEG-21 files
 *   editing/packaging of HEIF image files
-*   preparation of [[HTTP Adaptive Streaming|DASH Introduction]] content,
+*   preparation of [[HTTP Adaptive Streaming|DASH-intro]] content,
 *   packaging and tagging the result for streaming, download and playback on different devices (e.g. phones, tablets) or for different software (e.g. iTunes).
 
 The command-line documentation available in this subsection is based on GPAC 0.9.0; this documentation is automatically generated from the source tree on a daily basis.

@@ -57,7 +57,7 @@ Exports an HEVC file to annex B format.
 
 ## HEVC DASH
 
-All DASH operations from GPAC (client and MP4Box) are supported on HEVC, including bitstream switching modes using hev1. For more information on DASH, see [[here|DASH Introduction]].
+All DASH operations from GPAC (client and MP4Box) are supported on HEVC, including bitstream switching modes using hev1. For more information on DASH, see [[here|DASH-intro]].
 
 
 ## MPEG-2 TS support
