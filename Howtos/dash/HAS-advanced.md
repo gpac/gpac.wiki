@@ -46,7 +46,7 @@ gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:frag:SID=#PID=
 ```
 We must use chain templating here since the MP4 muxer would accept any number of input PIDs.
 
-If your sources were multiplexed AV and you want to store a multiplex, simply use the `Representation` property instead of the `PID` property, since AV streams were par of the same representation (mux):
+If your sources were multiplexed AV and you want to store a multiplex, simply use the `Representation` property instead of the `PID` property, since AV streams were part of the same representation (mux):
 ```
 gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:SID=#Representation=
 ```
@@ -81,10 +81,10 @@ gpac -i $HAS_URL dashin:forward=file @ -o route://225.1.1.0:6000
 
 The [DASH demuxer](dashin) can be configured through [-forward](dashin#forward)  to insert segment boundaries in the media pipeline - see [here](dashin#segment-bound-modes) for more details.
  Two variants of this mode exist:
-- `segb`: this enables `split_as`, DASH cue insertion (segment start signal) and fragment bounds signaling
+- `segb`: this enables `split_as`, DASH cue insertion (segment start signal) and fragment bounds signalling
 - `mani`: same as `segb` and also forward manifests (MPD, M3U8) as packet properties.
 
-This mode is quite usefull to do some media processing on a DASH session and output the same segment names/duration and fragment structure. Processing could mean transcoding, encrypting/decrypting and so on.
+This mode is quite useful to do some media processing on a DASH session and output the same segment names/duration and fragment structure. Processing could mean transcoding, encrypting/decrypting and so on.
 
 Take for example:
 
@@ -95,7 +95,7 @@ This will read the HAS session and invoke a dash muxer which will operate with t
 
 _Note_ The reframer filter is only present to avoid a direct copy of the manifest.
 
-When forcing segment boundaries signaling:
+When forcing segment boundaries signalling:
 ```
 gpac -i $HAS_URL --forward:segb reframer @ -o re_has.mpd
 ```
