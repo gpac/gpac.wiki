@@ -400,5 +400,6 @@ The segmenter will add the following properties to the output PIDs:
 * off: do not use LL-HLS  
 * br: use LL-HLS with byte-range for segment parts, pointing to full segment (DASH-LL compatible)  
 * sf: use separated files for segment parts  
+* brsf: generate two sets of manifest, one for byte-range and one for files (`_IF` added before extension of manifest)  
   
   

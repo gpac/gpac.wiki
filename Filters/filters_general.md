@@ -96,6 +96,7 @@ This will dump the video content in `dump.yuv`. The same result can be achieved 
 Specific source or sink filters may also be specified using `filterName:src=URL` or `filterName:dst=URL`.  
   
 The `src=` and `dst=` syntaxes can also be used in alias for dynamic argument cloning (see `gpac -hx alias`).  
+  
 
 ## Forcing specific filters  
 There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs.  
@@ -147,6 +148,7 @@ f:a=foo::b=bar:c::d=fun
 This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter.  
 
 # Expliciting links between filters [_LINK_]  
+  
   
 
 ## Quick links  
@@ -261,7 +263,7 @@ __Warning: If a filter PID gets connected to an explicitly loaded filter, no fur
   
 Example
 ```
-src=file.mp4 @ reframer dst=dump.mp4
+src=video.264.mp4 @ reframer dst=dump.mp4
 ```  
 This will link src `file.mp4` PID (type `file`) to dst `dump.mp4` filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
 Example
@@ -372,6 +374,10 @@ Non built-in properties are parsed as follows:
 - `bxml@FOO` will be declared as data with a value set to the binarized content of `FOO`.  
 - `FOO` will be declared as string with a value set to `FOO`.  
 - `TYPE@FOO` will be parsed according to `TYPE`. If the type is not recognized, the entire value is copied as string. See `gpac -h props` for defined types.  
+  
+User-assigned PID properties on filter `fA` will be inherited by all filters dynamically loaded to solve `fA -> fB` connection.  
+If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between fA and fB.  
+  
 
 __Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
   

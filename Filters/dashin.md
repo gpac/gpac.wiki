@@ -150,7 +150,8 @@ It is therefore not recommended for sessions stored/generated on local storage t
 * strict: strict respect of AST offset in low latency  
 * early: allow fetching segments earlier than their AST in low latency when input demux is empty  
   
-<a id="forward">__forward__</a> (enum, default: _none_): segment forwarding mode  -see filter help- none: regular DASH read  
+<a id="forward">__forward__</a> (enum, default: _none_): segment forwarding mode  -see filter help  
+* none: regular DASH read  
 * file: do not demux files and forward them as file pids (imply `segstore=mem`)  
 * segb: turn on [split_as](#split_as), segment and fragment bounds signaling and DASH cue insertion  
 * mani: same as `segb` and also forward manifests  
