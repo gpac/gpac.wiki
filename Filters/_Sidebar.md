@@ -1,16 +1,17 @@
 [**HOME**](Home) » [**Filters**](Filters)  
   
+**Filters Overview**  
+  
+[[General Filters Concepts|filters_general]]  
+[[gpac General Usage|gpac_general]]  
+[[Built-in Properties|filters_properties]]  
+
 **GPAC Configuration**  
   
 [[Configuration File|core_config]]  
 [[Global Options|core_options]]  
 [[Logging|core_logs]]  
   
-**Filters Overview**  
-  
-[[General Filters Concepts|filters_general]]  
-[[gpac General Usage|gpac_general]]  
-[[Built-in Properties|filters_properties]]  
   
 <!-- automatically generated from this point on - do not edit, patch gpac/applications/gpac/main.c -->
 **Filters Help**  
