@@ -75,9 +75,9 @@ filter::opt1=UDP://IP:PORT/:someopt=VAL::opt2=VAL2
 ```  
 This will pass `UDP://IP:PORT/:someopt=VAL` to `opt1` without inspecting it, and `VAL2` to `opt2`.  
     
-A filter may be assigned a name (for inspection purposes) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
+A filter may be assigned a name (for inspection purposes, not inherited) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
     
-A filter may be assigned a tag (any string) using `:TAG=name` option. This tag does not need to be unique, and can be used to exclude filter in link resolution.  
+A filter may be assigned a tag (any string) using `:TAG=name` option. This tag does not need to be unique, and can be used to exclude filter in link resolution. Tags are not inherited, therefore dynamically loaded filters never have a tag.  
     
 
 ## Source and Sink filters  
@@ -298,7 +298,7 @@ Example
 ```
 src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
 ```  
-This will pass the `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
+This will pass `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
 Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
 It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
 Example
@@ -309,7 +309,7 @@ This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`.
 
 # URL templating  
   
-Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with N zeros if needed. `$$` is an escape for $  
+Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with up to N zeros if needed.  
 `KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
 * num: replaced by file number if defined, 0 otherwise  
 * PID: ID of the source PID  
@@ -318,8 +318,9 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
-  
     
+`$$` is an escape for $  
+  
 Templating can be useful when encoding several qualities in one pass.  
 Example
 ```
@@ -350,10 +351,10 @@ In this case, the encoder will be cloned for each video PIDs in the source, and 
 
 # Templating filter chains  
   
-There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone`option is not enough since the muxer will always accept the input PIDs.  
+There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone` option is not enough since the muxer will always accept the input PIDs.  
 To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned.  
 
-__Warning: This feature should only be called with a single property set to `*` per source ID, results are undefined otherwise.__  
+__Warning: This feature should only be called with a single property set to `*` (or empty) per source ID, results are undefined otherwise.__  
   
 Example
 ```
@@ -376,7 +377,7 @@ Non built-in properties are parsed as follows:
 - `TYPE@FOO` will be parsed according to `TYPE`. If the type is not recognized, the entire value is copied as string. See `gpac -h props` for defined types.  
   
 User-assigned PID properties on filter `fA` will be inherited by all filters dynamically loaded to solve `fA -> fB` connection.  
-If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between fA and fB.  
+If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between `fA` and `fB`.  
   
 
 __Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
@@ -438,7 +439,7 @@ __Warning: These keywords do not apply to PID properties. Multiple keywords cann
   
 Defined keywords:  
 * $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share/gpac)  
-* $GJS: replaced by the first path from global share directory and set through [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
+* $GJS: replaced by the first path from global share directory and paths set through [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
 * $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
 * $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
 * $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created.  

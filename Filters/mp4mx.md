@@ -181,4 +181,5 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * strict: only inject recognized itunes tags  
 * all: inject all possible tags  
   
+<a id="keep_utc">__keep_utc__</a> (bool, default: _false_): force all new files and tracks to keep the source UTC creation and modification times  
   

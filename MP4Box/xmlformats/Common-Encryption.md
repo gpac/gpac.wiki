@@ -92,6 +92,7 @@ The following example shows a simple GPAC DRM system info:
 *   `keyRoll` : key selection policy and key rolling configuration. The possible values are:
     *   **idx=N** : use only key whose index is N for encrypting this track. By default, the first key is used. (Note: we use the zero-based index)
     *   **roll=N** : Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. If this option is set, each N `encrypted` samples will share the same key. The first key is assigned to the first set of samples, and key index is incremented every N samples, rolling back to 0 if greater than number of defined keys.
+    *   **rap** : roll keys at each SAP type 1 or 2 packet (closed gop) for streams having SAPs, do not roll key for others (all-intra, audio, ...)
 *   `skip_byte_block` : number of 16-bytes blocks in the clear at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
 *   `crypt_byte_block` : number of 16-bytes blocks encrypted at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
 *   `constant_IV_size` : size of constant IV used in pattern encryption mode. When not set, guessed from the size of the `constant_IV` attribute.
@@ -107,6 +108,16 @@ The following example shows a simple GPAC DRM system info:
     *   **none**: no additional sample entry is used (default)
     *   **before**: a clear sample entry is used for non-protected sample, declared before the protected sample entry in `stsd` box
     *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
+
+*   `subsamples` : allows selective encryption of subsamples. This can take one or more options, separated by a semi-colon:
+    *   **subs=a,b,c** : encrypt only VCL subsample with the given indices. (Note: we use 1-based index)
+    *   **rand[=N]** : select a subsample for encryption if rand() % N is 0 (default N is 2)
+
+*   `multikey` : enables multi key per samples. When multi-key is enabled, `keyRoll` is ignored and all defined keys are used for multikey. Possible values are:
+    *   **on**, **all** : encrypt using multi key per sample (one per subsample), rotating keys at each VCL NAL / video OBU. (Note: we use 1-based index)
+    *   **no** : do not use multi ley (default)
+    *   **roll[=N]** : use multi-key and roll the key every N VCL NAL / video OBU (a value of 0 disable key roll, using a single key for each subsample)
+
 
 ## Key Element Semantics
 The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CrypTrack` Element.

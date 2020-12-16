@@ -15,4 +15,11 @@ When the file is set per PID, the first `CryptInfo` with the same ID is used, ot
 # Options    
   
 <a id="cfile">__cfile__</a> (str): crypt file location - see filter help  
+<a id="decrypt">__decrypt__</a> (enum, default: _full_): decrypt mode (CENC only)  
+* full: decrypt everything, throwing error if keys are not found  
+* nokey: decrypt everything for which a key is found, skip decryption otherwise  
+* skip: decrypt nothing  
+  
+<a id="drop_keys">__drop_keys__</a> (uintl): consider keys with given 1-based indexes as not available (multi-key debug)  
+<a id="drop_kids">__drop_kids__</a> (strl): consider keys with given KID (as hex string) as not available (debug)  
   

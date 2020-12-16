@@ -164,9 +164,7 @@ Encrypted | bool |  | Packets for the stream are by default encrypted (however t
 OMAPreview | luint |  | OMA Preview range  | ODPR    
 CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data] | PSSH    
 CENC_SAI | mem | P | CENC SAI for the packet, formated as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes] | SAIS    
-KID | mem |  | Key ID for packets of the PID - changes are signaled through pid_set_info (no reconfigure) | SKID    
-IVSize | uint |  | IV size for packets of the PID | SAIV    
-ConstantIV | mem |  | Constant IV for packets of the PID | CBIV    
+KeyInfo | mem |  | Multi key info formatted as:  <br/> `is_mkey(u8);`  <br/>nb_keys(u16);  <br/>[  <br/>	IV_size(u8);  <br/>	KID(bin128);  <br/>	if (!IV_size) {;  <br/>		const_IV_size(u8);  <br/>		constIV(const_IV_size);  <br/>}  <br/>]  <br/>` | CBIV  `  
 CENCPattern | frac |  | CENC crypt pattern, CENC pattern, skip as frac.num crypt as frac.den | CPTR    
 CENCStore | uint |  | Storage location 4CC of SAI data | CSTR    
 CENCstsdMode | uint |  | Mode for CENC sample description when using clear samples:  <br/>* 0: single sample description is used  <br/>* 1: a clear clone of the sample description is created, inserted before the CENC sample description  <br/>* 2: a clear clone of the sample description is created, inserted after the CENC sample description | CSTM    
