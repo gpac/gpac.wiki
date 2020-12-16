@@ -128,6 +128,8 @@ If the KID attribute is not specified, the key will match any KID in the file. S
 *   `KID` : the ID of the key (KID in CENC) to use
 *    `value`: the AES-128 bit key corresponding to this KID to use. 
 *    `hlsInfo`: the associated info for HLS, must contain at least `URI="..."`  and may also contain other params of EXT-X-KEY, except `METHOD` which is set by GPAC. Multiple key options may be specified using `URI="uri1",KEYFORMAT="identity",URI="uri1",KEYFORMAT="myown"` (the code will look for `,URI` as a separator.
+*   `IV_size` : the IV sie of the key. If not set, use the one defined at the CryptTrack level.
+*   `constant_IV` : constant IV associated with key. If not set, use the one defined at the CryptTrack level.
 
 # Encrypting/Decrypting a MP4 file with GPAC
 
