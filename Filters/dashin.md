@@ -43,6 +43,8 @@ gpac -i MANIFEST_URL dashin:forward=file @ -o route://225.0.0.1:8000/
   
 _Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
   
+If the source has dependent media streams (scability) and all qualities and initialization segments need to be forwarded, add [split_as](#split_as).  
+  
 
 # Segment bound modes  
   
@@ -142,7 +144,7 @@ It is therefore not recommended for sessions stored/generated on local storage t
 <a id="speedadapt">__speedadapt__</a> (bool, default: _no_): enable adaptation based on playback speed  
 <a id="noxlink">__noxlink__</a> (bool, default: _no_): disable xlink if period has both xlink and adaptation sets  
 <a id="query">__query__</a> (str): set query string (without initial '?') to append to xlink of periods  
-<a id="split_as">__split_as__</a> (bool, default: _no_): separate all qualities into different adaptation sets and stream all qualities  
+<a id="split_as">__split_as__</a> (bool, default: _no_): separate all qualities into different adaptation sets and stream all qualities. Dependent representations (scalable) are treated as independent  
 <a id="noseek">__noseek__</a> (bool, default: _no_): disable seeking of initial segment(s) in dynamic mode (useful when UTC clocks do not match)  
 <a id="bwcheck">__bwcheck__</a> (uint, default: _5_): minimum time in milliseconds between two bandwidth checks when allowing segment download abort  
 <a id="lowlat">__lowlat__</a> (enum, default: _early_): segment scheduling policy in low latency mode  

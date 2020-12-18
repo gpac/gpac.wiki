@@ -11,7 +11,7 @@ These information can be stored at the file root level, as is the case for HEIF/
 * tkID == 0: use moov meta  
 * tkID != 0: use meta of given track  
   
-<a id="add-items">__-add-items__</a> (string): add resource to meta, with parameter syntax `file_path[:opt1:optN]`  
+<a id="add-item">__-add-item__</a> (string): add resource to meta, with parameter syntax `file_path[:opt1:optN]`  
 * file_path `this` or `self`: item is the file itself  
 * tk=tkID: meta location (file, moov, track)  
 * name=str: item name  
@@ -22,10 +22,12 @@ These information can be stored at the file root level, as is the case for HEIF/
 * ref=4cc,id: reference of type 4cc to an other item (can be set multiple times)  
 * group=id,type: indicate the id and type of an alternate group for this item  
   
-<a id="add-image">__-add-image__</a> (string): add the given file as HEIF image item, with parameter syntax `file_path[:opt1:optN]`  
+<a id="add-image">__-add-image__</a> (string): add the given file as HEIF image item, with parameter syntax `file_path[:opt1:optN]`. If `filepath` is omitted, source is the input MP4 file  
 * name, id, ref: see [-add-item](#add-item)  
 * primary: indicate that this item should be the primary item  
-* time=t: use the next sync sample after time t (float, in sec, default 0). A negative time imports ALL frames as items  
+* time=t[-e][/i]: use the next sync sample after time t (float, in sec, default 0). A negative time imports ALL intra frames as items  
+ - If `e` is set (float, in sec), import all sync samples between `t`and `e`  
+ - If `i` is set (float, in sec), sets time increment between samples to import  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  
 * image-size=wxh: force setting the image size and ignoring the bitstream info, used for grid images also  
 * rotation=a: set the rotation angle for this image to 90*a degrees anti-clockwise  
@@ -34,8 +36,10 @@ These information can be stored at the file root level, as is the case for HEIF/
 * hidden: indicate that this image item should be hidden  
 * icc_path: path to icc data to add as color info  
 * alpha: indicate that the image is an alpha image (should use ref=auxl also)  
-* tk=tkID: indicate the track ID of the source sample  
-* samp=N: indicate the sample number of the source sample. If `file_path` is `ref`, do not copy the data but refer to the final sample location. If `file_path` is `self`, `this` or not set, copy data from the track sample  
+* tk=tkID: indicate the track ID of the source sample. If 0, uses the first video track in the file  
+* samp=N: indicate the sample number of the source sample  
+* ref: do not copy the data but refer to the final sample location  
+* agrid[=AR]: creates an automatic grid from the image items present in the file, in their declaration order. The grid will __try to__ have `AR` aspect ratio if specified (float), or the aspect ratio of the source otherwise. The grid will be the primary item and all other images will be hidden  
 - any other options will be passed as options to the media importer, see [-add](#add)  
   
 <a id="add-image-grid">__-add-image-grid__</a> (string): create an image grid item, with parameter syntax `grid[:opt1:optN]`  
