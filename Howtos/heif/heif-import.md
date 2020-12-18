@@ -71,19 +71,19 @@ The video track to import from can be set using `tkID` option, otherwise the fir
 
 To import a key frame at a given sample position as item:
 ```
-MP4Box -add-image samp=26 -new image.heic
+MP4Box -add-image samp=26 source.heif
 ```
 
-To import all key frames as items position:
+To import all key frames as items position (here renaming the output file from mp4 to heif):
 ```
-MP4Box -add-image time=-1 -new image.heic
+MP4Box -add-image time=-1 source.mp4 -out images_vid.heic
 ```
 
 In the above examples, the video data is copied to the new item, which increases the file size. 
 You can change that by specifying that the item is a reference to the sample data using `ref`:
 
 ```
-MP4Box -add-image ref:time=-1/30 -new image.heic
+MP4Box -add-image ref:time=-1/30 image.heic
 ```
 In this example, the first key frame of every 30s window of the source track will be added as an item sharing the data with the track sample.
 
