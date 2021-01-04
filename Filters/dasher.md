@@ -70,6 +70,7 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * Template: overrides segmenter [template](#template) for this PID  
 * DashDur: overrides segmenter segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
+* IntraOnly: indicates input pid follows HLS EXT-X-I-FRAMES-ONLY guidelines  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced, Codec. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
     
 Example

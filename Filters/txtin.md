@@ -25,4 +25,6 @@ The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Document
 <a id="txty">__txty__</a> (uint, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
 <a id="zorder">__zorder__</a> (sint, default: _0_): default z-order of the PID  
 <a id="timescale">__timescale__</a> (uint, default: _1000_): default timescale of the PID  
+<a id="ttml_single">__ttml_single__</a> (bool, default: _false_): force importing TTML doc as a single sample  
+<a id="ttml_embed">__ttml_embed__</a> (bool, default: _false_): force embedding TTML resources (images and co) as subsamples  
   
