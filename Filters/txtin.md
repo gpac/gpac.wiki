@@ -29,8 +29,8 @@ Using [ttml_single](#ttml_single) will force the input document to result in a s
   
 By default, media resources in TTML2 documents are not included in the generated samples.  
 [ttml_embed](#ttml_embed) can be used to embed inside the TTML sample the following resources in `<head>` or `<body>`:  
-* <source>, <image>, <audio>, <font>: local URIs indicated in `src` will be loaded and `src` rewritten  
-* base64 <data>: data will be decoded, &lt;data&gt; element removed and parent &lt;source&gt; will be rewritten with `src` attribute  
+* source, image, audio, font: local URIs indicated in `src` will be loaded and `src` rewritten  
+* base64 data: data will be decoded, &lt;data&gt; element removed and parent &lt;source&gt; will be rewritten with `src` attribute  
 The embedded data is added as a subsample to the TTML frame, and the referring elements will use `src=urn:mpeg:14496-30:N` with `N` the index of the subsample.  
   
 A `subtitle zero` may be specified using [ttml_zero](#ttml_zero). This will remove all subtitles before the given time `T0`, and rewrite each subtitle begin/end `T` to `T-T0` using millisecond accuracy.  
