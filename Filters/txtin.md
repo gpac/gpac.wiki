@@ -27,15 +27,15 @@ The internal frame format is:
 By default, TTML documents are split in independent time segments by inspecting all overlapping subtitles.  
 Using [ttml_single](#ttml_single) will force the input document to result in a single frame, using [ttml_single](#ttml_single).  
   
-By default, media resources in TTML2 documents are not included in the generated samples.  
+By default, media resources are kept as declared in TTML2 documents.  
 [ttml_embed](#ttml_embed) can be used to embed inside the TTML sample the resources in `<head>` or `<body>`.  
 - for `<source>`, `<image>`, `<audio>`, `<font>`, local URIs indicated in `src` will be loaded and `src` rewritten.  
-- for `<data>` with base64 coding, the data will be decoded, `<data>` element removed and parent &lt;source&gt; will be rewritten with `src` attribute inserted.  
+- for `<data>` with base64 coding, the data will be decoded, `<data>` element removed and parent &lt;source&gt; rewritten with `src` attribute inserted.  
 The embedded data is added as a subsample to the TTML frame, and the referring elements will use `src=urn:mpeg:14496-30:N` with `N` the index of the subsample.  
   
 A `subtitle zero` may be specified using [ttml_zero](#ttml_zero). This will remove all subtitles before the given time `T0`, and rewrite each subtitle begin/end `T` to `T-T0` using millisecond accuracy.  
 
-__Warning: Tick, frames/subframes and other time metrics will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
+__Warning: Original time formating (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
   
   
 The subtitle zero time __must__ be prefixed with `T` when the option is not set as a global argument:  
