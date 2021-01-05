@@ -212,10 +212,7 @@ The following modifiers for comparisons are allowed (for any fragment format usi
 A sourceID name can also use wildcard or be empty to match a property regardless of the source filter.  
 Example
 ```
-fA fB:SID=*#ServiceID=2
-```  
-Example
-```
+fA fB:SID=*#ServiceID=2  
 fA fB:SID=#ServiceID=2
 ```  
 This indicates to match connection between `fA` and `fB` only for PIDs with a `ServiceID` property of `2`.  
@@ -358,10 +355,7 @@ __Warning: This feature should only be called with a single property set to `*` 
   
 Example
 ```
-src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*
-```  
-Example
-```
+src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*  
 src=source.ts dst=file_$ServiceID$.mp4:SID=#ServiceID=
 ```  
 In this case, each new `ServiceID` value found when connecting PIDs to the destination will create a new destination file.  

@@ -41,18 +41,9 @@ __Warning: Tick, frames/subframes and other time metrics will be lost when this 
 The subtitle zero time __must__ be prefixed with `T` when the option is not set as a global argument:  
 Example
 ```
-gpac -i test.ttml:ttml_zero=T10:00:00 [...]
-```  
-Example
-```
-MP4Box -add test.ttml:sopt:ttml_zero=T10:00:00 [...]
-```  
-Example
-```
-gpac -i test.ttml --ttml_zero=10:00:00 [...]
-```  
-Example
-```
+gpac -i test.ttml:ttml_zero=T10:00:00 [...]  
+MP4Box -add test.ttml:sopt:ttml_zero=T10:00:00 [...]  
+gpac -i test.ttml --ttml_zero=10:00:00 [...]  
 MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 ```  
   

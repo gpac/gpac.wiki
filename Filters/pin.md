@@ -19,10 +19,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 The filter can handle reading from stdin, by using `-`or `stdin` as input file name.  
 Example
 ```
-gpac -i - vout
-```  
-Example
-```
+gpac -i - vout  
 gpac -i stdin vout
 ```  
   
@@ -33,10 +30,7 @@ The filter can handle reading from named pipes. The associated protocol scheme i
 On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set.  
 Example
 ```
-dst=mypipe resolves in \\.\pipe\gpac\mypipe
-```  
-Example
-```
+dst=mypipe resolves in \\.\pipe\gpac\mypipe  
 dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
 ```  
 Any destination name starting with `\\` is used as is, with `\` translated in `/`.  

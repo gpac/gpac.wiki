@@ -15,10 +15,7 @@ The server supports both RTP over UDP delivery and RTP interleaved over RTSP del
 The filter can work as a simple output filter by specifying the [dst](#dst) option:  
 Example
 ```
-gpac -i source -o rtsp://myip/sessionname
-```  
-Example
-```
+gpac -i source -o rtsp://myip/sessionname  
 gpac -i source dst=rtsp://myip/sessionname
 ```  
 In this mode, only one session is possible. It is possible to [loop](#loop) the input source(s).  

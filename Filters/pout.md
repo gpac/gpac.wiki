@@ -17,10 +17,7 @@ The pipe name indicated in [dst](#dst) can use template mechanisms from gpac, e.
 On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set   
 Example
 ```
-dst=mypipe resolves in \\.\pipe\gpac\mypipe
-```  
-Example
-```
+dst=mypipe resolves in \\.\pipe\gpac\mypipe  
 dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
 ```  
 Any destination name starting with `\\` is used as is, with `\` translated in `/`  
