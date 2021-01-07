@@ -371,7 +371,7 @@ m2v,m2v4 | MPEG-2 Visual 422
 m1v | MPEG-1 Video    
 jpg,jpeg | JPEG Image    
 png | PNG Image    
-jp2,j2k | JPEG200 Image    
+jp2,j2k | JPEG2000 Image    
 aac | MPEG-4 AAC Audio    
 aac,aac2m | MPEG-2 AAC Audio Main    
 aac,aac2l | MPEG-2 AAC Audio Low Complexity    

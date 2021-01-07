@@ -22,5 +22,5 @@ When the file is set per PID, the first `CryptInfo` with the same ID is used, ot
   
 <a id="drop_keys">__drop_keys__</a> (uintl): consider keys with given 1-based indexes as not available (multi-key debug)  
 <a id="kids">__kids__</a> (strl): define KIDs. If `keys` is empty, consider keys with given KID (as hex string) as not available (debug)  
-<a id="keys">__keys__</a> (strl): define key values for each of the specififed KID  
+<a id="keys">__keys__</a> (strl): define key values for each of the specified KID  
   

@@ -47,4 +47,17 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="owsize">__owsize__</a> (v2di): output window size (readonly)  
 <a id="buffer_done">__buffer_done__</a> (bool): buffer done indication (readonly)  
 <a id="rebuffer">__rebuffer__</a> (luint): time at which rebuffer started, 0 if not rebuffering (readonly)  
+<a id="vflip">__vflip__</a> (enum, default: _no_, updatable): flip video (GL only)  
+* no: no flipping  
+* v: vertical flip  
+* h: horizontal flip  
+* vh: horizontal and vertical  
+* hv: same as vh  
+  
+<a id="vrot">__vrot__</a> (enum, default: _0_, updatable): rotate video by given angle  
+* 0: no rotation  
+* 90: rotate 90 degree counter clockwise  
+* 180: rotate 180 degree  
+* 270: rotate 90 degree clockwise  
+  
   
