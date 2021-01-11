@@ -18,4 +18,5 @@ This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband p
 * layer: extract non-base layer(s) only  
   
 <a id="delim">__delim__</a> (bool, default: _true_): insert AU Delimiter NAL  
+<a id="pps_inband">__pps_inband__</a> (bool, default: _false_): inject PPS at each non SAP frame, ignored if rcfg is not set  
   

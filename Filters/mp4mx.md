@@ -86,7 +86,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for NALU-based video (AVC/HEVC/...)  
 * no: paramater sets are not inband, several sample descriptions might be created  
 * all: paramater sets are inband, no param sets in sample description  
-* both: paramater sets are inband, signaled as inband, and also first set is kept in sample descripton  
+* both: paramater sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
   
 <a id="store">__store__</a> (enum, default: _inter_): file storage mode  
@@ -182,4 +182,5 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * all: inject all possible tags  
   
 <a id="keep_utc">__keep_utc__</a> (bool, default: _false_): force all new files and tracks to keep the source UTC creation and modification times  
+<a id="pps_inband">__pps_inband__</a> (bool, default: _no_): when xps_inband is set, inject PPS in each non SAP 1/2/3 sample  
   

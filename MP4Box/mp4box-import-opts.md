@@ -107,7 +107,8 @@ __layout__ (string):           specify the track layout as WxHxXxY
   * if Y=-1: the layout is moved to the bottom of the track area  
   * X and Y can be omitted: `:layout=WxH`  
   
-__rescale__ (int):             force media timescale to TS !! changes the media duration  
+__rescale__ (int):             force media timescale to TS  (int or fraction) and change the media duration  
+__sampdur__ (int):             force all samples duration (`D`) or sample durations and media timescale (`D/TS`), used to patch CFR files with broken timings  
 __timescale__ (int):           set imported media timescale to TS  
 __moovts__ (int):              set movie timescale to TS. A negative value picks the media timescale of the first track imported  
 __noedit__:                    `X` do not set edit list when importing B-frames video tracks  

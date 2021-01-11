@@ -62,4 +62,5 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="mstore_purge">__mstore_purge__</a> (uint, default: _50000_): minimum size in bytes between memory purges when reading from memory stream (pipe etc...), 0 means purge as soon as possible  
 <a id="mstore_samples">__mstore_samples__</a> (uint, default: _50_): minimum number of samples to be present before purging sample tables when reading from memory stream (pipe etc...), 0 means purge as soon as possible  
 <a id="strtxt">__strtxt__</a> (bool, default: _false_): load text tracks (apple/tx3g) as MPEG-4 streaming text tracks  
+<a id="no_xps_check">__no_xps_check__</a> (bool, default: _false_): do not extract parameter sets from AVC/HEVC/VVC samples (assumes input file is compliant)  
   
