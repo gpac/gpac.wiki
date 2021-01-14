@@ -1,0 +1,18 @@
+[**HOME**](Home) » [**Filters**](Filters) » CryptFile output
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+
+# CryptFile output  
+  
+Register name used to load filter: __cryptout__  
+This filter is not checked during graph resolution and needs explicit loading.  
+  
+This filter dispatch raw blocks from clear input files to crypted files with AES 128 CBC in PKCS7  
+  
+The filter accepts URL with scheme `gcryp://URL`, where `URL` is the URL to encrypt.  
+  
+
+# Options    
+  
+<a id="dst">__dst__</a> (cstr): location of source file  
+<a id="fullfile">__fullfile__</a> (bool, default: _false_): reassemble full file before decryption  
+  
