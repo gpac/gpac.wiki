@@ -391,6 +391,7 @@ vc1 | SMPTE VC-1 Video
 dirac | Dirac Video    
 ac3 | AC3 Audio    
 eac3 | Enhanced AC3 Audio    
+mlp | Dolby TrueHD    
 dra | DRA Audio    
 g719 | G719 Audio    
 dstca | DTS Coherent Acoustics Audio    

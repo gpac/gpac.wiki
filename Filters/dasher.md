@@ -403,4 +403,5 @@ The segmenter will add the following properties to the output PIDs:
 * sf: use separated files for segment parts  
 * brsf: generate two sets of manifest, one for byte-range and one for files (`_IF` added before extension of manifest)  
   
+<a id="hlsdrm">__hlsdrm__</a> (str): cryp file info for HLS full segment encryption  
   

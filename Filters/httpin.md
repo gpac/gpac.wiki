@@ -22,6 +22,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 * mem: stores to memory, discard once session is no longer used  
 * mem_keep: stores to memory, keep after session is reassigned but move to `mem` after first download  
 * none: no cache  
+* none_keep: stores to memory, keep after session is reassigned but move to `none` after first download  
   
 <a id="range">__range__</a> (lfrac, default: _0-0_): set byte range, as fraction  
 <a id="ext">__ext__</a> (cstr): override file extension  
