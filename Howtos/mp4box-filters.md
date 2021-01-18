@@ -17,9 +17,13 @@ At the time being, Media exporting (-raw) and encryption/decryption using -crypt
 
 # Media Importing
 
-# Customizing source parameters
+# Customizing source and mux parameters
 
-It is possible to provide additional parameters to both source and destination during an import operations. Most MP4Box parameters are mapped to the filter engine and they have roughly the same names, but the opposite is not true. 
+It is possible to provide additional parameters to both source and destination during an import operations. Most MP4Box parameters are mapped to the filter engine and they have roughly the same names, but the opposite is not true (i.e. most options of the various filters in GPAC are not mapped as MP4Box options). 
+- source options are declared using `:sopt:` separator
+- muxer options are declared using `:dopt:` separator
+ 
+All regular MP4Box options must be given before any `sopt` or `dopt`.
 
 ```
 MP4Box -add source.264:sopt:blocksize=20k:dopt:maxchunk=1M -new file.mp4

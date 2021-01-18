@@ -70,7 +70,6 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="mx">__-mx__</a>  `tkID=MX` (string): set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
 <a id="name">__-name__</a>  `tkID=NAME` (string): set track handler name to NAME (UTF-8 string)  
 <a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [-tag-list](#tag-list)  
-<a id="tag-list">__-tag-list__</a>: print the set of supported iTunes tags  
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
 * refTrack=ID: ID of the track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  

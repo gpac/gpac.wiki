@@ -25,3 +25,59 @@ Options:
 <a id="size">__-size__</a>:    signal AU size in RTP packets (MPEG-4 Systems)  
 <a id="idx">__-idx__</a>:      signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
 <a id="iod">__-iod__</a>:      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  
+
+# Tagging support  
+  
+Tags are specified as a colon-separated list `tag_name=tag_value[:tag2=val2]`  
+Setting a tag with no value or value `NULL` removes the tag.  
+Special tag value `clear` (or `reset`) removes all tags.  
+Unsupported tags can be added using their four characer code as a tag name, and string value will be assumed.  
+    
+Tags can also be loaded from a text file using `-itags filename`. The file must be in UTF8 with:  
+- lines starting with `tag_name=value` specify the start of a tag  
+- other lines specify the remainer of the last declared tag  
+    
+Supported tag names, values, types, aliases:  
+__title__ (A9nam) string (`alias` name)  
+__artist__ (A9ART) string  
+__album_artist__ (aART) string (`alias` albumArtist)  
+__album__ (A9alb) string  
+__group__ (A9grp) string (`alias` grouping)  
+__composer__ (A9com) string  
+__writer__ (A9wrt) string  
+__conductor__ (A9con) string  
+__comment__ (A9cmt) string (`alias` comments)  
+__genre__ (gnre) string (ID3 genre tag)  
+__created__ (A9day) string (`alias` releaseDate)  
+__track__ (A9trk) string  
+__tracknum__ (trkn) fraction (syntax: `A/B` or `A`, B will be 0)  
+__disk__ (disk) fraction (syntax: `A/B` or `A`, B will be 0)  
+__tempo__ (tmpo) integer  
+__complilation__ (cpil) bool (`yes` or `no`)  
+__show__ (tvsh) string (`alias` tvShow)  
+__episode_id__ (tven) string (`alias` tvEpisodeID)  
+__season__ (tvsn) integer (`alias` tvSeason)  
+__episode__ (tves) integer (`alias` tvEPisode)  
+__network__ (tvnn) string (`alias` tvNetwork)  
+__sdesc__ (desc) string (`alias` description)  
+__ldesc__ (ldes) string (`alias` longDescription)  
+__lyrics__ (A9lyr) string  
+__sort_name__ (sonm) string (`alias` sortName)  
+__sort_artist__ (soar) string (`alias` sortArtist)  
+__sort_album_artist__ (soaa) string (`alias` sortAlbumArtist)  
+__sort_album__ (soal) string (`alias` sortAlbum)  
+__sort_composer__ (soco) string (`alias` sortComposer)  
+__sort_show__ (sosn) string (`alias` sortShow)  
+__cover__ (covr) file path (`alias` artwork)  
+__copyright__ (cprt) string  
+__tool__ (A9too) string (`alias` encodingTool)  
+__encoder__ (A9enc) string (`alias` encodedBy)  
+__pdate__ (purd) string (`alias` purchaseDate)  
+__podcast__ (pcst) bool (`yes` or `no`)  
+__url__ (purl) string (`alias` podcastURL)  
+__keywords__ (kyyw) string  
+__category__ (catg) string  
+__hdvideo__ (hdvd) bool (`yes` or `no`)  
+__media__ (stik) integer (`alias` mediaType)  
+__rating__ (rtng) integer (`alias` contentRating)  
+__gapless__ (pgap) bool (`yes` or `no`)  

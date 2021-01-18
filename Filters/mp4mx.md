@@ -176,7 +176,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
 <a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-conformant files)  
 <a id="refrag">__refrag__</a> (bool, default: _false_): indicate to use track fragment defaults from initial file if any rather than computing them from PID properties (used when processing standalone segments/fragments)  
-<a id="tags">__tags__</a> (enum, default: _strict_): tag injection mode  
+<a id="itags">__itags__</a> (enum, default: _strict_): tag injection mode  
 * none: do not inject tags  
 * strict: only inject recognized itunes tags  
 * all: inject all possible tags  
