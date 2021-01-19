@@ -13,6 +13,7 @@
 - [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
 - [GPAC and Python](python)  
+- [In-place Editing](mp4box-inplace)  
 - [Filters One-Liners](filters-oneliners)  
  
 **Categories**

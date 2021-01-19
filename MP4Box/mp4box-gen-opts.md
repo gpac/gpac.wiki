@@ -113,6 +113,9 @@ _Note: If no source is set, UDTA of type CODE will be removed_
    - `-edits=re0-4/1,0,2/1`: remove edits, add single edit at 0s for 4s starting at 0s in media track and playing at speed 2  
   
   
+<a id="moovpad">__-moovpad__</a> (int): specify amount of padding to keep after moov box for later inplace editing - if 0, moov padding is disabled  
+  
+<a id="no-inplace">__-no-inplace__</a> (int): disable inplace rewrite  
 
 # Encryption/Decryption Options  
   
