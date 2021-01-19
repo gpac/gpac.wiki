@@ -31,6 +31,7 @@ For example, adding a brand and itunes tags to your `movie.mp4` file:
 MP4Box -ab TEST -itags artist=GPAC movie.mp4
 ```
 
+Tests for in-place storage are available [here](https://github.com/gpac/testsuite/blob/master/scripts/mp4box-inplace.sh).
 
 
 # Flat storage files
