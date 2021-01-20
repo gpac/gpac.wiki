@@ -44,7 +44,7 @@ We therefore recommend using interleaved storage (`moov`/ `meta`  first).
 # Interleaved files
 
 In files stored with interleaved storage (`-inter` in MP4Box), the media data is placed after the structured data (`moov` and `meta`  box) and may need shifting whenever the cumulated size of brands, moov and meta boxes changes. In order to avoid shifting when this size decreases, a `free` box is inserted before the media data.
-When this size increases, the media data is shifted if writing the structured data with overwrite the start of the media data. Otherwise, a `free` box is written between the `moov+meta` boxes and  the media data.
+When this size increases, the media data is shifted if writing the structured data will overwrite the start of the media data. Otherwise, a `free` box is written between the `moov+meta` boxes and  the media data.
 
 You can control how much free space you want to reserve for future editions by using `-moovpad` option.
    
