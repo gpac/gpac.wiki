@@ -13,12 +13,16 @@ Options:
 <a id="single">__-single__</a> (int): extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int): extract given track as raw media in __experimental__ XML streaming instructions  
 <a id="avi">__-avi__</a> (int): extract given track to an avi file  
-<a id="avi">__-avi__</a> (int): same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
-<a id="aviraw">__-aviraw__</a> (string, values: _video|audio_): extract AVI track in raw format; parameter can be `video`, `audio`or `audioN`  
+<a id="qcp">__-qcp__</a> (int): same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
+<a id="aviraw">__-aviraw__</a> (string): extract AVI track in raw format; parameter can be `video`, `audio` or `audioN`  
 <a id="saf">__-saf__</a>:      remux file to SAF multiplex  
 <a id="dvbhdemux">__-dvbhdemux__</a>: demux DVB-H file into IP Datagrams sent on the network  
 <a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
 <a id="diod">__-diod__</a>:    extract file IOD in raw format  
+<a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD.    
+
+__Warning: This is not compatible with other DASH options and does not convert associated segments__  
+  
 
 # File Dumping  
   
@@ -26,12 +30,12 @@ Options:
 MP4Box has many dump functionalities, from simple track listing to more complete reporting of special tracks.  
     
 Options:  
-<a id="stdb">__-stdb__</a>:    dump/write to stdout and assume stdout is opened in binary mode  
-<a id="stdb">__-stdb__</a>:    dump/write to stdout  and try to reopen stdout in binary mode  
+<a id="std">__-std__</a>:      dump/write to stdout and assume stdout is opened in binary mode  
+<a id="stdb">__-stdb__</a>:    dump/write to stdout and try to reopen stdout in binary mode  
 <a id="tracks">__-tracks__</a>: print the number of tracks on stdout  
 <a id="info">__-info__</a> (string): print movie info (no parameter) or track info with specified ID  
 <a id="infon">__-infon__</a> (string): print track info for given track number, 1 being the first track in the file  
-<a id="diso">__-diso__</a>:    dump IsoMedia file boxes in XML output  
+<a id="diso">__-diso__</a>,__-dmp4__: dump IsoMedia file boxes in XML output  
 <a id="dxml">__-dxml__</a>:    dump IsoMedia file boxes and known track samples in XML output  
 <a id="disox">__-disox__</a>:  dump IsoMedia file boxes except sample tables in XML output  
 <a id="keep-ods">__-keep-ods__</a>: do not translate ISOM ODs and ESDs tags (debug purpose only)  
@@ -39,8 +43,9 @@ Options:
 <a id="xmt">__-xmt__</a>:      dump scene to XMT format  
 <a id="wrl">__-wrl__</a>:      dump scene to VRML format  
 <a id="x3d">__-x3d__</a>:      dump scene to X3D XML format  
-<a id="x3dc">__-x3dc__</a>:    dump scene to X3D VRML format  
+<a id="x3dv">__-x3dv__</a>:    dump scene to X3D VRML format  
 <a id="lsr">__-lsr__</a>:      dump scene to LASeR XML (XSR) format  
+<a id="svg">__-svg__</a>:      dump scene to SVG  
 <a id="drtp">__-drtp__</a>:    dump rtp hint samples structure to XML output  
 <a id="dts">__-dts__</a>:      print sample timing, size and position in file to text output  
 <a id="dtsx">__-dtsx__</a>:    same as [-dts](#dts) but does not print offset  
@@ -54,23 +59,27 @@ Options:
 <a id="dsap">__-dsap__</a> (int): dump DASH SAP cues (see -cues) for a given track  
 <a id="dsaps">__-dsaps__</a> (int): same as [-dsap](#dsap) but only print sample number  
 <a id="dsapc">__-dsapc__</a> (int): same as [-dsap](#dsap) but only print CTS  
-<a id="dsapd">__-dsapd__</a> (int): same as [-dsap](#dsap) but only print DTS, `-dsapp` to only print presentation time  
+<a id="dsapd">__-dsapd__</a> (int): same as [-dsap](#dsap) but only print DTS  
 <a id="dsapp">__-dsapp__</a> (int): same as [-dsap](#dsap) but only print presentation time  
 <a id="dcr">__-dcr__</a>:      dump ISMACryp samples structure to XML output  
 <a id="dump-cover">__-dump-cover__</a>: extract cover art  
 <a id="dump-chap">__-dump-chap__</a>: extract chapter file as TTXT format  
 <a id="dump-chap-ogg">__-dump-chap-ogg__</a>: extract chapter file as OGG format  
 <a id="dump-chap-zoom">__-dump-chap-zoom__</a>: extract chapter file as zoom format  
-<a id="dump-udta">__-dump-udta__</a>  `[tkID:]4cc` (string): extract udta for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
+<a id="dump-udta">__-dump-udta__</a> `[tkID:]4cc`: extract udta for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
 <a id="mergevtt">__-mergevtt__</a>: merge vtt cues while dumping  
 <a id="ttxt">__-ttxt__</a> (int): convert input subtitle to GPAC TTXT format if no parameter. Otherwise, dump given text track to GPAC TTXT format  
-<a id="srt">__-srt__</a>:      convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
-<a id="rip-mpd">__-rip-mpd__</a>: download manifest and segments of an MPD. Does not work with live sessions  
+<a id="srt">__-srt__</a> (int): convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
 <a id="stat">__-stat__</a>:    generate node/field statistics for scene  
 <a id="stats">__-stats__</a>:  generate node/field statistics per Access Unit  
 <a id="statx">__-statx__</a>:  generate node/field statistics for scene after each AU  
 <a id="hash">__-hash__</a>:    generate SHA-1 Hash of the input file  
 <a id="comp">__-comp__</a> (string): replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
-<a id="bin">__-bin__</a>:      convert input XML file using NHML bitstream syntax to binary  
 <a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formated as `4cc_1,4cc_2N`  
 <a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formated as `4cc_1,4cc_2N` or `all` for all boxes  
+<a id="bin">__-bin__</a>:      convert input XML file using NHML bitstream syntax to binary  
+<a id="mpd-rip">__-mpd-rip__</a>: fetch MPD and segment to disk  
+<a id="udp-write">__-udp-write__</a> `IP[:port]`: write input name to UDP (default port 2345)  
+<a id="raw-cat">__-raw-cat__</a> (string): raw concatenation of given file with input file  
+<a id="wget">__-wget__</a> (string): fetch ressource from http(s) URL  
+<a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  

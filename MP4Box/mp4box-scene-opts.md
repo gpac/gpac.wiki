@@ -16,10 +16,11 @@ Commands with a timing of 0 in the input will modify the carousel version only (
 Commands with a timing different from 0 in the input will generate new AUs.  
     
 Options:  
-<a id="mp4">__-mp4__</a>:      specify input file is for encoding  
+<a id="mp4">__-mp4__</a>:      specify input file is for BIFS/LASeR encoding  
 <a id="def">__-def__</a>:      encode DEF names in BIFS  
-<a id="sync">__-sync__</a> (int): force BIFS sync sample generation every given time in ms (cannot be used with [-shadow](#shadow) )  
-<a id="shadow">__-shadow__</a> (int): force BIFS sync shadow sample generation every given time in ms (cannot be used with [-sync](#sync) )  
+<a id="sync">__-sync__</a> (int): force BIFS sync sample generation every given time in ms (cannot be used with [-shadow](#shadow) or [-carousel](#carousel) )  
+<a id="shadow">__-shadow__</a> (int): force BIFS sync shadow sample generation every given time in ms (cannot be used with [-sync](#sync) or [-carousel](#carousel) )  
+<a id="carousel">__-carousel__</a> (int): use bifs carousel (cannot be used with [-sync](#sync) or [-shadow](#shadow) )  
 <a id="sclog">__-sclog__</a>:  generate scene codec log file if available  
 <a id="ms">__-ms__</a> (string): import tracks from the given file  
 <a id="ctx-in">__-ctx-in__</a> (string): specify initial context (MP4/BT/XMT) file for chunk processing. Input file must be a commands-only file  
@@ -28,12 +29,14 @@ Options:
 <a id="coord-bits">__-coord-bits__</a> (int): number of bits used for encoding truncated coordinates (0 to 31, default 12) (LASeR encoding)  
 <a id="scale-bits">__-scale-bits__</a> (int): extra bits used for encoding truncated scales (0 to 4, default 0) (LASeR encoding)  
 <a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using -resolution but coord-bits and scale-bits are infered (LASeR encoding)  
+<a id="global-quant">__-global-quant__</a> (int): resolution is given as if using -resolution but the res is inferred (BIFS encoding)  
 
 # Live Scene Encoder Options  
   
 The options shall be specified as òpt_name=opt_val.  
 Options:  
   
+<a id="live">__-live__</a>:    enable live BIFS/LASeR encoder  
 <a id="dst">__-dst__</a> (string): destination IP  
 <a id="port">__-port__</a> (int, default: __7000__): destination port  
 <a id="mtu">__-mtu__</a> (int, default: __1450__): path MTU for RTP packets  
@@ -70,4 +73,6 @@ Options:
 <a id="no-grad">__-no-grad__</a>: remove all gradients from swf shapes  
 <a id="quad">__-quad__</a>:    use quadratic bezier curves instead of cubic ones  
 <a id="xlp">__-xlp__</a>:      support for lines transparency and scalability  
+<a id="ic2d">__-ic2d__</a>:    use indexed curve 2D hardcoded proto  
+<a id="same-app">__-same-app__</a>: appearance nodes are reused  
 <a id="flatten">__-flatten__</a> (number): complementary angle below which 2 lines are merged, value `0`means no flattening  

@@ -15,10 +15,10 @@ Option values:
 Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.    
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
-<a id="p">__-p__</a>:          use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  
+<a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
 <a id="old-inter">__-old-inter__</a> (number): same as [-inter](#inter) but wihout drift correction  
-<a id="tight">__-tight__</a> (number): tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  
+<a id="tight">__-tight__</a>:  tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  
 <a id="flat">__-flat__</a>:    store file with all media data first, non-interleaved. This speeds up writing time when creating new files  
 <a id="frag">__-frag__</a> (number): fragment file, producing track fragments of given duration in ms. This disables interleaving  
 <a id="out">__-out__</a> (string): specify output file name. By default input file is overwritten  
@@ -26,7 +26,7 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="co64">__-co64__</a>:    force usage of 64-bit chunk offsets for ISOBMF files  
 <a id="new">__-new__</a>:      force creation of a new destination file  
 <a id="newfs">__-newfs__</a>:  force creation of a new destination file without temp file but interleaving support  
-<a id="no-sys">__-no-sys__</a>: remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when creating regular AV content  
+<a id="no-sys">__-no-sys__</a>,__-nosys__: remove all MPEG-4 Systems info except IOD, kept for profiles. This is the default when creating regular AV content  
 <a id="no-iod">__-no-iod__</a>: remove MPEG-4 InitialObjectDescriptor from file  
 <a id="mfra">__-mfra__</a>:    insert movie fragment random offset when fragmenting file (ignored in dash mode)  
 <a id="isma">__-isma__</a>:    rewrite the file as an ISMA 1.0 file  
@@ -45,31 +45,33 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
   * Common syntax: `CHAPTERX=h:m:s[:ms or .ms]` on first line and `CHAPTERXNAME=name` on next line (reverse order accepted)  
   
 <a id="chapqt">__-chapqt__</a> (string): set chapter information from given file, using QT signaling for text tracks  
-<a id="set-track-id">__-set-track-id__</a>  `id1:id2` (string): change id of track with id1 to id2  
-<a id="swap-track-id">__-swap-track-id__</a>  `id1:id2` (string): swap the id between tracks with id1 to id2  
+<a id="set-track-id">__-set-track-id__</a> `id1:id2`: change id of track with id1 to id2  
+<a id="swap-track-id">__-swap-track-id__</a> `id1:id2`: swap the id between tracks with id1 to id2  
 <a id="rem">__-rem__</a> (int): remove given track from file  
 <a id="rap">__-rap__</a> (int): remove all non-RAP samples from given track  
 <a id="refonly">__-refonly__</a> (int): remove all non-reference pictures from given track  
 <a id="enable">__-enable__</a> (int): enable given track  
 <a id="disable">__-disable__</a> (int): disable given track  
 <a id="timescale">__-timescale__</a> (int, default: __600__): set movie timescale to given value (ticks per second)  
-<a id="lang">__-lang__</a>  `[tkID=]LAN` (string): set language. LAN is the BCP-47 code (eng, en-UK, ...). If no track ID is given, sets language to all tracks  
-<a id="delay">__-delay__</a>  `tkID=TIME` (string): set track start delay in ms or in fractional seconds (`N/D`)  
-<a id="par">__-par__</a>  `tkID=PAR` (string): set visual track pixel aspect ratio. PAR is:  
+<a id="lang">__-lang__</a> `[tkID=]LAN`: set language. LAN is the BCP-47 code (eng, en-UK, ...). If no track ID is given, sets language to all tracks  
+<a id="delay">__-delay__</a> `tkID=TIME`: set track start delay in ms or in fractional seconds (`N/D`)  
+<a id="par">__-par__</a> `tkID=PAR`: set visual track pixel aspect ratio. PAR is:  
   * N:D: set PAR to N:D in track, do not modify the bitstream  
   * wN:D: set PAR to N:D in track and try to modify the bitstream  
   * none: remove PAR info from track, do not modify the bitstream  
   * auto: retrieve PAR info from bitstream and set it in track  
   * force: force 1:1 PAR in track, do not modify the bitstream  
   
-<a id="clap">__-clap__</a>  `tkID=CLAP` (string): set visual track clean aperture. CLAP is `Wn,Wd,Hn,Hd,HOn,HOd,VOn,VOd` or `none`  
+<a id="clap">__-clap__</a> `tkID=CLAP`: set visual track clean aperture. CLAP is `Wn,Wd,Hn,Hd,HOn,HOd,VOn,VOd` or `none`  
 * n, d: numerator, denominator  
 * W, H, HO, VO: clap width, clap height, clap horizontal offset, clap vertical offset  
   
   
-<a id="mx">__-mx__</a>  `tkID=MX` (string): set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
-<a id="name">__-name__</a>  `tkID=NAME` (string): set track handler name to NAME (UTF-8 string)  
-<a id="itags">__-itags__</a>  `tag1[:tag2]` (string): set iTunes tags to file, see [-tag-list](#tag-list)  
+<a id="mx">__-mx__</a> `tkID=MX`: set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
+<a id="kind">__-kind__</a> `tkID=schemeURI=value`: set kind for the track or for all tracks using `all=schemeURI=value`  
+<a id="kind-rem">__-kind-rem__</a> `tkID=schemeURI=value`: remove kind if given schemeID for the track or for all tracks with `all=schemeURI=value`  
+<a id="name">__-name__</a> `tkID=NAME`: set track handler name to NAME (UTF-8 string)  
+<a id="itags">__-itags__</a> (string): set iTunes tags to file, see `-h tags`  
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
 * refTrack=ID: ID of the track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  
@@ -84,9 +86,9 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 <a id="group-rem-track">__-group-rem-track__</a> (int): remove given track from its group  
 <a id="group-rem">__-group-rem__</a> (int): remove the track's group  
 <a id="group-clean">__-group-clean__</a>: remove all group information from all tracks  
-<a id="ref">__-ref__</a>  `id:XXXX:refID` (string): add a reference of type 4CC from track ID to track refID  
+<a id="ref">__-ref__</a> `id:XXXX:refID`: add a reference of type 4CC from track ID to track refID  
 <a id="keep-utc">__-keep-utc__</a>: keep UTC timing in the file after edit  
-<a id="udta">__-udta__</a>  tkID:[OPTS] (string): set udta for given track or movie if tkID is 0. OPTS is a colon separated list of:  
+<a id="udta">__-udta__</a> `tkID:[OPTS]`: set udta for given track or movie if tkID is 0. OPTS is a colon separated list of:  
 * type=CODE: 4CC code of the UDTA (not needed for `box=` option)  
 * box=FILE: location of the udta data, formatted as serialized boxes  
 * box=base64,DATA: base64 encoded udta data, formatted as serialized boxes  
@@ -96,11 +98,11 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 _Note: If no source is set, UDTA of type CODE will be removed_  
   
   
-<a id="patch">__-patch__</a>  [tkID=]FILE (string): apply box patch described in FILE, for given trackID if set  
+<a id="patch">__-patch__</a> `[tkID=]FILE`: apply box patch described in FILE, for given trackID if set  
 <a id="bo">__-bo__</a>:        freeze the order of boxes in input file  
 <a id="init-seg">__-init-seg__</a> (string): use the given file as an init segment for dumping or for encryption  
 <a id="zmov">__-zmov__</a>:    compress movie box according to ISOBMFF box compression  
-<a id="edits">__-edits__</a>  tkID=EDITS (int): set edit list. The following syntax is used (no separators between entries):  
+<a id="edits">__-edits__</a> `tkID=EDITS`: set edit list. The following syntax is used (no separators between entries):  
  * `r`: removes all edits  
  * `eSTART`: add empty edit with given start time (fractional or milliseconds). START can be  
    - `VAL`: start time in milliseconds (media duration used as edit duration)  
@@ -115,7 +117,10 @@ _Note: If no source is set, UDTA of type CODE will be removed_
   
 <a id="moovpad">__-moovpad__</a> (int): specify amount of padding to keep after moov box for later inplace editing - if 0, moov padding is disabled  
   
-<a id="no-inplace">__-no-inplace__</a> (int): disable inplace rewrite  
+<a id="no-inplace">__-no-inplace__</a>: disable inplace rewrite  
+<a id="hdr">__-hdr__</a> (string): update HDR information based on given XML  
+<a id="time">__-time__</a> `[tkID=]DAY/MONTH/YEAR-H:M:S`: set movie or track creation time  
+<a id="mtime">__-mtime__</a> `tkID=DAY/MONTH/YEAR-H:M:S`: set media creation time  
 
 # Encryption/Decryption Options  
   
@@ -126,12 +131,36 @@ Image files (HEIF) can also be crypted / decrypted, using CENC only.
 Options:  
 <a id="crypt">__-crypt__</a> (string): encrypt the input file using the given `CryptFile`  
 <a id="decrypt">__-decrypt__</a> (string): decrypt the input file, potentially using the given `CryptFile`. If `CryptFile` is not given, will fail if the key management system is not supported  
-<a id="set-kms">__-set-kms__</a> (string): change ISMA/OMA KMS location for all tracks, or for a given one if `ID=kms_uri` is used  
+<a id="set-kms">__-set-kms__</a> `tkID=kms_uri`: change ISMA/OMA KMS location for a given track or for all tracks if `all=` is used  
 # Help Options
+<a id="h">__-h__</a> (string): print help  
+* general: general options help  
+* hint: hinting options help  
+* dash: DASH segmenter help  
+* split: split options help  
+* import: import options help  
+* encode: encode options help  
+* meta: meta (HEIF, MPEG-21) handling options help  
+* extract: extraction options help  
+* dump: dump options help  
+* swf: Flash (SWF) options help  
+* crypt: ISMA E&A options help  
+* format: supported formats help  
+* live: BIFS streamer help  
+* core: libgpac core options  
+* all: print all the above help screens  
+* opts: print all options  
+* tags: print supported iTunes tags  
+* cicp: print various CICP code points  
+* VAL: search for option named `VAL` (without `-` or `--`) in MP4Box, libgpac core and all filters  
+  
+  
 <a id="hx">__-hx__</a> (string): look for given string in all possible options  
 <a id="nodes">__-nodes__</a>:  list supported MPEG4 nodes  
+<a id="nodex">__-nodex__</a>:  list supported MPEG4 nodes and print nodes  
 <a id="node">__-node__</a> (string): get given MPEG4 node syntax and QP infolist  
 <a id="xnodes">__-xnodes__</a>: list supported X3D nodes  
+<a id="xnodex">__-xnodex__</a>: list supported X3D nodes and print nodes  
 <a id="xnode">__-xnode__</a> (string): get given X3D node syntax  
 <a id="snodes">__-snodes__</a>: list supported SVG nodes  
 <a id="languages">__-languages__</a>: list supported ISO 639 languages  
@@ -140,4 +169,4 @@ Options:
 <a id="fgraph">__-fgraph__</a>: print filter session graph (import/export/encrypt/decrypt/dashing)  
 <a id="v">__-v__</a>:          verbose mode  
 <a id="version">__-version__</a>: get build version  
-<a id="--">__---__</a>  INPUT: escape option if INPUT starts with `-` character  
+<a id="--">__---__</a> `INPUT`: escape option if INPUT starts with `-` character  

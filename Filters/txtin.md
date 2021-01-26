@@ -9,7 +9,7 @@ This filter may be automatically loaded during graph resolution.
 This filter reads subtitle data from inpud file PID to produce subtitle frames on a single PID.  
 The filter supports the following formats:  
 * SRT: https://en.wikipedia.org/wiki/SubRip  
-* WebVTT: https://w3c.github.io/webvtt/  
+* WebVTT: https://www.w3.org/TR/webvtt1/  
 * TTXT: https://wiki.gpac.io/TTXT-Format-Documentation  
 * QT 3GPP Text XML (TexML): Apple QT6, likely deprecated  
 * TTML: https://www.w3.org/TR/ttml2/  
@@ -24,8 +24,8 @@ The internal frame format is:
 
 # TTML Support  
   
-By default, TTML documents are split in independent time segments by inspecting all overlapping subtitles.  
-Using [ttml_single](#ttml_single) will force the input document to result in a single frame, using [ttml_single](#ttml_single).  
+By default, TTML documents are split in independent time segments by inspecting all overlapping subtitles in the body.  
+Using [ttml_single](#ttml_single) will force the input document to result in a single frame.  
   
 By default, media resources are kept as declared in TTML2 documents.  
 [ttml_embed](#ttml_embed) can be used to embed inside the TTML sample the resources in `<head>` or `<body>`.  

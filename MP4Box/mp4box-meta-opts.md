@@ -6,7 +6,7 @@ IsoMedia files can be used as generic meta-data containers, for examples storing
     
 These information can be stored at the file root level, as is the case for HEIF/IFF and MPEG-21 file formats, or at the moovie or track level for a regular movie.    
     
-<a id="set-meta">__-set-meta__</a>  `ABCD[:tk=tkID]` (string): set meta box type, with `ABCD` the four char meta type (NULL or 0 to remove meta)  
+<a id="set-meta">__-set-meta__</a> `ABCD[:tk=tkID]`: set meta box type, with `ABCD` the four char meta type (NULL or 0 to remove meta)  
 * tk not set: use root (file) meta  
 * tkID == 0: use moov meta  
 * tkID != 0: use meta of given track  
@@ -47,11 +47,11 @@ These information can be stored at the file root level, as is the case for HEIF/
 - any other options from [-add-image](#add-image) can be used  
   
   
-<a id="rem-item">__-rem-item__</a>  `item_ID[:tk=tkID]` (string): remove resource from meta  
-<a id="set-primary">__-set-primary__</a>  `item_ID[:tk=tkID]` (string): set item as primary for meta  
-<a id="set-xml">__-set-xml__</a>  `xml_file_path[:tk=tkID][:binary]` (string): set meta XML data  
-<a id="rem-xml">__-rem-xml__</a>  `[tk=tkID]` (string): remove meta XML data  
-<a id="dump-xml">__-dump-xml__</a>  `file_path[:tk=tkID]` (string): dump meta XML to file  
-<a id="dump-item">__-dump-item__</a>  `item_ID[:tk=tkID][:path=fileName]` (string): dump item to file  
+<a id="rem-item">__-rem-item__</a> `item_ID[:tk=tkID]`: remove resource from meta  
+<a id="set-primary">__-set-primary__</a> `item_ID[:tk=tkID]`: set item as primary for meta  
+<a id="set-xml">__-set-xml__</a> `xml_file_path[:tk=tkID][:binary]`: set meta XML data  
+<a id="rem-xml">__-rem-xml__</a> `[tk=tkID]`: remove meta XML data  
+<a id="dump-xml">__-dump-xml__</a> `file_path[:tk=tkID]`: dump meta XML to file  
+<a id="dump-item">__-dump-item__</a> `item_ID[:tk=tkID][:path=fileName]`: dump item to file  
 <a id="package">__-package__</a> (string): package input XML file into an ISO container, all media referenced except hyperlinks are added to file  
-<a id="package">__-package__</a> (string): package input XML file into an MPEG-U widget with ISO container, all files contained in the current folder are added to the widget package  
+<a id="mgt">__-mgt__</a> (string): package input XML file into an MPEG-U widget with ISO container, all files contained in the current folder are added to the widget package  
