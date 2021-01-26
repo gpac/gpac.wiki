@@ -37,6 +37,8 @@ Tags can also be loaded from a text file using `-itags filename`. The file must 
 - lines starting with `tag_name=value` specify the start of a tag  
 - other lines specify the remainer of the last declared tag  
     
+If tag name starts with `WM/`, the tag is added to `Xtra` box (WMA tag, string only).  
+    
 Supported tag names, values, types, aliases:  
 __title__ (A9nam) string (`alias` name)  
 __artist__ (A9ART) string  
