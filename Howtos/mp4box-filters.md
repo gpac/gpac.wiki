@@ -36,7 +36,7 @@ Any option for sources can be used, see the general [filter documentation](filte
 The filter graph can be seen by using the `fgraph` option:
 
 ```
-MP4Box -add source.264:fgraph -new file.mp4
+MP4Box -add source.aac:fgraph -new file.mp4
 
 Filters connected:
 fin (src=source.aac:gpac:importer:index_dur=0:FID=1) (1)
