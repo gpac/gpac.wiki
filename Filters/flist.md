@@ -33,7 +33,7 @@ If the sort mode is `datex` and source files are images or single frame files, t
 
 # Playlist mode  
   
-The playlist mode is activated when opening a playlist file (extension txt or m3u).  
+The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, default extensions `m3u`, `txt` or `pl`).  
 In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
 The following directives, separated with space or comma, are supported:  
 * repeat=N: repeats N times the content (hence played N+1).  

@@ -18,13 +18,9 @@ lfrac | 64/64 bit fraction
 flt | 32 bit float number    
 dbl | 64 bit float number    
 v2di | 2D 32-bit integer vector    
-v2df | 2D 32-bit float vector    
+v2d | 2D 64-bit float vector    
 v3di | 3D 32-bit integer vector    
-v3df | 3D 32-bit float vector    
 v4di | 4D 32-bit integer vector    
-v4df | 4D 32-bit float vector    
-pfmt | raw pixel format    
-afmt | raw audio format    
 str | UTF-8 string    
 mem | data buffer    
 cstr | const UTF-8 string    
@@ -34,6 +30,10 @@ strl | UTF-8 string list
 uintl | unsigned 32 bit integer list    
 sintl | signed 32 bit integer list    
 v2il | 2D 32-bit integer vector list    
+4cc | Four character code    
+4ccl | four-character codes list    
+pfmt | raw pixel format    
+afmt | raw audio format    
 cprm | color primaries, string or int value from ISO/IEC 23091-2    
 ctfc | color transfer characteristics, string or int value from ISO/IEC 23091-2    
 cmxc | color matrix coefficients, string or int value from ISO/IEC 23091-2    
@@ -63,8 +63,8 @@ Language | cstr |  | Language code: ISO639 2/3 character code or RFC 4646 | LANG
 ServiceName | str | D | Name of parent service | SNAM    
 ServiceProvider | str | D | Provider of parent service | SPRO    
 StreamType | uint |  | Media stream type | PMST    
-StreamSubtype | uint | D | Media subtype 4CC (auxiliary, pic sequence, etc ..) | PSST    
-ISOMSubtype | uint | D | ISOM media subtype 4CC (avc1 avc2...) | PIST    
+StreamSubtype | 4cc | D | Media subtype 4CC (auxiliary, pic sequence, etc ..) | PSST    
+ISOMSubtype | 4cc | D | ISOM media subtype 4CC (avc1 avc2...) | PIST    
 OrigStreamType | uint |  | Original stream type before encryption | POST    
 CodecID | uint |  | Codec ID (MPEG-4 OTI or ISOBMFF 4CC) | POTI    
 InitialObjectDescriptor | bool |  | Indicates if pid is declared in the IOD for MPEG-4 | PIOD    
@@ -133,7 +133,7 @@ DownloadSize | luint | D | Size of resource in bytes | DLSZ
 DownBytes | luint | D | Number of bytes downloaded - changes are signaled through pid info (no reconfigure) | DLBD    
 ByteRange | lfrac | D | Byte range of resource | FBRA    
 DisableProgressive | uint |  | indicates that some blocks in file need patching (replace or insertion) upon closing, potentially disabling progressive upload | NPRG    
-IsoAltBrands | uintl | D | indicates ISOBMFF brands associated with PID/file | ABRD    
+IsoAltBrands | 4ccl | D | indicates ISOBMFF brands associated with PID/file | ABRD    
 IsoBrand | uint | D | indicates ISOBMFF major brand associated with PID/file | MBRD    
 MovieTime | lfrac | D | indicates ISOBMFF movie header duration and timescale | MHTS    
 HasSync | bool | D | indicates ISOBMFF track has sync points | PSYN    
@@ -145,7 +145,7 @@ UTCTimestamp | luint | D | Timestamp corresponding to UTC date and time | UTCT
 AudioVolume | uint | D | Volume of audio | AVOL    
 AudioPan | uint | D | Balance/Pan of audio | APAN    
 AudioPriority | uint | D | Audio thread priority | APRI    
-ProtectionScheme | uint |  | Protection scheme type (4CC) used | SCHT    
+ProtectionScheme | 4cc |  | Protection scheme type (4CC) used | SCHT    
 SchemeVersion | uint |  | Protection scheme version used | SCHV    
 SchemeURI | str |  | Protection scheme URI | SCHU    
 KMS_URI | str |  | URI for key management system | KMSU    
@@ -166,7 +166,7 @@ CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)S
 CENC_SAI | mem | P | CENC SAI for the packet, formated as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes] | SAIS    
 KeyInfo | mem |  | Multi key info formatted as:  <br/> `is_mkey(u8);`  <br/>nb_keys(u16);  <br/>[  <br/>	IV_size(u8);  <br/>	KID(bin128);  <br/>	if (!IV_size) {;  <br/>		const_IV_size(u8);  <br/>		constIV(const_IV_size);  <br/>}  <br/>]  <br/>` | CBIV  `  
 CENCPattern | frac |  | CENC crypt pattern, CENC pattern, skip as frac.num crypt as frac.den | CPTR    
-CENCStore | uint |  | Storage location 4CC of SAI data | CSTR    
+CENCStore | 4cc |  | Storage location 4CC of SAI data | CSTR    
 CENCstsdMode | uint |  | Mode for CENC sample description when using clear samples:  <br/>* 0: single sample description is used  <br/>* 1: a clear clone of the sample description is created, inserted before the CENC sample description  <br/>* 2: a clear clone of the sample description is created, inserted after the CENC sample description | CSTM    
 AMRModeSet | uint |  | ModeSet for AMR and AMR-WideBand | AMST    
 SubSampleInfo | mem |  | Binary blob describing N subsamples of the sample, formatted as N [(u32)flags(u32)size(u32)codec_param(u8)priority(u8) discardable]. Subsamples for a given flag MUST appear in order, however flags can be interleaved | SUBS    
@@ -248,6 +248,11 @@ ROUTEPort | uint | D | Indicate ROUTE session port number | RSPN
 ROUTEName | str | D | Name (location) of raw file to advertise in ROUTE session | RSFN    
 ROUTECarousel | frac | D | Carousel period in seconds of raw file in ROUTE session | RSCR    
 ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | RSST    
+Stereo | uint | D | Stereo type of video | PSTT    
+Projection | uint | D | Projection type of video | PPJT    
+InitalPose | v3di | D | Initial pose for 360 video, in degrees expressed as 16.16 bits (x is yaw, y is pitch, z is roll) | PPOS    
+CMPad | uint | D | Number of pixels to pad from egde of each face in cube map | PCMP    
+EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 
 # Pixel formats  
   

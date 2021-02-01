@@ -24,8 +24,10 @@ The internal frame format is:
 
 # TTML Support  
   
-By default, TTML documents are split in independent time segments by inspecting all overlapping subtitles in the body.  
-Using [ttml_single](#ttml_single) will force the input document to result in a single frame.  
+The [ttml_dur](#ttml_dur) option controls how TTML are split into packets:  
+- if negative (default), TTML document is split in independent time segments by inspecting all overlapping subtitles in the body  
+- if 0, the input document is not split, forwarded as a single frame with `CTS` matching the first active time in document and a duration equal to the document duration  
+- if &gt;0, the input document is not split, forwarded as a single frame with `CTS=0` and the specified duration in `timescale` units.  
   
 By default, media resources are kept as declared in TTML2 documents.  
 [ttml_embed](#ttml_embed) can be used to embed inside the TTML sample the resources in `<head>` or `<body>`.  
@@ -64,7 +66,7 @@ MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 <a id="txty">__txty__</a> (uint, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
 <a id="zorder">__zorder__</a> (sint, default: _0_): default z-order of the PID  
 <a id="timescale">__timescale__</a> (uint, default: _1000_): default timescale of the PID  
-<a id="ttml_single">__ttml_single__</a> (bool, default: _false_): force single sample - see filter help  
+<a id="ttml_dur">__ttml_dur__</a> (sint, default: _-1_): force single sample mode - see filter help  
 <a id="ttml_embed">__ttml_embed__</a> (bool, default: _false_): force embedding TTML resources - see filter help  
 <a id="ttml_zero">__ttml_zero__</a> (str): set subtitle zero time for TTML - see filter help  
   
