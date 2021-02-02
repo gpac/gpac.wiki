@@ -41,7 +41,7 @@ Note that usage of CMAF packaging is independent of the DASH profile chosen.
 
 # CMAF Validation
 
-_Note_ Currently GPAC only ensures conformance of the container, not the codec level. 
+_Note: Currently GPAC only ensures conformance of the container, not the codec level._
 
 Color information, when not present in input file, is extracted from VUI if present or defaults to BT709 otherwise.
 
