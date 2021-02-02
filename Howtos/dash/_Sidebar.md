@@ -6,6 +6,7 @@
 [[Introduction|DASH-intro]]  
 [[MPEG-DASH basics|DASH-basics]]  
 [[HLS Generation|hls]]  
+[[CMAF Generation|cmaf]]  
 
 [[DASH Low Latency|dash_low_latency]]  
 [[HLS Low Latency|llhls]]  

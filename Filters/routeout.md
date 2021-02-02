@@ -59,6 +59,8 @@ In this mode, the filter allows multiple service multiplexing, identified throug
 By default, a single multicast IP is used for route sessions, each service will be assigned a different port.  
 The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PID. If not found, the default [ip](#ip) and [port](#port) will be used.  
   
+The ATSC short service name can be set using PID property `ShortServiceName`. If not found, `ServiceName` is checked, otherwise default to `GPAC`.  
+  
 
 # ROUTE mode  
   

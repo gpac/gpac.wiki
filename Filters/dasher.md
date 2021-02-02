@@ -404,4 +404,9 @@ The segmenter will add the following properties to the output PIDs:
 * brsf: generate two sets of manifest, one for byte-range and one for files (`_IF` added before extension of manifest)  
   
 <a id="hlsdrm">__hlsdrm__</a> (str): cryp file info for HLS full segment encryption  
+<a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
+* no: CMAF not enforced  
+* cmfc: use CMAF `cmfc` guidelines  
+* cmf2: use CMAF `cmf2` guidelines  
+  
   
