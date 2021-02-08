@@ -68,7 +68,7 @@ gpac -i video_tiled.hvc tilesplit @ -o dash_tiled.mpd
 
 The MPD will contain as many adaptation sets as there are tile tracks and tile base tracks in the source file. 
 
-_NOTE:_ If you want to perform tile-based adaptation, you will need to encode several motion constrained tiled videos at various qualities, and DASH them as usual. Note however that GPAC support for HEVC tiles adaptation is for now limited to videos encoded with the same configuration (same SPS/PPS/VPS), so do not  change your encoder settings too much except for the bitrate (especially, do not change the QP)  and always work with the same source video resolution/bit depth and tiling grid.
+_NOTE:_ If you want to perform tile-based adaptation, you will need to encode several motion constrained tiled videos at various qualities, and DASH them as usual. Note however that GPAC support for HEVC tiles adaptation is for now limited to videos encoded with the same configuration (same SPS/PPS/VPS), so do not change your encoder settings too much except for the bitrate (especially, do not change the QP) and always work with the same source video resolution/bit depth and tiling grid.
 
 The resulting MPD will contain as many adaptation sets are there are tile tracks and tile base tracks in one of the input video, and each tile adaptation set will contain representations for each quality specified. One such example is [available here](http://download.tsi.telecom-paristech.fr/gpac/SRD/srd_hevc/multi_rate/hevc_srd.mpd).
 
@@ -91,13 +91,13 @@ Using external Kvazaar encoding, you will need to pipe its output into GPAC and 
 ```
 MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit 
 
-gpac -i source_pipe tilesplit @ -o live.mpd 
+gpac -i source_pipe tilesplit @ -o live.mpd
 
 ```
 The drawback of this approach is that making multiple quality encodings becomes quite tricky and heavy.
 
 ### Kvazaar as a GPAC filter
-When using FFmpeg Kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling:  `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
+When using FFmpeg Kvazaar encoding in GPAC you have more flexibility as the encoder is just another filter in the chain. Options are passed through `kvazar-params` option of libavcodec. Your typical options will be, for a 3x3 tiling: `kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda` .
 
 You can then setup a filter chain (here a 1 mbps encoding):
 ```
@@ -140,19 +140,19 @@ The resulting filter graph is quite fun (use `-graph` to check it) and shows:
 - 21 output PIDs of the dasher: one for MPD, 2 x (1+3x3) media PIDs.
 
 _Note_
-In the above command, the `ffsws` filter is injected to make sure a single video conversion will be used. If not set, the PID capability negotiation will create a dedicated adaptation chain for each connection, resulting in two `ffsws` instances (working but less efficient).  
+In the above command, the `ffsws` filter is injected to make sure a single video conversion will be used. If not set, the PID capability negotiation will create a dedicated adaptation chain for each connection, resulting in two `ffsws` instances (working but less efficient).
 
 As usual, the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](dash_low_latency), or even to a [ROUTE](route) session !
 
 __Warning__
 - You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
-- You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can ommit `:rc:fintra=` and add `period=N` to Kvazaar options.
+- You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can omit `:rc:fintra=` and add `period=N` to Kvazaar options.
 
 
 
 # Content Playback
 
-In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH demuxer are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future. 
+In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH demuxer are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future.
 
 
 In regular DASH+SRD mode (i.e., each video is an independently decodable stream), each video is exposed at the player and can be inspected independently in the GUI.
