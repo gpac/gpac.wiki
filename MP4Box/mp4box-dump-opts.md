@@ -12,9 +12,8 @@ Options:
 <a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `tkID:embedded` to include media data in the WebVTT file  
 <a id="single">__-single__</a> (int): extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int): extract given track as raw media in __experimental__ XML streaming instructions  
-<a id="avi">__-avi__</a> (int): extract given track to an avi file  
+<a id="mux">__-mux__</a> (string): mux input to given destination  
 <a id="qcp">__-qcp__</a> (int): same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
-<a id="aviraw">__-aviraw__</a> (string): extract AVI track in raw format; parameter can be `video`, `audio` or `audioN`  
 <a id="saf">__-saf__</a>:      remux file to SAF multiplex  
 <a id="dvbhdemux">__-dvbhdemux__</a>: demux DVB-H file into IP Datagrams sent on the network  
 <a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
