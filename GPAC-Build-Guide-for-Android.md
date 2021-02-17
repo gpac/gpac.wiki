@@ -58,7 +58,7 @@ We should now have something like this in `/opt`:
 ```bash
 adavid@ubuntu1810:~/gpac-android$ ll /opt/
 total 8
-lrwxrwxrwx  1 root root   41 avril  1 16:14 android-ndk -> /home/adavid/gpac-android/ndk/android-ndk-r17c/
+lrwxrwxrwx  1 root root   41 avril  1 16:14 android-ndk -> /home/adavid/gpac-android/ndk/android-ndk-r13b/
 lrwxrwxrwx  1 root root   24 avril  1 16:15 android-sdk -> /home/adavid/gpac-android/sdk/
 ```
 
