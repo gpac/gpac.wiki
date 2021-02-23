@@ -54,7 +54,7 @@ The formats allowed for times specifiers are:
 * 'T'H:M:S.MS: specify time in hours, minutes, seconds and milliseconds  
 * INT: specify time in millisecond  
 * NUM/DEN: specify time in seconds as fraction  
-* FNUM: specify time as frame number  
+* 'F'NUM: specify time as frame number  
 In this mode, the timestamps are rewritten to form a continuous timeline.  
 When multiple ranges are given, the filter will try to seek if supported by source.  
 Example

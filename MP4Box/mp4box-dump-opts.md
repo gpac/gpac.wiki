@@ -6,7 +6,7 @@ MP4Box can be used to extract media tracks from MP4 files. If you need to conver
     
 Options:  
 <a id="raw">__-raw__</a> (string): extract given track in raw format when supported. Use `tkID:output=FileName` to set output file name  
-<a id="raws">__-raws__</a> (string): extract each sample of the given track to a file. Use `tkID:N`to extract the Nth sample  
+<a id="raws">__-raws__</a> (string): extract each sample of the given track to a file. Use `tkID:N` to extract the Nth sample  
 <a id="nhnt">__-nhnt__</a> (int): extract given track to [NHNT](nhntr) format  
 <a id="nhml">__-nhml__</a> (string): extract given track to [NHML](nhmlr) format. Use `tkID:full` for full NHML dump with all packet properties  
 <a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `tkID:embedded` to include media data in the WebVTT file  

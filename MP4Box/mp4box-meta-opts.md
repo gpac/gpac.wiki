@@ -26,7 +26,7 @@ These information can be stored at the file root level, as is the case for HEIF/
 * name, id, ref: see [-add-item](#add-item)  
 * primary: indicate that this item should be the primary item  
 * time=t[-e][/i]: use the next sync sample after time t (float, in sec, default 0). A negative time imports ALL intra frames as items  
- - If `e` is set (float, in sec), import all sync samples between `t`and `e`  
+ - If `e` is set (float, in sec), import all sync samples between `t` and `e`  
  - If `i` is set (float, in sec), sets time increment between samples to import  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  
 * image-size=wxh: force setting the image size and ignoring the bitstream info, used for grid images also  

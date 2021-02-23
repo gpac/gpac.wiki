@@ -75,4 +75,4 @@ Options:
 <a id="xlp">__-xlp__</a>:      support for lines transparency and scalability  
 <a id="ic2d">__-ic2d__</a>:    use indexed curve 2D hardcoded proto  
 <a id="same-app">__-same-app__</a>: appearance nodes are reused  
-<a id="flatten">__-flatten__</a> (number): complementary angle below which 2 lines are merged, value `0`means no flattening  
+<a id="flatten">__-flatten__</a> (number): complementary angle below which 2 lines are merged, value `0` means no flattening  

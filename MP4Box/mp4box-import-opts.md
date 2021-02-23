@@ -190,7 +190,7 @@ _Note: `sopt`, `dopt` and `@f` must be placed after all other options._
 # Global import options  
   
 <a id="add">__-add__</a> (string): add given file tracks to file. Multiple inputs can be specified using `+`, eg `-add url1+url2`  
-<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`(eg `-cat url1+url2).  `  
+<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`, eg `-cat url1+url2`.    
 _Note: This aligns initial timestamp of the file to be concatenated_  
 <a id="catx">__-catx__</a> (string): same as [-cat](#cat) but new tracks can be imported before concatenation by specifying `+ADD_COMMAND` where `ADD_COMMAND` is a regular [-add](#add) syntax  
 <a id="catpl">__-catpl__</a> (string): concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).    

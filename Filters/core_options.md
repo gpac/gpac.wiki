@@ -44,6 +44,9 @@
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
 <a id="dm-threads">__-dm-threads__</a>: force using threads for async download requests rather than session scheduler  
 <a id="cte-rate-wnd">__-cte-rate-wnd__</a> (int, default: __20__): set window analysis length in milliseconds for chunk-transfer encoding rate estimation  
+<a id="no-h2">__-no-h2__</a>:  disable HTTP2  
+<a id="no-h2c">__-no-h2c__</a>: disable HTTP2 upgrade (i.e. over non-TLS)  
+<a id="h2-copy">__-h2-copy__</a>: enable intermediate copy of data in nghttp2 (default is disabled but may report as broken frames in wireshark)  
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  

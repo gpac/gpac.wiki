@@ -14,9 +14,9 @@ Each filter exposes a set of argument to configure itself, using property types 
 
 # Property format  
   
-* boolean: formatted as `yes`|`true`|`1` or `no`|`false`|`0`  
+* boolean: formatted as `yes`,`true`,`1` or `no`,`false`,`0`  
 * enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
-* 1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`|`K` (x 1000) or `m`|`M` (x 1000000) or `g`|`G` (x 1000000000) or `sec` (x 1000) or `min` (x 60000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
+* 1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`,`K` (x 1000) or `m`,`M` (x 1000000) or `g`,`G` (x 1000000000) or `sec` (x 1000) or `min` (x 60000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
 * fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
 * unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
 * N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
@@ -196,7 +196,7 @@ _Note: A filter with sourceID set cannot get input from filters with no IDs._
 A sourceID name can be further extended using fragment identifier (`#` by default):  
 * name#PIDNAME: accepts only PID(s) with name `PIDNAME`  
 * name#TYPE: accepts only PIDs of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
-* name#TYPEN: accepts only `N`th PID of matching type from source  
+* name#TYPEN: accepts only `N` (1-based index) PID of matching type from source (eg `video2` to only accept second video PID)  
 * name#TAG=VAL: accepts the PID if its parent filter has no tag or a tag matching `VAL`  
 * name#P4CC=VAL: accepts only PIDs with property matching `VAL`.  
 * name#PName=VAL: same as above, using the builtin name corresponding to the property.  
@@ -295,7 +295,7 @@ Example
 ```
 src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
 ```  
-This will pass `:OPTFOO` to all filters loaded between `file.mp4`source and `file.aac` destination, but not `OPTBAR`  
+This will pass `:OPTFOO` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTBAR`  
 Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
 It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
 Example

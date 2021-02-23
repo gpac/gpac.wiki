@@ -12,7 +12,7 @@
 <a id="logs">__-logs__</a> (string): set log tools and levels.    
     
 You can independently log different tools involved in a session.    
-log_args is formatted as a ':'-separated list of `toolX[:toolZ]@levelX`    
+log_args is formatted as a colon (':') separated list of `toolX[:toolZ]@levelX`    
 `levelX` can be one of:  
 * quiet: skip logs  
 * error: logs only error messages  

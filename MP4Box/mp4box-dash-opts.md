@@ -108,7 +108,7 @@ __Warning: this does not  modify generated files location__
 <a id="mvex-after-traks">__-mvex-after-traks__</a>: store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
 <a id="sdtp-traf">__-sdtp-traf__</a> (int): use `sdtp` box in `traf` (Smooth-like)  
 * no: do not use sdtp  
-* sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
+* sdtp: use sdtp box to indicate sample dependencies and do not write info in trun sample flags  
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
   
   

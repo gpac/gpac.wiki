@@ -33,7 +33,7 @@ When enabled, a GET on a directory will return a simple HTML listing of the cont
 
 # Simple HTTP server  
   
-In this mode, the filter doesn't need any input connection and exposes all files in the directories given by [rdirs](#rdirs).  
+In this mode, the filter does not need any input connection and exposes all files in the directories given by [rdirs](#rdirs).  
 PUT and POST methods are only supported if a write directory is specified by [wdir](#wdir) option.  
 Example
 ```
@@ -57,7 +57,7 @@ This sets up a read-write server running on [port](#port) 8080.
 # HTTP server sink  
   
 In this mode, the filter will forward input PIDs to connected clients, trashing the data if no client is connected unless [hold](#hold) is specified.  
-The filter doesn't use any read directory in this mode.  
+The filter does not use any read directory in this mode.  
 This mode is mostly usefull to setup live HTTP streaming of media sessions such as MP3, MPEG-2 TS or other muxed representations:  
 Example
 ```
@@ -132,7 +132,7 @@ The server currently only operates in either HTTPS or HTTP mode and cannot run b
 # Options    
   
 <a id="dst">__dst__</a> (cstr): location of destination resource - see filter help  
-<a id="port">__port__</a> (uint, default: _80_): server port  
+<a id="port">__port__</a> (uint, default: _0_): server port  
 <a id="ifce">__ifce__</a> (str): default network inteface to use  
 <a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read - see filter help  
 <a id="wdir">__wdir__</a> (str): directory to expose for write - see filter help  
@@ -158,6 +158,6 @@ The server currently only operates in either HTTPS or HTTP mode and cannot run b
 <a id="dlist">__dlist__</a> (bool, default: _false_): enable HTML listing for GET requests on directories  
 <a id="sutc">__sutc__</a> (bool, default: _false_): insert server UTC in response headers as `Server-UTC: VAL_IN_MS`  
 <a id="cors">__cors__</a> (bool, default: _false_): insert CORS header allowing all domains  
-<a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC`logs file writing start/end  
+<a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC` logs file writing start/end  
 <a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode - see filter help  
   

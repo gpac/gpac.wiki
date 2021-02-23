@@ -64,7 +64,7 @@ gpac -i MANIFEST_URL:forward=segb cecrypt:cfile=DRM.xml @ -o encrypted/live.m3u8
 ```  
 This will encrypt an existing DASH session and republish it as HLS, using same segment names and boundaries.  
   
-This mode will force [noseek](#noseek) to `true` to ensure the first segment fetched is complete, and [split_as](#split_as) to `true`to fetch all qualities.  
+This mode will force [noseek](#noseek) to `true` to ensure the first segment fetched is complete, and [split_as](#split_as) to `true` to fetch all qualities.  
   
 Each first packet of a segment will have the following properties attached:  
 * `CueStart`: to indicate this is a segment start (set by demuxer if it offers `sigfrag` option)  
@@ -140,7 +140,7 @@ It is therefore not recommended for sessions stored/generated on local storage t
 <a id="exp_threshold">__exp_threshold__</a> (uint, default: _100_): delay in millisconds to wait after the segment AvailabilityEndDate before considering the segment lost  
 <a id="switch_count">__switch_count__</a> (uint, default: _1_): indicate how many segments the client shall wait before switching up bandwidth. If 0, switch will happen as soon as the bandwidth is enough, but this is more prone to network variations  
 <a id="aggressive">__aggressive__</a> (bool, default: _no_): if enabled, switching algo targets the closest bandwidth fitting the available download rate. If no, switching algo targets the lowest bitrate representation that is above the currently played (eg does not try to switch to max bandwidth)  
-<a id="debug_as">__debug_as__</a> (uint, default: _-1_): play only the adaptation set indicated by its index in the MPD; if negative, all sets are used  
+<a id="debug_as">__debug_as__</a> (uintl): play only the adaptation sets indicated by their indices (0-based) in the MPD  
 <a id="speedadapt">__speedadapt__</a> (bool, default: _no_): enable adaptation based on playback speed  
 <a id="noxlink">__noxlink__</a> (bool, default: _no_): disable xlink if period has both xlink and adaptation sets  
 <a id="query">__query__</a> (str): set query string (without initial '?') to append to xlink of periods  

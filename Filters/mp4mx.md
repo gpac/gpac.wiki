@@ -140,7 +140,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="mvex">__mvex__</a> (bool, default: _false_): set mvex after tracks  
 <a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use sdtp in traf rather than using flags in trun sample entries  
 * no: do not use sdtp  
-* sdtp: use sdtp box to indicate sample dependencies and don't write info in trun sample flags  
+* sdtp: use sdtp box to indicate sample dependencies and do not write info in trun sample flags  
 * both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
   
 <a id="trackid">__trackid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  

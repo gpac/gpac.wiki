@@ -29,7 +29,7 @@ In this mode, it is the caller responsibility to set coordinates so that all til
 
 ## Spatial Relationship Description (SRD)  
   
-The filter will create an `SRDMap` property in the output PID if `SRDRef` and `SRD`or `CropOrigin` are set on all input PIDs.  
+The filter will create an `SRDMap` property in the output PID if `SRDRef` and `SRD` or `CropOrigin` are set on all input PIDs.  
 The `SRDMap` allows forwarding the logical sources `SRD` in the merged PID.  
 The output pid `SRDRef` is set to the output video size.  
 The input `SRDRef` and `SRD` are usually specified in DASH MPD, but can be manually assigned to inputs.  

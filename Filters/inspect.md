@@ -72,7 +72,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="props">__props__</a> (bool, default: _true_, updatable): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
 <a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_WARNING_ heavy!), ignored when [fmt](#fmt) is set (see filter help)  
 <a id="fmt">__fmt__</a> (str, updatable): set packet dump format (see filter help)  
-<a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$ 'or "pid."  
+<a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$' or "pid"  
 <a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
 <a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
 <a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  

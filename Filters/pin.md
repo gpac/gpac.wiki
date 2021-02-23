@@ -16,7 +16,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
 
 # stdin pipe  
   
-The filter can handle reading from stdin, by using `-`or `stdin` as input file name.  
+The filter can handle reading from stdin, by using `-` or `stdin` as input file name.  
 Example
 ```
 gpac -i - vout  

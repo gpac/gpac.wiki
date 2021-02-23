@@ -45,7 +45,7 @@ Multi-view output forces usage of [copy](#copy) mode.
 The audio PID is assigned the name `audio` and ID `1`.  
 If a single video PID is produced, it is assigned the name `video` and ID `2`.  
 If multiple video PIDs are produced, they are assigned the names `videoN` and ID `N+1`, N in [1, sizes].  
-If multiple [views](#views) are generated, they are assigned the names `videoN_vK` and ID `N*views+K-1, N in [1,sizes], K in [1, views].`  
+If multiple [views](#views) are generated, they are assigned the names `videoN_vK` and ID `N*views+K-1`, N in [1, sizes], K in [1, views].  
   
   
 

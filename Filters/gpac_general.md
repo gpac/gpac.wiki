@@ -28,7 +28,7 @@ The possible options for gpac are:
 <a id="k">__-k__</a>:          enable keyboard interaction from command line  
 <a id="r">__-r__</a> (string): enable reporting  
 * r: runtime reporting  
-* r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx`for ISOBMFF muxer only  
+* r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx` for ISOBMFF muxer only  
 * r=: only print final report  
   
 <a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to separate various arguments  
