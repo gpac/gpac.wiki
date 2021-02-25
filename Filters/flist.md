@@ -43,7 +43,7 @@ The following directives, separated with space or comma, are supported:
 * repeat=N: repeats N times the content (hence played N+1).  
 * start=T: tries to play the file from start time T seconds (double format only). This may not work with some files/formats not supporting seeking.  
 * stop=T: stops source playback after T seconds (double format only). This works on any source (implemented independently from seek support).  
-* cat: specifies that the following entry should be concatenated to the previous source rather than opening a new source. This can optionnally specify a byte range if desired, otherwise the full file is concatenated.  
+* cat: specifies that the following entry should be concatenated to the previous source rather than opening a new source. This can optionally specify a byte range if desired, otherwise the full file is concatenated.  
 * srange=T: when cat is set, indicates the start T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
 * send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
   
@@ -56,7 +56,7 @@ Additional pid properties can be added per source (see `gpac -h doc`), but are v
   
 The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
 
-__Warning: There shall not be any other space/tab characters.__  
+__Warning: There shall not be any other space/tab characters between sources.__  
   
 Example
 ```
@@ -67,7 +67,7 @@ audio.mp4 && video.mp4
 Each URL can be followed by a chain of one or more filters, using the `@` link directive as used in gpac (see `gpac -h doc`).  
 A negative link index (e.g. `@-1`) can be used to setup a new filter chain starting from the last specified source in the line.  
 
-__Warning: There shall not be any other space/tab characters.__  
+__Warning: There shall be a single character, with value space (' '), before and after each link directive.__  
   
   
 Example
