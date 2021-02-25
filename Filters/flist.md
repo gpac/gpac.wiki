@@ -29,12 +29,16 @@ If the sort mode is `datex` and source files are images or single frame files, t
 - the first frame is assigned a timestamp of 0  
 - each frame (coming from each file) is assigned a duration equal to the difference of modification time between the file and the next file  
 - the last frame is assigned the same duration as the previous one  
-  
 
 # Playlist mode  
   
 The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, default extensions `m3u`, `txt` or `pl`).  
 In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
+  
+The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
+If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
+
+## Playlist directives  
 The following directives, separated with space or comma, are supported:  
 * repeat=N: repeats N times the content (hence played N+1).  
 * start=T: tries to play the file from start time T seconds (double format only). This may not work with some files/formats not supporting seeking.  
@@ -45,17 +49,60 @@ The following directives, separated with space or comma, are supported:
   
 _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO objects, the concatenation will be automatically detected._  
   
+
+## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  
 Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
   
 The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
+
+__Warning: There shall not be any other space/tab characters.__  
+  
 Example
 ```
 audio.mp4 && video.mp4
 ```  
+
+## Source with filter chains  
+Each URL can be followed by a chain of one or more filters, using the `@` link directive as used in gpac (see `gpac -h doc`).  
+A negative link index (e.g. `@-1`) can be used to setup a new filter chain starting from the last specified source in the line.  
+
+__Warning: There shall not be any other space/tab characters.__  
   
-The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
-If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
+  
+Example
+```
+src.mp4 @ reframer:rt=on
+```  
+This will inject a refamer with real-time regulation between source and `flist` filter.  
+Example
+```
+src.mp4 @ reframer:saps=1 @1 reframer:saps=0,2,3  
+src.mp4 @ reframer:saps=1 @-1 reframer:saps=0,2,3
+```  
+This will inject a refamer filtering only SAP1 frames and a reframer filtering only non-SAP1 frames between source and `flist` filter  
+  
+Link options can be specified (see `gpac -h doc`).  
+Example
+```
+src.mp4 @#video reframer:rt=on
+```  
+This will inject a refamer with real-time regulation between video pid of source and `flist` filter.  
+  
+When using filter chains, the `flist` filter will only accept PIDs from the last declared filter in the chain.  
+In order to accept other PIDs from the source, you must specify a final link directive with no following filter.  
+Example
+```
+src.mp4 @#video reframer:rt=on @-1#audio
+```  
+This will inject a refamer with real-time regulation between video pid of source and `flist` filter, and will also allow audio pids from source to connect to `flist` filter.  
+  
+The empty link directive can also be used on the last declared filter  
+Example
+```
+src.mp4 @ reframer:rt=on @#audio
+```  
+This will inject a refamer with real-time regulation between source and `flist` filter and only connect audio pids to `flist` filter.  
   
   
 
