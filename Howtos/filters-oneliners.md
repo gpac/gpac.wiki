@@ -22,7 +22,7 @@ GPAC filters can use either:
 - global options, eg `--foo`, applying to each instance of any filter defining the `foo` option,
 - local options to a given filter and any filters dynamically loaded, eg `:foo`. This is called [argument inheriting](filters_general#arguments-inheriting).  
 
-_NOTE_ This page is under permanent construction, feel free to contribute !
+_NOTE This page is under permanent construction, feel free to contribute !_
 
 # Source Inspection
 
@@ -166,5 +166,5 @@ Video only playback  - _see [howto](filters-playback)_
 Audio only playback  - _see [howto](filters-playback)_  
 `gpac -i source aout`
 
-GUI playback  - _see [howto](filters-playback)_  
+Single-threaded GUI playback  - _see [howto](filters-playback)_  
 `gpac -gui source`

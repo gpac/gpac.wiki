@@ -9,6 +9,7 @@
 - [MP4Box and filters](mp4box-filters)  
 - [Custom ISOBMFF files](custom-boxes)
 - [Simulating Real-Time sources](realtime)
+- [Using Playlists](playlist)  
 - [ROUTE & ATSC3.0 services](route)  
 - [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
