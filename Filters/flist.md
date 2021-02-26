@@ -34,21 +34,22 @@ If the sort mode is `datex` and source files are images or single frame files, t
   
 The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, default extensions `m3u`, `txt` or `pl`).  
 In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
+Lines stating with `##` are ignored.  
   
 The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
 
 ## Playlist directives  
-The following directives, separated with space or comma, are supported:  
+A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
 * repeat=N: repeats N times the content (hence played N+1).  
 * start=T: tries to play the file from start time T seconds (double format only). This may not work with some files/formats not supporting seeking.  
 * stop=T: stops source playback after T seconds (double format only). This works on any source (implemented independently from seek support).  
 * cat: specifies that the following entry should be concatenated to the previous source rather than opening a new source. This can optionally specify a byte range if desired, otherwise the full file is concatenated.  
+_Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO objects, the concatenation will be automatically detected._  
 * srange=T: when cat is set, indicates the start T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
 * send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
-  
-_Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO objects, the concatenation will be automatically detected._  
-  
+* props=STR: assigns properties described in `STR` to all pids coming from the listed sources on next line. `STR` is formatted according to `gpac -h doc` using the default parameter set.  
+* del: specifies that the source file(s) must be deleted once processed, true by default is [fdel](#fdel) is set.  
 
 ## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  
@@ -122,4 +123,5 @@ This will inject a refamer with real-time regulation between source and `flist` 
 * datex: sort by increasing modification time - see filter help  
   
 <a id="sigcues">__sigcues__</a> (bool, default: _false_): inject CueStart property at each source begin (new or repeated) for DASHing  
+<a id="fdel">__fdel__</a> (bool, default: _false_): delete source files after processing in playlist mode (does not delete the playlist)  
   
