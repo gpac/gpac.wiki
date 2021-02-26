@@ -8,7 +8,7 @@ We discuss here how to use the [flist](flist) filter to deal with playlists in G
 The filter is designed to concatenate media streams coming from a sequence of sources into a continuous timeline.
 It can operate in file list mode or as a processor for playlists files with extension `txt` or `m3u`.
 
-In both modes, when switching sources, the filter will match streams (PIDs) based on their streamtype values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of tream state.
+In both modes, when switching sources, the filter will match streams (PIDs) based on their stream type values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of tream state.
 
 The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest time ( timestamp+duration) of the last source. 
 
@@ -38,7 +38,7 @@ The above command will gather all files with extension `png` in directory `image
 # Playlist mode
 
 ## General usage
-The playlist mode allows you to build complex source sequences. Think of it as piping the output of several sequential `gpac` exectutions into a consuming `gpac` instance.
+The playlist mode allows you to build complex source sequences. Think of it as piping the output of several sequential `gpac` executions into a consuming `gpac` instance.
 
  
 ```
@@ -100,7 +100,7 @@ file2.aac
 ```
 This will only activate the AAC encoder for the `file.mp3` source. When `file2.aac` is queued for playback, the transcoding chain used for `file.mp3` will be unloaded. 
 
-The following describes a sequence of source to be used as input to a DASH multi-period session:  
+The following describes a sequence of sources to be used as input to a DASH multi-period session:  
 ```
 //begin mixed.m3u
 #props=#Period=1
@@ -113,14 +113,14 @@ vid2.mp4 && audio2.mp4:#Language=en && audio2_fr.mp4:#Language=fr
 vid3.mp4
 //end playlist
 ```
-This will result in a DASH MPD with three periods, the first (resp. third) period containing media from `vid1.mp4` and the second period containg media from `vid2.mp4`, `audio2.mp4` and `audio2_fr.mp4`.
+This will result in a DASH MPD with three periods, the first (resp. third) period containing media from `vid1.mp4` (resp. `vid3.mp4`) and the second period containing media from `vid2.mp4`, `audio2.mp4` and `audio2_fr.mp4`.
  
 Note that audio sources override their language definitions. We also use here the `props` option to signal the DASH period ID of each source globally, rather than copying it for each source. 
 
 __Warning The set of separators is the default one of gpac, and cannot be modified__
 
 
-The playlist mode can also be used to generate DASH/HLS segmentation cues, instructing the dasher to generate segments matching the boundaries of the source files. This can be usefull when your encoder performs some optimized scene cut and generates segments with variable duration.
+The playlist mode can also be used to generate DASH/HLS segmentation cues, instructing the dasher to generate segments matching the boundaries of the source files. This can be useful when your encoder performs some optimized scene cut and generates segments with variable duration.
  
 ```
 
@@ -132,7 +132,7 @@ v3.264 && a3.aac
 
 gpac -i playlist.m3u:sigcues -o dash.mpd
 ```
-The DASH session will in that case only have 3 segments containg v1/a1,  v2/a2 and v3/a3 (obviously, make sure vX and aX have the same duration ...).
+The DASH session will in that case only have 3 segments containing v1/a1,  v2/a2 and v3/a3 (obviously, make sure vX and aX have the same duration ...).
 
 
 ## Live playlists
@@ -154,7 +154,7 @@ s6.mp4
 //end playlist
 ```
 
-The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the begining of the playlist. For example if you have files of an average 10s duration being received, producing a playlist with only a single line containing the next file to play is enough (but make sur you produce this playlist once the incoming file is written to disk).
+The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the beginning of the playlist. For example if you have files of an average 10s duration being received, producing a playlist with only a single line containing the next file to play is enough; you must however ensure that you produce this playlist only once the incoming file is written to disk.
 
 You can also instruct the filter to delete each source once processed, either for the entire playlist using [fdel](flist#fdel), or per source using `del` option:
 
