@@ -32,7 +32,7 @@ Check if a file is supported and get quick information on the file - _see [filte
 Check if a file is supported and get all possible media stream states in the file (codec change & co)  - _see [filter](inspect), [howto](inspecting)_  
 `gpac -i source inspect:allp`
 
-Dump all packets info of a file from 60 to 80 seconds, listing one stream after the other  - _see  [filter](inspect)_
+Dump all packets info of a file from 60 to 80 seconds, listing one stream after the other  - _see  [filter](inspect)_  
 `gpac -i source inspect:deep:start=60:dur=20:interleave=false`
 
 Dump CTS, DTS, random access and size of packets of a file to a log file - _see [filter](inspect), [howto](inspecting)_  
@@ -46,69 +46,69 @@ _Note_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-op
 
 # Dumping and decoding
 
-Extract AVC track - _see [filter](writegen)_
+Extract AVC track - _see [filter](writegen)_  
  `gpac -i source -o dst.264`
 
-Extract AAC track - _see [filter](writegen)_
+Extract AAC track - _see [filter](writegen)_  
  `gpac -i source -o dst.aac`
 
-Decode AAC track to 16 bit pcm - _see [filter](writegen)_
+Decode AAC track to 16 bit pcm - _see [filter](writegen)_  
  `gpac -i source -o dst.wav`
 
-Decode AVC track to YUV 420 - _see [filter](writegen)_
+Decode AVC track to YUV 420 - _see [filter](writegen)_  
  `gpac -i source -o dst_$Width_$Height$.yuv`
 
-Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)_
+Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)_  
  `gpac -i source -o dst_$Width_$Height$.yuv:start=2:dur=1`
 
-Extract all tracks - _see [filter](writegen)_
+Extract all tracks - _see [filter](writegen)_  
  `gpac -i source reframer @ -o dump_$ID$:dynext:clone`
 
 # Muxing
 
-Mux sources to MP4 - _see [filter](mp4mx)_
+Mux sources to MP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4`
 
 
-Mux sources to fMP4 - _see [filter](mp4mx)_
+Mux sources to fMP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4:frag`
 
-Mux sources to single program MPEG-2 TS - _see [filter](m2tsmx)_
+Mux sources to single program MPEG-2 TS - _see [filter](m2tsmx)_  
  `gpac -i source -i source2 -o dst.ts`
 
-Mux sources to MPEG-2 TS, specifying service ID - _see [filter](m2tsmx)_
+Mux sources to MPEG-2 TS, specifying service ID - _see [filter](m2tsmx)_  
  `gpac -i source:#ServiceID=1 -i source2:#ServiceID=2 -o dst.ts`
 
-Mux sources to MPEG-2 TS with a target mux rate - _see [filter](m2tsmx)_
+Mux sources to MPEG-2 TS with a target mux rate - _see [filter](m2tsmx)_  
  `gpac -i source:#ServiceID=1 -i source2:#ServiceID=2 -o dst.ts:rate=10m`
 
-Mux sources to MKV (for builds with FFMPEG support) - _see [filter](ffmx)_
+Mux sources to MKV (for builds with FFMPEG support) - _see [filter](ffmx)_  
  `gpac -i source -o dst.mkv`
 
 
 # Encoding
 
-Encode an MP3 to an AAC file at 100 kbps - _see [filter](ffenc)_
+Encode an MP3 to an AAC file at 100 kbps - _see [filter](ffenc)_  
  `gpac -i source.mp3 -o dst.aac:b=100k`
 
-Encode an MP3 to AAC in MP4 file at 100 kbps - _see [filter](ffenc)_
+Encode an MP3 to AAC in MP4 file at 100 kbps - _see [filter](ffenc)_  
  `gpac -i source.mp3 enc:c=aac:b=100k -o dst.mp4`
 
-Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc)_
+Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc)_  
  `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=2:FID=2 -o dst.mp4::SID=1,2`
 
 
-Setting FFmpeg and x264 options - _see [filter](ffenc)_
+Setting FFmpeg and x264 options - _see [filter](ffenc)_  
  `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 @ -o dst.mp4`
 
 
 # Piping
 
-Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_
+Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
  `gpac -i - @#video reframer:saps=1 @ -o stdout:ext=264`
 
 
-Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filter](pout)   [howto](pipes)_  
+Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filter](pout)   [howto](pipes)_   
  `gpac -i udp://234.0.0.1:1234 -o pipe://mypipe:ext=mp4:mkp:frag`
 
 
