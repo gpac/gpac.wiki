@@ -104,12 +104,17 @@ The following describes a sequence of source to be used as input to a DASH multi
 ```
 //begin mixed.m3u
 #props=#Period=1
-vid.mp4 && audio.mp4:#Language=en && audio_fr.mp4:#Language=fr
+vid1.mp4
 
 #props=#Period=2
 vid2.mp4 && audio2.mp4:#Language=en && audio2_fr.mp4:#Language=fr
+
+#props=#Period=1
+vid3.mp4
 //end playlist
 ```
+This will result in a DASH MPD with three periods, the first (resp. third) period containing media from `vid1.mp4` and the second period containg media from `vid2.mp4`, `audio2.mp4` and `audio2_fr.mp4`.
+ 
 Note that audio sources override their language definitions. We also use here the `props` option to signal the DASH period ID of each source globally, rather than copying it for each source. 
 
 __Warning The set of separators is the default one of gpac, and cannot be modified__
