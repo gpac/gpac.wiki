@@ -10,7 +10,7 @@ It can operate in file list mode or as a processor for playlists files with exte
 
 In both modes, when switching sources, the filter will match streams (PIDs) based on their streamtype values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of tream state.
 
-The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest timestamp of the last source. 
+The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest time ( timestamp+duration) of the last source. 
 
 
 # File list mode
@@ -64,8 +64,10 @@ localfile.mp4
 //end playlist
 ```
 
-Playlist can specify options applying to the source(s) listed in the next line. Options are listed on a single line starting with `#`. A line starting with `##` is ignored.
-Each line in the playlist not starting with `#` is a source entry for the playlist. 
+Playlist can specify options applying to the source(s) listed in the next line.
+- Options are listed on a single line starting with `#`.
+- A line starting with `##` is ignored.
+- Each line in the playlist not starting with `#` is a source entry for the playlist. 
 
 ```
 //begin mixed.m3u
