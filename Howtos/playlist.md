@@ -10,6 +10,9 @@ It can operate in file list mode or as a processor for playlists files with exte
 
 In both modes, when switching sources, the filter will match streams (PIDs) based on their streamtype values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of tream state.
 
+The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest timestamp of the last source. 
+
+
 # File list mode
  
 ```
@@ -72,6 +75,7 @@ file.mp3
 ```
 This will play twice `file.aac` then once `file.mp3`. 
 
+
 ## Multi-sources entries
 A source entry may contain more than one source, for example if you want to open in parallel audio, video and subtitles:
 
@@ -82,7 +86,7 @@ vid2.mp4 && audio2.mp4 && audio2_fr.mp4 && subs2.mp4
 //end playlist
 ```
 
-In this case, the filter will move to the next item in the playlist only once all sources are done playing.
+In this case, the filter will move to the next item in the playlist only once all PIDs from all sources are done playing.
 
 A source entry may also contain filter directives, just like `gpac` command line. These can be used to apply processing only for the current sources, such as transcoding if you know the source is not in the right format:
 
@@ -109,6 +113,20 @@ Note that audio sources override their language definitions. We also use here th
 __Warning The set of separators is the default one of gpac, and cannot be modified__
 
 
+The playlist mode can also be used to generate DASH/HLS segmentation cues, instructing the dasher to generate segments matching the boundaries of the source files. This can be usefull when your encoder performs some optimized scene cut and generates segments with variable duration.
+ 
+```
+
+//begin playlist.m3u
+v1.264 && a1.aac
+v2.264 && a2.aac
+v3.264 && a3.aac
+//end playlist
+
+gpac -i playlist.m3u:sigcues -o dash.mpd
+```
+The DASH session will in that case only have 3 segments containg v1/a1,  v2/a2 and v3/a3 (obviously, make sure vX and aX have the same duration ...).
+
 
 ## Live playlists
 The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive. Until a `end` instruction is seen, the filter session will be kept alive even when no new sources are available.
@@ -116,13 +134,16 @@ The playlist can be reloaded at run time, waiting for new sources to be pushed. 
   
 `gpac -i pl.m3u:ka -o dash/live.mpd`
 
-Then after some time generate a new playlist:
+Then after some time generate a new playlist (which will trigger end of session since it contains `end` option):
 ```
 //begin pl.m3u
 s3.mp4
 s4.mp4
 s5.mp4
 s6.mp4
+
+#end
+
 //end playlist
 ```
 
@@ -142,4 +163,8 @@ s4.mp4
 ```
 In this example, only `s1.mp4` and `s2.mp4` will be deleted.
 
+
+## Live splicing playlists
+
+Comming soon :)
 
