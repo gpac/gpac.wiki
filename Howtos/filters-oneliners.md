@@ -147,3 +147,24 @@ Generating a live profile, low-latency, dynamic offering with time regultaion at
 
 Looping sources to simulate a live over http
  `gpac --floop=-1 flist:srcs=source.mp4 flist:srcs=source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
+
+Live UTC counter single resolution over  HTTP in low latency
+ `gpac avgen enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=1:FID=2 -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
+
+Live UTC counter 2 resolutions over  HTTP in low latency
+ `gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2:clone -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
+
+
+# Playback
+
+Basic playback  - _see [howto](filters-playback)_  
+`gpac -play source`
+
+Video only playback  - _see [howto](filters-playback)_  
+`gpac -i source vout`
+
+Audio only playback  - _see [howto](filters-playback)_  
+`gpac -i source aout`
+
+GUI playback  - _see [howto](filters-playback)_  
+`gpac -gui source`
