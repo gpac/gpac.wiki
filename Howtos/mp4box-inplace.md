@@ -23,7 +23,7 @@ Saving FILE: In-place rewrite
 In-place editing is usefull when you need to modify very large media files without modifying the media data.
 In-place editing works by shifting media data in the file and updating file offsets in the structure info, therefore the speed of the edition depends on the original storage mode and file structure, as discussed below.   
 
-In-place editing is supported for both movies and image (HEIF) files.
+In-place editing is supported for both movies and image (HEIF) unfrgamented files. Fragmented files are always defragmented when doing edits on the file.
 
 For example, adding a brand and itunes tags to your `movie.mp4` file:
 

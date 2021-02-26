@@ -38,9 +38,111 @@ Dump CTS, DTS, random access and size of packets of a file to a log file - _see 
  `gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf":log=mylogs.txt`
 
 Analyze packets of a file - _see [filter](inspect), [howto](inspecting)_  
-`gpac -i source.264 inspect:deep:analyze`
+`gpac -i source.264 inspect:deep:analyze=on`
 
 _Note_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-opts#dnal) option
 
 
+# Dumping and decoding
 
+Extract AVC track - _see [filter](writegen)  
+ `gpac -i source -o dst.264`
+
+Extract AAC track - _see [filter](writegen)  
+ `gpac -i source -o dst.aac`
+
+Decode AAC track to 16 bit pcm - _see [filter](writegen)  
+ `gpac -i source -o dst.wav`
+
+Decode AVC track to YUV 420 - _see [filter](writegen)  
+ `gpac -i source -o dst_$Width_$Height$.yuv`
+
+Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)  
+ `gpac -i source -o dst_$Width_$Height$.yuv:start=2:dur=1`
+
+Extract all tracks - _see [filter](writegen)  
+ `gpac -i source reframer @ -o dump_$ID$:dynext:clone`
+
+# Muxing
+
+Mux sources to MP4 - _see [filter](mp4mx)  
+ `gpac -i source -i source2 -o dst.mp4`
+
+
+Mux sources to fMP4 - _see [filter](mp4mx)  
+ `gpac -i source -i source2 -o dst.mp4:frag`
+
+Mux sources to single program MPEG-2 TS - _see [filter](m2tsmx)  
+ `gpac -i source -i source2 -o dst.ts`
+
+Mux sources to MPEG-2 TS, specifying service ID - _see [filter](m2tsmx)  
+ `gpac -i source:#ServiceID=1 -i source2:#ServiceID=2 -o dst.ts`
+
+Mux sources to MPEG-2 TS with a target mux rate - _see [filter](m2tsmx)  
+ `gpac -i source:#ServiceID=1 -i source2:#ServiceID=2 -o dst.ts:rate=10m`
+
+Mux sources to MKV (for builds with FFMPEG support) - _see [filter](ffmx)  
+ `gpac -i source -o dst.mkv`
+
+
+# Encoding
+
+Encode an MP3 to an AAC file at 100 kbps - _see [filter](ffenc)  
+ `gpac -i source.mp3 -o dst.aac:b=100k`
+
+Encode an MP3 to AAC in MP4 file at 100 kbps - _see [filter](ffenc)  
+ `gpac -i source.mp3 enc:c=aac:b=100k -o dst.mp4`
+
+Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc)  
+ `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=2:FID=2 -o dst.mp4::SID=1,2`
+
+
+Setting FFmpeg and x264 options - _see [filter](ffenc)  
+ `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 @ -o dst.mp4`
+
+
+# Piping
+
+Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
+ `gpac -i - @#video reframer:saps=1 @ -o stdout:ext=264`
+
+
+Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filter](pout)   [howto](pipes)_  
+ `gpac -i udp://234.0.0.1:1234 -o pipe://mypipe:ext=mp4:mkp:frag`
+
+
+# DASH and HLS generation
+See Howtos [DASH](DASH-intro),  [DASH Low Latency](dash_low_latency) and [dasher](dasher) filter.
+
+Generating a live profile, static MPD
+ `gpac -i source.mp4 -i source2.mp4  -o dash/live.mpd`
+
+Generating a onDemand profile, static MPD from a source
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:profile=onDemand`
+
+Generating a HLS with one file per segment
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.m3u8`
+ 
+Generating a HLS with single file from a source
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.m3u8:sfile`
+
+Generating a HLS and MPD with one file per segment
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dual`
+ 
+Generating a HLS with single file and MPD from a source
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dual:profile=onDemand`
+
+Generating a live profile, dynamic offering 
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic`
+
+Generating a live profile, dynamic offering with time regultaion at each segment 
+ `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic:sreg`
+
+Generating a live profile, low-latency, dynamic offering with time regultaion at each frame 
+ `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o dash/live.mpd:dmode=dynamic:segdur=1:cdur=0.1`
+
+Generating a live profile, low-latency, dynamic offering with time regultaion at each frame and offering it as HTTP, with 1h timeshift 
+ `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
+
+Looping sources to simulate a live over http
+ `gpac --floop=-1 flist:srcs=source.mp4 flist:srcs=source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
