@@ -56,7 +56,9 @@ The above command will play sources in sequence and feed them to the [dasher](da
 
 If the sources are isobmff fragments, concatenation will be done automatically at the input side (in terms of internal filters logic, we issue a source switch event rather than loading a new source)
 
-Each source specified is a regular GPAC source, and can be a local file, a remote http(s) resource, a broadcast session, a DASH session, etc ... The syntax is the same the one used by `gpac`.
+Each source specified is a regular GPAC source, and can be a local file, a remote http(s) resource, a broadcast session, a DASH session, a source generator filter, another `flist` instance, etc ...
+
+The syntax is the same the one used by `gpac`.
 ```
 //begin mixed.m3u
 http://somehost/vod.mpd
@@ -136,25 +138,34 @@ The DASH session will in that case only have 3 segments containing v1/a1,  v2/a2
 
 
 ## Live playlists
-The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive. Until a `end` instruction is seen, the filter session will be kept alive even when no new sources are available.
+The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive. Until a `end` instruction is seen, the filter session will be kept alive even when no new source is available.
 
   
 `gpac -i pl.m3u:ka -o dash/live.mpd`
 
-Then after some time generate a new playlist (which will trigger end of session since it contains `end` option):
+Then after some time generate a new playlist:
 ```
 //begin pl.m3u
 s3.mp4
 s4.mp4
 s5.mp4
 s6.mp4
-
-#end
-
 //end playlist
 ```
 
-The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the beginning of the playlist. For example if you have files of an average 10s duration being received, producing a playlist with only a single line containing the next file to play is enough; you must however ensure that you produce this playlist only once the incoming file is written to disk.
+The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the beginning of the playlist.
+
+Finaly use a terminating playlist:
+```
+//begin pl.m3u
+s6.mp4
+s7.mp4
+s8.mp4
+#end
+//end playlist
+```
+
+You can use a playlist with only a single line containing the next file to play, but you must however ensure that you produce this playlist only once the incoming file is written to disk.
 
 You can also instruct the filter to delete each source once processed, either for the entire playlist using [fdel](flist#fdel), or per source using `del` option:
 
