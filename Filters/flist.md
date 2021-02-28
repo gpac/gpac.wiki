@@ -40,7 +40,9 @@ The playlist file is refreshed whenever the next source has to be reloaded in or
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
   
 When [ka](#ka) is used to keep refreshing the playlist on regular basis, the playlist must end with a new line.  
-Playlist refreshing will abort if the input playlist has a line not ending with a LF `(\n)` character, in order to avoid asynchronous issues when reading the playlist.  
+Playlist refreshing will abort:  
+- if the input playlist has a line not ending with a LF `(\n)` character, in order to avoid asynchronous issues when reading the playlist.  
+- if the input playlist has not been modified for 60 times the refresh rate (based on file system modification time info).  
 
 ## Playlist directives  
 A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
