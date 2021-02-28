@@ -38,6 +38,9 @@ Lines stating with `##` are ignored.
   
 The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
 If the last URL played cannot be found in the playlist, the first URL in the playlist file will be loaded.  
+  
+When [ka](#ka) is used to keep refreshing the playlist on regular basis, the playlist must end with a new line.  
+Playlist refreshing will abort if the input playlist has a line not ending with a LF `(\n)` character, in order to avoid asynchronous issues when reading the playlist.  
 
 ## Playlist directives  
 A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
@@ -50,6 +53,10 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 * send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
 * props=STR: assigns properties described in `STR` to all pids coming from the listed sources on next line. `STR` is formatted according to `gpac -h doc` using the default parameter set.  
 * del: specifies that the source file(s) must be deleted once processed, true by default is [fdel](#fdel) is set.  
+  
+The following global options (applying to the filter, not the sources) may also be set in the playlist:  
+* ka=N: force [ka](#ka) option to `N` millisecond refresh.  
+* floop=N: set [floop](#floop) option from within playlist.  
 
 ## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  
