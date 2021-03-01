@@ -6,6 +6,7 @@
   
 <a id="noprog">__-noprog__</a>: disable progress messages  
 <a id="quiet">__-quiet__</a>:  disable all messages, including errors  
+<a id="proglf">__-proglf__</a>: use new line at each progress messages  
 <a id="strict-error">__-strict-error__</a>,__-se__: exit after the first error is reported  
 <a id="store-dir">__-store-dir__</a> (string): set storage directory  
 <a id="mod-dirs">__-mod-dirs__</a> (string list): set additional module directories as a semi-colon `;` separated list  

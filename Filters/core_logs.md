@@ -56,3 +56,4 @@ Example
 ```  
 This moves all log to info level, dash to debug level and disable color logs  
   
+<a id="proglf">__-proglf__</a>: use new line at each progress messages  
