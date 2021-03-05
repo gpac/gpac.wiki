@@ -45,9 +45,11 @@ Example
 This will apply `moovts` and `noedit` option to track with `ID=2` in src.mp4  
 Only per-file options marked with a `S` are possible in this mode.  
     
+When importing an ISOBMFF/QT file, only options marked as `C` or `S` can be used  
+    
 Allowed per-file options:  
   
-__dur__ (int):                 `X` import only the specified duration from the media. Value can be:  
+__dur__ (int):                 `XC` import only the specified duration from the media. Value can be:  
   * positive float: specifies duration in seconds  
   * fraction: specifies duration as NUM/DEN fraction  
   * negative integer: specifies duration in number of coded frames  
@@ -68,8 +70,8 @@ __rap__:                       `DS` import only RAP samples
 __refs__:                      `DS` import only reference pictures  
 __trailing__:                  keep trailing 0-bytes in AVC/HEVC samples  
 __agg__ (int):                 `X` same as [-agg](#agg)  
-__dref__:                      `X` same as [-dref](#dref)  
-__keep_refs__:                 keep track reference when importing a single track  
+__dref__:                      `XC` same as [-dref](#dref)  
+__keep_refs__:                 `C` keep track reference when importing a single track  
 __nodrop__:                    same as [-nodrop](#nodrop)  
 __packed__:                    `X` same as [-packed](#packed)  
 __sbr__:                       same as [-sbr](#sbr)  
@@ -105,12 +107,12 @@ __temporal__ (string):         `DS` set HEVC/LHVC temporal sublayer import mode.
 __subsamples__:                add SubSample information for AVC+SVC  
 __deps__:                      import sample dependency information for AVC and HEVC  
 __ccst__:                      `S` add default HEIF ccst box to visual sample entry  
-__forcesync__:                 force non IDR samples with I slices to be marked as sync points (AVC GDR)  
+__forcesync__:                 force non IDR samples with I slices (OpenGOP or GDR) to be marked as sync points  
 
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
   
-__xps_inband__:                `X` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
-__xps_inbandx__:               `X` same as xps_inband and also keep first xPS in sample desciption  
+__xps_inband__:                `XC` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
+__xps_inbandx__:               `XC` same as xps_inband and also keep first xPS in sample desciption  
 __au_delim__:                  keep AU delimiter NAL units in the imported file  
 __max_lid__ (int):             set HEVC max layer ID to be imported to `N` (by default imports all layers)  
 __max_tid__ (int):             set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  

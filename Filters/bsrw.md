@@ -25,6 +25,8 @@ A [sar](#sar) value of `0/0` will remove sample aspect ratio info from bitstream
     
 The filter can currently modify the following properties in the stream configuration but not in the bitstream:  
 * HEVC: profile IDC, profile space, general compatibility flags  
+    
+The filter will work in passthrough mode for all other codecs and media types.  
   
   
 
