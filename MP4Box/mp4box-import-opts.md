@@ -5,11 +5,11 @@
 
 # File importing  
   
-Syntax is [-add](#add) / [-cat](#cat) `filename[#FRAGMENT][:opt1...:optN=val]`  
+Syntax is [-add](#add) / [-cat](#cat) `URL[#FRAGMENT][:opt1...:optN=val]`  
 This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](mp4box-gen-opts/#new).  
 The supported input media types depend on your installation, check [filters documentation](Filters) for more info.  
     
-To select a desired media track from a source, a fragment identifier '#' can be specified, bfore any other options. The following syntax is used:  
+To select a desired media track from a source, a fragment identifier '#' can be specified, before any other options. The following syntax is used:  
 * `#video`: adds the first video track found in source  
 * `#audio`: adds the first audio track found in source  
 * `#auxv`: adds the first auxiliary video track found in source  
@@ -26,7 +26,7 @@ If you wish to create an interleaved new file with no temporary storage, use the
  - Some muxing options (marked as `D` below) cannot be used as they require temporary storage for file edition.  
  - Usage of [-cat](#cat) is possible, but concatenated sources will not be interleaved in the output. If you wish to perforom more complex cat/add operations without temp file, use the [gpac application](Filters).  
     
-_Note: MP4Box cannot start importing from a random point in the input, it always import from the begining.  If you wish to import from another point in the source, use the [gpac application](Filters)._  
+Source URL can be any URL supported by GPAC, not limited to local files.  
     
 _Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likelly not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). For more details, check [TTXT doc](Subtitling-with-GPAC)._  
     
@@ -45,7 +45,7 @@ Example
 This will apply `moovts` and `noedit` option to track with `ID=2` in src.mp4  
 Only per-file options marked with a `S` are possible in this mode.  
     
-When importing an ISOBMFF/QT file, only options marked as `C` or `S` can be used  
+When importing an ISOBMFF/QT file, only options marked as `C` or `S` can be used.  
     
 Allowed per-file options:  
   
@@ -54,6 +54,7 @@ __dur__ (int):                 `XC` import only the specified duration from the 
   * fraction: specifies duration as NUM/DEN fraction  
   * negative integer: specifies duration in number of coded frames  
   
+__start__ (number):            `C` target start time in source media, may not be supported depending on the source  
 __lang__ (string):             `S` set imported media language code  
 __delay__ (int):               `S` set imported media initial delay in ms or as fractionnal seconds (`N/D`)  
 __par__ (string):              `S` set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  

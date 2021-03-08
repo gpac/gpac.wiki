@@ -57,6 +57,7 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 * del: specifies that the source file(s) must be deleted once processed, true by default is [fdel](#fdel) is set.  
 * out=V: specifies splicing start time (cf below).  
 * in=V: specifies splicing end time (cf below).  
+* nosync: prevents timestamp adjustments when joining sources (implied if `cat` is set).  
 * keep: keeps spliced period in output (cf below).  
 * mark: only inject marker for the splice period and do not load any replacement content (cf below).  
 * sprops=STR: assigns properties described in `STR` to all pids of the main content during a splice (cf below). `STR` is formatted according to `gpac -h doc` using the default parameter set.  
@@ -64,6 +65,10 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 The following global options (applying to the filter, not the sources) may also be set in the playlist:  
 * ka=N: force [ka](#ka) option to `N` millisecond refresh.  
 * floop=N: set [floop](#floop) option from within playlist.  
+  
+The default behaviour when joining sources is to realign the timeline origin of the new source to the maximum time in all pids of the previous sources.  
+This may create gaps in the timeline in case each pid are not of equal duration (quite common with most audio codecs).  
+Using `nosync` directive will disable this realignment and provide a continuous timeline but may introduce synchronization errors depending in the source encoding (use with caution).  
 
 ## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  

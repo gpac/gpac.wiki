@@ -16,6 +16,8 @@ gpac -h jsf:js=script.js
 gpac -h script.js
 ```
 
+
+
 A JS filter behaves like any other filters in GPAC, and can be a source, sink, filter or server.
 
 Your script will be called with the JS API already loaded with a global object called  `filter`  implementing the JSFilter API.
@@ -44,6 +46,7 @@ If you need to pass JS data across filters, you will have to serialize to JSON y
 - send it as PID information on a PID of your choice
 - send it as JSON-only packets through a dedicated JS PID
 - send it as associated property on existing packets
+
 
 # Declaring a filter (optional)
 
@@ -549,4 +552,27 @@ let vout_f = filter.add_filter("vout:vsync=no");
 //vout will only accept PID coming from this filter and with property "MuxSrc" set to "myPid" 
 vout_f.set_source(filter, "MuxSrc=myPid");
 ```
+
+
+# Including filters in your distribution
+
+JS files located in GPAC distribution or in the directories indicated using [-js-dirs](core_options#js-dirs) option can describe filters usable by the filter engine based on their name (file without extension or directory name).
+
+Single file case:
+```
+myfilters/
+myfilters/foo.js
+```
+
+The filter can be loaded using `foo`, eg `gpac -js-dirs=myfilters -i src foo`.
+
+The JS sources for a given filter can also be gathered in a single folder; in that case, the main JS file shall be called `init.js`. For example:
+```
+myfilters/
+myfilters/foojs/
+myfilters/foojs/init.js
+```
+
+The filter can be loaded using `foojs`, eg `gpac -js-dirs=myfilters -i src foojs`.
+
 

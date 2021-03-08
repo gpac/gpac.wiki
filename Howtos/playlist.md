@@ -42,12 +42,12 @@ The playlist mode allows you to build complex source sequences. Think of it as p
 
  
 ```
-//begin pl.m3u
+##begin pl.m3u
 s1.mp4
 s2.mp4
 s3.mp4
 s4.mp4
-//end playlist
+##end playlist
 
 gpac -i pl.m3u -o dash/live.mpd
 ```
@@ -60,10 +60,10 @@ If the sources are isobmff fragments, concatenation will be done automatically a
 
 The syntax is the same the one used by `gpac`.
 ```
-//begin mixed.m3u
+##begin mixed.m3u
 http://somehost/vod.mpd
 localfile.mp4
-//end playlist
+##end playlist
 ```
 
 Playlist can specify options applying to the source(s) listed in the next line.
@@ -72,10 +72,11 @@ Playlist can specify options applying to the source(s) listed in the next line.
 - Each line in the playlist not starting with `#` is a source entry for the playlist. 
 
 ```
-//begin mixed.m3u
+##begin mixed.m3u
 #repeat=1
 file.aac
 file.mp3
+##end playlist
 ```
 This will play twice `file.aac` then once `file.mp3`. 
 
@@ -84,10 +85,10 @@ This will play twice `file.aac` then once `file.mp3`.
 A source entry may contain more than one source, for example if you want to open in parallel audio, video and subtitles:
 
 ```
-//begin mixed.m3u
+##begin mixed.m3u
 vid.mp4 && audio.mp4 && audio_fr.mp4 && subs.mp4
 vid2.mp4 && audio2.mp4 && audio2_fr.mp4 && subs2.mp4
-//end playlist
+##end playlist
 ```
 
 In this case, the filter will move to the next item in the playlist only once all PIDs from all sources are done playing.
@@ -95,16 +96,17 @@ In this case, the filter will move to the next item in the playlist only once al
 A source entry may also contain filter directives, just like `gpac` command line. These can be used to apply processing only for the current sources, such as transcoding if you know the source is not in the right format:
 
 ```
-//begin mixed.m3u
+##begin mixed.m3u
 file.aac
 file.mp3 @ enc:c=aac:b=64k
 file2.aac
+##end playlist
 ```
 This will only activate the AAC encoder for the `file.mp3` source. When `file2.aac` is queued for playback, the transcoding chain used for `file.mp3` will be unloaded. 
 
 The following describes a sequence of sources to be used as input to a DASH multi-period session:  
 ```
-//begin mixed.m3u
+##begin mixed.m3u
 #props=#Period=1
 vid1.mp4
 
@@ -113,7 +115,7 @@ vid2.mp4 && audio2.mp4:#Language=en && audio2_fr.mp4:#Language=fr
 
 #props=#Period=1
 vid3.mp4
-//end playlist
+##end playlist
 ```
 This will result in a DASH MPD with three periods, the first (resp. third) period containing media from `vid1.mp4` (resp. `vid3.mp4`) and the second period containing media from `vid2.mp4`, `audio2.mp4` and `audio2_fr.mp4`.
  
@@ -126,11 +128,11 @@ The playlist mode can also be used to generate DASH/HLS segmentation cues, instr
  
 ```
 
-//begin playlist.m3u
+##begin playlist.m3u
 v1.264 && a1.aac
 v2.264 && a2.aac
 v3.264 && a3.aac
-//end playlist
+##end playlist
 
 gpac -i playlist.m3u:sigcues -o dash.mpd
 ```
@@ -141,28 +143,28 @@ The DASH session will in that case only have 3 segments containing v1/a1,  v2/a2
 The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive. Until a `end` instruction is seen, the filter session will be kept alive even when no new source is available.
 
   
-`gpac -i pl.m3u:ka -o dash/live.mpd`
+`gpac -i pl.m3u:ka -o dash/live.mpd:dmode=dynamic`
 
 Then after some time generate a new playlist:
 ```
-//begin pl.m3u
+##begin pl.m3u
 s3.mp4
 s4.mp4
 s5.mp4
 s6.mp4
-//end playlist
+##end playlist
 ```
 
 The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the beginning of the playlist.
 
 Finaly use a terminating playlist:
 ```
-//begin pl.m3u
+##begin pl.m3u
 s6.mp4
 s7.mp4
 s8.mp4
 #end
-//end playlist
+##end playlist
 ```
 
 You can use a playlist with only a single line containing the next file to play, but you must however ensure that you produce this playlist only once the incoming file is written to disk.
@@ -170,19 +172,135 @@ You can use a playlist with only a single line containing the next file to play,
 You can also instruct the filter to delete each source once processed, either for the entire playlist using [fdel](flist#fdel), or per source using `del` option:
 
 ```
-//begin pl.m3u
+##begin pl.m3u
 #del
 s1.mp4
 #del
 s2.mp4
 s3.mp4
 s4.mp4
-//end playlist
+##end playlist
 ```
 In this example, only `s1.mp4` and `s2.mp4` will be deleted.
 
 
-## Live splicing playlists
+# Splicing playlists
 
-Comming soon :)
+The filter can be used to splice content, i.e. replace part of the content with some other content for a given time. This is typically used for ad insertion cases, but other use cases are possible as well.
 
+**WARNING**
+Splicing is a tricky topic, as the source and replacement content will likely have different characteristics as far as coding and initial synchronization are concerned.  
+The filter does **NOT** operate on the media content payload and cannot perform operations such as cross-fade or other. If you wish to do this with GPAC, you will need to write your own filter (see [2D](evg) and [3D](webgl) examples).
+
+
+
+## Static playlists
+
+In this example, we will replace the content from `main` source in the range [4, 10] with the content from `ad1` . We need to indicate:
+- an `out` cue: the point in the `main` timeline when the content replacement must begin
+- an `in` cue: the point in the `main` timeline when the content replacement must end and the main content must resume.
+
+
+```
+##begin pl.m3u
+#out=4 in=10
+main
+ad1
+##end playlist
+```
+
+
+The filter is designed to split content at SAP (random access) boundaries, automatically resuming the main content on the next SAP at or after the `in` point. The replacement content is then removed.
+
+The replacement content can use playlist directives as usual. A typical usage is when the final splice duration is not known precisely and you want a fallback (here `filler`) for the rest of the splicing period:
+
+```
+##begin pl.m3u
+#out=4 in=10
+main
+ad1
+#repeat=-1
+filler
+##end playlist
+```
+
+In this example, if `ad1` is 6s, `filler` is 1s but the actual splice period is [4, 12.5], the `filler` will be played in loop for 2.5s. 
+
+Once the splicing source (`main`) is over, the playlists continues after the last loaded URL.
+
+
+You can also use the splicer to mark splicing periods boundaries but not replacing the content. A good use case is remote ad insertion in DASH, where the main content is always described in the manifest but ad periods also provide an XLINK to replacement content:
+
+  
+```
+##begin pl.m3u
+#out=4 in=10 mark sprops=#xlink=http://foo.bar/ad.mpd
+main:#Period=Main
+##end playlist
+
+gpac -i pl.m3u -o dash/live.mpd
+```
+
+This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd" ` set, but still describing the main content.
+
+
+You can also use the splicer to keep the main content along with the new one. For example, if one period of your DASH session offers more streams than the others:
+
+
+```
+##begin pl.m3u
+#out=4 in=10 keep props=#Period=Main
+main:#Language=us-US
+ad:#Language=fr-FR:#Period=Ins
+##end playlist
+
+gpac -i pl.m3u -o dash/live.mpd
+```
+
+This will generate 3 DASH periods, the second period (`Ins`) having an additional content (one or more adaptation sets) with language `fr-FR`.
+
+## Dynamic playlists
+
+When doing splicing, the playlist is always dynamic and can be reloaded at any time. Once a splicing period is over for the main content, a new splicing period can be configured by modifying the playlist, overwriting the `in` and `out` values. 
+ 
+
+```
+##begin pl.m3u
+#out= in=
+main
+ad
+##end playlist
+
+gpac -i pl.m3u -o dash/live.mpd
+```
+
+This will play `main`, waiting for the playlist to be modified (`out=now` is equivalent to `out=` for the first playlist load).
+
+Then edit the playlist as follows:
+```
+##update pl.m3u
+#out=now in=+10
+main
+ad
+##end playlist
+```
+
+This will resolve the splice start time to be the next SAP found on video stream, and the splice end time to be 10s after the splice start. You can use for `out` and `in`:
+- a time in seconds. This time is expressed in the `main` media timeline
+- a date in XSD dateTime format
+- `now`, as explained previously
+- an empty value to indicate the media is to be spliced but the start or end time of the splice is still unknown
+
+You can also use for `in` a delta from the `out` value, expressed in seconds (as in the previous example).
+
+Once the end of the splice is reached, the next URL to load for a splice is reset to the next URL after the main content.
+
+To load a new add, simply update the playlist before the next target splice start:
+
+```
+##update pl.m3u
+#out=now in=+15
+main
+ad2
+##end playlist
+```
