@@ -189,7 +189,7 @@ In this example, only `s1.mp4` and `s2.mp4` will be deleted.
 The filter can be used to splice content, i.e. replace part of the content with some other content for a given time. This is typically used for ad insertion cases, but other use cases are possible as well.
 
 **WARNING**
-Splicing is a tricky topic, as the source and replacement content will likely have different characteristics as far as coding and initial synchronization are concerned.  
+Splicing is a tricky topic, as the source and replacement content will likely have different characteristics such as coding format,  initial synchronization or misaligned durations.  
 The filter does **NOT** operate on the media content payload and cannot perform operations such as cross-fade or other. If you wish to do this with GPAC, you will need to write your own filter (see [2D](evg) and [3D](webgl) examples).
 
 
