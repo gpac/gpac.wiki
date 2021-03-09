@@ -248,10 +248,10 @@ gpac -i pl.m3u -o dash/live.mpd
 
 This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd"` set, but still describing the main content. 
 
-The `sprops` directive gives a set of PID properties to apply to the output PIDs from the `main` content during the splicing period only. These PID properties are restored to their original state (i.e. input PID props + `props` directive) at the end of the splice period.
+The `sprops` directive gives a set of PID properties to apply to the output PIDs from the `main` content during the splicing period only. These PID properties are restored to their original state (i.e. input PID props + `props` directive if any) at the end of the splice period.
 
 
-You can also use the splicer to add content to the main content during the splicing period, rather than replacing it, using the `keep` directive . The `sprops` directive can also be used in this mode.
+You can also use the splicer to add content to the main content during the splicing period, rather than replacing it, using the `keep` directive. The `sprops` directive can also be used in this mode.
 
 For example, if one period of your DASH session offers more streams than the others:
 
@@ -283,7 +283,7 @@ ad
 gpac -i pl.m3u -o dash/live.mpd
 ```
 
-This will play `main`, waiting for the playlist to be modified (`out=now` is equivalent to `out=` for the first playlist load).
+This will play `main`, waiting for the playlist to be modified.
 
 Then edit the playlist as follows:
 ```
@@ -302,9 +302,12 @@ This will resolve the splice start time to be the next SAP found on video stream
 
 You can also use for `in` a delta from the `out` value, expressed in seconds (as in the previous example).
 
+_Note: The value `now` is equivalent to the empty value (i.e. undefined) for the first playlist load._
+
+
 Once the end of the splice is reached, the next URL to load for a splice is reset to the next URL after the main content.
 
-To load a new add, simply update the playlist before the next target splice start:
+To load a new ad, simply update the playlist before the next target splice start:
 
 ```
 ##update pl.m3u
@@ -323,13 +326,13 @@ When concatenating, the filter will use the highest frame time on all streams, a
 - video @25fps, duration 10.0s
 - AAC 44100Hz, duration 10.03102s
 
-The next source timeline origin will be the last audio time (10.03102s), which will result in:-
+The next source timeline origin will be the last audio time (10.03102s), which will result in:
 - the next audio frame starting exactly after the last audio
 - the next video frame starting at 31.02 ms after the last video frame, introducing a gap in video
 
 The same logic apply when the audio is shorter than the video, in that case introducing a gap in the audio.
 
-This logic is always applied by default, regarding of the new source to concatenate. This means that even if the next source has the proper time offset between audio and video streams, its timeline is still reset and a gap is introduced.
+This logic is always applied by default, regardless of the new source to concatenate. This means that even if the next source has the proper time offset between audio and video streams, its timeline is still reset and a gap is introduced.
 You can prevent this by assigning the directive `nosync` to the new source:
 
 ```
