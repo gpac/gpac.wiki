@@ -8,9 +8,9 @@ We discuss here how to use the [flist](flist) filter to deal with playlists in G
 The filter is designed to concatenate media streams coming from a sequence of sources into a continuous timeline.
 It can operate in file list mode or as a processor for playlists files with extension `txt` or `m3u`.
 
-In both modes, when switching sources, the filter will match streams (PIDs) based on their stream type values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of tream state.
+In both modes, when switching sources, the filter will match streams (PIDs) based on their stream type values. If no PID exists, a new output PID is created. If the new source has less PIDs than the previous source, the extra PIDs are kept but marked as being in end of stream state.
 
-The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest time ( timestamp+duration) of the last source. 
+The filter will move to the next item once all PIDs are done playing. It will then adjust the timeline of the following source by repositioning the new source smallest initial timestamp to the greatest time (timestamp+duration) of the last source. 
 
 
 # File list mode
@@ -102,26 +102,26 @@ file.mp3 @ enc:c=aac:b=64k
 file2.aac
 ##end playlist
 ```
-This will only activate the AAC encoder for the `file.mp3` source. When `file2.aac` is queued for playback, the transcoding chain used for `file.mp3` will be unloaded. 
+This will only activate the AAC encoder for the `file.mp3` source. When `file2.aac` is queued for processing, the transcoding chain used for `file.mp3` will be unloaded. 
 
 The following describes a sequence of sources to be used as input to a DASH multi-period session:  
 ```
 ##begin mixed.m3u
-#props=#Period=1
-vid1.mp4
+vid1.mp4:#Period=1
 
 #props=#Period=2
 vid2.mp4 && audio2.mp4:#Language=en && audio2_fr.mp4:#Language=fr
 
-#props=#Period=1
-vid3.mp4
+vid3.mp4:#Period=1
 ##end playlist
 ```
 This will result in a DASH MPD with three periods, the first (resp. third) period containing media from `vid1.mp4` (resp. `vid3.mp4`) and the second period containing media from `vid2.mp4`, `audio2.mp4` and `audio2_fr.mp4`.
  
-Note that audio sources override their language definitions. We also use here the `props` option to signal the DASH period ID of each source globally, rather than copying it for each source. 
+Note that in this example:
+- audio sources override their language definitions
+- we use the `props` option for the second source entry to signal the DASH period ID of each source globally, rather than copying it for each source. 
 
-__Warning The set of separators is the default one of gpac, and cannot be modified__
+__Warning The set of separators is the default one of gpac (cf [-seps](gpac_general#seps) ), and cannot be modified__
 
 
 The playlist mode can also be used to generate DASH/HLS segmentation cues, instructing the dasher to generate segments matching the boundaries of the source files. This can be useful when your encoder performs some optimized scene cut and generates segments with variable duration.
@@ -140,7 +140,7 @@ The DASH session will in that case only have 3 segments containing v1/a1,  v2/a2
 
 
 ## Live playlists
-The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive. Until a `end` instruction is seen, the filter session will be kept alive even when no new source is available.
+The playlist can be reloaded at run time, waiting for new sources to be pushed. You need to specify the [ka](flist#ka) option to keep the playlist alive, or specify `ka` directive in the playlist. Until an `end` directive is seen, the filter session will be kept alive even when no new source is available.
 
   
 `gpac -i pl.m3u:ka -o dash/live.mpd:dmode=dynamic`
@@ -155,7 +155,7 @@ s6.mp4
 ##end playlist
 ```
 
-The filter will look for its active source in the new playlist and load the following sources at the end of the current source. If no source is  found, it will restart from the beginning of the playlist.
+The filter will look for its last active source in the new playlist and load the following sources at the end of the current source. If the last active source is not found, the filter will restart from the beginning of the playlist.
 
 Finaly use a terminating playlist:
 ```
@@ -189,7 +189,8 @@ In this example, only `s1.mp4` and `s2.mp4` will be deleted.
 The filter can be used to splice content, i.e. replace part of the content with some other content for a given time. This is typically used for ad insertion cases, but other use cases are possible as well.
 
 **WARNING**
-Splicing is a tricky topic, as the source and replacement content will likely have different characteristics such as coding format,  initial synchronization or misaligned durations.  
+Splicing is a tricky topic, as the source and replacement content will likely have different characteristics such as coding format,  initial synchronization or misaligned duration. See discussion below
+ 
 The filter does **NOT** operate on the media content payload and cannot perform operations such as cross-fade or other. If you wish to do this with GPAC, you will need to write your own filter (see [2D](evg) and [3D](webgl) examples).
 
 
@@ -228,8 +229,12 @@ In this example, if `ad1` is 6s, `filler` is 1s but the actual splice period is 
 
 Once the splicing source (`main`) is over, the playlists continues after the last loaded URL.
 
+## Advanced splicing
 
-You can also use the splicer to mark splicing periods boundaries but not replacing the content. A good use case is remote ad insertion in DASH, where the main content is always described in the manifest but ad periods also provide an XLINK to replacement content:
+
+You can use the splicer to mark splicing periods boundaries but not replace the content. In that case, the splice period does not consume any source entry.
+
+A good use case is remote ad insertion in DASH, where the main content is always described in the manifest but ad periods also provide an XLINK to replacement content:
 
   
 ```
@@ -241,10 +246,12 @@ main:#Period=Main
 gpac -i pl.m3u -o dash/live.mpd
 ```
 
-This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd" ` set, but still describing the main content.
+This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd" ` set, but still describing the main content. The `sprops` directive gives a set of PID properties to apply to the output PIDs from the `main`content during the splicing period only. 
 
 
-You can also use the splicer to keep the main content along with the new one. For example, if one period of your DASH session offers more streams than the others:
+You can also use the splicer to add content to the main content during the splicing period, rather than replacing it.
+
+For example, if one period of your DASH session offers more streams than the others:
 
 
 ```
@@ -338,4 +345,4 @@ The timeline of the first media loaded in the playlist (whether splicing or not)
 
 When splicing, the same logic applies and the `nosync` directive can also be used for media to be inserted in the splice period.
 
-Note however that the `nosync` cannot be specified for main content resume, so there could still be gaps in the timeline if encoding characteristics differ (different codecs, different framerates or sample rates).
+Note however that the `nosync` cannot be specified for main content resume, so there could still be gaps in the timeline if encoding characteristics differ (different codecs, different frame rates or sample rates).
