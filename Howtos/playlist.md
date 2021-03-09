@@ -210,7 +210,7 @@ ad1
 ```
 
 
-The filter is designed to split content at SAP (random access) boundaries, automatically resuming the main content on the next SAP at or after the `in` point. The replacement content is then removed.
+The filter is designed to split content at SAP (random access) boundaries, automatically resuming the main content on the next SAP at or after the `in` point. The replacement content is then removed, and the main content timeline restored without any re-alignment.
 
 The replacement content can use playlist directives as usual. A typical usage is when the final splice duration is not known precisely and you want a fallback (here `filler`) for the rest of the splicing period:
 
@@ -304,3 +304,38 @@ main
 ad2
 ##end playlist
 ```
+
+
+# Timeline re-alignment during concatenation / splicing
+
+When concatenating media streams (whether at the end of a previous media or at a splice point), the encoding characteristics of the source usually result in audio and video streams of different duration at the insertion point.
+
+When concatenating, the filter will use the highest frame time on all streams, and realign the next timeline starting from that point. For example:
+- video @25fps, duration 10.0s
+- AAC 44100Hz, duration 10.03102s
+
+The next source timeline origin will be the last audio time (10.03102s), which will result in:-
+- the next audio frame starting exactly after the last audio
+- the next video frame starting at 31.02 ms after the last video frame, introducing a gap in video
+
+The same logic apply when the audio is shorter than the video, in that case introducing a gap in the audio.
+
+This logic is always applied by default, regarding of the new source to concatenate. This means that even if the next source has the proper time offset between audio and video streams, its timeline is still reset and a gap is introduced.
+You can prevent this by assigning the directive `nosync` to the new source:
+
+```
+##start playlist
+src1.mp4
+#nosync
+src2.mp4
+##end playlist
+```
+
+In this example, the resulting timeline will have no gap, but may have synchronization slightly off for media of `src2`.
+
+The timeline of the first media loaded in the playlist (whether splicing or not) is not realigned. 
+
+
+When splicing, the same logic applies and the `nosync` directive can also be used for media to be inserted in the splice period.
+
+Note however that the `nosync` cannot be specified for main content resume, so there could still be gaps in the timeline if encoding characteristics differ (different codecs, different framerates or sample rates).
