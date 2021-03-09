@@ -232,7 +232,7 @@ Once the splicing source (`main`) is over, the playlists continues after the las
 ## Advanced splicing
 
 
-You can use the splicer to mark splicing periods boundaries but not replace the content. In that case, the splice period does not consume any source entry.
+You can use the splicer to mark splicing periods boundaries but not replace the content, using the `mark` directive. In that case, the splice period does not consume any source entry.
 
 A good use case is remote ad insertion in DASH, where the main content is always described in the manifest but ad periods also provide an XLINK to replacement content:
 
@@ -246,10 +246,12 @@ main:#Period=Main
 gpac -i pl.m3u -o dash/live.mpd
 ```
 
-This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd" ` set, but still describing the main content. The `sprops` directive gives a set of PID properties to apply to the output PIDs from the `main`content during the splicing period only. 
+This will generate 3 DASH periods, the second period having an `xlink:href="http://foo.bar/ad.mpd"` set, but still describing the main content. 
+
+The `sprops` directive gives a set of PID properties to apply to the output PIDs from the `main` content during the splicing period only. These PID properties are restored to their original state (i.e. input PID props + `props` directive) at the end of the splice period.
 
 
-You can also use the splicer to add content to the main content during the splicing period, rather than replacing it.
+You can also use the splicer to add content to the main content during the splicing period, rather than replacing it, using the `keep` directive . The `sprops` directive can also be used in this mode.
 
 For example, if one period of your DASH session offers more streams than the others:
 
