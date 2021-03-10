@@ -129,7 +129,7 @@ If you already have a gpac version installed, or if you have already built gpac 
 
 If you want to use GPAC for development (in your own code for example), you can use `make install-lib`. 
 
-It will install the necessary libraries and header files. It will also install a `gpac.pc` file for `pkg-config`. With it you can build easily build projects that use the gpac library with something like:
+It will install the necessary libraries and header files. It will also install a `gpac.pc` file for `pkg-config`. With it you can easily build projects that use the gpac library with something like:
 
 ```sh
 $ gcc -o example $(pkg-config --cflags gpac) example.c $(pkg-config --libs gpac)
