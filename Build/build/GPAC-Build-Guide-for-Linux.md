@@ -139,7 +139,7 @@ $ gcc -o example $(pkg-config --cflags gpac) example.c $(pkg-config --libs gpac)
 
 To generate a .deb package, you can use `make deb`. 
 
-You will probably have to install so packaging tools to run it:
+You will probably have to install some packaging tools to run it:
 
 ```bash
 $ sudo apt-get install fakeroot dpkg-dev devscripts debhelper ccache
