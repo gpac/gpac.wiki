@@ -47,7 +47,7 @@ These information can be stored at the file root level, as is the case for HEIF/
 - any other options from [-add-image](#add-image) can be used  
   
   
-<a id="rem-item">__-rem-item__</a> `item_ID[:tk=tkID]`: remove resource from meta  
+<a id="rem-item">__-rem-item__</a>,__-rem-image__ `item_ID[:tk=tkID]`: remove resource from meta  
 <a id="set-primary">__-set-primary__</a> `item_ID[:tk=tkID]`: set item as primary for meta  
 <a id="set-xml">__-set-xml__</a> `xml_file_path[:tk=tkID][:binary]`: set meta XML data  
 <a id="rem-xml">__-rem-xml__</a> `[tk=tkID]`: remove meta XML data  
