@@ -127,7 +127,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="nojs">__nojs__</a> (bool, default: _false_): disable javascript  
 <a id="noback">__noback__</a> (bool, default: _false_): ignore background nodes and viewport fill (usefull when dumping to PNG)  
 <a id="ogl">__ogl__</a> (enum, default: _auto_, updatable): specify 2D rendering mode  
-* auto: automatically decides betwwen on, off and hybrid based on content  
+* auto: automatically decides between on, off and hybrid based on content  
 * off: disables OpenGL; 3D will not be rendered  
 * on: uses OpenGL for all graphics; this will involve polygon tesselation and 2D graphics will not look as nice as 2D mode  
 * hybrid: the compositor performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all 2D objects with textures and 3D objects  

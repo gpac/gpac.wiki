@@ -30,4 +30,9 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 <a id="deps">__deps__</a> (bool, default: _false_): import samples dependencies information  
 <a id="seirw">__seirw__</a> (bool, default: _true_): rewrite AVC sei messages for ISOBMFF constraints  
 <a id="audelim">__audelim__</a> (bool, default: _false_): keep Access Unit delimiter in payload  
+<a id="bsdbg">__bsdbg__</a> (enum, default: _off_): debug NAL parsing in parser@debug logs  
+* off: not enabled  
+* on: enabled  
+* full: enable with number of bits dumped  
+  
   
