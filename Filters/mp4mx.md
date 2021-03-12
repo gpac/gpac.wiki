@@ -136,7 +136,6 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * yes: clones all extension boxes  
 * udta: only loads udta  
   
-<a id="tmpd">__tmpd__</a> (str): set temp directory for intermediate file(s)  
 <a id="mvex">__mvex__</a> (bool, default: _false_): set mvex after tracks  
 <a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use sdtp in traf rather than using flags in trun sample entries  
 * no: do not use sdtp  

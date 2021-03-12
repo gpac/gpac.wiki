@@ -152,8 +152,10 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
   
 
 ## Quick links  
-Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter. The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous declaration, ...).  
-Only the last link directive occuring before a filter is used to setup links for that filter.  
+Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter.  
+The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous declaration, ...).  
+If `@@` is used instead of `@`, the optional integer gives the filter index starting from the first filter specified in command line.  
+Several link directives can be given for a filter.  
 Example
 ```
 fA fB @1 fC
@@ -161,9 +163,14 @@ fA fB @1 fC
 This indicates that `fC` only accepts inputs from `fA`.  
 Example
 ```
-fA fB @1 @0 fC
+fA fB fC @1 @0 fD
 ```  
-This indicates that `fC` only accepts inputs from `fB`, `@1` is ignored.  
+This indicates that `fD` only accepts inputs from `fB` and `fC`.  
+Example
+```
+fA fB fC ... @@1 fZ
+```  
+This indicates that `fZ` only accepts inputs from `fC`.  
   
 If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
 

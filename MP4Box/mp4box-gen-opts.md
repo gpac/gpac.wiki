@@ -22,7 +22,6 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="flat">__-flat__</a>:    store file with all media data first, non-interleaved. This speeds up writing time when creating new files  
 <a id="frag">__-frag__</a> (number): fragment file, producing track fragments of given duration in ms. This disables interleaving  
 <a id="out">__-out__</a> (string): specify ISOBMFF output file name. By default input file is overwritten  
-<a id="tmp">__-tmp__</a> (string): specify directory for temporary file creation  
 <a id="co64">__-co64__</a>:    force usage of 64-bit chunk offsets for ISOBMF files  
 <a id="new">__-new__</a>:      force creation of a new destination file  
 <a id="newfs">__-newfs__</a>:  force creation of a new destination file without temp file but interleaving support  
