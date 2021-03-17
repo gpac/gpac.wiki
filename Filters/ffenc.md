@@ -21,6 +21,7 @@ The filter will force a closed gop boundary:
 - at each packet with a `FileNumber` property set or a `CueStart` property set to true.  
 - if [fintra](#fintra) and [rc](#rc) is set.  
 When forcing a closed GOP boundary, the filter will flush, destroy and recreate the encoder to make sure a clean context is used, as currently many encoders in libavcodec do not support clean reset when forcing picture types.  
+If [fintra](#fintra) is not set and the output of the encoder is a DASH session in live profile without segment timeline, [fintra](#fintra) will be set to the target segment duration and [rc](#rc) will be set.  
   
   
 
@@ -28,7 +29,7 @@ When forcing a closed GOP boundary, the filter will flush, destroy and recreate 
   
 <a id="c">__c__</a> (str):     codec identifier. Can be any supported GPAC codec name or ffmpeg codec name  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format for input video. When not set, input format is used  
-<a id="fintra">__fintra__</a> (frac, default: _0_): force intra / IDR frames at the given period in sec, eg `fintra=60000/1001` will force an intra every 2 seconds on 29.97 fps video; ignored for audio  
+<a id="fintra">__fintra__</a> (frac, default: _-1/1_): force intra / IDR frames at the given period in sec, eg `fintra=60000/1001` will force an intra every 2 seconds on 29.97 fps video; ignored for audio  
 <a id="all_intra">__all_intra__</a> (bool, default: _false_, updatable): only produce intra frames  
 <a id="ls">__ls__</a> (bool, default: _false_): log stats  
 <a id="rc">__rc__</a> (bool, default: _false_): reset encoder when forcing intra frame (some encoders might not support intra frame forcing)  

@@ -94,7 +94,7 @@ It is therefore not recommended for sessions stored/generated on local storage t
 <a id="auto_switch">__auto_switch__</a> (uint, default: _0_): switch quality every N segments, disabled if 0  
 <a id="segstore">__segstore__</a> (enum, default: _mem_): enable file caching  
 * mem: all files are stored in memory, no disk IO  
-* file: files are stored to disk but discarded once played  
+* disk: files are stored to disk but discarded once played  
 * cache: all files are stored to disk and kept  
   
 <a id="algo">__algo__</a> (str, default: _gbuf_, minmax: none|grate|gbuf|bba0|bolaf|bolab|bolau|bolao|JS): adaptation algorithm to use  
