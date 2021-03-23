@@ -95,7 +95,7 @@ __Warning: this does not  modify generated files location__
 <a id="run-for">__-run-for__</a> (int): run for given ms  the dash-live session then exits  
 <a id="min-buffer">__-min-buffer__</a> (int): specify MPD min buffer time in ms  
 <a id="ast-offset">__-ast-offset__</a> (int): specify MPD AvailabilityStartTime offset in ms if positive, or availabilityTimeOffset of each representation if negative  
-<a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash) and [-do_frag](#do_frag) are expressed in given timexale (units per seconds)  
+<a id="dash-scale">__-dash-scale__</a> (int): specify that timing for [-dash](#dash),  [-dash-live](#dash-live), [-subdur](#subdur) and [-do_frag](#do_frag) are expressed in given timescale (units per seconds) rather than ms  
 <a id="mem-frags">__-mem-frags__</a>: fragmentation happens in memory rather than on disk before flushing to disk  
 <a id="pssh">__-pssh__</a> (int): set pssh store mode  
 * v: initial movie  

@@ -158,7 +158,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="maxchunk">__maxchunk__</a> (uint, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (bool, default: _false_): disable roll sample grouping  
 <a id="saio32">__saio32__</a> (bool, default: _false_): use 32 bit offset for side data location instead of 64 bit offset  
-<a id="tfdt64">__tfdt64__</a> (bool, default: _false_): use 64 bit tfdt even for 32 bits timestamps  
+<a id="tfdt64">__tfdt64__</a> (bool, default: _false_): use 64 bit tfdt and sidx even for 32 bits timestamps  
 <a id="compress">__compress__</a> (enum, default: _no_): set top-level box compression mode  
 * no: disable box compression  
 * moov: compress only moov box  

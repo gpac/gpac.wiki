@@ -90,7 +90,7 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 <a id="timeout">__timeout__</a> (uint, default: _5000_): timeout in ms after which tunein fails  
 <a id="nbcached">__nbcached__</a> (uint, default: _8_): number of segments to keep in cache per service  
 <a id="kc">__kc__</a> (bool, default: _false_): keep corrupted file  
-<a id="sr">__sr__</a> (bool, default: _true_): skip repeated files - ignored in cache mode  
+<a id="skipr">__skipr__</a> (bool, default: _true_): skip repeated files - ignored in cache mode  
 <a id="stsi">__stsi__</a> (bool, default: _false_): define one output pid per tsi/serviceID - ignored in cache mode, see filter help  
 <a id="stats">__stats__</a> (uint, default: _1000_): log statistics at the given rate in ms (0 disables stats)  
 <a id="tsidbg">__tsidbg__</a> (uint, default: _0_): gather only objects with given TSI (debug)  

@@ -11,7 +11,7 @@ This filter resamples raw audio to a target sample rate, number of channels or a
 
 # Options    
   
-<a id="ch">__ch__</a> (uint, default: _0_): desired number of output audio channels - 0 for auto  
-<a id="sr">__sr__</a> (uint, default: _0_): desired sample rate of output audio - 0 for auto  
-<a id="fmt">__fmt__</a> (afmt, default: _none_): desired format of output audio - none for auto  
+<a id="och">__och__</a> (uint, default: _0_): desired number of output audio channels - 0 for auto  
+<a id="osr">__osr__</a> (uint, default: _0_): desired sample rate of output audio - 0 for auto  
+<a id="ofmt">__ofmt__</a> (afmt, default: _none_): desired format of output audio - none for auto  
   
