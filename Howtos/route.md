@@ -70,7 +70,7 @@ You may want to re-expose a ROUTE session as HTTP (typically to be played back b
 Let's consider a HTTP local server address and port at 127.0.0.1:8080.
 
 ```
-gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file @ httpout:port=10000 --rdirs=temp --reqlog=* --cors
+gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file @ httpout:port=10000 --rdirs=temp --reqlog=* --cors=auto
 ```
 
 __Discussion__
@@ -94,7 +94,7 @@ gpac -i route://225.1.1.0:6000 dashin:forward=file @ -o http://127.0.0.1:8080/li
 
 To test locally, you can start the GPAC HTTP server as standalone, in this example enabling CORS (e.g. for DASH.js access) and logging PUT requests:
 ```
-gpac httpout:port=8080:rdirs=$TEMP_DIR:wdir=$TEMP_DIR:reqlog=PUT:cors
+gpac httpout:port=8080:rdirs=$TEMP_DIR:wdir=$TEMP_DIR:reqlog=PUT:cors=auto
 ```
 
 ### ROUTE dumping session
