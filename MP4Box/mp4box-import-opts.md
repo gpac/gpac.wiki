@@ -130,7 +130,8 @@ __timescale__ (int):           `S` set imported media timescale to TS
 __moovts__ (int):              `S` set movie timescale to TS. A negative value picks the media timescale of the first track imported  
 __noedit__:                    `XS` do not set edit list when importing B-frames video tracks  
 __rvc__ (string):              `S` set RVC configuration for the media  
-__fmt__ (string):              override format detection with given format (cf BT/XMTA doc)  
+__fmt__ (string):              override format detection with given format - disable data probing and force `ext` option on source  
+  
 __profile__ (int):             `S` override AVC profile. Integer value, or `high444`, `high`, `extended`, `main`, `baseline`  
 __level__ (int):               `S` override AVC level, if value < 6, interpreted as decimal expression  
 __compat__ (int):              `S` force the profile compatibity flags for the H.264 content  
