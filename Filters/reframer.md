@@ -50,18 +50,34 @@ gpac src=m.mp4 reframer:rt=on @ dst=live.mpd:dynamic
   
 The filter can perform time range extraction of the source using [xs](#xs) and [xe](#xe) options.  
 The formats allowed for times specifiers are:  
-* 'T'H:M:S: specify time in hours, minutes, seconds  
-* 'T'H:M:S.MS: specify time in hours, minutes, seconds and milliseconds  
-* INT: specify time in millisecond  
+* 'T'H:M:S, 'T'M:S: specify time in hours, minutes, seconds  
+* 'T'H:M:S.MS, 'T'M:S.MS, 'T'S.MS: specify time in hours, minutes, seconds and milliseconds  
+* INT, FLOAT: specify time in seconds  
 * NUM/DEN: specify time in seconds as fraction  
 * 'F'NUM: specify time as frame number  
 In this mode, the timestamps are rewritten to form a continuous timeline.  
-When multiple ranges are given, the filter will try to seek if supported by source.  
+When multiple ranges are given, the filter will try to seek if needed and supported by source.  
+  
 Example
 ```
 gpac src=m.mp4 reframer:xs=T00:00:10,T00:01:10,T00:02:00:xe=T00:00:20,T00:01:20 [dst]
 ```  
 This will extract the time ranges [10s,20s], [1m10s,1m20s] and all media starting from 2m  
+  
+If no end range is found for a given start range:  
+- if a following start range is set, the end range is set to this next start  
+- otherwise, the end range is open  
+  
+Example
+```
+gpac src=m.mp4 reframer:xs=0,10,25:xe=5 [dst]
+```  
+This will extract the time ranges [0s,5s], [10s,25s] and all media starting from 25s  
+Example
+```
+gpac src=m.mp4 reframer:xs=0,10,25 [dst]
+```  
+This will extract the time ranges [0s,10s], [10s,25s] and all media starting from 25s  
   
 It is possible to signal range boundaries in output packets using [splitrange](#splitrange).  
 This will expose on the first packet of each range in each pid the following properties:  
@@ -74,6 +90,15 @@ gpac src=m.mp4 reframer:xs=T00:00:10,T00:01:10:xe=T00:00:20:splitrange -o dump_$
 ```  
 This will create two output files dump_T00.00.10_T00.02.00.264 and dump_T00.01.10.264.  
 _Note: The `:` and `/` characters are replaced by `.` in `FileSuffix` property._  
+  
+It is possible to modify PID properties per range using [props](#props). Each set of property must be specified using the active separator set.  
+Example
+```
+gpac src=m.mp4 reframer:xs=0,30:props=#Period=P1,#Period=P2:#foo=bar
+```  
+This will assign to output PIDs  
+* during the range [0,30]: property `Period` to `P1`  
+* during the range [30, end]: properties `Period` to `P2` and property `foo` to `bar`  
   
 
 # Other split actions  
@@ -115,4 +140,5 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="splitrange">__splitrange__</a> (bool, default: _false_): signal file boundary at each extraction first packet for template-base file generation  
 <a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sur I-frame preceeding start is catched)  
 <a id="tcmdrw">__tcmdrw__</a> (bool, default: _true_): rewrite TCMD samples when splitting  
+<a id="props">__props__</a> (strl): extra output PID properties per extraction range  
   

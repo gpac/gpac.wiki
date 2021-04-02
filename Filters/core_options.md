@@ -107,3 +107,4 @@
 <a id="rmt-qsize">__-rmt-qsize__</a> (int, default: __131072__): set remotery message queue size in bytes  
 <a id="rmt-log">__-rmt-log__</a>: redirect logs to remotery (experimental, usually not well handled by browser)  
 <a id="rmt-ogl">__-rmt-ogl__</a>: make remotery sample opengl calls  
+<a id="m2ts-vvc-old">__-m2ts-vvc-old__</a>: hack for old TS streams using 0x32 for VVC instead of 0x33  

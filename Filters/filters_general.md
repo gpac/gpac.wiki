@@ -314,11 +314,12 @@ This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`.
 # URL templating  
   
 Destination URLs can be templated using the same mechanism as MPEG-DASH, where `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with up to N zeros if needed.  
-`KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD` are:  
+`KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD`:  
 * num: replaced by file number if defined, 0 otherwise  
 * PID: ID of the source PID  
 * URL: URL of source file  
 * File: path on disk for source file; if not found, use URL if set, or PID name otherwise  
+* Type: name of stream type of PID (`video`, `audio` ...)  
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
