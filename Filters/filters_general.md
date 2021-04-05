@@ -108,7 +108,7 @@ This will use _ffdmx_ to read `file.mp4` and _ffdec_ to decode it.
 This can be used to test a specific filter when alternate filter chains are possible.  
 
 ## Specifying encoders and decoders  
-By default filters chain will be resolved without any decoding/encoding if the destination accepts the desired format. Otherwise, decoders/encoders will be dynamically loaded to perform the conversion, unless dynamic resolution is disabled. There is a special shorcut filter name for encoders `enc` allowing to match a filter providing the desired encoding. The parameters for `enc` are:  
+By default filters chain will be resolved without any decoding/encoding if the destination accepts the desired format. Otherwise, decoders/encoders will be dynamically loaded to perform the conversion, unless dynamic resolution is disabled. There is a special shortcut filter name for encoders `enc` allowing to match a filter providing the desired encoding. The parameters for `enc` are:  
 * c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
 * b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
 * g=UINT, gop=UINT: indicates the GOP size in frames  
@@ -152,7 +152,7 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
   
 
 ## Quick links  
-Link between filters may be manually specified. The syntax is an `@` character optionaly followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter.  
+Link between filters may be manually specified. The syntax is an `@` character optionally followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter.  
 The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous declaration, ...).  
 If `@@` is used instead of `@`, the optional integer gives the filter index starting from the first filter specified in command line.  
 Several link directives can be given for a filter.  
@@ -170,9 +170,9 @@ Example
 ```
 fA fB fC ... @@1 fZ
 ```  
-This indicates that `fZ` only accepts inputs from `fC`.  
+This indicates that `fZ` only accepts inputs from `fB`.  
   
-If no link directives are given, the links will be dynamically solved to fullfill as many connections as possible (_see below_).  
+If no link directives are given, the links will be dynamically solved to fulfill as many connections as possible (_see below_).  
 
 __Warning: This means that `fA fB fC` and `fA fB @ fC` will likely not give the same result.__  
   
@@ -263,7 +263,7 @@ src=vid.mp4 @#Width=640#Height+380 vout
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
 
-__Warning: If a filter PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carfully setup.__  
+__Warning: If a filter PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carefully setup.__  
   
 Example
 ```
@@ -331,7 +331,7 @@ Example
 ```
 src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
 ```  
-This will create a croped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the croped version and `dump_0x0x640x360.264` for the non-croped one.  
+This will create a cropped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the cropped version and `dump_0x0x640x360.264` for the non-cropped one.  
 
 # Cloning filters  
   

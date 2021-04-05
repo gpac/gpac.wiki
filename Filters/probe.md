@@ -22,7 +22,7 @@ The filter does not produce any output nor feedback, it is up to the app develop
 <a id="interleave">__interleave__</a> (bool, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
 <a id="deep">__deep__</a> (bool, default: _false_, updatable): dump packets along with PID state change, implied when [fmt](#fmt) is set  
 <a id="props">__props__</a> (bool, default: _true_, updatable): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
-<a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_WARNING_ heavy!), ignored when [fmt](#fmt) is set (see filter help)  
+<a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_heavy!_), ignored when [fmt](#fmt) is set (see filter help)  
 <a id="fmt">__fmt__</a> (str, updatable): set packet dump format (see filter help)  
 <a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$' or "pid"  
 <a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  

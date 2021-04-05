@@ -58,7 +58,7 @@ The box patch can either be a filename or the full XML string.
 # Tagging  
   
 When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming pid.  
-The built-in tag names are `album`, `artist`, `comment`, `complilation`, `composer`, `year`, `disk`, `tool`, `genre`, `contentgroup`, `title`, `tempo`, `track`, `tracknum`, `writer`, `encoder`, `album_artist`, `gapless`, `conductor`.  
+The built-in tag names are `album`, `artist`, `comment`, `compilation`, `composer`, `year`, `disk`, `tool`, `genre`, `contentgroup`, `title`, `tempo`, `track`, `tracknum`, `writer`, `encoder`, `album_artist`, `gapless`, `conductor`.  
 Other tag class may be specified using `tag_NAME` property names, and will be added if [tags](#tags) is set to `all` using:  
 - `NAME` as a box 4CC if `NAME` is four characters long  
 - the CRC32 of the `NAME` as a box 4CC if `NAME` is not four characters long  

@@ -55,7 +55,7 @@ __track__ (A9trk) string
 __tracknum__ (trkn) fraction (syntax: `A/B` or `A`, B will be 0)  
 __disk__ (disk) fraction (syntax: `A/B` or `A`, B will be 0)  
 __tempo__ (tmpo) integer  
-__complilation__ (cpil) bool (`yes` or `no`)  
+__compilation__ (cpil) bool (`yes` or `no`)  
 __show__ (tvsh) string (`alias` tvShow)  
 __episode_id__ (tven) string (`alias` tvEpisodeID)  
 __season__ (tvsn) integer (`alias` tvSeason)  
