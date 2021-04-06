@@ -29,7 +29,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * bo: byte offset in source, N/A if not available  
 * roll: roll info  
 * crypt: crypt flag  
-* vers: carrousel version number  
+* vers: carousel version number  
 * size: size of packet  
 * crc: 32 bit CRC of packet  
 * lf: insert linefeed  
@@ -52,7 +52,7 @@ fmt="PID $pid.ID$ packet $pn$ DTS $dts$ CTS $cts$ $lf$"
 ```  
 This dumps packet number, cts and dts as follows: `PID 1 packet 10 DTS 100 CTS 108 \n`  
     
-An unrecognized keywork or missing property will resolve to an empty string.  
+An unrecognized keyword or missing property will resolve to an empty string.  
   
 _Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original sequence order since the inspector fetches one packet at a time on each PID._  
   
@@ -73,7 +73,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_heavy!_), ignored when [fmt](#fmt) is set (see filter help)  
 <a id="fmt">__fmt__</a> (str, updatable): set packet dump format (see filter help)  
 <a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$' or "pid"  
-<a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stoping when all pids are found  
+<a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stopping when all pids are found  
 <a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
 <a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
@@ -83,7 +83,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * off: no analyzing  
 * on: simple analyzing  
 * bs: log bitstream syntax (all elements read from bitstream)  
-* full: log bitstream syntax and bit sizes signaled as `(N)` after field value, except 1-bit fields (ommited)  
+* full: log bitstream syntax and bit sizes signaled as `(N)` after field value, except 1-bit fields (omitted)  
   
 <a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
 <a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of NALU/OBU/... when analyzing  
