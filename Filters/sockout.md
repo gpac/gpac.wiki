@@ -9,7 +9,7 @@ This filter may be automatically loaded during graph resolution.
 This filter handles generic output sockets (mono-directional) in blocking mode only.  
 The filter can work in server mode, waiting for source connections, or or in client mode, directly connecting.  
 In server mode, the filter can be instructed to keep running at the end of the stream.  
-In server mode, the default behavior is to keep input packets when no more clients are connected; this can be adjusted though the [kp](#kp) option, however there is no realtime regulation of how fast packets are droped.  
+In server mode, the default behavior is to keep input packets when no more clients are connected; this can be adjusted though the [kp](#kp) option, however there is no realtime regulation of how fast packets are dropped.  
 If your sources are not real time, consider adding a real-time scheduler in the chain (cf reframer filter), or set the send [rate](#rate) option.  
   
 - UDP sockets are used for destinations URLs formatted as `udp://NAME`  
@@ -50,7 +50,7 @@ This reverts the send order of one random packet in each 100 packet window.
 <a id="maxc">__maxc__</a> (uint, default: _+I_): max number of concurrent connections  
 <a id="ka">__ka__</a> (bool, default: _false_): keep socket alive if no more connections  
 <a id="kp">__kp__</a> (bool, default: _true_): keep packets in queue if no more clients  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
 <a id="rate">__rate__</a> (uint, default: _0_): set send rate in bps, disabled by default (as fast as possible)  
 <a id="pckr">__pckr__</a> (frac, default: _0/0_): reverse packet every N - see filter help  

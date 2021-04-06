@@ -19,7 +19,7 @@ The ouput file name can use gpac templating mechanism, see `gpac -h doc`.The fil
 <a id="dst">__dst__</a> (cstr): location of destination file - see filter help   
 <a id="append">__append__</a> (bool, default: _false_): open in append mode  
 <a id="dynext">__dynext__</a> (bool, default: _false_): indicate the file extension is set by filter chain, not dst  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed when vsync is on. If speed is negative and start is 0, start is set to -1  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  

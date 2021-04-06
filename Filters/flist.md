@@ -94,20 +94,20 @@ Example
 ```
 src.mp4 @ reframer:rt=on
 ```  
-This will inject a refamer with real-time regulation between source and `flist` filter.  
+This will inject a reframer with real-time regulation between source and `flist` filter.  
 Example
 ```
 src.mp4 @ reframer:saps=1 @1 reframer:saps=0,2,3  
 src.mp4 @ reframer:saps=1 @-1 reframer:saps=0,2,3
 ```  
-This will inject a refamer filtering only SAP1 frames and a reframer filtering only non-SAP1 frames between source and `flist` filter  
+This will inject a reframer filtering only SAP1 frames and a reframer filtering only non-SAP1 frames between source and `flist` filter  
   
 Link options can be specified (see `gpac -h doc`).  
 Example
 ```
 src.mp4 @#video reframer:rt=on
 ```  
-This will inject a refamer with real-time regulation between video pid of source and `flist` filter.  
+This will inject a reframer with real-time regulation between video pid of source and `flist` filter.  
   
 When using filter chains, the `flist` filter will only accept PIDs from the last declared filter in the chain.  
 In order to accept other PIDs from the source, you must specify a final link directive with no following filter.  
@@ -115,14 +115,14 @@ Example
 ```
 src.mp4 @#video reframer:rt=on @-1#audio
 ```  
-This will inject a refamer with real-time regulation between video pid of source and `flist` filter, and will also allow audio pids from source to connect to `flist` filter.  
+This will inject a reframer with real-time regulation between video pid of source and `flist` filter, and will also allow audio pids from source to connect to `flist` filter.  
   
 The empty link directive can also be used on the last declared filter  
 Example
 ```
 src.mp4 @ reframer:rt=on @#audio
 ```  
-This will inject a refamer with real-time regulation between source and `flist` filter and only connect audio pids to `flist` filter.  
+This will inject a reframer with real-time regulation between source and `flist` filter and only connect audio pids to `flist` filter.  
 
 ## Splicing  
 The playlist can be used to splice content with other content following a media in the playlist.  

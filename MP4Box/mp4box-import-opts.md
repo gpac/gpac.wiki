@@ -28,7 +28,7 @@ If you wish to create an interleaved new file with no temporary storage, use the
     
 Source URL can be any URL supported by GPAC, not limited to local files.  
     
-_Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likelly not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). For more details, check [TTXT doc](Subtitling-with-GPAC)._  
+_Note: When importing SRT or SUB files, MP4Box will choose default layout options to make the subtitle appear at the bottom of the video. You SHOULD NOT import such files before any video track is added to the destination file, otherwise the results will likely not be useful (default SRT/SUB importing uses default serif font, fontSize 18 and display size 400x60). For more details, check [TTXT doc](Subtitling-with-GPAC)._  
     
 When importing several tracks/sources in one pass, all options will be applied if relevant to each source. These options are set for all imported streams. If you need to specify these options per stream, set per-file options using the syntax `-add stream[:opt1:...:optN]`.  
     
@@ -56,7 +56,7 @@ __dur__ (int):                 `XC` import only the specified duration from the 
   
 __start__ (number):            `C` target start time in source media, may not be supported depending on the source  
 __lang__ (string):             `S` set imported media language code  
-__delay__ (int):               `S` set imported media initial delay in ms or as fractionnal seconds (`N/D`)  
+__delay__ (int):               `S` set imported media initial delay in ms or as fractional seconds (`N/D`)  
 __par__ (string):              `S` set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
 __clap__ (string):             `S` set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
 __mx__ (string):               `S` set track matrix (see [-mx](mp4box-gen-opts/#mx) )  
@@ -113,13 +113,13 @@ __forcesync__:                 force non IDR samples with I slices (OpenGOP or G
 __Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
   
 __xps_inband__:                `XC` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
-__xps_inbandx__:               `XC` same as xps_inband and also keep first xPS in sample desciption  
+__xps_inbandx__:               `XC` same as xps_inband and also keep first xPS in sample description  
 __au_delim__:                  keep AU delimiter NAL units in the imported file  
 __max_lid__ (int):             set HEVC max layer ID to be imported to `N` (by default imports all layers)  
 __max_tid__ (int):             set HEVC max temporal ID to be imported to `N` (by default imports all temporal sublayers)  
 __tiles__:                     `S` add HEVC tiles signaling and NALU maps without splitting the tiles into different tile tracks  
 __split_tiles__:               `DS` split HEVC tiles into different tile tracks, one tile (or all tiles of one slice) per track  
-__negctts__:                   `S` use negative CTS-DTS offsets (ISO4 brand). Use `negctts=no` to force using postive offset on existing track  
+__negctts__:                   `S` use negative CTS-DTS offsets (ISO4 brand). Use `negctts=no` to force using positive offset on existing track  
 __chap__:                      `S` specify the track is a chapter track  
 __chapter__ (string):          `S` add a single chapter (old nero format) with given name lasting the entire file  
 __chapfile__ (string):         `S` add a chapter file (old nero format)  
@@ -134,7 +134,7 @@ __fmt__ (string):              override format detection with given format - dis
   
 __profile__ (int):             `S` override AVC profile. Integer value, or `high444`, `high`, `extended`, `main`, `baseline`  
 __level__ (int):               `S` override AVC level, if value < 6, interpreted as decimal expression  
-__compat__ (int):              `S` force the profile compatibity flags for the H.264 content  
+__compat__ (int):              `S` force the profile compatibility flags for the H.264 content  
 __novpsext__:                  remove VPS extensions from HEVC VPS  
 __keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
 __font__ (string):             specify font name for text import (default `Serif`)  
@@ -199,13 +199,13 @@ _Note: This aligns initial timestamp of the file to be concatenated_
 <a id="catx">__-catx__</a> (string): same as [-cat](#cat) but new tracks can be imported before concatenation by specifying `+ADD_COMMAND` where `ADD_COMMAND` is a regular [-add](#add) syntax  
 <a id="catpl">__-catpl__</a> (string): concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).    
 _Note: Each listed file is concatenated as if called with -cat_  
-<a id="unalign-cat">__-unalign-cat__</a>: do not attempt to align timestamps of samples inbetween tracks  
+<a id="unalign-cat">__-unalign-cat__</a>: do not attempt to align timestamps of samples in-between tracks  
 <a id="force-cat">__-force-cat__</a>: skip media configuration check when concatenating file.    
 
 __Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__  
   
 <a id="keep-sys">__-keep-sys__</a>: keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
-<a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developping content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.    
+<a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developing content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.    
 _Note: Data referencing may fail on some files because it requires the framed data (eg an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
 <a id="no-drop">__-no-drop__</a>,__-nodrop__: force constant FPS when importing AVI video  
 <a id="packed">__-packed__</a>: force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  

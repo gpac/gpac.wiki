@@ -133,7 +133,7 @@ The server currently only operates in either HTTPS or HTTP mode and cannot run b
   
 <a id="dst">__dst__</a> (cstr): location of destination resource - see filter help  
 <a id="port">__port__</a> (uint, default: _0_): server port  
-<a id="ifce">__ifce__</a> (str): default network inteface to use  
+<a id="ifce">__ifce__</a> (str): default network interface to use  
 <a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read - see filter help  
 <a id="wdir">__wdir__</a> (str): directory to expose for write - see filter help  
 <a id="cert">__cert__</a> (str): certificate file in PEM format to use for TLS mode  

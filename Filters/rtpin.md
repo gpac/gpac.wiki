@@ -36,7 +36,7 @@ The filter produces either media PIDs and compressed media frames, or file PIDs 
 <a id="rtcp_timeout">__rtcp_timeout__</a> (uint, default: _5000_): default timeout for RTCP traffic in ms. After this timeout, playback will start unsync. If 0 always wait for RTCP  
 <a id="autortsp">__autortsp__</a> (bool, default: _true_): automatically reconfig RTSP interleaving if UDP timeout  
 <a id="first_packet_drop">__first_packet_drop__</a> (uint, default: _0_): set number of first RTP packet to drop - 0 if no drop  
-<a id="frequency_drop">__frequency_drop__</a> (uint, default: _0_): drop 1 out of N packet - 0 disable droping  
+<a id="frequency_drop">__frequency_drop__</a> (uint, default: _0_): drop 1 out of N packet - 0 disable dropping  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="languages">__languages__</a> (str, default: _$GLANG_): user languages, by default solved from GPAC preferences  
 <a id="stats">__stats__</a> (uint, default: _500_): update statistics to the user every given MS, 0 disables reporting  

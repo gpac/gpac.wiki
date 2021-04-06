@@ -41,7 +41,7 @@ cmxc | color matrix coefficients, string or int value from ISO/IEC 23091-2
 ## Built-in properties for PIDs and packets, pixel formats and audio formats  
     
 Flags can be:  
-* D: dropable property, see [GSF mux](gsfmx) filter help for more info  
+* D: droppable property, see [GSF mux](gsfmx) filter help for more info  
 * P: property applying to packet  
     
 Name | type | Flags | Description | 4CC    

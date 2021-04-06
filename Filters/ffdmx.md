@@ -6,7 +6,7 @@
 Register name used to load filter: __ffdmx__  
 This filter may be automatically loaded during graph resolution.  
   
-Demuxes files and open protocol using FFMPEG.  
+Demultiplexes files and open protocol using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported demuxers for your GPAC build, use `gpac -h ffdmx:*`.  
   

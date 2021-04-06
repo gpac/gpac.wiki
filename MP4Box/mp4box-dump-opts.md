@@ -48,7 +48,7 @@ Options:
 <a id="drtp">__-drtp__</a>:    dump rtp hint samples structure to XML output  
 <a id="dts">__-dts__</a>:      print sample timing, size and position in file to text output  
 <a id="dtsx">__-dtsx__</a>:    same as [-dts](#dts) but does not print offset  
-<a id="dtsc">__-dtsc__</a>:    same as [-dts](#dts) but analyse each sample for duplicated dts/cts (_slow !_)  
+<a id="dtsc">__-dtsc__</a>:    same as [-dts](#dts) but analyses each sample for duplicated dts/cts (_slow !_)  
 <a id="dtsxc">__-dtsxc__</a>:  same as [-dtsc](#dtsc) but does not print offset (_slow !_)  
 <a id="dnal">__-dnal__</a> (int): print NAL sample info of given track  
 <a id="dnalc">__-dnalc__</a> (int): print NAL sample info of given track, adding CRC for each nal  
@@ -65,7 +65,7 @@ Options:
 <a id="dump-chap">__-dump-chap__</a>: extract chapter file as TTXT format  
 <a id="dump-chap-ogg">__-dump-chap-ogg__</a>: extract chapter file as OGG format  
 <a id="dump-chap-zoom">__-dump-chap-zoom__</a>: extract chapter file as zoom format  
-<a id="dump-udta">__-dump-udta__</a> `[tkID:]4cc`: extract udta for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
+<a id="dump-udta">__-dump-udta__</a> `[tkID:]4cc`: extract user data for the given 4CC. If `tkID` is given, dumps from UDTA of the given track ID, otherwise moov is used  
 <a id="mergevtt">__-mergevtt__</a>: merge vtt cues while dumping  
 <a id="ttxt">__-ttxt__</a> (int): convert input subtitle to GPAC TTXT format if no parameter. Otherwise, dump given text track to GPAC TTXT format  
 <a id="srt">__-srt__</a> (int): convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
@@ -80,5 +80,5 @@ Options:
 <a id="mpd-rip">__-mpd-rip__</a>: fetch MPD and segment to disk  
 <a id="udp-write">__-udp-write__</a> `IP[:port]`: write input name to UDP (default port 2345)  
 <a id="raw-cat">__-raw-cat__</a> (string): raw concatenation of given file with input file  
-<a id="wget">__-wget__</a> (string): fetch ressource from http(s) URL  
+<a id="wget">__-wget__</a> (string): fetch resource from http(s) URL  
 <a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  

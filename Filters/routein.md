@@ -61,7 +61,7 @@ In case of losses or incomplete segment reception (during tune-in), the files ar
 * MPEG-2 TS: all lost ranges are adjusted to 188-bytes boundaries, and transformed into NULL TS packets.  
 * ISOBMFF: all top-level boxes are scanned, and incomplete boxes are transformed in `free` boxes, except mdat kept as is if [repair](#repair) is set to simple.  
   
-If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are only partially recieved, they will be kept.  
+If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are only partially received, they will be kept.  
   
 
 # Interface setup  
@@ -102,7 +102,7 @@ route add -net 239.255.1.4/32 -interface vboxnet0
 <a id="repair">__repair__</a> (enum, default: _simple_): repair mode for corrupted files (see filter help)  
 * no: no repair is performed  
 * simple: simple repair is performed (incomplete mdat boxes will be kept)  
-* strict: incomplete mdat boxes will be lost as well as preceeding moof box  
+* strict: incomplete mdat boxes will be lost as well as preceding moof box  
 * full: HTTP-based repair, not yet implemented  
   
   

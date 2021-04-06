@@ -11,7 +11,7 @@ This filter provides various compressed domain tools on inputs:
 - optionally force decoding  
 - real-time regulation  
 - packet filtering based on SAP types or frame numbers  
-- time-range extraction and spliting  
+- time-range extraction and splitting  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit).  
 It is typcially needed to force remultiplexing in file to file operations when source and destination files use the same format.  
     
@@ -131,14 +131,14 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="xs">__xs__</a> (strl):  extraction start time(s), see filter help  
 <a id="xe">__xe__</a> (strl):  extraction end time(s). If less values than start times, the last time interval extracted is an open range  
 <a id="xround">__xround__</a> (enum, default: _before_): adjustment of extraction start range I-frame  
-* before: use first I-frame preceeding or equal to start range  
+* before: use first I-frame preceding or equal to start range  
 * after: use first I-frame (if any) following or equal to start range  
 * closest: use I-frame closest to start range  
   
 <a id="xadjust">__xadjust__</a> (bool, default: _false_): adjust end time of extraction range to be before next I-frame  
 <a id="nosap">__nosap__</a> (bool, default: _false_): do not cut at SAP when extracting range (may result in broken streams)  
 <a id="splitrange">__splitrange__</a> (bool, default: _false_): signal file boundary at each extraction first packet for template-base file generation  
-<a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sur I-frame preceeding start is catched)  
+<a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sur I-frame preceding start is catched)  
 <a id="tcmdrw">__tcmdrw__</a> (bool, default: _true_): rewrite TCMD samples when splitting  
 <a id="props">__props__</a> (strl): extra output PID properties per extraction range  
   

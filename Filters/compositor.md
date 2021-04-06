@@ -27,7 +27,7 @@ It will stop generating frames as soon as all input streams are done, unless ext
 If audio streams are loaded, an audio output pid is created.  
   
 The default output pixel format in filter mode is:  
-- `rgb` when the filter is explictly loaded by the application  
+- `rgb` when the filter is explicitly loaded by the application  
 - `rgba` when the filter is loaded during a link resolution  
 This can be changed by assigning the [opfmt](#opfmt) option.  
   
@@ -54,7 +54,7 @@ Example
 gpac compositor:src=source.mp4 vout
 ```  
   
-The compositor can act as a source filter when the source url uses one of the compositor buildin protocol schemes:  
+The compositor can act as a source filter when the source url uses one of the compositor built-in protocol schemes:  
 Example
 ```
 gpac -i mosaic://URL1:URL2 vout
@@ -91,7 +91,7 @@ gpac -i mosaic://URL1:URL2 vout
 * always: always render text to texture before drawing  
   
 <a id="out8b">__out8b__</a> (bool, default: _false_, updatable): convert 10-bit video to 8 bit texture before GPU upload  
-<a id="drop">__drop__</a> (bool, default: _false_, updatable): drop late frame when drawing. By default frames are not droped until a heavy desync of 1 sec is observed  
+<a id="drop">__drop__</a> (bool, default: _false_, updatable): drop late frame when drawing. By default frames are not dropped until a heavy desync of 1 sec is observed  
 <a id="sclock">__sclock__</a> (bool, default: _false_, updatable): force synchronizing all streams on a single clock  
 <a id="sgaze">__sgaze__</a> (bool, default: _false_, updatable): simulate gaze events through mouse  
 <a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported  

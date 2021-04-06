@@ -6,7 +6,7 @@
 Register name used to load filter: __cryptin__  
 This filter is not checked during graph resolution and needs explicit loading.  
   
-This filter dispatch raw blocks from crypted files with AES 128 CBC in PKCS7 to clear input files  
+This filter dispatch raw blocks from encrypted files with AES 128 CBC in PKCS7 to clear input files  
   
 The filter accepts URL with scheme `gcryp://URL`, where `URL` is the URL to decrypt.  
   

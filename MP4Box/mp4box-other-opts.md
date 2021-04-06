@@ -31,11 +31,11 @@ Options:
 Tags are specified as a colon-separated list `tag_name=tag_value[:tag2=val2]`  
 Setting a tag with no value or value `NULL` removes the tag.  
 Special tag value `clear` (or `reset`) removes all tags.  
-Unsupported tags can be added using their four characer code as a tag name, and string value will be assumed.  
+Unsupported tags can be added using their four character code as a tag name, and string value will be assumed.  
     
 Tags can also be loaded from a text file using `-itags filename`. The file must be in UTF8 with:  
 - lines starting with `tag_name=value` specify the start of a tag  
-- other lines specify the remainer of the last declared tag  
+- other lines specify the remainder of the last declared tag  
     
 If tag name starts with `WM/`, the tag is added to `Xtra` box (WMA tag, string only).  
     

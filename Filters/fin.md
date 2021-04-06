@@ -12,7 +12,7 @@ Content format can be forced through [mime](#mime) and file extension can be cha
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
 The special file name `null` is used for creating a file with no data, needed by some filters such as [dasher](dasher).  
 The special file name `rand` is used to generate random data.  
-The special file name `randsc` is used to generate random data with fake startcodes (0x000001).  
+The special file name `randsc` is used to generate random data with fake start-codes (0x000001).  
   
 The filter handles both files and GF_FileIO objects as input URL.  
   

@@ -203,12 +203,12 @@ Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with 
 * id: integer for stream/track/pid ID  
 * timescale: integer giving the units of following timestamps  
 * mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied) otherwise they are in media time  
-* ts_offset: integer giving a value (in timescale) to substract to the DTS/CTS values listed  
+* ts_offset: integer giving a value (in timescale) to subtract to the DTS/CTS values listed  
   
 The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attributes:  
-* sample: integer giving the sample/frame number of a sample at which spliting shall happen  
-* dts: long integer giving the decoding time stamp of a sample at which spliting shall happen  
-* cts: long integer giving the composition / presentation time stamp of a sample at which spliting shall happen  
+* sample: integer giving the sample/frame number of a sample at which splitting shall happen  
+* dts: long integer giving the decoding time stamp of a sample at which splitting shall happen  
+* cts: long integer giving the composition / presentation time stamp of a sample at which splitting shall happen  
 
 __Warning: Cues shall be listed in decoding order.__  
   
@@ -292,7 +292,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="sseg">__sseg__</a> (bool, default: _false_): single segment is used  
 <a id="sfile">__sfile__</a> (bool, default: _false_): use a single file for all segments (default in on_demand)  
 <a id="align">__align__</a> (bool, default: _true_): enable segment time alignment between representations  
-<a id="sap">__sap__</a> (bool, default: _true_): enable spliting segments at SAP boundaries  
+<a id="sap">__sap__</a> (bool, default: _true_): enable splitting segments at SAP boundaries  
 <a id="mix_codecs">__mix_codecs__</a> (bool, default: _false_): enable mixing different codecs in an adaptation set  
 <a id="ntp">__ntp__</a> (enum, default: _rem_): insert/override NTP clock at the beginning of each segment  
 * rem: removes NTP from all input packets  
@@ -367,14 +367,14 @@ The segmenter will add the following properties to the output PIDs:
 <a id="split">__split__</a> (bool, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
 <a id="hlsc">__hlsc__</a> (bool, default: _false_): insert clock reference in variant playlist in live HLS  
 <a id="cues">__cues__</a> (str): set cue file - see filter help  
-<a id="strict_cues">__strict_cues__</a> (bool, default: _false_): strict mode for cues, complains if spliting is not on SAP type 1/2/3 or if unused cue is found  
+<a id="strict_cues">__strict_cues__</a> (bool, default: _false_): strict mode for cues, complains if splitting is not on SAP type 1/2/3 or if unused cue is found  
 <a id="strict_sap">__strict_sap__</a> (enum, default: _off_): strict mode for sap  
 * off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
 * sig: same as [off](#off) but keep _startsWithSAP_ to the true SAP value  
 * on: warn if any PID uses SAP 3 or 4 and switch to FULL profile  
   
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
-<a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for more compacity  
+<a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for compactness  
 <a id="styp">__styp__</a> (str): indicate the 4CC to use for styp boxes when using ISOBMFF output  
 <a id="dual">__dual__</a> (bool): indicate to produce both MPD and M3U files  
 <a id="sigfrag">__sigfrag__</a> (bool): use manifest generation only mode - see filter help  

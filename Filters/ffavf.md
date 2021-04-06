@@ -49,8 +49,8 @@ Example
 src=source ffavf::f=split inspect:SID=#ffid=out0 vout#SID=out1
 ```  
 In this example:  
-- the spliter produces 2 video streams `out0` and `out1`  
-- the inspecter only process stream with ffid `out0`  
+- the splitter produces 2 video streams `out0` and `out1`  
+- the inspector only process stream with ffid `out0`  
 - the video output only displays stream with ffid `out1`  
   
 The name(s) of the final output of the avfilter graph cannot be configured in GPAC. You can however name intermediate output(s) in a complex filter chain as usual.  

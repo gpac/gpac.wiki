@@ -20,16 +20,16 @@ Options:
 <a id="def">__-def__</a>:      encode DEF names in BIFS  
 <a id="sync">__-sync__</a> (int): force BIFS sync sample generation every given time in ms (cannot be used with [-shadow](#shadow) or [-carousel](#carousel) )  
 <a id="shadow">__-shadow__</a> (int): force BIFS sync shadow sample generation every given time in ms (cannot be used with [-sync](#sync) or [-carousel](#carousel) )  
-<a id="carousel">__-carousel__</a> (int): use bifs carousel (cannot be used with [-sync](#sync) or [-shadow](#shadow) )  
+<a id="carousel">__-carousel__</a> (int): use BIFS carousel (cannot be used with [-sync](#sync) or [-shadow](#shadow) )  
 <a id="sclog">__-sclog__</a>:  generate scene codec log file if available  
 <a id="ms">__-ms__</a> (string): import tracks from the given file  
 <a id="ctx-in">__-ctx-in__</a> (string): specify initial context (MP4/BT/XMT) file for chunk processing. Input file must be a commands-only file  
 <a id="ctx-out">__-ctx-out__</a> (string): specify storage of updated context (MP4/BT/XMT) file for chunk processing, optional  
-<a id="resolution">__-resolution__</a> (int): resolution factor (-8 to 7, default 0) for LASeR encoding, and all coords are multiplied by `2^res` before truncation (LASeR encoding)  
+<a id="resolution">__-resolution__</a> (int): resolution factor (-8 to 7, default 0) for LASeR encoding, and all coordinates are multiplied by `2^res` before truncation (LASeR encoding)  
 <a id="coord-bits">__-coord-bits__</a> (int): number of bits used for encoding truncated coordinates (0 to 31, default 12) (LASeR encoding)  
 <a id="scale-bits">__-scale-bits__</a> (int): extra bits used for encoding truncated scales (0 to 4, default 0) (LASeR encoding)  
-<a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using -resolution but coord-bits and scale-bits are infered (LASeR encoding)  
-<a id="global-quant">__-global-quant__</a> (int): resolution is given as if using -resolution but the res is inferred (BIFS encoding)  
+<a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but coord-bits and scale-bits are infered (LASeR encoding)  
+<a id="global-quant">__-global-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but the res is inferred (BIFS encoding)  
 
 # Live Scene Encoder Options  
   

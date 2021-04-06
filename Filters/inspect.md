@@ -77,7 +77,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
 <a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
 <a id="analyze">__analyze__</a> (enum, default: _off_, updatable): analyze sample content (NALU, OBU)  
 * off: no analyzing  

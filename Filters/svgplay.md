@@ -6,7 +6,7 @@
 Register name used to load filter: __svgplay__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter parses SVG files directly into the scene graph of the compositor. It cannot be used to dump content.  
+This filter parses SVG files directly into the scene graph of the compositor.  
   
 
 # Options    

@@ -10,7 +10,7 @@ This filter handles generic output pipes (mono-directional) in blocking mode onl
 
 __Warning: Output pipes do not currently support non blocking mode.__  
   
-The assoicated protocol scheme is `pipe://` when loaded as a generic output (eg, -o `pipe://URL` where URL is a relative or absolute pipe name).  
+The associated protocol scheme is `pipe://` when loaded as a generic output (eg, -o `pipe://URL` where URL is a relative or absolute pipe name).  
 Data format of the pipe __shall__ be specified using extension (either in filename or through [ext](#ext) option) or MIME type through [mime](#mime)  
 The pipe name indicated in [dst](#dst) can use template mechanisms from gpac, e.g. `dst=pipe_$ServiceID$`  
   
@@ -32,7 +32,7 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 <a id="ext">__ext__</a> (str): indicate file extension of pipe data  
 <a id="mime">__mime__</a> (str): indicate mime type of pipe data  
 <a id="dynext">__dynext__</a> (bool, default: _false_): indicate the file extension is set by filter chain, not dst  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
 <a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found - see filter help  
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to write to pipe, windows only  

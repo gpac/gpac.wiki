@@ -10,14 +10,14 @@ MP4Box provides a large set of options, classified by categories (see [-h](#h)).
 MP4Box performs in-place rewrite of IsoMedia files (the input file is overwritten). You can change this behavior by using the [-out](#out) option.  
 MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov` ...) at the beginning, making it suitable for HTTP streaming. This may however takes longer to store the file, use [-flat](#flat) to change this behavior.  
 MP4Box usually generates a temporary file when creating a new IsoMedia file. The location of this temporary file is OS-dependent, and it may happen that the drive/partition the temporary file is created on has not enough space or no write access. In such a case, you can specify a temporary file location with [-tmp](#tmp).  
-_Note: Track operations identify tracks through their ID (usually refered as tkID in the help), not their order._  
+_Note: Track operations identify tracks through their ID (usually referred to as tkID in the help), not their order._  
 Option values:  
 Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.    
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  
 <a id="inter">__-inter__</a> (number, default: __0.5__): interleave file, producing track chunks with given duration in ms. A value of 0 disables interleaving   
-<a id="old-inter">__-old-inter__</a> (number): same as [-inter](#inter) but wihout drift correction  
+<a id="old-inter">__-old-inter__</a> (number): same as [-inter](#inter) but without drift correction  
 <a id="tight">__-tight__</a>:  tight interleaving (sample based) of the file. This reduces disk seek operations but increases file size  
 <a id="flat">__-flat__</a>:    store file with all media data first, non-interleaved. This speeds up writing time when creating new files  
 <a id="frag">__-frag__</a> (number): fragment file, producing track fragments of given duration in ms. This disables interleaving  
@@ -106,8 +106,8 @@ _Note: If no source is set, UDTA of type CODE will be removed_
  * `eSTART`: add empty edit with given start time (fractional or milliseconds). START can be  
    - `VAL`: start time in milliseconds (media duration used as edit duration)  
    - `VAL-DUR`: start time and duration in milliseconds  
-   - `VAL/NUM`: start time as fractionnal seconds (media duration used as edit duration)  
-   - `VAL-DUR/NUM`: start time and duration as fractionnal seconds  
+   - `VAL/NUM`: start time as fractional seconds (media duration used as edit duration)  
+   - `VAL-DUR/NUM`: start time and duration as fractional seconds  
  * `eSTART,MEDIA[,RATE]`: add regular edit with given start, media start time (ms or fraction) and rate (fraction or INT/1000)  
  * Examples:   
    - `-edits=re0-5/1e5-3/1,100/25`: remove edits, add empty edit at 0s for 5s, then add regular edit at 5s for 3s starting at 4s in media track  
@@ -138,7 +138,7 @@ Options:
 * dash: DASH segmenter help  
 * split: split options help  
 * import: import options help  
-* encode: encode options help  
+* encode: scene descrription encoding options help  
 * meta: meta (HEIF, MPEG-21) handling options help  
 * extract: extraction options help  
 * dump: dump options help  

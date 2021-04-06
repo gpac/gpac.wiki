@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » HEVC tile spliter
+[**HOME**](Home) » [**Filters**](Filters) » HEVC tile splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# HEVC tile spliter  
+# HEVC tile splitter  
   
 Register name used to load filter: __hevcsplit__  
 This filter is not checked during graph resolution and needs explicit loading.  

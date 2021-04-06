@@ -27,9 +27,9 @@ Example
 
 # Storage  
   
-The [store](#store) option allows controling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
+The [store](#store) option allows controlling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
-The [vodcache](#vodcache) option allows controling how DASH onDemand segments are generated:  
+The [vodcache](#vodcache) option allows controlling how DASH onDemand segments are generated:  
 - If set to `on`, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
 - If set to `insert`, SIDX/SSIX will be injected upon completion of the file by shifting bytes in file. In this case, no padding is required but this might not be compatible with all output sinks and will take longer to write the file.  
 - If set to `replace`, SIDX/SSIX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX. If input pids have the properties `DSegs` set, this will be as the number of segments.  
@@ -83,9 +83,9 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="pack3gp">__pack3gp__</a> (uint, default: _1_): pack a given number of 3GPP audio frames in one sample  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import progress  
 <a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  
-<a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) param set for NALU-based video (AVC/HEVC/...)  
+<a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) parameter set for NALU-based video (AVC/HEVC/...)  
 * no: paramater sets are not inband, several sample descriptions might be created  
-* all: paramater sets are inband, no param sets in sample description  
+* all: paramater sets are inband, no parameter sets in sample description  
 * both: paramater sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
   
@@ -105,7 +105,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="abs_offset">__abs_offset__</a> (bool, default: _false_): use absolute file offset in fragments rather than offsets from moof  
 <a id="fsap">__fsap__</a> (bool, default: _true_): split truns in video fragments at SAPs to reduce file size  
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
-<a id="m4cc">__m4cc__</a> (str): 4 character code of empty box to appen at the end of a segment  
+<a id="m4cc">__m4cc__</a> (str): 4 character code of empty box to append at the end of a segment  
 <a id="chain_sidx">__chain_sidx__</a> (bool, default: _false_): use daisy-chaining of SIDX  
 <a id="msn">__msn__</a> (uint, default: _1_): sequence number of first moof to N  
 <a id="msninc">__msninc__</a> (uint, default: _1_): sequence number increase between moofs  
@@ -153,7 +153,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
 * v1qt: use v1 signaling, QTFF style  
   
-<a id="ssix">__ssix__</a> (bool, default: _false_): create ssix when sidx is present, level 1 mappping I-frames byte ranges, level 0xFF mapping the rest  
+<a id="ssix">__ssix__</a> (bool, default: _false_): create ssix when sidx is present, level 1 mapping I-frames byte ranges, level 0xFF mapping the rest  
 <a id="ccst">__ccst__</a> (bool, default: _false_): insert coding constraint box for video tracks  
 <a id="maxchunk">__maxchunk__</a> (uint, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (bool, default: _false_): disable roll sample grouping  

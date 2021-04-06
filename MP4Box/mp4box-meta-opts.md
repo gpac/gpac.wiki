@@ -4,7 +4,7 @@
   
 IsoMedia files can be used as generic meta-data containers, for examples storing XML information and sample images for a movie. The resulting file may not always contain a movie as is the case with some HEIF files or MPEG-21 files.  
     
-These information can be stored at the file root level, as is the case for HEIF/IFF and MPEG-21 file formats, or at the moovie or track level for a regular movie.    
+These information can be stored at the file root level, as is the case for HEIF/IFF and MPEG-21 file formats, or at the movie or track level for a regular movie.    
     
 <a id="set-meta">__-set-meta__</a> `ABCD[:tk=tkID]`: set meta box type, with `ABCD` the four char meta type (NULL or 0 to remove meta)  
 * tk not set: use root (file) meta  
@@ -43,7 +43,7 @@ These information can be stored at the file root level, as is the case for HEIF/
 - any other options will be passed as options to the media importer, see [-add](#add)  
   
 <a id="add-image-grid">__-add-image-grid__</a> (string): create an image grid item, with parameter syntax `grid[:opt1:optN]`  
-* image-grid-size=rxc: set the number of rows and colums of the grid  
+* image-grid-size=rxc: set the number of rows and columns of the grid  
 - any other options from [-add-image](#add-image) can be used  
   
   

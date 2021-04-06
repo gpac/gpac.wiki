@@ -6,7 +6,7 @@
 Register name used to load filter: __txtin__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter reads subtitle data from inpud file PID to produce subtitle frames on a single PID.  
+This filter reads subtitle data from input file PID to produce subtitle frames on a single PID.  
 The filter supports the following formats:  
 * SRT: https://en.wikipedia.org/wiki/SubRip  
 * WebVTT: https://www.w3.org/TR/webvtt1/  
@@ -38,7 +38,7 @@ The embedded data is added as a subsample to the TTML frame, and the referring e
   
 A `subtitle zero` may be specified using [ttml_zero](#ttml_zero). This will remove all subtitles before the given time `T0`, and rewrite each subtitle begin/end `T` to `T-T0` using millisecond accuracy.  
 
-__Warning: Original time formating (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
+__Warning: Original time formatting (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
   
   
 The subtitle zero time __must__ be prefixed with `T` when the option is not set as a global argument:  

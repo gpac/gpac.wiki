@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » HEVC tile bitstream spliter
+[**HOME**](Home) » [**Filters**](Filters) » HEVC tile bitstream splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# HEVC tile bitstream spliter  
+# HEVC tile bitstream splitter  
   
 Register name used to load filter: __tilesplit__  
 This filter is not checked during graph resolution and needs explicit loading.  

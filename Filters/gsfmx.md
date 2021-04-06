@@ -24,7 +24,7 @@ The [IV](#IV) is constant to avoid packet overhead, randomly generated if not se
 
 # Filtering properties  
   
-The header/tunein packet may get quite big when all pid properties are kept. In order to help reduce its size, the [minp](#minp) option can be used: this will remove all built-in properties marked as dropable (cf property help) as well as all non built-in properties.  
+The header/tunein packet may get quite big when all pid properties are kept. In order to help reduce its size, the [minp](#minp) option can be used: this will remove all built-in properties marked as droppable (cf property help) as well as all non built-in properties.  
 The [skp](#skp) option may also be used to specify which property to drop:  
 Example
 ```
@@ -35,13 +35,13 @@ This will remove properties of type 4CC1 and properties (built-in or not) of nam
 
 # File mode  
   
-By default the filter only accepts framed media streams as input PID, not files. This can be changed by explictly loading the filter with [ext](#ext) or [dst](#dst) set.  
+By default the filter only accepts framed media streams as input PID, not files. This can be changed by explicitly loading the filter with [ext](#ext) or [dst](#dst) set.  
 Example
 ```
 gpac -i source.mp4 gsfmx:dst=manifest.mpd @ -o dump.gsf
 ```  
 This will DASH the source and store every files produced as PIDs in the GSF mux.  
-In order to demux such a file, the GSF demuxer will likely need to be explictly loaded:  
+In order to demux such a file, the GSF demuxer will likely need to be explicitly loaded:  
 Example
 ```
 gpac -i mux.gsf gsfdmx @ -o dump/$File$:dynext:clone
@@ -71,7 +71,7 @@ This will DASH the source, store the manifest file and the media streams with th
   
 <a id="key">__key__</a> (mem): encrypt packets using given key - see filter helps  
 <a id="IV">__IV__</a> (mem):   set IV for encryption - a constant IV is used to keep packet overhead small (cbcs-like)  
-<a id="pattern">__pattern__</a> (frac, default: _1/0_): set nb crypt / nb_skip block pattern. default is all encrypted  
+<a id="pattern">__pattern__</a> (frac, default: _1/0_): set nb_crypt / nb_skip block pattern. default is all encrypted  
 <a id="mpck">__mpck__</a> (uint, default: _0_): set max packet size. 0 means no fragmentation (each AU is sent in one packet)  
 <a id="magic">__magic__</a> (str): magic string to append in setup packet  
 <a id="skp">__skp__</a> (str): comma separated list of pid property names to skip - see filter help  

@@ -6,9 +6,9 @@
 Register name used to load filter: __ffmx__  
 This filter may be automatically loaded during graph resolution.  
   
-Muxes files and open output protocols using FFMPEG.  
+Mulitiplexes files and open output protocols using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
-To list all supported demuxers for your GPAC build, use `gpac -h ffmx:*`.  
+To list all supported muxers for your GPAC build, use `gpac -h ffmx:*`.  
 Some URL formats may not be sufficient to derive the multiplexing format, you must then use [ffmt](#ffmt) to specify the desired format.  
   
 Unlike other multiplexing filters in GPAC, this filter is a sink filter and does not produce any PID to be redirected in the graph.  
@@ -20,7 +20,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 # Options    
   
 <a id="dst">__dst__</a> (cstr): location of destination file or remote URL  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media dur with -1 <=> dur  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If speed is negative and start is 0, start is set to -1  
 <a id="interleave">__interleave__</a> (bool, default: _true_): write frame in interleave mode  
 <a id="nodisc">__nodisc__</a> (bool, default: _false_): ignore stream configuration changes while muxing, may result in broken streams  

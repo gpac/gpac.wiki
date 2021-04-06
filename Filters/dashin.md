@@ -32,7 +32,7 @@ When [forward](#forward) is set to `file`, the client forwards media files witho
 This is mostly used to expose the DASH session to a file server such as ROUTE or HTTP.  
 In this mode, the manifest is forwarded as an output PID.  
 
-__Warning: This mode cannot be set through inheritance as it changes the link capabilities of the filter. The filter MUST be explicitely declared.__  
+__Warning: This mode cannot be set through inheritance as it changes the link capabilities of the filter. The filter MUST be explicitly declared.__  
   
   
 To expose a live DASH session to route:  
@@ -43,7 +43,7 @@ gpac -i MANIFEST_URL dashin:forward=file @ -o route://225.0.0.1:8000/
   
 _Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
   
-If the source has dependent media streams (scability) and all qualities and initialization segments need to be forwarded, add [split_as](#split_as).  
+If the source has dependent media streams (scalability) and all qualities and initialization segments need to be forwarded, add [split_as](#split_as).  
   
 
 # Segment bound modes  
@@ -82,7 +82,7 @@ Each output PID will have the following properties assigned:
 * `DFPStart`: set to current period start value  
 * `FileName`: set to associated init segment if any  
 * `Representation`: set to the associated representation ID in the manifest  
-* `DashDur`: set to the average segment duration as advertized in the manifest  
+* `DashDur`: set to the average segment duration as indicated in the manifest  
   
 When the [dasher](dasher) is used together with this mode, this will force all generated segments to have the same name, duration and fragmentation properties as the input ones.  
 It is therefore not recommended for sessions stored/generated on local storage to generate the output in the same directory.  
@@ -123,9 +123,9 @@ It is therefore not recommended for sessions stored/generated on local storage t
 <a id="route_shift">__route_shift__</a> (sint, default: _0_): shift ROUTE requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  
-<a id="init_timeshift">__init_timeshift__</a> (sint, default: _0_): set initial timshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
+<a id="init_timeshift">__init_timeshift__</a> (sint, default: _0_): set initial timeshift in ms (if >0) or in per-cent of timeshift buffer (if <0)  
 <a id="tile_mode">__tile_mode__</a> (enum, default: _none_): tile adaptation mode  
-* none: bitrate is shared equaly accross all tiles  
+* none: bitrate is shared equally across all tiles  
 * rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row  
 * rrows: bitrate decreases for each row of tiles starting from the bottom, same rate for each tile on the row  
 * mrows: bitrate decreased for top and bottom rows only, same rate for each tile on the row  
@@ -136,8 +136,8 @@ It is therefore not recommended for sessions stored/generated on local storage t
 * edges: bitrate decreased for all tiles on the center of the picture  
   
 <a id="tiles_rate">__tiles_rate__</a> (uint, default: _100_): indicate the amount of bandwidth to use at each quality level. The rate is recursively applied at each level, e.g. if 50%, Level1 gets 50%, level2 gets 25%, ... If 100, automatic rate allocation will be done by maximizing the quality in order of priority. If 0, bitstream will not be smoothed across tiles/qualities, and concurrency may happen between different media  
-<a id="delay40X">__delay40X__</a> (uint, default: _500_): delay in millisconds to wait between two 40X on the same segment  
-<a id="exp_threshold">__exp_threshold__</a> (uint, default: _100_): delay in millisconds to wait after the segment AvailabilityEndDate before considering the segment lost  
+<a id="delay40X">__delay40X__</a> (uint, default: _500_): delay in milliseconds to wait between two 40X on the same segment  
+<a id="exp_threshold">__exp_threshold__</a> (uint, default: _100_): delay in milliseconds to wait after the segment AvailabilityEndDate before considering the segment lost  
 <a id="switch_count">__switch_count__</a> (uint, default: _1_): indicate how many segments the client shall wait before switching up bandwidth. If 0, switch will happen as soon as the bandwidth is enough, but this is more prone to network variations  
 <a id="aggressive">__aggressive__</a> (bool, default: _no_): if enabled, switching algo targets the closest bandwidth fitting the available download rate. If no, switching algo targets the lowest bitrate representation that is above the currently played (eg does not try to switch to max bandwidth)  
 <a id="debug_as">__debug_as__</a> (uintl): play only the adaptation sets indicated by their indices (0-based) in the MPD  
