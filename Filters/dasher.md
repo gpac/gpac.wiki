@@ -58,8 +58,8 @@ _Note: these strings are replaced in the manifest templates elements._
 
 ## PID assignment and configuration  
 To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input pid:  
-* Representation: assigns representation ID to input pid. If not set, the default behaviour is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
-* Period: assigns period ID to input pid. If not set, the default behaviour is to have all media in the same period with the same start time  
+* Representation: assigns representation ID to input pid. If not set, the default behavior is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
+* Period: assigns period ID to input pid. If not set, the default behavior is to have all media in the same period with the same start time  
 * PStart: assigns period start. If not set, 0 is assumed, and periods appear in the Period ID declaration order. If negative, this gives the period order (-1 first, then -2 ...). If positive, this gives the true start time and will abort DASHing at period end  
 _Note: When both positive and negative values are found, the by-order periods (negative) will be inserted AFTER the timed period (positive)_  
 * ASID: assigns parent adaptation set ID. If not 0, only sources with same AS ID will be in the same adaptation set  
@@ -294,7 +294,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="align">__align__</a> (bool, default: _true_): enable segment time alignment between representations  
 <a id="sap">__sap__</a> (bool, default: _true_): enable spliting segments at SAP boundaries  
 <a id="mix_codecs">__mix_codecs__</a> (bool, default: _false_): enable mixing different codecs in an adaptation set  
-<a id="ntp">__ntp__</a> (enum, default: _rem_): insert/override NTP clock at the begining of each segment  
+<a id="ntp">__ntp__</a> (enum, default: _rem_): insert/override NTP clock at the beginning of each segment  
 * rem: removes NTP from all input packets  
 * yes: inserts NTP at each segment start  
 * keep: leaves input packet NTP untouched  
@@ -389,7 +389,7 @@ The segmenter will add the following properties to the output PIDs:
 - otherwise in dynamic mode without context, do not generate segments ahead of time  
 <a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  
 <a id="utcs">__utcs__</a> (str): URL to use as time server / UTCTiming source. Special value `inband` enables inband UTC (same as publishTime), special prefix `xsd@` uses xsDateTime schemeURI rather than ISO  
-<a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be usefull in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  
+<a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be useful in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  
 <a id="last_seg_merge">__last_seg_merge__</a> (bool, default: _false_): force merging last segment if less than half the target duration  
 <a id="mha_compat">__mha_compat__</a> (enum, default: _no_): adaptation set generation mode for compatible MPEG-H Audio profile  
 * no: only generate the adaptation set for the main profile  

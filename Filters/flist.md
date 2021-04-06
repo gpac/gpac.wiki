@@ -66,7 +66,7 @@ The following global options (applying to the filter, not the sources) may also 
 * ka=N: force [ka](#ka) option to `N` millisecond refresh.  
 * floop=N: set [floop](#floop) option from within playlist.  
   
-The default behaviour when joining sources is to realign the timeline origin of the new source to the maximum time in all pids of the previous sources.  
+The default behavior when joining sources is to realign the timeline origin of the new source to the maximum time in all pids of the previous sources.  
 This may create gaps in the timeline in case each pid are not of equal duration (quite common with most audio codecs).  
 Using `nosync` directive will disable this realignment and provide a continuous timeline but may introduce synchronization errors depending in the source encoding (use with caution).  
 
@@ -136,7 +136,7 @@ The `out` (resp. `in`) directive specifies the media splice start (resp. end) ti
 * `now`: the time is resolved to the next SAP point in the media  
 * integer, float or fraction: set time in seconds  
 * `+VAL`: used for `in` only, specify the end point as delta in seconds from the start point (`VAL` can be integer, float or fraction)  
-* DATE: set splice time according to wall clock `DATE`, formated as an `XSD dateTime`  
+* DATE: set splice time according to wall clock `DATE`, formatted as an `XSD dateTime`  
 The splice times (except wall clock) are expressed in the source (main media) timing, not the reconstructed output timeline.  
   
 When a splice begins (`out` time reached), the source items following the main media are played until the end of the splice or the end of the main media.  

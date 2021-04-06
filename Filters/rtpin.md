@@ -33,7 +33,7 @@ The filter produces either media PIDs and compressed media frames, or file PIDs 
 <a id="interleave">__interleave__</a> (bool, default: _false_): set RTP over RTSP  
 <a id="udp_timeout">__udp_timeout__</a> (uint, default: _10000_): default timeout before considering UDP is down  
 <a id="rtsp_timeout">__rtsp_timeout__</a> (uint, default: _3000_): default timeout before considering RTSP is down  
-<a id="rtcp_timeout">__rtcp_timeout__</a> (uint, default: _5000_): default timeout for RTCP trafic in ms. After this timeout, playback will start unsync. If 0 always wait for RTCP  
+<a id="rtcp_timeout">__rtcp_timeout__</a> (uint, default: _5000_): default timeout for RTCP traffic in ms. After this timeout, playback will start unsync. If 0 always wait for RTCP  
 <a id="autortsp">__autortsp__</a> (bool, default: _true_): automatically reconfig RTSP interleaving if UDP timeout  
 <a id="first_packet_drop">__first_packet_drop__</a> (uint, default: _0_): set number of first RTP packet to drop - 0 if no drop  
 <a id="frequency_drop">__frequency_drop__</a> (uint, default: _0_): drop 1 out of N packet - 0 disable droping  

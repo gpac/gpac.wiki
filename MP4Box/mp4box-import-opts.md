@@ -172,13 +172,13 @@ __videofmt__ (string):         `S` force the video format in VUI for AVC|H264 an
 __colorprim__ (string):        `S` force the colour primaries in VUI for AVC|H264 and HEVC (int or string, cf `-h cicp`)  
 __colortfc__ (string):         `S` force transfer characteristics in VUI for AVC|H264 and HEVC (int or string, cf `-h cicp`)  
 __colormx__ (string):          `S` force the matrix coefficients in VUI for the AVC|H264 and HEVC content (int or string, cf `-h cicp`)  
-__tc__ (string):               `S` inject a single QT timecode. Value is formated as:  
+__tc__ (string):               `S` inject a single QT timecode. Value is formatted as:  
   * [d]FPS[/FPS_den],h,m,s,f[,framespertick]: optional drop flag, framerate (integer or fractional), hours, minutes, seconds and frame number  
   * : `d` is an optional flag used to indicate that the counter is in drop-frame format  
   * : the `framespertick` is optional and defaults to round(framerate); it indicates the number of frames per counter tick  
   
 __edits__ (string):            `S` override edit list, same syntax as [-edits](#edits)  
-__lastsampdur__ (string):      `S` set duration of the last sample. Value is formated as:  
+__lastsampdur__ (string):      `S` set duration of the last sample. Value is formatted as:  
   * no value: use the previous sample duration  
   * integer: indicate the duration in milliseconds  
   * N/D: indicate the duration as fractional second  

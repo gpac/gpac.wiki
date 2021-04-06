@@ -7,8 +7,8 @@ MP4Box [option] input [option] [other_dash_inputs]
   
 MP4Box is a multimedia packager, with a vast number of functionalities: conversion, splitting, hinting, dumping, DASH-ing, encryption, transcoding and others.  
 MP4Box provides a large set of options, classified by categories (see [-h](#h)). These options do not follow any particular ordering.  
-MP4Box performs in-place rewrite of IsoMedia files (the input file is overwritten). You can change this behaviour by using the [-out](#out) option.  
-MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov` ...) at the beginning, making it suitable for HTTP streaming. This may however takes longer to store the file, use [-flat](#flat) to change this behaviour.  
+MP4Box performs in-place rewrite of IsoMedia files (the input file is overwritten). You can change this behavior by using the [-out](#out) option.  
+MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov` ...) at the beginning, making it suitable for HTTP streaming. This may however takes longer to store the file, use [-flat](#flat) to change this behavior.  
 MP4Box usually generates a temporary file when creating a new IsoMedia file. The location of this temporary file is OS-dependent, and it may happen that the drive/partition the temporary file is created on has not enough space or no write access. In such a case, you can specify a temporary file location with [-tmp](#tmp).  
 _Note: Track operations identify tracks through their ID (usually refered as tkID in the help), not their order._  
 Option values:  

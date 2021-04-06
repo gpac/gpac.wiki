@@ -13,7 +13,7 @@ This filter reads MPEG-DASH, HLS and MS Smooth manifests and produce media outpu
 # Regular mode  
   
 This is the default mode, in which the filter produces media PIDs and frames from sources indicated in the manifest.  
-The default behaviour is to perform adaptation according to [algo](#algo), but the filter can:  
+The default behavior is to perform adaptation according to [algo](#algo), but the filter can:  
 - run with no adaptation, to grab maximum quality.  
 Example
 ```

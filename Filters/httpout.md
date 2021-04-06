@@ -58,7 +58,7 @@ This sets up a read-write server running on [port](#port) 8080.
   
 In this mode, the filter will forward input PIDs to connected clients, trashing the data if no client is connected unless [hold](#hold) is specified.  
 The filter does not use any read directory in this mode.  
-This mode is mostly usefull to setup live HTTP streaming of media sessions such as MP3, MPEG-2 TS or other muxed representations:  
+This mode is mostly useful to setup live HTTP streaming of media sessions such as MP3, MPEG-2 TS or other muxed representations:  
 Example
 ```
 gpac -i MP3_SOURCE -o http://localhost/live.mp3 --hold

@@ -23,7 +23,7 @@
   
 <a id="no-save">__-no-save__</a>: discard any changes made to the config file upon exit  
 <a id="mod-reload">__-mod-reload__</a>: unload / reload module shared libs when no longer used  
-<a id="for-test">__-for-test__</a>: disable all creation/modif dates and GPAC versions in files  
+<a id="for-test">__-for-test__</a>: disable all creation/modification dates and GPAC versions in files  
 <a id="old-arch">__-old-arch__</a>: enable compatibility with pre-filters versions of GPAC  
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock by given amount in seconds  
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
@@ -79,7 +79,7 @@
 * never: always on system memory  
 * auto: selected by GPAC based on content type (graphics or video)  
   
-<a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set prefered YUV 4CC for overlays (used by DirectX only)  
+<a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set preferred YUV 4CC for overlays (used by DirectX only)  
 <a id="offscreen-yuv">__-offscreen-yuv__</a>: indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
 <a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in openGL  

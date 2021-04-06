@@ -14,7 +14,7 @@ The filter can work in cached mode, source mode or standalone mode.
 
 # Cached mode  
   
-The cached mode is the default filter behaviour. It populates GPAC HTTP Cache with the received files, using `http://groute/serviceN/` as service root, N being the ROUTE service ID.  
+The cached mode is the default filter behavior. It populates GPAC HTTP Cache with the received files, using `http://groute/serviceN/` as service root, N being the ROUTE service ID.  
 In cached mode, repeated files are always pushed to cache.  
 The maximum number of media segment objects in cache per service is defined by [nbcached](#nbcached); this is a safety used to force object removal in case DASH client timing is wrong and some files are never requested at cache level.  
     

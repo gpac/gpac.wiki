@@ -10,7 +10,7 @@ Each output PID carries a set of properties describing the data it delivers (eg 
     
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting PIDs.  
     
-Each filter exposes a set of argument to configure itself, using property types and values described as strings formated with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
+Each filter exposes a set of argument to configure itself, using property types and values described as strings formatted with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
 
 # Property format  
   
@@ -18,7 +18,7 @@ Each filter exposes a set of argument to configure itself, using property types 
 * enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
 * 1-dimension (numbers, floats, ints...): formatted as `value[unit]`, where `unit` can be `k`,`K` (x 1000) or `m`,`M` (x 1000000) or `g`,`G` (x 1000000000) or `sec` (x 1000) or `min` (x 60000). For such properties, value `+I` means maximum possible value, `-I` minimum possible value.  
 * fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
-* unsigned 32 bit integer: formated as number or hexadecimal using the format `0xAABBCCDD`.  
+* unsigned 32 bit integer: formatted as number or hexadecimal using the format `0xAABBCCDD`.  
 * N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
 * string: formatted as:  
  * `value`: copies value to string.  
@@ -54,7 +54,7 @@ Example
 filter:ARG=http://foo/bar?yes:opt=VAL
 ```  
 This will fail to extract it and keep `:opt=VAL` as part of the URL.  
-The escape mechanism is not needed for local source, for which file existence is probed during argument parsing. It is also not needed for builtin procotol handlers (`avin://`, `video://`, `audio://`, `pipe://`)  
+The escape mechanism is not needed for local source, for which file existence is probed during argument parsing. It is also not needed for builtin protocol handlers (`avin://`, `video://`, `audio://`, `pipe://`)  
 For `tcp://` and `udp://` protocols, the escape is not needed if a trailing `/` is appended after the port number.  
 Example
 ```
@@ -109,7 +109,7 @@ This can be used to test a specific filter when alternate filter chains are poss
 
 ## Specifying encoders and decoders  
 By default filters chain will be resolved without any decoding/encoding if the destination accepts the desired format. Otherwise, decoders/encoders will be dynamically loaded to perform the conversion, unless dynamic resolution is disabled. There is a special shortcut filter name for encoders `enc` allowing to match a filter providing the desired encoding. The parameters for `enc` are:  
-* c=NAME: identifes the desired codec. `NAME` can be the gpac codec name or the encoder instance for ffmpeg/others  
+* c=NAME: identifies the desired codec. `NAME` can be the GPAC codec name or the encoder instance for ffmpeg/others  
 * b=UINT, rate=UINT, bitrate=UINT: indicates the bitrate in bits per second  
 * g=UINT, gop=UINT: indicates the GOP size in frames  
 * pfmt=NAME: indicates the target pixel format name (see [properties (-h props)](filters_properties) ) of the source, if supported by codec  
@@ -130,7 +130,7 @@ src=file.mp4 reframer:raw @ -o null
 ```  
 This will force decoding media from `file.mp4` and trash (send to `null`) the result (doing a decoder benchmark for example).  
   
-When a filter uses an option defined as a string using the same separator character as gpac, you can either modify the set of separators, or escape the separator by duplicating it. The options enclosed by duplicated separator are not parsed. This is mostly used for meta filters, such as ffmpeg, to pass options to subfilters such as libx264 (cf `x264opts` parameter).  
+When a filter uses an option defined as a string using the same separator character as gpac, you can either modify the set of separators, or escape the separator by duplicating it. The options enclosed by duplicated separator are not parsed. This is mostly used for meta filters, such as ffmpeg, to pass options to sub-filters such as libx264 (cf `x264opts` parameter).  
 Example
 ```
 f:a=foo:b=bar
@@ -147,7 +147,7 @@ f:a=foo::b=bar:c::d=fun
 ```  
 This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter.  
 
-# Expliciting links between filters [_LINK_]  
+# Explicit links between filters [_LINK_]  
   
   
 
@@ -188,12 +188,12 @@ Example
 fA fB @1 fC
 ```  
 This is equivalent to `fA:FID=1 fB fC:SID=1`.  
-Link directives specify which source a filter can accept connections from. They do not specifiy which destination a filter can connect to.  
+Link directives specify which source a filter can accept connections from. They do not specify which destination a filter can connect to.  
 Example
 ```
 fA:FID=1 fB fC:SID=1
 ```  
-This indicates that `fC` only accpets input from `fA`, but `fB` might accept inputs from `fA`.  
+This indicates that `fC` only accepts input from `fA`, but `fB` might accept inputs from `fA`.  
 Example
 ```
 fA:FID=1 fB:FID=2 fC:SID=1 fD:SID=1,2
@@ -274,7 +274,7 @@ Example
 ```
 src=file.mp4 reframer @ dst=dump.mp4
 ```  
-This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remux of the source file.  
+This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remultiplexing of the source file.  
   
 _Note: the linker will prevent cycles in the graph, and a given filter can never have the same PID connected twice as an input, whether directly or through a filter chain._  
 
@@ -304,7 +304,7 @@ src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
 ```  
 This will pass `:OPTFOO` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTBAR`  
 Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
-It may be usefull to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
+It may be useful to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
 Example
 ```
 src=file.mp4 dst=file.aac:OPTFOO:gfopt:OPTBAR dst=file.264
@@ -335,7 +335,7 @@ This will create a cropped version of the source, encoded in AVC at 1M, and a fu
 
 # Cloning filters  
   
-When a filter accepts a single connection and has a connected input, it is no longer available for dynamic resolution. There may be cases where this behaviour is undesired. Take a HEIF file with N items and do:  
+When a filter accepts a single connection and has a connected input, it is no longer available for dynamic resolution. There may be cases where this behavior is undesired. Take a HEIF file with N items and do:  
 Example
 ```
 src=img.heif dst=dump_$ItemID$.jpg
@@ -371,7 +371,7 @@ In this case, each new `ServiceID` value found when connecting PIDs to the desti
 # Assigning PID properties  
   
 It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`.  
-This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for booleans (defaults to true, eg `:#Alpha`).  
+This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for boolean (defaults to true, eg `:#Alpha`).  
 Non built-in properties are parsed as follows:  
 - `file@FOO` will be declared as string with a value set to the content of `FOO`.  
 - `bxml@FOO` will be declared as data with a value set to the binarized content of `FOO`.  
@@ -382,7 +382,7 @@ User-assigned PID properties on filter `fA` will be inherited by all filters dyn
 If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between `fA` and `fB`.  
   
 
-__Warning: Properties are not filtered and override the properties of the filter's output PIDs, be carefull not to break the session by overriding core properties such as width/height/samplerate/... !__  
+__Warning: Properties are not filtered and override the properties of the filter's output PIDs, be careful not to break the session by overriding core properties such as width/height/samplerate/... !__  
   
 Example
 ```
@@ -390,7 +390,7 @@ Example
 ```  
 This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
   
-PID properties may be conditionally assigned by checking other PID properties. The syntax uses paranthesis (not configurable) after the property assignment sign:  
+PID properties may be conditionally assigned by checking other PID properties. The syntax uses parenthesis (not configurable) after the property assignment sign:  
 `#Prop=(CP=CV)VAL`  
 This will assign PID property `Prop` to `VAL` for PIDs with property `CP` equal to `CV`.  
 `#Prop=(CP=CV)VAL,(CP2=CV2)VAL2`  
@@ -424,7 +424,7 @@ It is possible to use a file to define options of a filter, by specifying the ta
 __Warning: Only local files are allowed.__  
   
 An option file is a simple text file containing one or more options or PID properties on one or more lines.  
-A line begining with "//" is a comment and is ignored.  
+A line beginning with "//" is a comment and is ignored.  
 Options in an option file may point to other option files, with a maximum redirection level of 5.  
 An option file declaration (`filter:myopts.txt`) follows the same inheritance rules as regular options.  
 Example

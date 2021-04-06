@@ -27,7 +27,7 @@ The options specified at prompt overrides the value of the config file.
 
 # Filter options in configuration  
   
-It is possible to alter the default value of a filter option by modifing the configuration file. Filter _foo_ options are stored in section `[filter@foo]`, using option name and value as key-value pair. Options specified through the configuration file do not take precedence over options specified at prompt or through alias.  
+It is possible to alter the default value of a filter option by modifying the configuration file. Filter _foo_ options are stored in section `[filter@foo]`, using option name and value as key-value pair. Options specified through the configuration file do not take precedence over options specified at prompt or through alias.  
 Example
 ```
 [filter@rtpin]interleave=yes

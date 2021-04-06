@@ -128,7 +128,7 @@ SourcePath | str | D | Path of source file on file system | FSRC
 MIMEType | str | D | MIME type of source | MIME    
 Extension | str | D | File extension of source | FEXT    
 Cached | bool | D | indicates the file is completely cached | CACH    
-DownloadRate | uint | D | Dowload rate of resource in bits per second - changes are signaled through pid info (no reconfigure) | DLBW    
+DownloadRate | uint | D | Download rate of resource in bits per second - changes are signaled through pid info (no reconfigure) | DLBW    
 DownloadSize | luint | D | Size of resource in bytes | DLSZ    
 DownBytes | luint | D | Number of bytes downloaded - changes are signaled through pid info (no reconfigure) | DLBD    
 ByteRange | lfrac | D | Byte range of resource | FBRA    
@@ -163,7 +163,7 @@ ReceiverNTP | luint | DP | Receiver NTP time (usually associated with the sender
 Encrypted | bool |  | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through pid_set_info (no reconfigure) | EPCK    
 OMAPreview | luint |  | OMA Preview range  | ODPR    
 CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data] | PSSH    
-CENC_SAI | mem | P | CENC SAI for the packet, formated as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes] | SAIS    
+CENC_SAI | mem | P | CENC SAI for the packet, formatted as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes] | SAIS    
 KeyInfo | mem |  | Multi key info formatted as:  <br/> `is_mkey(u8);`  <br/>nb_keys(u16);  <br/>[  <br/>	IV_size(u8);  <br/>	KID(bin128);  <br/>	if (!IV_size) {;  <br/>		const_IV_size(u8);  <br/>		constIV(const_IV_size);  <br/>}  <br/>]  <br/>` | CBIV  `  
 CENCPattern | frac |  | CENC crypt pattern, CENC pattern, skip as frac.num crypt as frac.den | CPTR    
 CENCStore | 4cc |  | Storage location 4CC of SAI data | CSTR    
@@ -176,16 +176,16 @@ FileName | str | P | Name of output file when dumping / dashing. Must be set on 
 IDXName | str | P | Name of index file when dashing MPEG-2 TS. Must be set on first packet belonging to new file | INAM    
 FileSuffix | str | P | File suffix name, replacement for $FS$ in tile templates | FSUF    
 EODS | bool | P | End of DASH segment | EODS    
-CueStart | bool | P | Set on packets marking the begining of a DASH/HLS segment for cue-driven segmentation - see dasher help | PCUS    
+CueStart | bool | P | Set on packets marking the beginning of a DASH/HLS segment for cue-driven segmentation - see dasher help | PCUS    
 MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through pid_set_info (no reconfigure) | MFRS    
 AvgFrameSize | uint | D | Average size of frame in stream (isobmff only, static property) | AFRS    
 MaxTSDelta | uint | D | Maximum DTS delta between frames (isobmff only, static property) | MTSD    
 MaxCTSOffset | uint | D | Maximum absolute CTS offset (isobmff only, static property) | MCTO    
 ConstantDuration | uint | D | Constant duration of samples, 0 means variable duration (isobmff only, static property) | SCTD    
-TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to reinject specific boxes of input ISOBMFF track | ITKT    
+TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ITKT    
 TrexTemplate | mem | D | ISOBMFF serialized trex box for this PID - used by isomuxer to remux empty init segments | ITXT    
-STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF track | ISTD    
-MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to reinject specific boxes of input ISOBMFF moov | IMUD    
+STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ISTD    
+MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF moov | IMUD    
 TrackHandler | str | D | ISOBMFF track handler name | IHDL    
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
 TrackMatrix | uintl | D | ISOBMFF track header matrix | ITKM    
@@ -223,9 +223,9 @@ DFPStart | luint | D | Value of active period start time in forward mode | DPST
 HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS | HLSK    
 ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
 ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
-ColorMatrix | cmxc | D | Indicate color matrix coeficient for a visual pid  | CMXC    
+ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
 FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
-ChromaLoc | uint | D | Indicate chrom location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
+ChromaLoc | uint | D | Indicate chroma location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
@@ -251,7 +251,7 @@ ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | R
 Stereo | uint | D | Stereo type of video | PSTT    
 Projection | uint | D | Projection type of video | PPJT    
 InitalPose | v3di | D | Initial pose for 360 video, in degrees expressed as 16.16 bits (x is yaw, y is pitch, z is roll) | PPOS    
-CMPad | uint | D | Number of pixels to pad from egde of each face in cube map | PCMP    
+CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | PCMP    
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 
 # Pixel formats  

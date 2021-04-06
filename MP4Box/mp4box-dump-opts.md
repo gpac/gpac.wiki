@@ -73,9 +73,9 @@ Options:
 <a id="stats">__-stats__</a>:  generate node/field statistics per Access Unit  
 <a id="statx">__-statx__</a>:  generate node/field statistics for scene after each AU  
 <a id="hash">__-hash__</a>:    generate SHA-1 Hash of the input file  
-<a id="comp">__-comp__</a> (string): replace with compressed version all top level box types given as parameter, formated as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
-<a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formated as `4cc_1,4cc_2N`  
-<a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formated as `4cc_1,4cc_2N` or `all` for all boxes  
+<a id="comp">__-comp__</a> (string): replace with compressed version all top level box types given as parameter, formatted as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
+<a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formatted as `4cc_1,4cc_2N`  
+<a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formatted as `4cc_1,4cc_2N` or `all` for all boxes  
 <a id="bin">__-bin__</a>:      convert input XML file using NHML bitstream syntax to binary  
 <a id="mpd-rip">__-mpd-rip__</a>: fetch MPD and segment to disk  
 <a id="udp-write">__-udp-write__</a> `IP[:port]`: write input name to UDP (default port 2345)  
