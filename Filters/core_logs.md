@@ -19,6 +19,7 @@ log_args is formatted as a colon (':') separated list of `toolX[:toolZ]@levelX`
 * warning: logs error+warning messages  
 * info: logs error+warning+info messages  
 * debug: logs all messages  
+  
 `toolX` can be one of:  
 * core: libgpac core  
 * coding: bitstream formats (audio, video, scene)  
