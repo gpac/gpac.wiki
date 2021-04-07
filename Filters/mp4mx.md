@@ -58,9 +58,10 @@ The box patch can either be a filename or the full XML string.
 # Tagging  
   
 When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming pid.  
-The built-in tag names are `album`, `artist`, `comment`, `compilation`, `composer`, `year`, `disk`, `tool`, `genre`, `contentgroup`, `title`, `tempo`, `track`, `tracknum`, `writer`, `encoder`, `album_artist`, `gapless`, `conductor`.  
+The built-in tag names are indicated by `MP4Box -h tags`.  
 Other tag class may be specified using `tag_NAME` property names, and will be added if [tags](#tags) is set to `all` using:  
 - `NAME` as a box 4CC if `NAME` is four characters long  
+- `NAME` as a box 4CC if `NAME` is 3 characters long, and will be prefixed by 0xA9  
 - the CRC32 of the `NAME` as a box 4CC if `NAME` is not four characters long  
     
 

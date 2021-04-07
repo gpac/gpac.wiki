@@ -31,6 +31,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * crypt: crypt flag  
 * vers: carousel version number  
 * size: size of packet  
+* csize: cumulated size of packets  
 * crc: 32 bit CRC of packet  
 * lf: insert linefeed  
 * cr: insert carriage return  

@@ -100,6 +100,7 @@ This will assign to output PIDs
 * during the range [0,30]: property `Period` to `P1`  
 * during the range [30, end]: properties `Period` to `P2` and property `foo` to `bar`  
   
+For uncompressed audio pids, input frame will be split to closest audio sample number.  
 
 # Other split actions  
   

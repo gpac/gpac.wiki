@@ -32,6 +32,7 @@ Tags are specified as a colon-separated list `tag_name=tag_value[:tag2=val2]`
 Setting a tag with no value or value `NULL` removes the tag.  
 Special tag value `clear` (or `reset`) removes all tags.  
 Unsupported tags can be added using their four character code as a tag name, and string value will be assumed.  
+If the tag name length is 3, the prefix 0xA9 is used to create the four character code.  
     
 Tags can also be loaded from a text file using `-itags filename`. The file must be in UTF8 with:  
 - lines starting with `tag_name=value` specify the start of a tag  
@@ -79,7 +80,27 @@ __podcast__ (pcst) bool (`yes` or `no`)
 __url__ (purl) string (`alias` podcastURL)  
 __keywords__ (kyyw) string  
 __category__ (catg) string  
-__hdvideo__ (hdvd) bool (`yes` or `no`)  
+__hdvideo__ (hdvd) integer  
 __media__ (stik) integer (`alias` mediaType)  
 __rating__ (rtng) integer (`alias` contentRating)  
 __gapless__ (pgap) bool (`yes` or `no`)  
+__art_director__ (A9ard) string  
+__arranger__ (A9arg) string  
+__lyricist__ (A9aut) string  
+__acknowledgement__ (A9cak) string  
+__song_description__ (A9des) string  
+__director__ (A9dir) string  
+__equalizer__ (A9equ) string  
+__liner__ (A9lnt) string  
+__record_company__ (A9mak) string  
+__original_artist__ (A9ope) string  
+__phono_rights__ (A9phg) string  
+__producer__ (A9prd) string  
+__performer__ (A9prf) string  
+__publisher__ (A9pub) string  
+__sound_engineer__ (A9sne) string  
+__soloist__ (A9sol) string  
+__credits__ (A9src) string  
+__thanks__ (A9thx) string  
+__online_info__ (A9url) string  
+__exec_producer__ (A9xpd) string  
