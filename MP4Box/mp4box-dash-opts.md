@@ -15,15 +15,15 @@ Input media files to dash can use the following modifiers
 * #video: only use the first video track from the source file  
 * #audio: only use the first audio track from the source file  
 * :id=NAME: set the representation ID to NAME. Reserved value `NULL` disables representation ID for multiplexed inputs. If not set, a default value is computed and all selected tracks from the source will be in the same output mux.  
-* :dur=VALUE: process VALUE seconds from the media. If VALUE is longer than media duration, last sample duration is extended.  
+* :dur=VALUE: process VALUE seconds (fraction) from the media. If VALUE is longer than media duration, last sample duration is extended.  
 * :period=NAME: set the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
 
 __Warning: This does not modify generated files location (see segment template).__  
   
 * :bandwidth=VALUE: set the representation's bandwidth to a given value  
-* :pdur=VALUE: increase the duration of this period by the given duration in seconds (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:pdur=Y`  
-* :duration=VALUE: override target DASH segment duration for this input  
+* :pdur=VALUE: sets the duration of the associated period to VALUE seconds (fraction) (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:pdur=Y`  
+* :ddur=VALUE: override target DASH segment duration to VALUE seconds (fraction) for this input (alias for duration:VALUE)  
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
 * :asID=VALUE: set the AdaptationSet ID to NAME  
 * :role=VALUE: set the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  

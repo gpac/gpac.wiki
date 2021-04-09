@@ -91,6 +91,7 @@ AudioFormat | afmt |  | Audio sample format | AFMT
 AudioPlaybackSpeed | dbl | D | Audio playback speed, only used for audio output reconfiguration | ASPD    
 Delay | lsint |  | Delay of presentation compared to composition timestamps, in media timescale. Positive value imply holding (delaying) the stream. Negative value imply skipping the beginning of stream | MDLY    
 CTSShift | uint |  | CTS offset to apply in case of negative ctts | MDTS    
+SkipPriming | bool |  | Indicate audio priming is not to be removed when initializing decoding | ASKP    
 Width | uint |  | Visual Width (video / text / graphics) | WIDT    
 Height | uint |  | Visual Height (video / text / graphics) | HEIG    
 PixelFormat | pfmt |  | Pixel format | PFMT    
@@ -190,13 +191,13 @@ TrackHandler | str | D | ISOBMFF track handler name | IHDL
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
 TrackMatrix | uintl | D | ISOBMFF track header matrix | ITKM    
 Period | str | D | ID of DASH period | PEID    
-PStart | dbl | D | DASH Period start - cf dasher help | PEST    
-PDur | dbl | D | DASH Period duration - cf dasher help | PEDU    
+PStart | lfrac | D | DASH Period start - cf dasher help | PEST    
+PDur | lfrac | D | DASH Period duration - cf dasher help | PEDU    
 Representation | str | D | ID of DASH representation | DRID    
 ASID | uint | D | ID of parent DASH AS | DAID    
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by muxer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
-DashDur | frac | D | DASH target segment duration in seconds to muxer if any, set by dasher | DDUR    
+DashDur | frac | D | DASH target segment duration in seconds | DDUR    
 Role | strl | D | List of roles for this pid | ROLE    
 PDesc | strl | D | List of descriptors for the DASH period containing this pid | PDES    
 ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
@@ -206,7 +207,7 @@ BUrl | strl | D | List of base URLs for this pid | BURL
 Template | str |  | Template to use for DASH generation for this pid | DTPL    
 StartNumber | uint |  | Start number to use for this pid - cf dasher help | DRSN    
 xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK    
-ClampDur | dbl | D | Max media duration to process from pid in DASH mode | DCMD    
+ClampDur | lfrac | D | Max media duration to process from pid in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
 DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
