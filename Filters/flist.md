@@ -65,6 +65,7 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 The following global options (applying to the filter, not the sources) may also be set in the playlist:  
 * ka=N: force [ka](#ka) option to `N` millisecond refresh.  
 * floop=N: set [floop](#floop) option from within playlist.  
+* raw: set [raw](#raw) option from within playlist.  
   
 The default behavior when joining sources is to realign the timeline origin of the new source to the maximum time in all pids of the previous sources.  
 This may create gaps in the timeline in case each pid are not of equal duration (quite common with most audio codecs).  
@@ -190,4 +191,5 @@ Directives `mark`, `keep` and `sprops` are reset at the end of the splice period
   
 <a id="sigcues">__sigcues__</a> (bool, default: _false_): inject CueStart property at each source begin (new or repeated) for DASHing  
 <a id="fdel">__fdel__</a> (bool, default: _false_): delete source files after processing in playlist mode (does not delete the playlist)  
+<a id="raw">__raw__</a> (bool, default: _false_): force input AV streams to be in raw format (i.e. forces decoding of AV input)  
   

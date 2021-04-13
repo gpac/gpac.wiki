@@ -127,7 +127,7 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
   
 <a id="refs">__refs__</a> (bool, default: _false_): forward only frames used as reference frames, if indicated in the input stream  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): speed for real-time regulation mode - only positive value  
-<a id="raw">__raw__</a> (bool, default: _false_): force input streams to be in raw format (i.e. forces decoding of input)  
+<a id="raw">__raw__</a> (bool, default: _false_): force input AV streams to be in raw format (i.e. forces decoding of AV input)  
 <a id="frames">__frames__</a> (uintl): drop all except listed frames (first being 1), off by default  
 <a id="xs">__xs__</a> (strl):  extraction start time(s), see filter help  
 <a id="xe">__xe__</a> (strl):  extraction end time(s). If less values than start times, the last time interval extracted is an open range  
