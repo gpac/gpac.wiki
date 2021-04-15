@@ -8,7 +8,10 @@ This filter may be automatically loaded during graph resolution.
   
 Mulitiplexes files and open output protocols using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
-To list all supported muxers for your GPAC build, use `gpac -h ffmx:*`.  
+To list all supported muxers for your GPAC build, use `gpac -h ffmx:*`.This will list both supported output formats and protocols.  
+Output protocols are listed with `Description: Output protocol`, and the subclass name identitfes the protocol scheme.  
+For example, if `ffmx:rtmp` is listed as output protocol, this means `rtmp://` destination URLs are supported.  
+  
 Some URL formats may not be sufficient to derive the multiplexing format, you must then use [ffmt](#ffmt) to specify the desired format.  
   
 Unlike other multiplexing filters in GPAC, this filter is a sink filter and does not produce any PID to be redirected in the graph.  

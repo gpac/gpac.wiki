@@ -9,6 +9,9 @@ This filter may be automatically loaded during graph resolution.
 Demultiplexes files and open protocol using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported demuxers for your GPAC build, use `gpac -h ffdmx:*`.  
+This will list both supported input formats and protocols.  
+Input protocols are listed with `Description: Input protocol`, and the subclass name identitfes the protocol scheme.  
+For example, if `ffdmx:rtmp` is listed as input protocol, this means `rtmp://` source URLs are supported.  
   
   
 

@@ -21,6 +21,18 @@ Typical device name can be the webcam name:
 - `Capture screen 0` on OSX (0=first screen), or `screenN` for short  
 - X display name (eg `:0.0`) on linux  
   
+The general mapping from ffmpeg command line is:  
+- ffmpeg `-f` maps to [fmt](#fmt) option  
+- ffmpeg `-i` maps to [dev](#dev) option  
+  
+Example
+```
+ffmpeg -f libndi_newtek -i MY_NDI_TEST ...  
+gpac -i av://:fmt=libndi_newtek:dev=MY_NDI_TEST ...
+```  
+  
+  
+  
 
 # Options    
   
