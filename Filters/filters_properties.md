@@ -361,7 +361,7 @@ syntex | MPEG-4 Synthetized Texture
 m4txt | MPEG-4 Streaming Text    
 laser | MPEG-4 LASeR    
 saf | MPEG-4 Simple Aggregation Format    
-cmp,m4vp2 | MPEG-4 Visual part 2    
+cmp,m4ve,m4v | MPEG-4 Visual part 2    
 264,avc,h264 | MPEG-4 AVC|H264 Video    
 avcps | MPEG-4 AVC|H264 Video Parameter Sets    
 svc,avc,264,h264 | MPEG-4 AVC|H264 Scalable Video Coding    
