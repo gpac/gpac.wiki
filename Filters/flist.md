@@ -191,5 +191,10 @@ Directives `mark`, `keep` and `sprops` are reset at the end of the splice period
   
 <a id="sigcues">__sigcues__</a> (bool, default: _false_): inject CueStart property at each source begin (new or repeated) for DASHing  
 <a id="fdel">__fdel__</a> (bool, default: _false_): delete source files after processing in playlist mode (does not delete the playlist)  
-<a id="raw">__raw__</a> (bool, default: _false_): force input AV streams to be in raw format (i.e. forces decoding of AV input)  
+<a id="raw">__raw__</a> (enum, default: _no_): force input AV streams to be in raw format  
+* no: do not force decoding of inputs  
+* av: force decoding of audio and video inputs  
+* a: force decoding of audio inputs  
+* v: force decoding of video inputs  
+  
   

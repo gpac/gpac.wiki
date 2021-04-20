@@ -101,6 +101,7 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 <a id="bo">__-bo__</a>:        freeze the order of boxes in input file  
 <a id="init-seg">__-init-seg__</a> (string): use the given file as an init segment for dumping or for encryption  
 <a id="zmov">__-zmov__</a>:    compress movie box according to ISOBMFF box compression  
+<a id="xmov">__-xmov__</a>:    same as zmov and wraps ftyp in otyp  
 <a id="edits">__-edits__</a> `tkID=EDITS`: set edit list. The following syntax is used (no separators between entries):  
  * `r`: removes all edits  
  * `eSTART`: add empty edit with given start time (fractional or milliseconds). START can be  

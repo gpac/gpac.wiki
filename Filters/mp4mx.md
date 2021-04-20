@@ -169,6 +169,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * all: compress moov, moof, sidx and ssix boxes  
   
 <a id="fcomp">__fcomp__</a> (bool, default: _false_): force using compress box even when compressed size is larger than uncompressed  
+<a id="otyp">__otyp__</a> (bool, default: _false_): inject original file type when using compressed boxes  
 <a id="trun_inter">__trun_inter__</a> (bool, default: _false_): interleave samples in trun based on the temporal level, the lowest level are stored first - this will create as many trun as required  
 <a id="truns_first">__truns_first__</a> (bool, default: _false_): store track runs before sample group description and sample encryption information  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): target output block size, 0 for default internal value (10k)  
