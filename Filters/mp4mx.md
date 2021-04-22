@@ -98,7 +98,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * frag: fragments the file using cdur duration  
 * sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
   
-<a id="cdur">__cdur__</a> (frac, default: _-1/1_): chunk duration for interleaving and fragmentation modes  
+<a id="cdur">__cdur__</a> (frac, default: _-1/1_): chunk duration for flat and interleaving modes or fragment duration for fragmentation modes  
 * 0: no specific interleaving but moov first  
 * negative: defaults to 1.0 unless overridden by storage profile  
 <a id="moovts">__moovts__</a> (sint, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  

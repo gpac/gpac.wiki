@@ -183,8 +183,8 @@ __lastsampdur__ (string):      `S` set duration of the last sample. Value is for
   * integer: indicate the duration in milliseconds  
   * N/D: indicate the duration as fractional second  
   
-__fstat__:                     print filter session stats after import  
-__fgraph__:                    print filter session graph after import  
+__fstat__:                     `C` print filter session stats after import  
+__fgraph__:                    `C` print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 __dopt:[OPTS]__:               `X` set `OPTS` as additional arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 __@f1[:args][@fN:args]__:      set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). A `@@` separator starts a new chain (see DASH help). The last filter in each chain shall not have any ID specified  

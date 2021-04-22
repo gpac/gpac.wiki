@@ -101,6 +101,15 @@ This will assign to output PIDs
 * during the range [30, end]: properties `Period` to `P2` and property `foo` to `bar`  
   
 For uncompressed audio pids, input frame will be split to closest audio sample number.  
+  
+When [xround](#xround) is set to `seek`, the following applies:  
+- a single range shall be specified  
+- the first I-frame preceding or matching the range start is used as split point  
+- all packets before range start are marked as seek points  
+- packets overlapping range start are forwarded with a `SkipBegin` property set to the amount of media to skip  
+- packets overlapping range end are forwarded with an adjusted duration to match the range end  
+This mode is typically used to extract a range in a frame/sample accurate way, rather than a GOP-aligned way.  
+  
 
 # Other split actions  
   
@@ -136,10 +145,11 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="frames">__frames__</a> (uintl): drop all except listed frames (first being 1), off by default  
 <a id="xs">__xs__</a> (strl):  extraction start time(s), see filter help  
 <a id="xe">__xe__</a> (strl):  extraction end time(s). If less values than start times, the last time interval extracted is an open range  
-<a id="xround">__xround__</a> (enum, default: _before_): adjustment of extraction start range I-frame  
-* before: use first I-frame preceding or equal to start range  
-* after: use first I-frame (if any) following or equal to start range  
-* closest: use I-frame closest to start range  
+<a id="xround">__xround__</a> (enum, default: _before_): adjust start time of extraction range to I-frame  
+* before: use first I-frame preceding or matching range start  
+* seek: see filter help  
+* after: use first I-frame (if any) following or matching range start  
+* closest: use I-frame closest to range start  
   
 <a id="xadjust">__xadjust__</a> (bool, default: _false_): adjust end time of extraction range to be before next I-frame  
 <a id="nosap">__nosap__</a> (bool, default: _false_): do not cut at SAP when extracting range (may result in broken streams)  
