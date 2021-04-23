@@ -82,3 +82,40 @@ Options:
 <a id="raw-cat">__-raw-cat__</a> (string): raw concatenation of given file with input file  
 <a id="wget">__-wget__</a> (string): fetch resource from http(s) URL  
 <a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  
+    
+
+# File splitting  
+  
+MP4Box can split input files by size, duration or extract a given part of the file to new IsoMedia file(s).  
+This requires that at most one track in the input file has non random-access points (typically one video track at most).  
+Splitting will ignore all MPEG-4 Systems tracks and hint tracks, but will try to split private media tracks.  
+The input file must have enough random access points in order to be split. If this is not the case, you will have to re-encode the content.  
+You can add media to a file and split it in the same pass. In this case, the destination file (the one which would be obtained without splitting) will not be stored.  
+    
+MP4Box splitting runs a filter session using the `reframer` filter as follows:  
+- `splitrange` option of the reframer is always set  
+- source is demuxed with `alltk` option set  
+- start and end ranges are passed to `xs` and `xe` options of the reframer  
+- `xadjust` and `xround=after` options are enforced for `-splitz`  
+- `xadjust` and `xround=before` options are enforced for `-splitg`  
+- `xround=seek` option is enforced for `-splitf`  
+- for other modes, `xround` defaults to `closest` if not specified at prompt  
+    
+<a id="split">__-split__</a> (string): split in files of given max duration  
+<a id="split-rap">__-split-rap__</a>,__-splitr__ (string): split in files at each new RAP  
+<a id="split-size">__-split-size__</a>,__-splits__ (string): split in files of given max size (in kb)  
+<a id="split-chunk">__-split-chunk__</a>,__-splitx__ (string): extract the specified time range formatted as:  
+* `S:E` or `S-E`: `S` start time and `E` end time in seconds (int, double, fraction)  
+* `S:end` or `S:end-N`: `S` start time in seconds (int, double), `N` number of seconds (int, double) before the end  
+* `S-E`: start and end dates, each formatted as `HH:MM:SS.ms` or `MM:SS.ms`  
+  
+<a id="splitz">__-splitz__</a> (string): same as -splitx, but adjust range times so that ranges `A:B` and `B:C` share exactly the same boundary `B`:  
+- the start time is moved to the RAP sample at or after the specified start time  
+- the end time is moved to the frame preceeding the RAP sample at or following the specified end time  
+  
+<a id="splitg">__-splitg__</a> (string): same as -splitx, but adjust range times so that:  
+- the start time is moved to the RAP sample at or before the specified start time  
+- the end time is moved to the frame preceeding the RAP sample at or following the specified end time  
+  
+<a id="splitf">__-splitf__</a> (string): same as -splitx but insert edits such that the extracted output is exactly the specified range  
+  

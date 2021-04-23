@@ -110,6 +110,10 @@ When [xround](#xround) is set to `seek`, the following applies:
 - packets overlapping range end are forwarded with an adjusted duration to match the range end  
 This mode is typically used to extract a range in a frame/sample accurate way, rather than a GOP-aligned way.  
   
+When [xround](#xround) is not set to `seek`, compressed audio streams using priming will still use seek mode.  
+Consequently, these streams will have modified edit lists in ISOBMFF which might not be properly handled by players.  
+This can be avoided using [no_audio_seek](#no_audio_seek), but this will introduce audio delay.  
+  
 
 # Other split actions  
   
@@ -157,4 +161,5 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sur I-frame preceding start is catched)  
 <a id="tcmdrw">__tcmdrw__</a> (bool, default: _true_): rewrite TCMD samples when splitting  
 <a id="props">__props__</a> (strl): extra output PID properties per extraction range  
+<a id="no_audio_seek">__no_audio_seek__</a> (bool, default: _false_): disable seek mode on audio streams (no change of priming duration) - see filter help  
   
