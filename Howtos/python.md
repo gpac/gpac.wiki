@@ -197,7 +197,7 @@ Note that some properties (as in GPAC JS) are not exposed as their native types 
 
 # Custom Filters
 
-You can define your own filter(s) to interact with the media pipeline. As usual in GPAC filters, a custum filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
+You can define your own filter(s) to interact with the media pipeline. As usual in GPAC filters, a custom filter can be a source, a sink or any other filter. It can consume packets from input PIDs and produce packets on output PIDs. It is recommended to have numpy support for manipulating your data.
 
 Your filter must derive from the FilterCustom class, and must provide a `process` method.
 
@@ -219,10 +219,10 @@ class MyFilter(gpac.FilterCustom):
 	def configure_pid(self, pid, is_remove):
 		if is_remove:
 			return 0
-		#pid is aplready registered with our filter, this is a reconfiguration
+		#pid is already registered with our filter, this is a reconfiguration
 		if pid in self.ipids:
 			print('PID reconfigured')
-		#otherwise this is our first confgiure
+		#otherwise this is our first configure
 		else:
 			print('PID configured - props:')
 			
@@ -425,7 +425,7 @@ class MyCustomDASHAlgo:
 	def on_period_reset(self, type):
 		print('period reset type ' + str(type))
 
-	#get notification when a new group (i.e., set of adaptable qualities, `AdaptationSet`in DASH) is created. Some groups may be left unexposed by the DASH client 
+	#get notification when a new group (i.e., set of adaptable qualities, `AdaptationSet` in DASH) is created. Some groups may be left unexposed by the DASH client 
 	#the qualities are sorted for min bandwidth/quality to max bandwidth/quality
 	def on_new_group(self, group):
 		print('new group ' + str(group.idx) + ' qualities ' + str(len(group.qualities)) + ' codec ' + group.qualities[0].codec);
