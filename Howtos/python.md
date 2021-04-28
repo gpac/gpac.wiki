@@ -439,7 +439,7 @@ class MyCustomDASHAlgo:
 		#in this example we simply cycle through qualities
 		newq = stats.active_quality_idx + 1
 		if newq >= len(group.qualities):
- 				newq = 0
+			newq = 0
 		return newq
 
 	# this callback is optional, use it only if your algo may abort a running transfer (this can be very costly as it will require closing and reopening the HTTP connection for HTTP 1.1  )
