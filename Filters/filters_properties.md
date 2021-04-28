@@ -255,6 +255,7 @@ InitalPose | v3di | D | Initial pose for 360 video, in degrees expressed as 16.1
 CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | PCMP    
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 SkipBegin | uint | P | Amount of media to skip from begining of packet in PID timescale | PCKS    
+SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 
 # Pixel formats  
   

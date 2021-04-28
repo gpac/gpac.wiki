@@ -68,4 +68,5 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * rem: removes all inband xPS and notify configuration changes accordingly  
 * auto: resolves to `keep` for `smode=splix` (dasher mode), `rem` otherwise  
   
+<a id="nodata">__nodata__</a> (bool, default: _false_): do not load sample data  
   

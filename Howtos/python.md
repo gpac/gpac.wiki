@@ -434,9 +434,13 @@ class MyCustomDASHAlgo:
 	def on_rate_adaptation(self, group, base_group, force_low_complexity, stats):
 		print('We are adapting on group ' + str(group.idx) )
 		print('' + str(stats))
-		#in this example we always return quality index 0 (min quality)
-		# you could check group.SRD to perform spatial adaptation
-		return 0
+		# perform adaptatio, check group.SRD to perform spatial adaptation, ...
+		# 
+		#in this example we simply cycle through qualities
+		newq = stats.active_quality_idx + 1
+		if newq >= len(group.qualities):
+ 				newq = 0
+		return newq
 
 	# this callback is optional, use it only if your algo may abort a running transfer (this can be very costly as it will require closing and reopening the HTTP connection for HTTP 1.1  )
 	#	-1 to continue download
@@ -468,7 +472,7 @@ class MyFilterSession(gpac.FilterSession):
 fs = MyFilterSession()
 
 #create a source, here to TelecomParis DASH test sequences
-f1 = fs.load_src("https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-onDemand/mp4-onDemand-mpd-V.mpd")
+f1 = fs.load_src("https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-live-1s/mp4-live-1s-mpd-AV-BS.mpd")
 if not f1:
     raise Exception('Failed to load source')
 

@@ -96,10 +96,10 @@ MP4Box splitting runs a filter session using the `reframer` filter as follows:
 - `splitrange` option of the reframer is always set  
 - source is demuxed with `alltk` option set  
 - start and end ranges are passed to `xs` and `xe` options of the reframer  
-- `xadjust` and `xround=after` options are enforced for `-splitz`  
-- `xadjust` and `xround=before` options are enforced for `-splitg`  
-- `xround=seek` option is enforced for `-splitf`  
-- for other modes, `xround` defaults to `closest` if not specified at prompt  
+- for `-splitz`, options `xadjust` and `xround=after` are enforced  
+- for `-splitg`, options `xadjust` and `xround=before` are enforced  
+- for `-splitf`, option `xround=seek` is enforced and `propbe_ref`set if not specified at prompt  
+- for `-splitx`, option `xround=closest` and `propbe_ref` are enforced if not specified at prompt  
     
 <a id="split">__-split__</a> (string): split in files of given max duration  
 <a id="split-rap">__-split-rap__</a>,__-splitr__ (string): split in files at each new RAP  
