@@ -434,7 +434,7 @@ class MyCustomDASHAlgo:
 	def on_rate_adaptation(self, group, base_group, force_low_complexity, stats):
 		print('We are adapting on group ' + str(group.idx) )
 		print('' + str(stats))
-		# perform adaptatio, check group.SRD to perform spatial adaptation, ...
+		# perform adaptation, check group.SRD to perform spatial adaptation, ...
 		# 
 		#in this example we simply cycle through qualities
 		newq = stats.active_quality_idx + 1
