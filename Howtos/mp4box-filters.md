@@ -30,6 +30,12 @@ MP4Box -add source.264:sopt:blocksize=20k:dopt:maxchunk=1M -new file.mp4
 
 The above command will instruct the [source](fin) to use a block size of 20k and the [destination](mp4mx) to limit the chunk size of the imported track to 1M.
 
+As discussed [here](core_config#global-filter-options), you can pass these options as global parameters:
+```
+MP4Box -add source.264 --blocksize=20k --maxchunk=1M -new file.mp4
+```
+
+
 __Discussion__   
 Any option for sources can be used, see the general [filter documentation](filters_general). The importer works by using the [mp4 muxer](mp4mx) filter in sink mode using the file specified as output for MP4Box.
 The filter graph can be seen by using the `fgraph` option:
