@@ -7,12 +7,15 @@ MP4Box [option] input [option] [other_dash_inputs]
   
 MP4Box is a multimedia packager, with a vast number of functionalities: conversion, splitting, hinting, dumping, DASH-ing, encryption, transcoding and others.  
 MP4Box provides a large set of options, classified by categories (see [-h](#h)). These options do not follow any particular ordering.  
-MP4Box performs in-place rewrite of IsoMedia files (the input file is overwritten). You can change this behavior by using the [-out](#out) option.  
-MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov` ...) at the beginning, making it suitable for HTTP streaming. This may however takes longer to store the file, use [-flat](#flat) to change this behavior.  
+    
+By default, MP4Box rewrites the input file. You can change this behavior by using the [-out](#out) option.  
+MP4Box stores by default the file with 0.5 second interleaving and meta-data (`moov` ...) at the beginning, making it suitable for HTTP download-and-play. This may however takes longer to store the file, use [-flat](#flat) to change this behavior.  
+    
 MP4Box usually generates a temporary file when creating a new IsoMedia file. The location of this temporary file is OS-dependent, and it may happen that the drive/partition the temporary file is created on has not enough space or no write access. In such a case, you can specify a temporary file location with [-tmp](#tmp).  
-_Note: Track operations identify tracks through their ID (usually referred to as tkID in the help), not their order._  
+    
 Option values:  
-Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.    
+Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.Note: Track operations identify tracks through their ID (usually referred to as tkID in the help), not their order.  
+    
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Works using -p=NAME or -p NAME  

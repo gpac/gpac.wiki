@@ -61,6 +61,7 @@ Options:
 <a id="dsapd">__-dsapd__</a> (int): same as [-dsap](#dsap) but only print DTS  
 <a id="dsapp">__-dsapp__</a> (int): same as [-dsap](#dsap) but only print presentation time  
 <a id="dcr">__-dcr__</a>:      dump ISMACryp samples structure to XML output  
+<a id="dchunk">__-dchunk__</a>: dump chunk info  
 <a id="dump-cover">__-dump-cover__</a>: extract cover art  
 <a id="dump-chap">__-dump-chap__</a>: extract chapter file as TTXT format  
 <a id="dump-chap-ogg">__-dump-chap-ogg__</a>: extract chapter file as OGG format  
