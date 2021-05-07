@@ -10,13 +10,12 @@ The command-line documentation available in this subsection is based on GPAC 1.1
 
 In short, MP4Box can be used for:
 
-* [manipulating](mp4box-gen-opts) ISOBMF files like MP4, 3GP, HEIF: removing/editing/tagging tracks, editing for specific devices... 
+* [manipulating](mp4box-gen-opts) ISOBMF files like MP4, 3GP, HEIF: removing/editing/tagging tracks, editing for specific devices, [tagging](mp4box-other-opts#tagging-support)... 
 * [importing](mp4box-import-opts) audio, video and presentation data (including subtitles) from different sources and in different formats,
 * packaging of content for [[HTTP Adaptive Streaming|DASH-intro]]  (MPEG-DASH, HLS), [RTP/RTSP](mp4box-other-opts#hinting-options) streaming or HTTP download
 * editing/packaging of [HEIF image](mp4box-meta-opts) files
 * [encryption and decryption](mp4box-gen-opts#encryptiondecryption-options) of streams
 * [exporting and spliting](mp4box-dump-opts) ISOBMFF files
-* packaging and tagging the result for streaming (RTP/RTSP), download
 * [transcoding](mp4box-filters) audio and video
 * [encoding/decoding](mp4box-scene-opts) presentation languages like MPEG-4 XMT or W3C SVG into/from binary formats like MPEG-4 BIFS or LASeR
 
