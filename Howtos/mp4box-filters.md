@@ -12,8 +12,7 @@ As discussed [here](Rearchitecture), the following features of MP4Box are now us
 - Encryption
 - File splitting
 
-
-At the time being, Media exporting (-raw) and encryption/decryption using -crypt / -decrypt are not configurable.
+At the time being, only media importing and DASHing operations can be extended to use other filters.
 
 # Media Importing
 
