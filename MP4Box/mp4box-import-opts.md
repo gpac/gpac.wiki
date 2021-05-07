@@ -56,7 +56,7 @@ __dur__ (int):                 `XC` import only the specified duration from the 
   
 __start__ (number):            `C` target start time in source media, may not be supported depending on the source  
 __lang__ (string):             `S` set imported media language code  
-__delay__ (int):               `S` set imported media initial delay in ms or as fractional seconds (`N/D`)  
+__delay__ (int):               `S` set imported media initial delay (>0) or initial skip (<0) in ms or as fractional seconds (`N/D`)  
 __par__ (string):              `S` set visual pixel aspect ratio (see [-par](mp4box-gen-opts/#par) )  
 __clap__ (string):             `S` set visual clean aperture (see [-clap](mp4box-gen-opts/#clap) )  
 __mx__ (string):               `S` set track matrix (see [-mx](mp4box-gen-opts/#mx) )  

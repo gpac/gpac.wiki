@@ -5,6 +5,7 @@
   
 Register name used to load filter: __resample__  
 This filter may be automatically loaded during graph resolution.  
+Filters of this class can connect to each-other.  
   
 This filter resamples raw audio to a target sample rate, number of channels or audio format.  
   

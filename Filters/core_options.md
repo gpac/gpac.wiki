@@ -17,7 +17,8 @@
 <a id="cfg">__-cfg__</a>,__-opt__ (string): get or set configuration file value. The string parameter can be formatted as:  
 * `section:key=val`: set the key to a new value  
 * `section:key=null`, `section:key`: remove the key  
-* `section:*=null`: remove the section- no argument: print the entire configuration file  
+* `section=null`: remove the section  
+* no argument: print the entire configuration file  
 * `section`: print the given section  
 * `section:key`: print the given `key` in `section` (section can be set to `*`)- `*:key`: print the given `key` in all sections  
   

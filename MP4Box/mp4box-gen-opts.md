@@ -53,7 +53,7 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="disable">__-disable__</a> (int): disable given track  
 <a id="timescale">__-timescale__</a> (int, default: __600__): set movie timescale to given value (ticks per second)  
 <a id="lang">__-lang__</a> `[tkID=]LAN`: set language. LAN is the BCP-47 code (eng, en-UK, ...). If no track ID is given, sets language to all tracks  
-<a id="delay">__-delay__</a> `tkID=TIME`: set track start delay in ms or in fractional seconds (`N/D`)  
+<a id="delay">__-delay__</a> `tkID=TIME`: set track start delay (>0) or initial skip (<0) in ms or in fractional seconds (`N/D`)  
 <a id="par">__-par__</a> `tkID=PAR`: set visual track pixel aspect ratio. PAR is:  
   * N:D: set PAR to N:D in track, do not modify the bitstream  
   * wN:D: set PAR to N:D in track and try to modify the bitstream  
@@ -104,15 +104,13 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 <a id="xmov">__-xmov__</a>:    same as zmov and wraps ftyp in otyp  
 <a id="edits">__-edits__</a> `tkID=EDITS`: set edit list. The following syntax is used (no separators between entries):  
  * `r`: removes all edits  
- * `eSTART`: add empty edit with given start time (fractional or milliseconds). START can be  
-   - `VAL`: start time in milliseconds (media duration used as edit duration)  
-   - `VAL-DUR`: start time and duration in milliseconds  
-   - `VAL/NUM`: start time as fractional seconds (media duration used as edit duration)  
-   - `VAL-DUR/NUM`: start time and duration as fractional seconds  
- * `eSTART,MEDIA[,RATE]`: add regular edit with given start, media start time (ms or fraction) and rate (fraction or INT/1000)  
+ * `eSTART`: add empty edit with given start time. START can be  
+   - `VAL`: start time in seconds (int, double, fraction), media duration used as edit duration  
+   - `VAL-DUR`: start time and duration in seconds (int, double, fraction)  
+ * `eSTART,MEDIA[,RATE]`: add regular edit with given start, media start time in seconds (int, double, fraction) and rate (fraction or INT)  
  * Examples:   
-   - `-edits=re0-5/1e5-3/1,100/25`: remove edits, add empty edit at 0s for 5s, then add regular edit at 5s for 3s starting at 4s in media track  
-   - `-edits=re0-4/1,0,2/1`: remove edits, add single edit at 0s for 4s starting at 0s in media track and playing at speed 2  
+   - `re0-5e5-3,4`: remove edits, add empty edit at 0s for 5s, then add regular edit at 5s for 3s starting at 4s in media track  
+   - `re0-4,0,0.5`: remove edits, add single edit at 0s for 4s starting at 0s in media track and playing at speed 0.5  
   
   
 <a id="moovpad">__-moovpad__</a> (int): specify amount of padding to keep after moov box for later inplace editing - if 0, moov padding is disabled  

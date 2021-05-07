@@ -5,6 +5,7 @@
   
 Register name used to load filter: __bsrw__  
 This filter is not checked during graph resolution and needs explicit loading.  
+Filters of this class can connect to each-other.  
   
 This filter rewrites some metadata of various bitstream formats.  
 The filter can currently modify the following properties in video bitstreams:  

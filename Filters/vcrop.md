@@ -5,6 +5,7 @@
   
 Register name used to load filter: __vcrop__  
 This filter is not checked during graph resolution and needs explicit loading.  
+Filters of this class can connect to each-other.  
   
 This filter is used to crop raw video data.  
   

@@ -186,9 +186,9 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="keep_utc">__keep_utc__</a> (bool, default: _false_): force all new files and tracks to keep the source UTC creation and modification times  
 <a id="pps_inband">__pps_inband__</a> (bool, default: _no_): when xps_inband is set, inject PPS in each non SAP 1/2/3 sample  
 <a id="moovpad">__moovpad__</a> (uint, default: _0_): insert free box of given size after moov for future in-place editing  
-<a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
+<a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines (turns on `mvex`, `truns_first`, `strun`, `straf`, `tfdt_traf`, `chain_sidx` and restricts `subs_sidx` to -1 or 0)  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  
-* cmf2: use CMAF `cmf2` guidelines  
+* cmf2: use CMAF `cmf2` guidelines (turns on `nofragdef`)  
   
   
