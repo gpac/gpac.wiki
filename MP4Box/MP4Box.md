@@ -82,9 +82,12 @@ MP4Box can be used to prepare files for different delivery protocols, mainly HTT
 
 `MP4Box -dash 1000 file.mp4`
 
-*   To prepare for  MPEG-DASH and HLS:
+*   To prepare for CMAF MPEG-DASH and HLS:
 
-`MP4Box -dash 1000 file.mp4 -out live.m3u8:dual:cmaf`
+```
+MP4Box -dash 1000 file.mp4 -out live.m3u8:dual:cmaf
+MP4Box -dash 1000 file.mp4 -out live.mpd --dual --cmaf
+```
 
 ## Scene Transcoding
 
@@ -110,4 +113,6 @@ _Note MP4Box will do its best to encode VRML/X3D to MPEG-4, but that not all too
 
 *   To decode the first sample of an existing LASeR track to an SVG file:
 
-`MP4Box -svg file.mp4
+`MP4Box -svg file.mp4`
+
+
