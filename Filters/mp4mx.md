@@ -85,10 +85,11 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import progress  
 <a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) parameter set for NALU-based video (AVC/HEVC/...)  
-* no: paramater sets are not inband, several sample descriptions might be created  
-* all: paramater sets are inband, no parameter sets in sample description  
-* both: paramater sets are inband, signaled as inband, and also first set is kept in sample description  
+* no: parameter sets are not inband, several sample descriptions might be created  
+* all: parameter sets are inband, no parameter sets in sample description  
+* both: parameter sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
+* auto: keep source config, or defaults to no if qource is not isobmff  
   
 <a id="store">__store__</a> (enum, default: _inter_): file storage mode  
 * inter: perform precise interleave of the file using [cdur](#cdur) (requires temporary storage of all media)  
