@@ -56,9 +56,9 @@ The above command will play sources in sequence and feed them to the [dasher](da
 
 Each source specified is a regular GPAC source, and can be a local file, a remote http(s) resource, a broadcast session, a DASH session, a source generator filter, another `flist` instance, etc ...
 
-If the sources are isobmff fragments, concatenation will be done automatically at the input side (in terms of internal filters logic, we issue a source switch event rather than loading a new source)
+If the sources are isobmff fragments, concatenation will be done automatically at the input side (in terms of internal filters logic, we issue a source switch event rather than loading a new source).
 
-The syntax is the same the one used by `gpac`.
+The syntax is the same as the one used by `gpac`.
 ```
 ##begin mixed.m3u
 http://somehost/vod.mpd
@@ -157,7 +157,7 @@ s6.mp4
 
 The filter will look for its last active source in the new playlist and load the following sources at the end of the current source. If the last active source is not found, the filter will restart from the beginning of the playlist.
 
-Finaly use a terminating playlist:
+Finally use a terminating playlist:
 ```
 ##begin pl.m3u
 s6.mp4
@@ -330,7 +330,7 @@ The next source timeline origin will be the last audio time (10.03102s), which w
 - the next audio frame starting exactly after the last audio
 - the next video frame starting at 31.02 ms after the last video frame, introducing a gap in video
 
-The same logic apply when the audio is shorter than the video, in that case introducing a gap in the audio.
+The same logic applies when the audio is shorter than the video, in that case introducing a gap in the audio.
 
 This logic is always applied by default, regardless of the new source to concatenate. This means that even if the next source has the proper time offset between audio and video streams, its timeline is still reset and a gap is introduced.
 You can prevent this by assigning the directive `nosync` to the new source:
