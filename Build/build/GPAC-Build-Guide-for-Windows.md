@@ -67,6 +67,8 @@ Naming the main gpac source repo `gpac_public` is important because some subsequ
 
 ## Building dependencies
 
+If you plan on compiling the xvid dependency, make sure you have [NASM](https://nasm.us/) installed.
+
 Open the "Developer Command Prompt for VS 2015" (or equivalent in your install). 
 
 Run:

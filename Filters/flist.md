@@ -74,6 +74,7 @@ Using `nosync` directive will disable this realignment and provide a continuous 
 ## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  
 Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
+The loaded sources do not inherit arguments from the parent playlist filter.  
   
 The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
 
