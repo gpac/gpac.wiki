@@ -348,6 +348,7 @@ The segmenter will add the following properties to the output PIDs:
 * n: discard pssh from mpd and segments  
   
 <a id="buf">__buf__</a> (sint, default: _-100_): min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur)  
+<a id="spd">__spd__</a> (sint, default: _0_): suggested presentation delay in ms  
 <a id="timescale">__timescale__</a> (sint, default: _0_): set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
 <a id="check_dur">__check_dur__</a> (bool, default: _true_): check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
 <a id="skip_seg">__skip_seg__</a> (bool, default: _false_): increment segment number whenever an empty segment would be produced - NOT DASH COMPLIANT  

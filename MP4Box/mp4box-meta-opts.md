@@ -29,21 +29,26 @@ These information can be stored at the file root level, as is the case for HEIF/
  - If `e` is set (float, in sec), import all sync samples between `t` and `e`  
  - If `i` is set (float, in sec), sets time increment between samples to import  
 * split_tiles: for an HEVC tiled image, each tile is stored as a separate item  
-* image-size=wxh: force setting the image size and ignoring the bitstream info, used for grid images also  
+* image-size=wxh: force setting the image size and ignoring the bitstream info, used for grid, overlay and identity derived images also  
 * rotation=a: set the rotation angle for this image to 90*a degrees anti-clockwise  
 * mirror-axis=axis: set the mirror axis: vertical, horizontal  
 * clap=Wn,Wd,Hn,Hd,HOn,HOd,VOn,VOd: see track clap  
+* image-pasp=axb: force the aspect ratio of the image  
+* image-pixi=(a|a,b,c): force the bit depth (1 or 3 channels)  
 * hidden: indicate that this image item should be hidden  
 * icc_path: path to icc data to add as color info  
 * alpha: indicate that the image is an alpha image (should use ref=auxl also)  
+* depth: indicate that the image is a depth image (should use ref=auxl also)  
 * tk=tkID: indicate the track ID of the source sample. If 0, uses the first video track in the file  
 * samp=N: indicate the sample number of the source sample  
 * ref: do not copy the data but refer to the final sample location  
 * agrid[=AR]: creates an automatic grid from the image items present in the file, in their declaration order. The grid will __try to__ have `AR` aspect ratio if specified (float), or the aspect ratio of the source otherwise. The grid will be the primary item and all other images will be hidden  
 - any other options will be passed as options to the media importer, see [-add](#add)  
   
-<a id="add-image-grid">__-add-image-grid__</a> (string): create an image grid item, with parameter syntax `grid[:opt1:optN]`  
+<a id="add-derived-image">__-add-derived-image__</a> (string): create an image grid, overlay or identity item, with parameter syntax `:type=(grid|iovl|iden)[:opt1:optN]`  
 * image-grid-size=rxc: set the number of rows and columns of the grid  
+* image-overlay-offsets=h,v[,h,v]*: set the horizontal and vertical offsets of the images in the overlay  
+* image-overlay-color=r,g,b,a: set the canvas color of the overlay [0-65535]  
 - any other options from [-add-image](#add-image) can be used  
   
   
