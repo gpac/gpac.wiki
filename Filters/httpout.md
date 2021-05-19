@@ -126,6 +126,21 @@ In this example, the filter will try to play uploaded files through video and au
 The server can run over TLS (https) for all the server modes. TLS is enabled by specifying [cert](#cert) and [pkey](#pkey) options.  
 Both certificate and key must be in PEM format.  
 The server currently only operates in either HTTPS or HTTP mode and cannot run both modes at the same time. You will need to use two httpout filters for this, one operating in HTTPS and one operating in HTTP.  
+    
+
+# Multiple destinations on single server  
+  
+When running in server mode, multiple HTTP outputs with same URL/port may be used:  
+- the first loaded HTTP output filter with same URL/port will be reused  
+- all httpout options of subsequent httpout filters, except [dst](#dst) will be ignored, other options will be inherited as usual  
+  
+Example
+```
+-i dash.mpd dashin:forward=file:SID=D1 dashin:forward=segb:SID=D2 -o http://localhost:80/live.mpd:SID=D1:rdirs=dash -o http://localhost:80/live_rw.mpd:SID=D2:sigfrag
+```  
+This will:  
+- load the HTTP server and forward (through `D1`) the dash session to this server using `live.mpd` as manifest name  
+- reuse the HTTP server and regenerate the manifest (through `D2` and `sigfrag` option), using `live_rw.mpd` as manifest name  
   
   
 
