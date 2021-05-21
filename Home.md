@@ -5,6 +5,13 @@ Welcome to the GPAC wiki.
 </p>
 
 
+
+| [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
+|:-------------:|:-------------:|:-----:|:-----:|:-----:|
+| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](MP4Client-Intro) | [Filters](Filters) | [HOWTOs](Howtos) |
+|Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Filters documentation|Cookbook|
+
+
 You will find here various information, documentation, and recipes on how to use and develop with GPAC. 
 
 - Instruction for [building](Build-Introduction)  GPAC
@@ -26,8 +33,3 @@ Additional resources not on this wiki:
 
 _Note: It is by no means exhaustive and might contain some errors or outdated information. Please raise any issue about the wiki, or GPAC in general, in the [GPAC issue tracker](https://github.com/gpac/gpac/issues)._
 
-
-| [[/images/tools.png]] | [[/images/terminal.png]] | [[/images/player.png]] | [[/images/pipe.png]] | [[/images/cookbook.png]] |
-|:-------------:|:-------------:|:-----:|:-----:|:-----:|
-| [Build](Build-Introduction) | [MP4Box](MP4Box-Introduction) | [MP4Client/Osmo4](MP4Client-Intro) | [Filters](Filters) | [HOWTOs](Howtos) |
-|Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Filters documentation|Cookbook|
