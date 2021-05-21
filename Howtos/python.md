@@ -308,12 +308,15 @@ class MyFilter(gpac.FilterCustom):
 
 			size = pck.size
 			print('Got Packet DTS ' + str(pck.dts) + ' CTS ' + str(pck.cts) + ' SAP ' + str(pck.sap) + ' dur ' + str(pck.dur) + ' size ' + str(size))
-			data = pck.data
-			#if numpy support, you can access the packet data as NPArray 
-			if gpac.numpy_support:
-				print("packet buffer class " + data.__class__.__name__ + " size " + str(len(data) ) )
+			if pck.frame_ifce:
+				print("packet data is in GPU memory")
 			else:
-				print("packet buffer class " + data.__class__.__name__ )
+				data = pck.data
+				#if numpy support, you can access the packet data as NPArray 
+				if gpac.numpy_support:
+					print("packet buffer class " + data.__class__.__name__ + " size " + str(len(data) ) )
+				else:
+					print("packet buffer class " + data.__class__.__name__ )
 
 			#test forward
 			self.nb_pck += 1
@@ -458,7 +461,8 @@ class MyFilter(gpac.FilterCustom):
                 #if packet is a frame interface (GPU texture, codec internal mem), direct access to the data from python is not possible (at the time being)
                 #we therefore clone the packet which will read back the private data into a read/write memory, and access the new packet data as NPArray
                 #we will then discard this temp packet
-                if pck.is_frame_ifce():
+                #another method for cloning is shown in the video sink example below
+                if pck.frame_ifce:
                     tmp_pck = pid.opid.new_pck_clone(pck)
                     if tmp_pck == None:
                         raise Exception("Packet clone failed")
