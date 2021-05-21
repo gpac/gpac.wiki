@@ -5,12 +5,13 @@
 For version 0.9.0, GPAC has undergone a major re-architecture of its core, the first one in 15 years!
 The re-architecture was done with the following goals:
 - keep [MP4Client](MP4Client) and [MP4Box](MP4Box-Introduction) unchanged: old command lines will behave the same
-- keep MP4Box outputs unchanged: old command line will provide the same binary output (provided that `-for-test` option is set).
+- keep MP4Box outputs unchanged: old command line will provide the same binary output (provided that `-old-arch` option is set).
 - get rid of all duplicated functionalities in MP4Box and MP4Client (code duplication of most MP4Box importers / MP4Client input plugin)
 - be generic enough so that new applications can be build directly from command line rather than developing new applications using libgpac.
 - better handling of the documentation, which was not unified between MP4Client and MP4Box  
 
-Our long history of interacting with MP4Box users has shown us that people always find unexpected ways to use MP4Box, and sometimes cannot achieve their goal only because of some hardcoded code path in GPAC. You can also add to this the complexity of maintaining the hundreds of options of MP4Box.  
+Our long history of interacting with MP4Box users has shown us that they always find unexpected ways to use MP4Box, and sometimes cannot achieve their goal only because of some hardcoded code path in GPAC.
+
 From this observation, we decided to move to a filter-based architecture and give users the possibility to build filter chains using _any of the filters_ in GPAC: we no longer want to provide you with out-of-the box applications for a given set of tasks, but rather give you all the tools to assemble your own application.
 
 This was a long process (almost 2 years) resulting in 
@@ -25,10 +26,10 @@ This was a long process (almost 2 years) resulting in
   - raw audio and video reframers
   - HEVC tile spliting and merging filters
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
-- deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP, TEMI player support). Some of these features might find their way back in one day. 
+- deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP). Some of these features might find their way back in one day. 
 - profile system allowing to override through a static file default options of all filters and libgpac core
 - an ad-hoc stream format called [GSF](gsfmx) to allow serialization to file, pipe or socket of a session. This allows building distributed filter chains.
-
+- unified documentation system for MP4Client, MP4Box and gpac allowing generation from source.
 
 The following lists the core principles of the re-architecture. Read the [general filter documentation](filters_general) for a deeper understanding of how all of this connects together. You can also have a look at the [doxygen for filters](https://doxygen.gpac.io/group__filters__grp.html#details).
 
@@ -72,7 +73,7 @@ A PID object (in charge of transmitting data) such as a media stream usually has
 
 Common properties for media streams are built-in within [libgpac](filters_properties), but filters can also use custom properties, without having to modify the filter core engine.  
 
-These properties can be used to restrict the set of possible connections, or used to generate file names based on template mechanism. 
+These properties can be used to restrict the set of possible connections, or used to generate file names based on templating mechanisms. 
 
 These properties may also be overloaded by the user, e.g. to assign a ServiceID for MPEG-2 TS or an AdaptationSet ID for MPEG-DASH.
  
@@ -88,8 +89,8 @@ In order to be able to exchange media stream data between filters, a unified dat
  - if the frame payload does not follow the default internal format for that codec, the media stream is explicitly marked as `unframed`
 
 Consequently:
-  - if `unframed` data has to be processed by a filter accepting only `framed` data (eg a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a _reframer_ filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
-  - if `framed` data has to be processed by a filter accepting only `unframed` data (eg a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a _rewriter_ filter.
+  - if `unframed` data has to be processed by a filter accepting only `framed` data (e.g. a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a _reframer_ filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
+  - if `framed` data has to be processed by a filter accepting only `unframed` data (e.g. a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a _rewriter_ filter.
 
 The default internal format used for frame payload usually follows the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.  
 
@@ -118,7 +119,7 @@ This is equivalent to
 
 Setting the dash duration to something else than the default 1 second can be done by passing it as an option of the [dasher](dasher) filter, usually passed through arguments inheriting (see [general filter documentation](filters_general)): 
 
-```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:dur=2.5```  
+```gpac -i source1.mp4 -i source2.mp4 -o test.mpd:segdur=2.5```  
 
 __WARNING__
 The dasher filter is quite different from the old segmenter and the default algorithm will likely lead to different segmentation bounds. To have the same segmentation results, use [-bound](mp4box-dash-opts#bound) or [-closest](mp4box-dash-opts#closest) options.
@@ -133,8 +134,8 @@ MP4Box -decrypt DRM.xml protected.mp4 -out unprotected.mp4
 This is equivalent to  
 
 ```
-gpac -i source.mp4 cecrypt:cfile=DRM.xml @ -o protected.mp4
-gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4
+gpac -i source.mp4 cecrypt:cfile=DRM.xml @ -o protected.mp4:xps_inband=auto
+gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4:xps_inband=auto
 ```  
 
 File splitting has been replaced by a filter session used to split source file.
@@ -146,7 +147,7 @@ MP4Box -splitx 2:4 source.mp4 -out dest.mp4
 This is equivalent to  
 
 ```
-gpac -i source.mp4 reframer:xround=closest:splitrange:xs=2000/1000:xe=2000/1000 @ -o dest.mp4
+gpac -i source.mp4 reframer:xround=closest:splitrange:xs=2:xe=4 @ -o dest.mp4
 ```  
 
 
@@ -160,7 +161,7 @@ __Note__ For operations using a filter session in MP4Box, it is possible to view
 # MP4Client
 MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the [compositor](compositor) filter as a sink filter for video. 
 
-All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management [gpac](gpac_general) application. e.g:
+All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management [gpac](gpac_general) application. e.g.:
 
 ```MP4Client -avi test.bt```
 
