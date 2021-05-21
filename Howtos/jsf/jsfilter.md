@@ -421,7 +421,34 @@ dst_pck = outpid.new_packet(src_pck);
 dst_pck = outpid.new_packet(src_pck, false, true);
 ```
 
-- packets holding references to data accessors available in the filter, currently only use to access internal color planes of a filter or underlying OpenGL textures. This type of packets cannot be created from JS, their data cannot be accessed from JS but they can be used for other operations (packet forwarding, texture setup).
+- packets holding references to data accessors available in the filter, currently only use to access internal color planes of a filter or underlying OpenGL textures. 
+This type of packets cannot be created from JS, but they can be used for other operations (packet forwarding, texture setup).
+Their data can be accessed from JS by creating a clone packet (regular filter for in-place data editing) or a detached clone (sink filters) 
+
+```
+//prepare at global scope or other a cached packet to reduce memory allocations while cloning packets
+filter.cached_pck = null;
+
+
+//get source packet
+src_pck = in_pid.get_packet();
+
+let data = null;
+if (src_pck.frame_ifce) {
+	//we want to edit and send the result, clone the packet
+	if (output_pid) {
+		dst_pck = outpid.new_packet(src_pck);	
+		data = dst_pck.data;
+	}
+	//we want to read but we will not send the input as the output (or at leat not with the same packet characteristics, eg resized ...)
+	//we must clone the packet
+	else {
+		filter.cached_pck = src_pck.clone(filter.cached_pck);
+		data = filter.cached_pck;
+	}
+}
+```
+
 
 
 Once a packet is created, you can assign packet info as well as built-in and user properties as usual:
