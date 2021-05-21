@@ -772,6 +772,7 @@ class MyFilter(gpac.FilterCustom):
                 data = pck.data
 
             #convert to cv2 image for some well known formats
+            #note that for YUV formats here, we assume stride luma is width and stride chroma is width/2
             if self.pixfmt == 'nv12':
                 yuv = data.reshape((self.height * 3 // 2, self.width))
                 rgb = cv2.cvtColor(yuv, cv2.COLOR_YUV2RGB_NV12)
@@ -788,7 +789,8 @@ class MyFilter(gpac.FilterCustom):
 
             cv2.imshow('frame', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
             cv2.setWindowTitle('frame', title)
-            #get packet duration
+
+            #get packet duration for later sleep
             dur = pck.dur
             dur /= self.timescale
             
@@ -811,7 +813,7 @@ if __name__ == '__main__':
     fs = MyFilterSession()
 
     # load a source filter
-    #if paramter passed to the script, use this as source
+    #if a parameter is passed to the script, use this as source
     if len(sys.argv) > 1:
         src = fs.load_src(sys.argv[1])
     #otherwise load one of our DASH sequences
