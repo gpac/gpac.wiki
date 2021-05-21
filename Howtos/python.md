@@ -616,7 +616,7 @@ fs.run()
 
 # Advanced example
 
-The following is a an example showing:
+The following is an example showing:
 - DASH custom logic
 - Custom sink filter with buffering control
 - Raw video access for both GPU-based or system-based decoders
