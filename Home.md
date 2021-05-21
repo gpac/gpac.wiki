@@ -12,6 +12,7 @@ Welcome to the GPAC wiki.
 |Compiling, installing and developing for GPAC|MP4Box usage, concepts and formats|Player documentation|Filters documentation|Cookbook|
 
 
+<!--
 You will find here various information, documentation, and recipes on how to use and develop with GPAC. 
 
 - Instruction for [building](Build-Introduction)  GPAC
@@ -19,6 +20,7 @@ You will find here various information, documentation, and recipes on how to use
 - Documentation of [MP4Client/Osmo4](MP4Client-Intro) 
 - Documentation of  [gpac](Filters) application and all [filters](Filters) defined in GPAC
 - Various [HOWTOs](Howtos) gathering cookbooks and tips on how to create, package, distribute and consume media content with GPAC
+-->
 
 
 Additional resources not on this wiki:
