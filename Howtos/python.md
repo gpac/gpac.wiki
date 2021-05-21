@@ -616,9 +616,9 @@ fs.run()
 
 # Advanced example
 
-The following is a an example exercicing:
+The following is a an example showing:
 - DASH custom logic
-- Custom sink filter with buffering
+- Custom sink filter with buffering control
 - Raw video access for both GPU-based or system-based decoders
 - Using OpenCV to display the frames
 
