@@ -440,7 +440,7 @@ if (src_pck.frame_ifce) {
 		dst_pck = outpid.new_packet(src_pck);	
 		data = dst_pck.data;
 	}
-	//we want to read but we will not send the input as the output (or at leat not with the same packet characteristics, eg resized ...)
+	//we want to read only (either sink or we do not send the modified input as the output)
 	//we must clone the packet
 	else {
 		filter.cached_pck = src_pck.clone(filter.cached_pck);
