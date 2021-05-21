@@ -393,7 +393,7 @@ fs.run()
 The following defines a custom filter doing raw video write access (e.g. pixel modification) and forwarding the result in the middle of the pipeline.
 We cover two methods here:
 - inplace processing, where the input data is modified and sent
-- read access, where the output data can be anything (in this example, its is a copy of the input)
+- read access, where the output data can be anything (in this example, its is a copy of the input with a line drawn on the luma plane)
 
 We assume numpy is available.
 
@@ -735,24 +735,24 @@ class MyFilter(gpac.FilterCustom):
             else:
                 buffer = pid.buffer
                 if self.buffering:
-					#playout buffer not yet filled
+                    #playout buffer not yet filled
                     if buffer < self.play_buffer:
                         pc = 100 * buffer / self.play_buffer
                         title += " - buffering " + str(int(pc)) + ' %'
                         break
 
-					#playout buffer refilled
+                    #playout buffer refilled
                     title += " - resuming"
                     self.buffering = False
 
                 if self.re_buffer:
-					#playout buffer underflow 
+                    #playout buffer underflow 
                     if buffer < self.re_buffer:
                         title += " - low buffer, pausing"
                         self.buffering = True
                         break
 
-				#show max buffer level 
+                #show max buffer level 
                 if self.max_buffer > self.play_buffer:
                         pc = buffer / self.max_buffer * 100
                         title += " - buffer " + str(int(buffer/1000000)) + 's ' + str(int(pc)) + ' %'
