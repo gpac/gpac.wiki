@@ -22,8 +22,12 @@ You will find here various information, documentation, and recipes on how to use
 - Various [HOWTOs](Howtos) gathering cookbooks and tips on how to create, package, distribute and consume media content with GPAC
 -->
 
-
+  
+  
+  
+<p align="center">
 Additional resources not on this wiki:
+</p>
 - current build status of GPAC: <a href="https://buildbot.gpac.io" target="_blank">buildbot.gpac.io</a>
 - current test suite status of GPAC: <a href="https://tests.gpac.io" target="_blank">tests.gpac.io</a> 
 - full API documentation: <a href="https://doxygen.gpac.io" target="_blank"> doxygen.gpac.io</a>
