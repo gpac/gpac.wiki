@@ -26,9 +26,11 @@ You will find here various information, documentation, and recipes on how to use
   
   
 <p align="center">
-Additional resources not on this wiki:
+Additional resources
 </p>
-- current build status of GPAC: <a href="https://buildbot.gpac.io" target="_blank">buildbot.gpac.io</a>
+
+ You can also check:
+ - current build status of GPAC: <a href="https://buildbot.gpac.io" target="_blank">buildbot.gpac.io</a>
 - current test suite status of GPAC: <a href="https://tests.gpac.io" target="_blank">tests.gpac.io</a> 
 - full API documentation: <a href="https://doxygen.gpac.io" target="_blank"> doxygen.gpac.io</a>
 - the <a href="https://github.com/gpac/testsuite/tree/filters/scripts" target="_blank">testsuite scripts</a> might give you additional info on how to use GPAC tools
