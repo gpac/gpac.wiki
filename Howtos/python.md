@@ -240,10 +240,10 @@ class MyFilter(gpac.FilterCustom):
 			if pck==None:
 				break
 
-			pck.ref()
-			pid.drop_packet()
+
 			print('Got Packet DTS ' + str(pck.dts) + ' CTS ' + str(pck.cts) + ' SAP ' + str(pck.sap) + ' dur ' + str(pck.dur) + ' size ' + str(pck.size))
-			pck.unref()
+
+			pid.drop_packet()
 		return 0
 
 	def on_prop_enum(self, pname, pval):
@@ -407,7 +407,7 @@ class MyFilter(gpac.FilterCustom):
         self.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT_OUTPUT)
         self.push_cap("CodecID", "raw", gpac.GF_CAPS_INPUT_OUTPUT)
         self.nb_pck=0
-        #ckange this to test no inplace access
+        #change this to test no inplace access
         self.inplace=True
 
     #configure input pids
@@ -447,7 +447,7 @@ class MyFilter(gpac.FilterCustom):
             tmp_pck = None
             data = None
             size = 0
-            #inplace processing, we use clone regardless of wether the packet is a frame interface or not
+            #inplace processing, we use clone regardless of whether the packet is a frame interface or not
             if self.inplace:
                 #clone will handle duplication of memory if needed, cf gf_filter_pck_new_clone
                 opck = pid.opid.new_pck_clone(pck)
