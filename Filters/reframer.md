@@ -93,9 +93,12 @@ This will create two output files dump_T00.00.10_T00.02.00.264 and dump_T00.01.1
 _Note: The `:` and `/` characters are replaced by `.` in `FileSuffix` property._  
   
 It is possible to modify PID properties per range using [props](#props). Each set of property must be specified using the active separator set.  
+
+__Warning: The option must be escaped using double separators in order to be parsed properly.__  
+  
 Example
 ```
-gpac src=m.mp4 reframer:xs=0,30:props=#Period=P1,#Period=P2:#foo=bar
+gpac src=m.mp4 reframer:xs=0,30::props=#Period=P1,#Period=P2:#foo=bar
 ```  
 This will assign to output PIDs  
 * during the range [0,30]: property `Period` to `P1`  

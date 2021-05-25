@@ -43,6 +43,7 @@ These information can be stored at the file root level, as is the case for HEIF/
 * samp=N: indicate the sample number of the source sample  
 * ref: do not copy the data but refer to the final sample location  
 * agrid[=AR]: creates an automatic grid from the image items present in the file, in their declaration order. The grid will __try to__ have `AR` aspect ratio if specified (float), or the aspect ratio of the source otherwise. The grid will be the primary item and all other images will be hidden  
+* av1_op_index: select the AV1 operating point to use via a1op box  
 - any other options will be passed as options to the media importer, see [-add](#add)  
   
 <a id="add-derived-image">__-add-derived-image__</a> (string): create an image grid, overlay or identity item, with parameter syntax `:type=(grid|iovl|iden)[:opt1:optN]`  
