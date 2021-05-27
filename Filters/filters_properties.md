@@ -116,6 +116,7 @@ SRD | v4di |  | Position and size of the video in the referential given by SRDRe
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
 SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
 Alpha | bool |  | Indicates the video in this pid is an alpha map | VALP    
+NumViews | uint |  | Indicates the number of views packed in a frame (top-to-bottom only) | PNBV    
 Bitrate | uint |  | Bitrate in bps | RATE    
 Maxrate | uint |  | Max bitrate in bps | MRAT    
 TargetRate | uint |  | Target bitrate in bps, used to setup encoders | TBRT    

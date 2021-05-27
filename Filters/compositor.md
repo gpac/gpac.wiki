@@ -199,6 +199,7 @@ Whether the setting is applied or not depends on the graphics module and player 
   
 <a id="iod">__iod__</a> (flt, default: _6.4_, updatable): inter-occular distance (eye separation) in cm (distance between the cameras).   
 <a id="rview">__rview__</a> (bool, default: _false_, updatable): reverse view order  
+<a id="dbgpack">__dbgpack__</a> (bool, default: _false_, updatable): view packed stereo video as single image (show all)  
 <a id="tvtn">__tvtn__</a> (uint, default: _30_, updatable): number of point sampling for tile visibility algo  
 <a id="tvtt">__tvtt__</a> (uint, default: _8_, updatable): number of points above which the tile is considered visible  
 <a id="tvtd">__tvtd__</a> (enum, default: _off_, updatable): debug tiles and full coverage SRD  
