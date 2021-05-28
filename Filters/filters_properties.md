@@ -116,6 +116,12 @@ SRD | v4di |  | Position and size of the video in the referential given by SRDRe
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
 SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
 Alpha | bool |  | Indicates the video in this pid is an alpha map | VALP    
+Mirror | uint |  | Indicates a mirror mode (0: along Y-axis, 1: along X-axis) | VMIR    
+Rotate | uint |  | Indicates the video rotation as value*90 degree anti-clockwise | VROT    
+ClapW | frac |  | Width of clean aperture in luma pixels | CLPW    
+ClapH | frac |  | Height of clean aperture in luma pixels | CLPH    
+ClapX | frac |  | Horizontal offset of clean aperture center in luma pixels, 0 at image center | CLPX    
+ClapY | frac |  | Vertical offset of clean aperture center in luma pixels, 0 at image center | CLPY    
 NumViews | uint |  | Indicates the number of views packed in a frame (top-to-bottom only) | PNBV    
 Bitrate | uint |  | Bitrate in bps | RATE    
 Maxrate | uint |  | Max bitrate in bps | MRAT    
