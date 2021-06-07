@@ -106,7 +106,7 @@ SAR | frac |  | Sample (ie pixel) aspect ratio | PSAR
 PAR | frac | D | Picture aspect ratio | VPAR    
 MaxWidth | uint |  | Maximum width (video / text / graphics) of all enhancement layers | MWID    
 MaxHeight | uint |  | Maximum height (video / text / graphics) of all enhancement layers | MHEI    
-ZOrder | uint |  | Z-order of the video, from 0 (first) to max int (last) | VZIX    
+ZOrder | sint |  | Z-order of the video, from 0 (first) to max int (last) | VZIX    
 TransX | sint |  | Horizontal translation of the video | VTRX    
 TransY | sint |  | Vertical translation of the video | VTRY    
 Hidden | bool |  | Indicates the PID is hidden in visual/audio rendering | HIDE    
@@ -142,7 +142,7 @@ DownBytes | luint | D | Number of bytes downloaded - changes are signaled throug
 ByteRange | lfrac | D | Byte range of resource | FBRA    
 DisableProgressive | uint |  | indicates that some blocks in file need patching (replace or insertion) upon closing, potentially disabling progressive upload | NPRG    
 IsoAltBrands | 4ccl | D | indicates ISOBMFF brands associated with PID/file | ABRD    
-IsoBrand | uint | D | indicates ISOBMFF major brand associated with PID/file | MBRD    
+IsoBrand | 4cc | D | indicates ISOBMFF major brand associated with PID/file | MBRD    
 MovieTime | lfrac | D | indicates ISOBMFF movie header duration and timescale | MHTS    
 HasSync | bool | D | indicates ISOBMFF track has sync points | PSYN    
 ServiceWidth | uint | D | Display width of service | DWDT    
@@ -265,6 +265,13 @@ SceneNode | bool |  | Indicate the PID is a scene node decoder (AFX BitWrapper i
 OrigCryptoScheme | uint |  | Indicate the original cryptor scheme on a decrypted PID | POCS    
 SkipBegin | uint | P | Amount of media to skip from begining of packet in PID timescale | PCKS    
 SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
+HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    
+LLHLS | uint | D | HLS low latency mode | HLSL    
+LLHLSFragNum | uint | P | LLHLS fragment number | HLSN    
+DownloadSession | ptr | D | Pointer to download session | GHTT    
+HasTemi | bool | D | TEMI present flag | PTEM    
+XPSMask | uint | DP | Parameter set mask | PXPM    
+RangeEnd | bool | P | Signal packet is the last in the desired play range | PCER    
 
 # Pixel formats  
   

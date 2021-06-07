@@ -7,8 +7,8 @@
 <a id="noprog">__-noprog__</a>: disable progress messages  
 <a id="quiet">__-quiet__</a>:  disable all messages, including errors  
 <a id="log-file">__-log-file__</a>,__-lf__ (string): set output log file  
-<a id="log-clock">__-log-clock__</a>,__-lc__: log time in micro sec since start time of GPAC before each log line  
-<a id="log-utc">__-log-utc__</a>,__-lu__: log UTC time in ms before each log line  
+<a id="log-clock">__-log-clock__</a>,__-lc__: log time in micro sec since start time of GPAC before each log line except for `app` tool  
+<a id="log-utc">__-log-utc__</a>,__-lu__: log UTC time in ms before each log line except for `app` tool  
 <a id="logs">__-logs__</a> (string): set log tools and levels.    
     
 You can independently log different tools involved in a session.    
