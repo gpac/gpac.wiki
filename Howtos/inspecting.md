@@ -12,11 +12,11 @@ We discuss here how to use the [inspect](inspect) filter to get information on s
 gpac -i source.mp4 inspect
 ```
 
-The above command will open the given `source.mp4` file and print properties of each PID found in the source to stderr. Once all PIDs are found (that is, once a packet is delivered on each PID), inspection will stop.
+The above command will open the given `source.mp4` file and print properties of each PID found in the source to stdout. Once all PIDs are found (that is, once a packet is delivered on each PID), inspection will stop.
 
-```gpac -i source.ts inspect:log=stdout:allp```
+```gpac -i source.ts inspect:log=stderr:allp```
 
-The above command will open the given `source.ts` file and print properties of each PID found in the source to stdout. It will analyse the entire file, so that if a PID configuration change happens in the source, it will be reported.
+The above command will open the given `source.ts` file and print properties of each PID found in the source to stderr. It will analyse the entire file, so that if a PID configuration change happens in the source, it will be reported.
 
 
 __Discussion__  
