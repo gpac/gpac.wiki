@@ -60,6 +60,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * codecs: print the supported builtin codecs  
 * props: print the supported builtin PID and packet properties  
 * colors: print the builtin color names and their values  
+* layouts: print the builtin CICP audio channel layout names and their values  
 * links: print possible connections between each supported filters  
 * links FNAME: print sources and sinks for filter `FNAME` (either builtin or JS filter)  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given)  

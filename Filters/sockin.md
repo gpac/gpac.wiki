@@ -25,8 +25,7 @@ On OSX with VM packet replay you will need to force multicast routing, eg: route
 # Options    
   
 <a id="src">__src__</a> (cstr): address of source content - see filter help  
-<a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read socket  
-<a id="sockbuf">__sockbuf__</a> (uint, default: _65536_): socket max buffer size  
+<a id="block_size">__block_size__</a> (uint, default: _0x60000_): block size used to read socket  
 <a id="port">__port__</a> (uint, default: _1234_): default port if not specified  
 <a id="ifce">__ifce__</a> (cstr): default multicast interface  
 <a id="listen">__listen__</a> (bool, default: _false_): indicate the input socket works in server mode  

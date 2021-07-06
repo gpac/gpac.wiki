@@ -29,6 +29,7 @@
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock by given amount in seconds  
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
 <a id="no-check">__-no-check__</a>: disable compliancy tests for inputs (ISOBMFF for now). This will likely result in random crashes  
+<a id="unhandled-rejection">__-unhandled-rejection__</a>: dump unhandled promise rejections  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  

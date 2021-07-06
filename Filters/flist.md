@@ -42,7 +42,7 @@ If the last URL played cannot be found in the playlist, the first URL in the pla
 When [ka](#ka) is used to keep refreshing the playlist on regular basis, the playlist must end with a new line.  
 Playlist refreshing will abort:  
 - if the input playlist has a line not ending with a LF `(\n)` character, in order to avoid asynchronous issues when reading the playlist.  
-- if the input playlist has not been modified for 60 times the refresh rate (based on file system modification time info).  
+- if the input playlist has not been modified for the [timeout](#timeout) option value (infinite by default).  
 
 ## Playlist directives  
 A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
@@ -54,7 +54,7 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 * srange=T: when cat is set, indicates the start T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
 * send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
 * props=STR: assigns properties described in `STR` to all pids coming from the listed sources on next line. `STR` is formatted according to `gpac -h doc` using the default parameter set.  
-* del: specifies that the source file(s) must be deleted once processed, true by default is [fdel](#fdel) is set.  
+* del: specifies that the source file(s) must be deleted once processed, true by default if [fdel](#fdel) is set.  
 * out=V: specifies splicing start time (cf below).  
 * in=V: specifies splicing end time (cf below).  
 * nosync: prevents timestamp adjustments when joining sources (implied if `cat` is set).  
@@ -182,7 +182,8 @@ Directives `mark`, `keep` and `sprops` are reset at the end of the splice period
 <a id="fdur">__fdur__</a> (frac, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
 <a id="revert">__revert__</a> (bool, default: _false_): revert list of files (not playlist)  
 <a id="timescale">__timescale__</a> (uint, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  
-<a id="ka">__ka__</a> (uint, default: _0_): keep playlist alive (disable loop), waiting the for a new input to be added or `#end` to end playlist. The value specify the refresh rate in ms  
+<a id="ka">__ka__</a> (uint, default: _0_): keep playlist alive (disable loop), waiting the for a new input to be added or `#end` to end playlist. The value specifies the refresh rate in ms  
+<a id="timeout">__timeout__</a> (luint, default: _-1_): timeout in ms after which the playlist is considered dead. `-1` means indefinitely  
 <a id="fsort">__fsort__</a> (enum, default: _no_): sort list of files  
 * no: no sorting, use default directory enumeration of OS  
 * name: sort by alphabetical name  

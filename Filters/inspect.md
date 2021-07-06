@@ -61,7 +61,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 
 # Options    
   
-<a id="log">__log__</a> (str, default: _stderr_, minmax: fileName, stderr, stdout or null): set inspect log filename  
+<a id="log">__log__</a> (str, default: _stdout_, minmax: fileName, stderr, stdout or null): set inspect log filename  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
 * pck: dump full packet  
 * blk: dump packets before reconstruction  
