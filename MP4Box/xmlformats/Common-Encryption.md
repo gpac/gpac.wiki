@@ -107,7 +107,7 @@ The following example shows a simple GPAC DRM system info:
 *   `clearStsd`: indicates if a non-protected sample entry shall be used for non-protected samples. The possible values are:
     *   **none**: no additional sample entry is used (default)
     *   **before**: a clear sample entry is used for non-protected sample, declared before the protected sample entry in `stsd` box
-    *   **before**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
+    *   **after**: a clear sample entry is used for non-protected sample, declared after the protected sample entry in `stsd` box
 
 *   `subsamples` : allows selective encryption of subsamples. This can take one or more options, separated by a semi-colon:
     *   **subs=a,b,c** : encrypt only VCL subsample with the given indices. (Note: we use 1-based index)
