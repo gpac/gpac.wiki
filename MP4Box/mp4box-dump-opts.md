@@ -71,9 +71,9 @@ Options:
 <a id="mergevtt">__-mergevtt__</a>: merge vtt cues while dumping  
 <a id="ttxt">__-ttxt__</a> (int): convert input subtitle to GPAC TTXT format if no parameter. Otherwise, dump given text track to GPAC TTXT format  
 <a id="srt">__-srt__</a> (int): convert input subtitle to SRT format if no parameter. Otherwise, dump given text track to SRT format  
-<a id="stat">__-stat__</a>:    generate node/field statistics for scene  
-<a id="stats">__-stats__</a>:  generate node/field statistics per Access Unit  
-<a id="statx">__-statx__</a>:  generate node/field statistics for scene after each AU  
+<a id="nstat">__-nstat__</a>:  generate node/field statistics for scene  
+<a id="nstats">__-nstats__</a>: generate node/field statistics per Access Unit  
+<a id="nstatx">__-nstatx__</a>: generate node/field statistics for scene after each AU  
 <a id="hash">__-hash__</a>:    generate SHA-1 Hash of the input file  
 <a id="comp">__-comp__</a> (string): replace with compressed version all top level box types given as parameter, formatted as `orig_4cc_1=comp_4cc_1[,orig_4cc_2=comp_4cc_2]`  
 <a id="topcount">__-topcount__</a> (string): print to stdout the number of top-level boxes matching box types given as parameter, formatted as `4cc_1,4cc_2N`  

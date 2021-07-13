@@ -166,8 +166,8 @@ Options:
 <a id="snodes">__-snodes__</a>: list supported SVG nodes  
 <a id="languages">__-languages__</a>: list supported ISO 639 languages  
 <a id="boxes">__-boxes__</a>:  list all supported ISOBMF boxes and their syntax  
-<a id="fstat">__-fstat__</a>:  print filter session statistics (import/export/encrypt/decrypt/dashing)  
-<a id="fgraph">__-fgraph__</a>: print filter session graph (import/export/encrypt/decrypt/dashing)  
+<a id="stats">__-stats__</a>,__-fstat__: print filter session statistics (import/export/encrypt/decrypt/dashing)  
+<a id="graph">__-graph__</a>,__-fgraph__: print filter session graph (import/export/encrypt/decrypt/dashing)  
 <a id="v">__-v__</a>:          verbose mode  
 <a id="version">__-version__</a>: get build version  
 <a id="--">__---__</a> `INPUT`: escape option if INPUT starts with `-` character  
