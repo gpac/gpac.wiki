@@ -29,7 +29,7 @@ If [fintra](#fintra) is not set and the output of the encoder is a DASH session 
   
 <a id="c">__c__</a> (str):     codec identifier. Can be any supported GPAC codec name or ffmpeg codec name  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format for input video. When not set, input format is used  
-<a id="fintra">__fintra__</a> (frac, default: _-1/1_): force intra / IDR frames at the given period in sec, eg `fintra=60000/1001` will force an intra every 2 seconds on 29.97 fps video; ignored for audio  
+<a id="fintra">__fintra__</a> (frac, default: _-1/1_): force intra / IDR frames at the given period in sec, e.g. `fintra=2` will force an intra every 2 seconds and `fintra=1001/1000` will force an intra every 30 frames on 30000/1001=29.97 fps video; ignored for audio  
 <a id="all_intra">__all_intra__</a> (bool, default: _false_, updatable): only produce intra frames  
 <a id="ls">__ls__</a> (bool, default: _false_): log stats  
 <a id="rc">__rc__</a> (bool, default: _false_): reset encoder when forcing intra frame (some encoders might not support intra frame forcing)  

@@ -118,8 +118,8 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="avol">__avol__</a> (uint, default: _100_, updatable): audio volume in percent  
 <a id="apan">__apan__</a> (uint, default: _50_, updatable): audio pan in percent, 50 is no pan  
 <a id="async">__async__</a> (bool, default: _true_, updatable): audio resynchronization; if disabled, audio data is never dropped but may get out of sync  
-<a id="max_aspeed">__max_aspeed__</a> (dbl, default: _2.0_, updatable): silence audio if playback speed is greater than sepcified value  
-<a id="max_vspeed">__max_vspeed__</a> (dbl, default: _4.0_, updatable): move to i-frame only decoding if playback speed is greater than sepcified value  
+<a id="max_aspeed">__max_aspeed__</a> (dbl, default: _2.0_, updatable): silence audio if playback speed is greater than specified value  
+<a id="max_vspeed">__max_vspeed__</a> (dbl, default: _4.0_, updatable): move to i-frame only decoding if playback speed is greater than specified value  
 <a id="buffer">__buffer__</a> (uint, default: _3000_, updatable): playout buffer in ms. overridden by BufferLenth property of input pid  
 <a id="rbuffer">__rbuffer__</a> (uint, default: _1000_, updatable): rebuffer trigger in ms. overridden by RebufferLenth property of input pid  
 <a id="mbuffer">__mbuffer__</a> (uint, default: _3000_, updatable): max buffer in ms (must be greater than playout buffer). overridden by BufferMaxOccupancy property of input pid  

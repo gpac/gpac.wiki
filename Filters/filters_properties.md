@@ -73,6 +73,7 @@ UnframedAU | bool |  | Indicates that the unframed media still has correct AU bo
 LATM | bool |  | Indicates media is unframed AAC in LATM format | LATM    
 Duration | lfrac |  | Media duration | PDUR    
 NumFrames | uint | D | Number of frames in the stream | NFRM    
+FrameOffset | uint | D | Index of first frame in the stream (used for reporting) | FRMO    
 ConstantFrameSize | uint |  | Size of the frames for constant frame size streams | CFRS    
 TimeshiftDepth | frac | D | Depth of the timeshift buffer | PTSD    
 TimeshiftTime | dbl | D | Time in the timeshift buffer in seconds - changes are signaled through pid info (no reconfigure) | PTST    

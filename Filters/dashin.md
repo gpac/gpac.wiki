@@ -116,7 +116,6 @@ It is therefore not recommended for sessions stored/generated on local storage t
 * max_bw_tiles: start with highest bitrate; for tiles all low priority tiles will have their lowest bandwidth selected  
   
 <a id="max_res">__max_res__</a> (bool, default: _true_): use max media resolution to configure display  
-<a id="immediate">__immediate__</a> (bool, default: _false_): when interactive switching is requested and immediate is set, the buffer segments are trashed  
 <a id="abort">__abort__</a> (bool, default: _false_): allow abort during a segment download  
 <a id="use_bmin">__use_bmin__</a> (bool, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
 <a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock in ms  

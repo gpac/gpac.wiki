@@ -14,7 +14,7 @@ This filter provides various compressed domain tools on inputs:
 - packet filtering based on SAP types or frame numbers  
 - time-range extraction and splitting  
 This filter forces input pids to be properly framed (1 packet = 1 Access Unit).  
-It is typcially needed to force remultiplexing in file to file operations when source and destination files use the same format.  
+It is typically needed to force remultiplexing in file to file operations when source and destination files use the same format.  
     
 
 # SAP filtering  

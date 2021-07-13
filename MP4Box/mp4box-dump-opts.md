@@ -32,8 +32,9 @@ Options:
 <a id="std">__-std__</a>:      dump/write to stdout and assume stdout is opened in binary mode  
 <a id="stdb">__-stdb__</a>:    dump/write to stdout and try to reopen stdout in binary mode  
 <a id="tracks">__-tracks__</a>: print the number of tracks on stdout  
-<a id="info">__-info__</a> (string): print movie info (no parameter) or track info with specified ID  
+<a id="info">__-info__</a> (string): print movie info (no parameter) or track extended info with specified ID  
 <a id="infon">__-infon__</a> (string): print track info for given track number, 1 being the first track in the file  
+<a id="infox">__-infox__</a>:  print movie and track extended info (same as -info N` for each track)`  
 <a id="diso">__-diso__</a>,__-dmp4__: dump IsoMedia file boxes in XML output  
 <a id="dxml">__-dxml__</a>:    dump IsoMedia file boxes and known track samples in XML output  
 <a id="disox">__-disox__</a>:  dump IsoMedia file boxes except sample tables in XML output  
@@ -107,11 +108,17 @@ MP4Box splitting runs a filter session using the `reframer` filter as follows:
 - for `-splitf`, option `xround=seek` is enforced and `propbe_ref`set if not specified at prompt  
 - for `-splitx`, option `xround=closest` and `propbe_ref` are enforced if not specified at prompt  
     
-The output file(s) storage mode can be specified using -flat, -newfs, -inter and -frag  
+The default output storage mode is to full interleave and will require a temp file for each output. This behaviour can be modified using -flat, -newfs, -inter and -frag  
     
-<a id="split">__-split__</a> (string): split in files of given max duration  
+<a id="split">__-split__</a> (string): split in files of given max duration (float number) in seconds. A trailing unit can be specified:  
+* `M`, `m`: duration is in minutes  
+* `H`, `h`: size is in hours  
+  
 <a id="split-rap">__-split-rap__</a>,__-splitr__ (string): split in files at each new RAP  
-<a id="split-size">__-split-size__</a>,__-splits__ (string): split in files of given max size (in kb)  
+<a id="split-size">__-split-size__</a>,__-splits__ (string): split in files of given max size (integer number) in kilobytes. A trailing unit can be specified:  
+* `M`, `m`: size is in megabytes  
+* `G`, `g`: size is in gigabytes  
+  
 <a id="split-chunk">__-split-chunk__</a>,__-splitx__ (string): extract the specified time range as follows:  
 - the start time is moved to the RAP sample closest to the specified start time  
 - the end time is kept as requested  
