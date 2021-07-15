@@ -21,7 +21,7 @@ gpac ex3d.js vout
 __WARNING__ The code examples below do not check for errors :)
 
 
-# Setting up WebGL and Three
+# Basic WebGL and Three setup
 You need to import WebGL bindings and Three.js in your script:
 
 ```
@@ -150,4 +150,94 @@ And that's it !
 
 The complete code is [here](/examples/three/ex1.js).
 
+
+# Using textures
+
+In WebGL, textures are passed using `img`, `video` or `canvas` tags, which we don't have in GPAC. Three.js uses the dom to load these elements with the desired source.
+
+We'll need to:
+- trick Three.js again, by creating a `document` object intercepting calls to element creation. 
+- use EVG textures to pass the data to WebGL
+
+Import EVG:
+```
+import * as evg from 'evg'
+```
+
+Create our texture loader:
+
+```
+let pending_images = [];
+
+let document = {};
+document.createElementNS = function(ns, tag)
+{
+  if (tag != 'img') return null;
+  //create a texture, empty since we don't yet have the `src` attribute !
+  let img = new evg.Texture();
+  img.on_load = function() {};
+  img.on_error = function() {};
+
+  //setup addEventListener for this image
+  img.addEventListener = function(evt_name, callback, use_capture) { 
+      if (evt_name == "load") {
+        img.on_load = callback;
+      } 
+      else if (evt_name == "error") {
+        img.on_error = callback;
+      } 
+  };
+  //setup removeEventListener for this image - we don't use it in this example
+  img.removeEventListener = function(evt_name, callback, use_capture) {};
+
+  //remember the image still to be loaded
+  pending_images.push(img);
+  return img;
+
+}
+globalThis.document=document;
+```
+So far what we did is create an EVG texture instead of an `img` DOM element, so that any call to `gl.texImage2D`  made for that image is indeed passing an EVG texture.
+
+
+We need to load the image once the `src` attribute is done. In this example this is "brute force", you will likely find more elegant ways for this.
+
+```
+
+function process_pending_images()
+{
+
+  for (let i=0; i<pending_images.length; i++) {
+    let img = pending_images[i];
+    if (typeof img.src !== 'string') continue;
+    pending_images.splice(i, 1);
+
+    print('Image URL is ' + img.src);
+    //load image into EVG texture - this assumes JPG or PNG only.
+    img.load(img.src);
+    if (img.on_load != null) {
+	  //pass a dummy event
+      img.on_load({});
+    }
+  }
+}
+
+```
+
+We can now setup texture loader as usual in Three.js:
+
+```
+const loader = new THREE.TextureLoader();
+
+let cube = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshBasicMaterial({
+                map: loader.load('logo.jpg')
+            }))
+
+scene.add(cube);
+
+```
+
+The complete code is [here](/examples/three/ex2.js).
 
