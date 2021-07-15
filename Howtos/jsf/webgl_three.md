@@ -353,7 +353,7 @@ function load_src_as_filter(img)
 ```
 
 The first important thing here is that we make our EVG texture a named texture, so that pixel conversion to RGBA is done in the shader. As with WebGL, this means that the shader will have to be recompiled once the pixel format and frame size of the source is known.  
-The name `map` chosen is the name use by the sampler2D in most material shaders of Three.js. 
+The name `map` chosen is the name used by the sampler2D in most material shaders of Three.js. 
 
 _Note_
 You don't have to use named textures if you know that the input is in RGB/RGBA format (or a format requiring a single texture in openGL), but named texture will always work wether the source is in YUV or RGB format.
