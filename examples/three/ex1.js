@@ -30,7 +30,7 @@ console._do_log = function() {
 console.error = function() { this.loglevel = 3; this._do_log.apply(this, arguments); };
 console.warn = function() { this.loglevel = 2; this._do_log.apply(this, arguments); };
 console.log = function() { this.loglevel = -1; this._do_log.apply(this, arguments); };
-console.info = function() { this.loglevel = 2; this._do_log.apply(this, arguments); };
+console.info = function() { this.loglevel = 1; this._do_log.apply(this, arguments); };
 console.debug = function() { this.loglevel = 0; this._do_log.apply(this, arguments); };
 globalThis.console=console;
 

@@ -20,7 +20,7 @@ Launching the result is done using:
 gpac ex3d.js vout
 ```
 
-__WARNING__ The code examples below do not check for errors :)
+__WARNING The code examples below do not check for errors :)__
 
 
 # Basic WebGL and Three setup
@@ -66,20 +66,21 @@ console._do_log = function() {
 console.error = function() { this.loglevel = 3; this._do_log.apply(this, arguments); };
 console.warn = function() { this.loglevel = 2; this._do_log.apply(this, arguments); };
 console.log = function() { this.loglevel = -1; this._do_log.apply(this, arguments); };
-console.info = function() { this.loglevel = 2; this._do_log.apply(this, arguments); };
+console.info = function() { this.loglevel = 1; this._do_log.apply(this, arguments); };
 console.debug = function() { this.loglevel = 0; this._do_log.apply(this, arguments); };
 globalThis.console=console;
 ```
 Note that we need to export the console object to `globalThis` for Three.js to see it.
 
 
-As previously explained, GPAC WebGL does not run in a DOM context, there is no such thing as a canvas tag. Luckily for us, Three.js can initialize a WebGL renderer from a pre-existing canvas object and GL context.
+As previously explained, GPAC WebGL does not run in a DOM context, there is no such thing as a canvas element. 
+Luckily for us, Three.js can initialize a WebGL renderer from a pre-existing canvas object and GL context.
 We just need to create a basic canvas object that Three.js can interact with, and load the WebGL renderer:
 
 ```
-let canvas={};
-canvas.style={};
-canvas.addEventListener = function(evt_name, callback, use_capture) { print('CanvasAddEventListener: ' + evt_name); };
+let fake_canvas={};
+fake_canvas.style={};
+fake_canvas.addEventListener = function(evt_name, callback, use_capture) { print('CanvasAddEventListener: ' + evt_name); };
 
 renderer = new THREE.WebGLRenderer( {canvas: fake_canvas, context: gl, width: width, height: height } );
 renderer.setSize(width, height);
@@ -113,7 +114,7 @@ scene.add(cube);
 
 
 We now need to render the scene. As GPAC WebGL runs outside of DOM, there is no `requestAnimationFrame` available. The rendering will happen in your filter process function.
-Given that your filter is likely not the only one using the underlying OpenGL context, you will need to reset the state of the Three renderer before drawing. 
+Given that your filter is likely not the only one using the underlying OpenGL context, you will need to reset the state of the Three renderer before each draw call. 
 
 The following shows animating the cube:
 
@@ -150,12 +151,12 @@ filter.process = function()
 And that's it !
 
 
-The complete code is [here](/examples/three/ex1.js).
+The complete code for this example is [here](/examples/three/ex1.js).
 
 
 # Using textures
 
-In WebGL, textures are passed using `img`, `video` or `canvas` tags, which we don't have in GPAC. Three.js uses the dom to load these elements with the desired source.
+In WebGL, textures are passed using `img`, `video` or `canvas` tags, which we don't have in GPAC. Three.js uses the DOM to load these elements with the desired source.
 
 We'll need to:
 - trick Three.js again, by creating a `document` object intercepting calls to element creation. 
@@ -199,10 +200,10 @@ document.createElementNS = function(ns, tag)
 }
 globalThis.document=document;
 ```
-So far what we did is create an EVG texture instead of an `img` DOM element, so that any call to `gl.texImage2D`  made for that image is indeed passing an EVG texture.
+So far, what we did is create an EVG texture instead of an `img` DOM element, so that any call to `gl.texImage2D`  made for that image is indeed passing an EVG texture.
 
 
-We need to load the image once the `src` attribute is done. In this example this is "brute force", you will likely find more elegant ways for this.
+We need to load the image once the `src` attribute is set. In this example this is "brute force", you will likely find more elegant ways for this.
 
 ```
 
@@ -213,6 +214,7 @@ function process_pending_images()
     let img = pending_images[i];
     if (typeof img.src !== 'string') continue;
     pending_images.splice(i, 1);
+    i--;
 
     print('Image URL is ' + img.src);
     //load image into EVG texture - this assumes JPG or PNG only.
@@ -241,14 +243,14 @@ scene.add(cube);
 
 ```
 
-The complete code is [here](/examples/three/ex2.js).
+The complete code for this example is [here](/examples/three/ex2.js).
 
 You can expand this to create textures containing the result of an EVG canvas draw or of a video packet, as long as what you return is an object that is accepted by GPAC as a WebGL texture, as explained [here](https://doxygen.gpac.io/group__webgl__grp.html).
 
 
 # Using Three.js loaders
 
-Three.js loaders rely on XmlHttpRequest to fetch data. You will need to import this:
+Three.js model loaders rely on XmlHttpRequest to fetch data. You will need to import this:
 
 ```
 import { XMLHttpRequest } from 'xhr'
@@ -257,7 +259,7 @@ globalThis.XMLHttpRequest = XMLHttpRequest;
 Again, note that we need to export  to `globalThis` for Three.js to see the object.
 
 
-You will also need to import the loader - we use here the gltf loader:
+You will also need to import the loader; in this example, we use the GLTF loader:
 
  
 ```
@@ -283,4 +285,4 @@ gltfLoader.load('Cube.gltf', (gltf) => {
 });
 ```
 
-The complete code is [here](/examples/three/ex3.js).
+The complete code for this example is [here](/examples/three/ex3.js).
