@@ -241,3 +241,44 @@ scene.add(cube);
 
 The complete code is [here](/examples/three/ex2.js).
 
+You can expand this to create textures containing the result of an EVG canvas draw or of a video packet, as long as what you return is an object that is accepted by GPAC as a WebGL texture, as explained [here](https://doxygen.gpac.io/group__webgl__grp.html).
+
+
+# Using Three.js loaders
+
+Three.js loaders rely on XmlHttpRequest to fetch data. You will need to import this:
+
+```
+import { XMLHttpRequest } from 'xhr'
+globalThis.XMLHttpRequest = XMLHttpRequest;
+```
+Again, note that we need to export  to `globalThis` for Three.js to see the object.
+
+
+You will also need to import the loader - we use here the gltf loader:
+
+ 
+```
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+```
+
+Also not that some loaders will use the `self` object without checking for its presence, so let's prevent any type error here:
+
+```
+globalThis.self={};
+```
+
+Then we only need to load the model !
+
+```
+const gltfLoader = new GLTFLoader();
+
+let scene_root=null;
+gltfLoader.load('Cube.gltf', (gltf) => {
+  scene_root = gltf.scene;
+  scene.add(scene_root);
+  print('GLTF loaded');
+});
+```
+
+The complete code is [here](/examples/three/ex3.js).
