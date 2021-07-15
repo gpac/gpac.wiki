@@ -5,7 +5,9 @@
 
 We discuss here how to use the [JavaScript Filter](jsf) WebGL along with Three.js in GPAC.
 
-[Three.js](https://threejs.org/) is a powerfull JS library for 3D rendering, potentially using software renderer as a fallback. Software rendering is not supported, as Three.js requires Canvas2D for this which is not available in GPAC (you may try to write a Canvas2D polyfill based on GPAC [EVG](evg).
+[Three.js](https://threejs.org/) is a powerfull JS library for 3D rendering, potentially using software renderer as a fallback. Software rendering is not supported, as Three.js requires Canvas2D for this, which is not available in GPAC.
+
+_Note: you may try to write a Canvas2D polyfill based on GPAC [EVG](evg)._
 
 We recommand reading the [WebGL HowTo](webgl) before anything else.
 
