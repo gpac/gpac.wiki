@@ -148,6 +148,6 @@ filter.process = function()
 And that's it !
 
 
-The complete code is [here] [[/examples/three/ex1.js]].
+The complete code is [here](/examples/three/ex1.js).
 
 
