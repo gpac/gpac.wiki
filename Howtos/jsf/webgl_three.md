@@ -218,7 +218,7 @@ function process_pending_images()
 
     print('Image URL is ' + img.src);
     //load image into EVG texture - this assumes JPG or PNG only.
-    img.load(img.src);
+    img.load(img.src, true);
     if (img.on_load != null) {
 	  //pass a dummy event
       img.on_load({});
@@ -227,6 +227,8 @@ function process_pending_images()
 }
 
 ```
+
+_Note: that we pass `true` to `img.load` to indicate that the given path is relative to our script and not to the current working directory._
 
 We can now setup texture loader as usual in Three.js:
 

@@ -176,7 +176,7 @@ function process_pending_images()
     i--;
 
     print('Image URL is ' + img.src);
-    img.load(img.src);
+    img.load(img.src, true);
     if (img.on_load != null) {
       img.on_load({});
     } else {
