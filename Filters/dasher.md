@@ -321,6 +321,7 @@ The segmenter will add the following properties to the output PIDs:
 * raw: uses raw media format (disables muxed representations)  
 * auto: guess format based on extension, default to mp4 if no extension  
   
+<a id="rawsub">__rawsub__</a> (bool, default: _no_): use raw subtitle format instead of encapsulating in container  
 <a id="asto">__asto__</a> (dbl, default: _0_): availabilityStartTimeOffset to use in seconds. A negative value simply increases the AST, a positive value sets the ASToffset to representations  
 <a id="profile">__profile__</a> (enum, default: _auto_): target DASH profile. This will set default option values to ensure conformance to the desired profile. For MPEG-2 TS, only main and live are used, others default to main  
 * auto: turns profile to live for dynamic and full for non-dynamic  
@@ -410,4 +411,6 @@ The segmenter will add the following properties to the output PIDs:
 * cmfc: use CMAF `cmfc` guidelines  
 * cmf2: use CMAF `cmf2` guidelines  
   
+<a id="chain">__chain__</a> (str): URL of next MPD for regular chaining  
+<a id="chain_fbk">__chain_fbk__</a> (str): URL of fallback MPD  
   
