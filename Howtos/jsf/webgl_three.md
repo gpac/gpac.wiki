@@ -455,7 +455,7 @@ Before creating the controller, we need to setup the DOM element used by the ren
   renderer.domElement.clientHeight = height;
 ```
 
-Again we need to provide DOM event interface to Three.js, this time on the document object, and provide info for UI event (cleint width and height):
+We need to provide DOM event interface to Three.js. First we do this on the document object, and provide info for UI event (client width and height):
 
 ```
 document.on_mouse_move = null;
@@ -477,7 +477,7 @@ document.clientHeight = height;
 
 ```
 
-We need to do the same on our canvas element, since Three.js registers listener to both document and canvas:
+The on our canvas element, since Three.js registers listener to both document and canvas:
 
 ```
   canvas.on_mouse_move=null;
@@ -512,7 +512,7 @@ We can now create our controls:
 Since we enable inertia, you will need to call `controls.update();` before rendering the scene.
 
 
-We will need some utility functions to translate GPAC events into DOM API:
+We will also some utility functions to translate GPAC events into DOM API:
 
 ```
 
