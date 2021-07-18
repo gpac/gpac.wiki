@@ -21,7 +21,7 @@ $ sudo apt-get install zlib1g-dev
 2. Get the code
 
 ```bash
-$ git clone https://github.com/gpac/gpac gpac_public
+$ git clone https://github.com/gpac/gpac.git gpac_public
 $ cd gpac_public
 ```
 
@@ -72,7 +72,7 @@ From now on, we'll call the base working directory `<GPAC_ROOT_DIR>`.
 1. Get the code
 
 ```bash
-<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac gpac_public
+<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac.git gpac_public
 
 <GPAC_ROOT_DIR>$ git clone https://github.com/gpac/deps_unix
 <GPAC_ROOT_DIR>$ cd deps_unix
