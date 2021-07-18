@@ -69,7 +69,7 @@ lrwxrwxrwx  1 root root   24 avril  1 16:15 android-sdk -> /home/adavid/gpac-and
 
 ```bash
 ##get src
-<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac gpac_public
+<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac.git gpac_public
 
 ##get deps
 <GPAC_ROOT_DIR>$ git clone https://github.com/gpac/deps_android
