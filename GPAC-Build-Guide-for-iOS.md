@@ -12,7 +12,7 @@ For the following, we'll call the working directory `<GPAC_ROOT_DIR>`.
 
 ```bash
 ##get src
-<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac gpac_public
+<GPAC_ROOT_DIR>$ git clone https://github.com/gpac/gpac.git gpac_public
 
 ##get deps
 <GPAC_ROOT_DIR>$ git clone https://github.com/gpac/deps_ios
