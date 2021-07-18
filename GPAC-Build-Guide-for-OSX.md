@@ -8,7 +8,7 @@ Since the OSX build is essentially the same as the Linux build, this doc will be
 Same as Linux:
 
 ```bash
-git clone https://github.com/gpac/gpac gpac_public
+git clone https://github.com/gpac/gpac.git gpac_public
 cd gpac_public
 ./configure --static-mp4box
 make
@@ -36,7 +36,7 @@ $ brew install freetype jpeg libpng openjpeg mad faad2 libogg libvorbis theora a
 ## Get code
 
 ```bash
-git clone https://github.com/gpac/gpac gpac_public
+git clone https://github.com/gpac/gpac.git gpac_public
 
 git clone https://github.com/gpac/deps_unix
 cd deps_unix
