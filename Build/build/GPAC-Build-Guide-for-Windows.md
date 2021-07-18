@@ -17,7 +17,7 @@ To build only the MP4Box command line utility, you will need to:
 1. Get the source
 
 ```batch
-git clone https://github.com/gpac/gpac gpac_public
+git clone https://github.com/gpac/gpac.git gpac_public
 ```
 
 2. Open the "Developer Command Prompt for VS 2015" (or equivalent)
@@ -55,7 +55,7 @@ Let's take it step by step. To keep things clear, let's call your main working d
 
 ```batch
 # get gpac source
-<GPAC_ROOT_DIR> > git clone https://github.com/gpac/gpac gpac_public
+<GPAC_ROOT_DIR> > git clone https://github.com/gpac/gpac.git gpac_public
 
 # get dependencies
 <GPAC_ROOT_DIR> > git clone https://github.com/gpac/deps_windows
