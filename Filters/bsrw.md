@@ -47,6 +47,6 @@ The filter will work in passthrough mode for all other codecs and media types.
 <a id="pspace">__pspace__</a> (sint, default: _-1_, updatable): profile space for HEVC  
 <a id="gpcflags">__gpcflags__</a> (sint, default: _-1_, updatable): general compatibility flags for HEVC  
 <a id="rmsei">__rmsei__</a> (bool, default: _false_, updatable): remove SEI messages from bitstream for AVC|H264 and HEVC  
-<a id="vidfmt">__vidfmt__</a> (enum, default: _-1_, updatable): video format for AVC|H264 and HEVC  
+<a id="vidfmt">__vidfmt__</a> (enum, default: _-1_, updatable): video format for AVC|H264 and HEVC (component|pal|ntsc|secam|mac|undef)  
   
   

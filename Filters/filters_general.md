@@ -21,14 +21,15 @@ Each filter exposes a set of argument to configure itself, using property types 
 * unsigned 32 bit integer: formatted as number or hexadecimal using the format `0xAABBCCDD`.  
 * N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
 * string: formatted as:  
- * `value`: copies value to string.  
- * `file@FILE`: load string from local `FILE` (opened in binary mode).  
- * `bxml@FILE`: binarize XML from local `FILE` and set property type to data - see https://wiki.gpac.io/NHML-Format.  
+  * `value`: copies value to string.  
+  * `file@FILE`: load string from local `FILE` (opened in binary mode).  
+  * `bxml@FILE`: binarize XML from local `FILE` and set property type to data - see https://wiki.gpac.io/NHML-Format.  
 * data: formatted as:  
- * `size@address`: constant data block, not internally copied; `size` gives the size of the block, `address` the data pointer.  
- * `0xBYTESTRING`: data block specified in hexadecimal, internally copied.  
- * `file@FILE`: load data from local `FILE` (opened in binary mode).  
- * `bxml@FILE`: binarize XML from local `FILE` - see https://wiki.gpac.io/NHML-Format.  
+  * `size@address`: constant data block, not internally copied; `size` gives the size of the block, `address` the data pointer.  
+  * `0xBYTESTRING`: data block specified in hexadecimal, internally copied.  
+  * `file@FILE`: load data from local `FILE` (opened in binary mode).  
+  * `bxml@FILE`: binarize XML from local `FILE` - see https://wiki.gpac.io/NHML-Format.  
+  * `b64@DATA`: load data from base-64 encoded `DATA`.  
 * pointer: are formatted as `address` giving the pointer address (32 or 64 bit depending on platforms).  
 * string lists: formatted as `val1,val2[,...]`. Each value can also use `file@FILE` syntax.  
 * integer lists: formatted as `val1,val2[,...]`  

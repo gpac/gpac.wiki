@@ -65,6 +65,21 @@ Other tag class may be specified using `tag_NAME` property names, and will be ad
 - the CRC32 of the `NAME` as a box 4CC if `NAME` is not four characters long  
     
 
+# User data  
+  
+The muxer will look for the following PID properties to create user data entries:  
+* `udtab`: set the track user-data box to the property value which _must_ be a serialized box array blob  
+* `mudtab`: set the movie user-data box to the property value which _must_ be a serialized box array blob  
+* `udta_U4CC`: set track user-data box entry of type `U4CC` to property value  
+* `mudta_U4CC`: set movie user-data box entry of type `U4CC` to property value  
+    
+Example
+```
+-i src.mp4:#udta_tagc='My Awsome Tag'  
+-i src.mp4:#mudtab=data@box.bin
+```  
+    
+
 # Notes  
   
 The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  

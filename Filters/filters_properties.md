@@ -63,7 +63,7 @@ Language | cstr |  | Language code: ISO639 2/3 character code or RFC 4646 | LANG
 ServiceName | str | D | Name of parent service | SNAM    
 ServiceProvider | str | D | Provider of parent service | SPRO    
 StreamType | uint |  | Media stream type | PMST    
-StreamSubtype | 4cc | D | Media subtype 4CC (auxiliary, pic sequence, etc ..) | PSST    
+StreamSubtype | 4cc | D | Media subtype 4CC (auxiliary, pic sequence, etc ..), matches ISOM handler type | PSST    
 ISOMSubtype | 4cc | D | ISOM media subtype 4CC (avc1 avc2...) | PIST    
 OrigStreamType | uint |  | Original stream type before encryption | POST    
 CodecID | uint |  | Codec ID (MPEG-4 OTI or ISOBMFF 4CC) | POTI    
@@ -195,9 +195,11 @@ TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any
 TrexTemplate | mem | D | ISOBMFF serialized trex box for this PID - used by isomuxer to remux empty init segments | ITXT    
 STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ISTD    
 MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF moov | IMUD    
-TrackHandler | str | D | ISOBMFF track handler name | IHDL    
+HandlerName | str | D | ISOBMFF track handler name | IHDL    
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
 TrackMatrix | uintl | D | ISOBMFF track header matrix | ITKM    
+AltGroup | uint | D | ISOBMFF alt group ID | IALG    
+Disable | bool | D | ISOBMFF disable flag | ITKD    
 Period | str | D | ID of DASH period | PEID    
 PStart | lfrac | D | DASH Period start - cf dasher help | PEST    
 PDur | lfrac | D | DASH Period duration - cf dasher help | PEDU    
