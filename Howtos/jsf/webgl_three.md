@@ -5,11 +5,11 @@
 
 We discuss here how to use the [JavaScript Filter](jsf) WebGL along with Three.js in GPAC.
 
-[Three.js](https://threejs.org/) is a powerfull JS library for 3D rendering, potentially using software renderer as a fallback. Software rendering is not supported, as Three.js requires Canvas2D/SVG/CSS3D for this, which are not available in GPAC.
+[Three.js](https://threejs.org/) is a powerful JS library for 3D rendering, potentially using a software renderer as a fallback. Software rendering is not supported, as Three.js requires Canvas2D/SVG/CSS3D for this, which are not available in GPAC.
 
 _Note: you may try to write a Canvas2D polyfill based on GPAC [EVG](evg)._
 
-We recommand reading the [WebGL HowTo](webgl) before anything else.
+We recommend reading the [WebGL HowTo](webgl) before anything else.
 
 GPAC does not allow loading JS filters using remote scripts, so you will need to download the latest release of Three.js (this howto was tested with r130). We assume:
 - your JS filter script is called `ex3D.js`
@@ -228,7 +228,7 @@ function process_pending_images()
 
 ```
 
-_Note: that we pass `true` to `img.load` to indicate that the given path is relative to our script and not to the current working directory._
+_Note: we pass `true` to `img.load` to indicate that the given path is relative to our script and not to the current working directory._
 
 We can now setup texture loader as usual in Three.js:
 
@@ -356,7 +356,7 @@ The first important thing here is that we make our EVG texture a named texture, 
 The name `map` chosen is the name used by the sampler2D in most material shaders of Three.js. 
 
 _Note_
-You don't have to use named textures if you know that the input is in RGB/RGBA format (or a format requiring a single texture in openGL), but named texture will always work wether the source is in YUV or RGB format.
+You don't have to use named textures if you know that the input is in RGB/RGBA format (or a format requiring a single texture in openGL), but named texture will always work whether the source is in YUV or RGB format.
 
 The second important thing is that we call right away the load callback to trick Three.js into believing the texture is OK. This means that we need a valid texture at this point, so in the texture construction we will create the texture a a dummy 2x2 RGB one:
 
@@ -477,7 +477,7 @@ document.clientHeight = height;
 
 ```
 
-The on our canvas element, since Three.js registers listener to both document and canvas:
+Then we provide DOM event interface on our canvas element, since Three.js registers listener to both document and canvas:
 
 ```
   canvas.on_mouse_move=null;
