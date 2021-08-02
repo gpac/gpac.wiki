@@ -7,7 +7,7 @@ HEIF is a new image format defined within MPEG, by companies such as Apple, Noki
 
 HEIF is based on the various constructs of ISOBMFF, supported in GPAC. For example, HEIF enables the storage of single images or image collections through the `meta` box and so-called items. HEIF also supports the storage of image sequences (like animated GIFs) using usual tracks, but with a new handler type called `pict`. HEIF was developed as a codec-agnostic container format (like ISOBMFF), but a first derivation of this generic format was standardized for images coded using the High Efficiency Video Codec (HEVC). 
 
-Nice examples of HEIF images and of its benefits  compared to other formats can also be found [on the website of some playback tools developed by Nokia](http://nokiatech.github.io/heif/), or on your iOS devices.
+Nice examples of HEIF images and of its benefits compared to other formats can also be found [on the website of some playback tools developed by Nokia](http://nokiatech.github.io/heif/), or on your iOS devices.
 
 
 ### Generating HEIF images
