@@ -32,16 +32,16 @@ For more information, please refer to "this article":https://gpac.wp.imt.fr/2017
 
 h1. How to stream 360 video content
 
-Once the content is generated and stored on the server side, you can stream it using MP4Client from the client side. The only required argument is the URL of the MPD file. In the case of 360/VR videos, it is possible to render only the viewport using @#360LIVE@ right after the URL. For example:
+Once the content is generated and stored on the server side, you can stream it using MP4Client from the client side. The only required argument is the URL of the MPD file. In the case of 360/VR videos, it is possible to render only the viewport using @#LIVE360@ right after the URL. For example:
 
 bc. $ m4pclient http://server:port/test.mpd
-$ m4pclient http://server:port/test.mpd#360LIVE
+$ m4pclient http://server:port/test.mpd#LIVE360
 
 h1. Coding Aspects
 
 h2. Main Rendering Loop in Compositor Module
 
-The main loop to render the 360 video content (in #360LIVE mode) is roughly as follows.
+The main loop to render the 360 video content (in #LIVE360 mode) is roughly as follows.
 
 bc. gf_sc_draw_frame
    gf_sc_render_frame
@@ -65,7 +65,7 @@ p. The conversion from YUV (YU12) to RGB is done with the help of a fragment sha
 
 p. The video output interface (DirectX, SDL, or Raw) is loaded from a module in @gf_sc_create()@ function and signaled to setup in @gf_sc_reconfig_task()@ function.
 
-h2. Scene Graph in #360LIVE Mode
+h2. Scene Graph in #LIVE360 Mode
 
 bc. TAG_MPEG4_OrderedGroup
    |
