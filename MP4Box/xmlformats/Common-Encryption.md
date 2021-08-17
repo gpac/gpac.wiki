@@ -70,7 +70,7 @@ The following example shows a simple GPAC DRM system info:
     ```
 ## CrypTrack Element Semantics
     
-*   `trackID` or 'ID`: specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CrypTrack` with a `trackID` is specified.
+*   `trackID` or `ID`: specifies the track ID to encrypt. If not set, this crypt configuration applies to all tracks for which no `CrypTrack` with a `trackID` is specified.
 *   `type`: is the protection scheme type used for this track. If not set, use the type specified at `GPACDRM` level. Syntax is the same as type at `GPACDRM` level.
 *   `forceType`: if set, `type` is used during decryption instead of scheme type information indicated in encrypted track.
 *   `IsEncrypted` : is the flag which indicates the encryption state of the samples in this track. Default is 1.
