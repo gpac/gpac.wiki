@@ -102,7 +102,7 @@ The following example shows a simple GPAC DRM system info:
 *   `blockAlign`: for 'cenc' scheme, enforces block alignment (multiple of 16 bytes) for encrypted part of subsamples to avoid partial cipher blocks at the end of subsamples. The possible values are:
     *   **always**: always perform block alignment, even if resulting sample is not encrypted
     *   **disable**: never perform block alignment
-    *   **default**: performs block alignment unless the resulting sample would nit be encrypted. This is the default behaviour.
+    *   **default**: performs block alignment unless the resulting sample would not be encrypted. This is the default behaviour.
 
 *   `clearStsd`: indicates if a non-protected sample entry shall be used for non-protected samples. The possible values are:
     *   **none**: no additional sample entry is used (default)
