@@ -45,6 +45,7 @@ The possible options for gpac are:
   
 <a id="ib">__-ib__</a> (string): specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="ob">__-ob__</a> (string): specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="step">__-step__</a>:    test step mode in non-blocking session  
 <a id="h">__-h__</a>,__-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all.    
 _Note: The `@` character can be used in place of the `*` character. String parameter can be:_  
 * empty: print command line options help  

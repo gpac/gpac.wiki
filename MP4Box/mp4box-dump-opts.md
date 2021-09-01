@@ -108,7 +108,8 @@ MP4Box splitting runs a filter session using the `reframer` filter as follows:
 - for `-splitf`, option `xround=seek` is enforced and `propbe_ref`set if not specified at prompt  
 - for `-splitx`, option `xround=closest` and `propbe_ref` are enforced if not specified at prompt  
     
-The default output storage mode is to full interleave and will require a temp file for each output. This behaviour can be modified using -flat, -newfs, -inter and -frag  
+The default output storage mode is to full interleave and will require a temp file for each output. This behaviour can be modified using `-flat`, `-newfs`, `-inter` and `-frag`.  
+The output file name(s) can be specified using `-out` and templates (e.g. `-out split$num%04d$.mp4` produces split0001.mp4, split0002.mp4, ...).  
     
 <a id="split">__-split__</a> (string): split in files of given max duration (float number) in seconds. A trailing unit can be specified:  
 * `M`, `m`: duration is in minutes  

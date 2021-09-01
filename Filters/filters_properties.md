@@ -117,7 +117,7 @@ SRD | v4di |  | Position and size of the video in the referential given by SRDRe
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
 SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
 Alpha | bool |  | Indicates the video in this pid is an alpha map | VALP    
-Mirror | uint |  | Indicates a mirror mode (0: along Y-axis, 1: along X-axis) | VMIR    
+Mirror | uint |  | Indicates a mirror mode (0: no mirror, 1: along Y-axis, 2: along X-axis) | VMIR    
 Rotate | uint |  | Indicates the video rotation as value*90 degree anti-clockwise | VROT    
 ClapW | frac |  | Width of clean aperture in luma pixels | CLPW    
 ClapH | frac |  | Height of clean aperture in luma pixels | CLPH    
@@ -197,7 +197,7 @@ STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) 
 MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF moov | IMUD    
 HandlerName | str | D | ISOBMFF track handler name | IHDL    
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
-TrackMatrix | uintl | D | ISOBMFF track header matrix | ITKM    
+TrackMatrix | sintl | D | ISOBMFF track header matrix | ITKM    
 AltGroup | uint | D | ISOBMFF alt group ID | IALG    
 Disable | bool | D | ISOBMFF disable flag | ITKD    
 Period | str | D | ID of DASH period | PEID    

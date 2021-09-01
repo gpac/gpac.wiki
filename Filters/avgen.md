@@ -65,6 +65,7 @@ If multiple [views](#views) are generated, they are assigned the names `videoN_v
 <a id="blen">__blen__</a> (uint, default: _50_): length of beep in milliseconds  
 <a id="fps">__fps__</a> (frac, default: _25_): video frame rate  
 <a id="sizes">__sizes__</a> (v2il, default: _1280x720_): video size in pixels  
+<a id="pfmt">__pfmt__</a> (pfmt, default: _yuv_): output pixel format  
 <a id="lock">__lock__</a> (bool, default: _false_): lock timing to video generation  
 <a id="dyn">__dyn__</a> (bool, default: _true_): move bottom banner  
 <a id="ntp">__ntp__</a> (bool, default: _true_): send NTP along with packets  
