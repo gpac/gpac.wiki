@@ -71,6 +71,9 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * DashDur: overrides segmenter segment duration for this PID  
 * StartNumber: sets the start number for the first segment in the PID, default is 1  
 * IntraOnly: indicates input pid follows HLS EXT-X-I-FRAMES-ONLY guidelines  
+* CropOrigin: indicates x and y coordinates of video for SRD (size is video size)  
+* SRD: indicates SRD position and size of video for SRD, ignored if `CropOrigin` is set  
+* SRDRef: indicates global width and height of SRD, ignored if `CropOrigin` is set  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced, Codec. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
     
 Example
@@ -125,6 +128,11 @@ Example
 src=null:#xlink=http://foo/bar.xml:#PStart=6 src=m.mp4
 ```  
 This will create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
+Example
+```
+src=v1:#SRD=0x0x1280x360:#SRDRef=1280x720 src=vid2:#SRD=0x360x1280x360
+```  
+This will layout the v2 below v1 using a global SRD size of 1280x720.  
   
 The segmenter will create muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
