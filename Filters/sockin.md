@@ -35,7 +35,7 @@ On OSX with VM packet replay you will need to force multicast routing, eg: route
 <a id="ext">__ext__</a> (str): indicate file extension of udp data  
 <a id="mime">__mime__</a> (str): indicate mime type of udp data  
 <a id="block">__block__</a> (bool, default: _false_): set blocking mode for socket(s)  
-<a id="timeout">__timeout__</a> (uint, default: _5000_): set timeout in ms for UDP socket(s)  
+<a id="timeout">__timeout__</a> (uint, default: _10000_): set timeout in ms for UDP socket(s)  
 <a id="reorder_pck">__reorder_pck__</a> (uint, default: _100_): number of packets delay for RTP reordering (M2TS over RTP)   
 <a id="reorder_delay">__reorder_delay__</a> (uint, default: _10_): number of ms delay for RTP reordering (M2TS over RTP)  
   

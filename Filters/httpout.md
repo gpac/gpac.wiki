@@ -13,7 +13,7 @@ The HTTP output filter can act as:
 - an HTTP _client_ sink  
 - an HTTP server _source_  
     
-The server currently handles GET, HEAD, PUT, POST, DELETE methods.  
+The server currently handles GET, HEAD, PUT, POST, DELETE methods, and basic OPTIONS support.  
 Single or multiple byte ranges are supported for both GET and PUT/POST methods, in all server modes.  
 - for GET, the resulting body is a single-part body formed by the concatenated byte ranges as requested (no overlap checking).  
 - for PUT/POST, the received data is pushed to the target file according to the byte ranges specified in the client request.  

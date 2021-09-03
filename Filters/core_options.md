@@ -41,6 +41,7 @@
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
 <a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
 <a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
+<a id="no-timeout">__-no-timeout__</a>: ignore HTTP 1.1 timeout in keep-alive  
 <a id="broken-cert">__-broken-cert__</a>: enable accepting broken SSL certificates  
 <a id="user-agent">__-user-agent__</a>,__-ua__ (string): set user agent name for HTTP/RTSP  
 <a id="user-profileid">__-user-profileid__</a> (string): set user profile ID (through __X-UserProfileID__ entity header) in HTTP requests  

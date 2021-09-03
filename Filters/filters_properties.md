@@ -231,7 +231,8 @@ DFManifest | str | D | Value of manifest in forward mode | DMPD
 DFVariant | strl | D | Value of variant playlist in forward mode | DHLV    
 DFVariantName | strl | D | Value of variant playlist name in forward mode | DHLN    
 DFPStart | luint | D | Value of active period start time in forward mode | DPST    
-HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS | HLSK    
+HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS creation, Key URI for decoding | HLSK    
+HLSIV | mem |  | Init Vector for HLS decode | HLSI    
 ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
 ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
 ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
