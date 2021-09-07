@@ -117,7 +117,11 @@ It is therefore not recommended for sessions stored/generated on local storage t
   
 <a id="max_res">__max_res__</a> (bool, default: _true_): use max media resolution to configure display  
 <a id="abort">__abort__</a> (bool, default: _false_): allow abort during a segment download  
-<a id="use_bmin">__use_bmin__</a> (bool, default: _false_): use the indicated min buffer time of the MPD if true, otherwise uses default player settings  
+<a id="use_bmin">__use_bmin__</a> (enum, default: _auto_): playout buffer handling  
+* no: use default player settings  
+* auto: notify player of segment duration if not low latency  
+* mpd: use the indicated min buffer time of the MPD  
+  
 <a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock in ms  
 <a id="route_shift">__route_shift__</a> (sint, default: _0_): shift ROUTE requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use ServerUTC: or Date: http headers instead of local UTC  
