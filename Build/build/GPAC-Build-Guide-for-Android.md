@@ -12,7 +12,7 @@ In the following, we'll call the main working directory `<GPAC_ROOT_DIR>`.
 
 # Set up the build toolchain
 
-## JVM
+## JVM and tools
 
 We first install the JAVA runtime and development environment, and some useful libs for later: 
 
