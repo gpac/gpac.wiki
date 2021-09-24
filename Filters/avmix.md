@@ -54,8 +54,8 @@ Properties for `source` objects:
   * inout: both fade-in and fade-out are enabled  
   * other: no audio fade  
 * keep_alive (false): if using dedicated gpac process for one or more input, relaunch process(es) at source end if exit code is greater than 2 or if not responding after `rtimeout`  
-* seek (false): if true and `keep_alive` is active, adjust `start` according to ellapsed duration since source start when relaunching process(es)  
-* prefetch (500): prefetch duration in ms (play before start time of source), 0 for no prefetch  
+* seek (false): if true and `keep_alive` is active, adjust `start` according to the time elapsed since source start when relaunching process(es)  
+* prefetch (500): pre-fetch duration in ms (play before start time of source), 0 for no pre-fetch  
   
 Properties for `sourceURL` objects:  
 * port (null): input port for source. Possible values are:  
@@ -63,7 +63,7 @@ Properties for `sourceURL` objects:
   * tcp, tcpu: launch a gpac process to play the source using GSF format over TCP socket (`tcp`) or unix domain TCP socket (`tcpu`)  
   * not specified or empty string: loads source using the current process  
   * other: use value as input filter declaration and launch 'in' as dedicated process (e.g., in="ffmpeg ..." port="pipe://..."). Any relative URL used in `in`' must be relative to the current working directory.  
-* in (null): filter chain to load as string. Words starting with `-` are ignored. The first entry must specifies a source URL, and additionnal filters and links can be specified using `@N[#LINKOPT]` and `@@N[#LINKOPT]` syntax, as in gpac  
+* in (null): filter chain to load as string. Words starting with `-` are ignored. The first entry must specifies a source URL, and additional filters and links can be specified using `@N[#LINKOPT]` and `@@N[#LINKOPT]` syntax, as in gpac  
 * opts (null): options for the gpac process instance when using dedicated gpac process, ignored otherwise  
 * media ('all'): filter input media by type, `a` for audio, `v` for video, `t` for text (several characters allowed, e.g. `av` or `va`), `all` accept all input media  
 * raw (true): indicate if input port is decoded AV (true)) or compressed AV (false) when using dedicated gpac process, ignored otherwise  
@@ -94,7 +94,7 @@ Properties for `transition` objects:
 Properties for `timer` objects:  
 * id (null): id of the timer  
 * dur (0): duration of the timer in seconds  
-* loop (false): loops timer when stopTime is not set  
+* loop (false): loops timer when `stop_time` is not set  
 * start_time (-1): start time, as offset in seconds from current video time (number) or as date (string) or `now`  
 * stop_time (-1): stop time, as offset in seconds from current video time (number) or as date (string) or `now`  
 * keys ([]): list of keys used for interpolation, ordered list between 0.0 and 1.0  
@@ -103,13 +103,13 @@ Properties for `timer` objects:
 Properties for `animation` objects:  
 * values ([]): list of values to interpolate, there must be as many values as there are keys  
 * color (false): indicate the values are color (as strings)  
-* angle (false): indicate the interpolation factor is an angle in degree, to convert to radians (interpolation ratio multiplied by PI and devided by 180) before interpolation  
+* angle (false): indicate the interpolation factor is an angle in degree, to convert to radians (interpolation ratio multiplied by PI and divided by 180) before interpolation  
 * mode ('linear') : interpolation mode:  
   * linear: linear interpolation between the values  
   * discrete: do not interpolate  
   * other: JS code modifying the interpolation ratio called `interp`, eg `"interp = interp*interp;"`  
 * postfun (null): JS code modifying the interpolation result `res`, eg `"res = res*res;"`  
-* end ('freeze'): behaviour at end of animation:  
+* end ('freeze'): behavior at end of animation:  
   * freeze: keep last animated values  
   * restore: restore targets to their initial values  
 * targets ([]): list of strings indicating targets properties to modify. Syntax is:  
@@ -124,14 +124,14 @@ The playlist may specify configuration options of the filter, using a root objec
 - property values are given in the native type, or as strings (fractions, vectors, enums)  
 - each declared property overrides the filter option of the same name (whether default or set at filter creation)  
   
-A configuration object in the playlist is only parsed when intially loading the playlist, and ignored when reloading it.  
+A configuration object in the playlist is only parsed when initially loading the playlist, and ignored when reloading it.  
   
   
 
 ## Playlist modification  
   
 The playlist file can be modified at any time.  
-Objects are identified across playlist reloads throught their `id` property.  
+Objects are identified across playlist reloads through their `id` property.  
 Root objects that are not present after reloading a playlist are removed from the mixer.  
   
 A `sequence` object modified between two reloads is refreshed, except for its `start` field if sequence active.  
@@ -216,7 +216,7 @@ By default all lines are loaded. The number of loaded lines can be specified usi
   
 Text loaded from file will be refreshed whenever the file is modified.  
   
-Pre-defined keywords can be used in input text, identified as `$KEYWORD$`. The following keywords (case insensitive) are defined:  
+Predefined keywords can be used in input text, identified as `$KEYWORD$`. The following keywords (case insensitive) are defined:  
 * time: replaced by UTC date  
 * ltime: replaced by locale date  
 * date: replaced by date (Y/M/D)  
@@ -231,7 +231,7 @@ Pre-defined keywords can be used in input text, identified as `$KEYWORD$`. The f
 
 ## Custom paths  
   
-Custom paths (shapes) can be created through JS code indicated in 'shape', either inlined or through a file.  
+Custom paths (shapes) can be created through JS code indicated in 'shape', either inline or through a file.  
 The following GPAC JS modules are imported:  
  - `Sys` as `sys`  
  - All EVG as `evg`  
@@ -245,16 +245,16 @@ Example
 "shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el);"
 ```  
   
-The following globals can be used:  
- * get_media_time(): return  media time in seconds (float) of output  
- * get_media_time(SRC): get time of source with id `SRC`, return -4 if not found, -3 if not playing, -2 if in prefetch, -1 if timing not yet known, media time in seconds (float) otherwise  
+The following global can be used:  
+ * get_media_time(): return media time in seconds (float) of output  
+ * get_media_time(SRC): get time of source with id `SRC`, return -4 if not found, -3 if not playing, -2 if in pre-fetch, -1 if timing not yet known, media time in seconds (float) otherwise  
  * current_utc_clock: current UTC time in ms  
  * video_time: output video time  
  * video_timescale: output video timescale  
  * video_width: output video width  
  * video_height: output video height  
   
-If your path needs to be reevaluated on regular basis, set the value `this.reload` to the timeout to next realod, in milliseconds.   
+If your path needs to be reevaluated on regular basis, set the value `this.reload` to the timeout to next reload, in milliseconds.  
   
 Options:  
 * rx (0): horizontal radius for rounded rect in percent of width  
@@ -302,13 +302,13 @@ Options:
 * alpha (1): global texture transparency  
 * replace: if `img` or `fill` is set and shape is using source, replace source component by `img` component (`a`, `r`, `g` or `b`). If prefix `-` is set, replace by one minus the source component  
 * shape ('rect'): shape type. Possible values are:  
-  * rect: rounded rect  
+  * rect: rounded rectangle  
   * square: square using smaller width/height value  
   * ellipse: ellipse  
   * circle: circle using smaller width/height value  
-  * losange: axis-aligned losange  
+  * rhombus: axis-aligned rhombus  
   * text: force text mode even if text field is empty  
-  * rects: same as rounded rect but use straight lines for corners  
+  * rects: same as rounded rectangle but use straight lines for corners  
   * other value: JS code for custom path creation, either string or local file name (dynamic reload possible)  
 * grad_p ([]): gradient positions between 0 and 1  
 * grad_c ([]): gradient colors for each position, as strings  
@@ -327,7 +327,7 @@ Options:
   * top: baseline at top of EM Box  
   * hanging: reserved, _not implemented_  
   * middle: baseline at middle of EM Box  
-  * ideographic: reserved, _not implemented_  
+  * ideograph: reserved, _not implemented_  
   * bottom: baseline at bottom of EM Box  
 * align ('center'): horizontal text alignment. Possible values are:  
   * center: center of shape  
