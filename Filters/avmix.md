@@ -7,6 +7,37 @@ Register name used to load filter: __avmix__
 This is a JavaScript filter, not checked during graph resolution and needs explicit loading.  
 Author: GPAC team  
   
+AVMix is a simple audio video mixer controlled by an updatable JSON playlist format. The filter can be used to:  
+- schedule video sequence(s) over time  
+- mix videos together  
+- layout of multiple videos  
+- overlay images, text and graphics over source videos  
+  
+All input streams are decoded prior to entering the mixer.  
+- audio streams are mixed in software  
+- video streams are composed according to the `gpu` option  
+- other stream types are not yet supported  
+  
+OpenGL hardware acceleration can be used, but the supported feature set is currently not the same with our without GPU.  
+  
+In software mode, the mixer will detect wether any of the currently active video sources can be used as a base canvas for the output to save processing time.  
+The default behavior is to do this detection only at the first generated frame, use `dynpfmt` to modify this.  
+  
+The filter can be extended through JavaScript modules. Currently only scenes and transition effects use this feature.  
+  
+
+# Live vs offline  
+  
+  
+When operating offline, the mixer will wait for video frames to be ready for 10 times `lwait`. After this timeout, the filter will abort if no input is available.  
+This implies that there shall always be a media to compose, i.e. no "holes" in the timeline.  
+_Note: The playlist is still refreshed in offline mode._  
+  
+  
+When operating live, the mixer will initially wait for video frames to be ready for `lwait` seconds. After this initial timeout, the output frames will indicate:  
+- 'No signal' if no input is available (no source frames)  
+- 'Signal lost' if no new input data has been received for `lwait` on a source  
+  
   
 
 # Playlist Format  
