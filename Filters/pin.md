@@ -47,7 +47,7 @@ Input pipes can be setup to run forever using [ka](#ka). In this case:
 This can be useful to pipe raw streams from different process into gpac:  
 Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
 Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`  
-The pipe input can be created in blocking mode or non-blocking mode. If the filter creates the pipe, blocking mode is always enabled.  
+The pipe input can be created in blocking mode or non-blocking mode.  
   
   
 
