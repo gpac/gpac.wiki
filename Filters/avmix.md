@@ -197,19 +197,19 @@ The following is an example playlist using a sequence of two videos with a mix t
 Example
 ```
 [  
-{"id": "seq1", "loop": -1, "start": 0,  "seq":  
- [  
-  { "id": "V1", "src": [{"in": "s1.mp4"}], "start": 60, "stop": 80},  
-  { "id": "V2", "src": [{"in": "s2.mp4"}], "stop": 100}  
- ],  
- "transition": { "dur": 1, "type": "mix"}  
-},  
-{"id": "scene1", "sources": ["seq1"]},  
-{"start_time": 0, "dur": 10, "keys": [0, 1], "anims":  
- [  
-  {"values": [50, 0],  "targets": ["scene1@x", "scene1@y"]},  
-  {"values": [0, 100],  "targets": ["scene1@width", "scene1@height"]}  
- ]  
+ {"id": "seq1", "loop": -1, "start": 0,  "seq":  
+  [  
+   { "id": "V1", "src": [{"in": "s1.mp4"}], "start": 60, "stop": 80},  
+   { "id": "V2", "src": [{"in": "s2.mp4"}], "stop": 100}  
+  ],  
+  "transition": { "dur": 1, "type": "mix"}  
+ },  
+ {"id": "scene1", "sources": ["seq1"]},  
+ {"start_time": 0, "dur": 10, "keys": [0, 1], "anims":  
+  [  
+   {"values": [50, 0],  "targets": ["scene1@x", "scene1@y"]},  
+   {"values": [0, 100],  "targets": ["scene1@width", "scene1@height"]}  
+  ]  
  }  
 ]
 ```  
