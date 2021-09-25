@@ -213,7 +213,7 @@ The following is an example playlist using a sequence of two videos with a mix t
   
   
 
-# `scene` modules  
+# Scene modules  
   
 
 ## Scene `clear`  
@@ -390,7 +390,7 @@ Options:
 * txmx_rep ([]): same as `txmx`, applies to local image in replace mode  
 * cmx_rep ([]): same as `cmx`, applies to local image in replace mode  
 
-# `transition` modules  
+# Transition modules  
   
 
 ## Transition `swipe` - software only  
