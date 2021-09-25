@@ -159,7 +159,7 @@ Properties for `animation` objects:
   * sceneID@option[IDX]: modifies value at index `IDX` of array property `option` of given scene  
   
   
-Note on colors  
+_Note on colors_  
 Colors are handled as strings, formatted as:  
 - the DOM color name (see gpac -h colors)  
 - HTML codes `$RRGGBB` or `#RRGGBB`  
