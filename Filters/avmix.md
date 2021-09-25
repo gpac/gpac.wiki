@@ -159,6 +159,13 @@ Properties for `animation` objects:
   * sceneID@option[IDX]: modifies value at index `IDX` of array property `option` of given scene  
   
   
+Note on colors  
+Colors are handled as strings, formatted as:  
+- the DOM color name (see gpac -h colors)  
+- HTML codes `$RRGGBB` or `#RRGGBB`  
+- RGB hex vales `0xRRGGBB`  
+- RGBA hex values `0xAARRGGBB`  
+  
 
 ## Filter configuration  
 The playlist may specify configuration options of the filter, using a root object of type 'config':  
