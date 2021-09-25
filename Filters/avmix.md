@@ -193,8 +193,7 @@ A `transition` object may change between two reloads, but any modification on th
 ## Playlist example  
   
 The following is an example playlist using a sequence of two videos with a mix transition and an animated video area:  
-
-```
+  
 [  
 {"id": "seq1", "loop": -1, "start": 0,  "seq":  
  [  
@@ -211,7 +210,7 @@ The following is an example playlist using a sequence of two videos with a mix t
  ]  
  }  
 ]  
-```
+  
   
 
 # `scene` modules  
