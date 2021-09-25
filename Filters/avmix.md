@@ -217,12 +217,17 @@ The following is an example playlist using a sequence of two videos with a mix t
   
 
 ## Scene `clear`  
-This scene clears the canvas according to the current clipper with a given color. The default clear color of the mixer is `black`.  
+This scene clears the canvas area covered by the scene with a given color.   
+  
+The default clear color of the mixer is `black`.  
+  
+The color `none` is `0x00000000`.  
+  
 Options:  
 * color ('none'): clear color  
 
 ## Scene `clip`  
-This scene sets the clipper or reset the clipper on the canvas.  
+This scene resets the canvas clipper or sets the canvas clipper to the scene area.  
 Options:  
 * reset (false): if set, reset clipper otherwise set it to scene position and size  
 
@@ -397,21 +402,21 @@ Options:
 This transition performs simple 2D affine transformations for source videos transitions, with configurable effect origin  
 Options:  
 * from ('left'): direction of video 2 entry. Possible values are:  
- * left: from left to right edges  
- * right: from right to left edges  
- * top: from top to bottom edges  
- * bottom: from bottom to top edges  
- * topleft: from top-left to bottom-right corners  
- * topright: from top-right to bottom-left corners  
- * bottomleft: from bottom-left to top-right corners  
- * bottomright: from bottom-right to top-left corners  
+  * left: from left to right edges  
+  * right: from right to left edges  
+  * top: from top to bottom edges  
+  * bottom: from bottom to top edges  
+  * topleft: from top-left to bottom-right corners  
+  * topright: from top-right to bottom-left corners  
+  * bottomleft: from bottom-left to top-right corners  
+  * bottomright: from bottom-right to top-left corners  
   
 * mode ('slide'): how video 2 entry impacts video 1. Possible values are:  
- * slide: video 1 position is not modified  
- * push: video 2 pushes video 1 away  
- * squeeze: video 2 squeezes video 1 along opposite edge  
- * grow: video 2 size increases, video 1 not modified  
- * swap: video 2 size increases, video 1 size decreases  
+  * slide: video 1 position is not modified  
+  * push: video 2 pushes video 1 away  
+  * squeeze: video 2 squeezes video 1 along opposite edge  
+  * grow: video 2 size increases, video 1 not modified  
+  * swap: video 2 size increases, video 1 size decreases  
   
 
 ## Transition `mix` - software/GPU  
