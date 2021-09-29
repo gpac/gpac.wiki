@@ -63,6 +63,7 @@ __mx__ (string):               `S` set track matrix (see [-mx](mp4box-gen-opts/#
 __name__ (string):             `S` set track handler name  
 __ext__ (string):              override file extension when importing  
 __hdlr__ (string):             `S` set track handler type to the given code point (4CC)  
+__stype__ (string):            `S` force sample description type to given code point (4CC), may likely break the file  
 __tkhd__ (int):                `S` set track header flags has hex integer. Use `tkhd+=FLAGS` to add flags and `tkhd-=FLAGS` to remove flags  
 __disable__:                   `S` disable imported track(s), use `disable=no` to force enabling a disabled track  
 __group__ (int):               `S` add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked  

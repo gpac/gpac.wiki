@@ -25,6 +25,7 @@ The default behavior is to do this detection only at the first generated frame, 
   
 The filter can be extended through JavaScript modules. Currently only scenes and transition effects use this feature.  
   
+  
 
 # Live vs offline  
   
@@ -35,7 +36,7 @@ _Note: The playlist is still refreshed in offline mode._
   
   
 When operating live, the mixer will initially wait for video frames to be ready for `lwait` seconds. After this initial timeout, the output frames will indicate:  
-- 'No signal' if no input is available (no source frames)  
+- 'No signal' if no input is available (no source frames) or no scene is defined  
 - 'Signal lost' if no new input data has been received for `lwait` on a source  
   
   
@@ -61,6 +62,12 @@ The `type` property of root objects is usually not needed as the parser guesses 
 A root object with a property `skip` set to anything but `0` or `false` is ignored.  
 Any unrecognized property not starting with `_` will be reported as warning.  
   
+A default scene will be injected if none is found when initially loading the playlist. If you need to start with an empty output, use a scene with no sequence associated.  
+  
+Media source timing does not depend on the media being used by a scene or not, it is only governed by the `sequence` parameters.  
+This means that a `sequence` not used by any active scene will not be rendered (video nor audio).  
+  
+  
 
 ## JSON syntax  
   
@@ -83,9 +90,8 @@ Properties for `source` objects:
 * src ([]): list of `sourceURL` describing the URLs to play. Multiple sources will be played in parallel  
 * start (0.0): media start time in source  
 * stop (0.0): media stop time in source, <=0 means until the end. Ignored if less than equal to `start`  
-* volume (1.0): audio volume (0: silence, 1: input volume), this value is not clamped.  
 * mix (true): if true, apply sequence transition or mix effect ratio as audio volume. Otherwise volume is not modified by transitions.  
-* fade ('inout'): indicate how audio should be faded:  
+* fade ('inout'): indicate how audio should be faded at stream start/end:  
   * in: audio fade-in when playing first frame  
   * out: audio fade-out when playing last frame  
   * inout: both fade-in and fade-out are enabled  
@@ -127,10 +133,16 @@ Properties for `scene` objects:
 * vskew (0): vertical skewing factor to apply to the scene  
 * mix (null): a `transition` object to apply if more than one source is set, ignored otherwise  
 * mix_ratio (-1): mix ratio for transition effect, <=0 means first source only, >=1 means second source only  
+* volume (1.0): audio volume (0: silence, 1: input volume), this value is not clamped.  
+* fade ('inout'): indicate how audio should be faded at scene activate/deactivate:  
+  * in: audio fade-in when playing first frame after scene activation  
+  * out: audio fade-out when playing last frame at scene activation  
+  * inout: both fade-in and fade-out are enabled  
+  * other: no audio fade  
   
 Properties for `transition` objects:  
 * type: transition type, either builtin (see below) or path to a JS module  
-* dur: transition duration (transitions always end at source stop time)  
+* dur: transition duration (transitions always end at source stop time). Ignored if transition is specified for a scene `mix`.  
 * fun (null): JS code modifying the ratio effect called `ratio`, eg `fun="ratio = ratio*ratio;"`  
   
 Properties for `timer` objects:  
@@ -175,6 +187,11 @@ The playlist may specify configuration options of the filter, using a root objec
   
 A configuration object in the playlist is only parsed when initially loading the playlist, and ignored when reloading it.  
   
+The following additional properties are defined for testing:  
+* reload_tests([]): list of playlists to reload  
+* reload_timeout(1.0): timeout in seconds before playlist reload  
+* reload_loop (0): number of times to repeat the reload tests (not including orignal playlist which is not reloaded)  
+  
   
 
 ## Playlist modification  
@@ -191,7 +208,7 @@ A `sourceURL` object is not tracked for modification, only evaluated when activa
   
 A `scene` object modified between two reloads is notified of each changed value.  
   
-A `timer` object modified between two reloads is shut down and restarted. Consequently,  `animation` objects are not tracked between updates.  
+A `timer` object modified between two reloads is shut down and restarted. Consequently, `animation` objects are not tracked between updates.  
   
 A `transition` object may change between two reloads, but any modification on the object will only be taken into consideration when restarting the effect.  
   
@@ -238,6 +255,9 @@ Options:
 
 ## Scene `clip`  
 This scene resets the canvas clipper or sets the canvas clipper to the scene area.  
+  
+The clipper is always axis-aligned (rotation and skew are ignored).  
+  
 Options:  
 * reset (false): if set, reset clipper otherwise set it to scene position and size  
 
@@ -408,7 +428,7 @@ Options:
 # Transition modules  
   
 
-## Transition `swipe` - software only  
+## Transition `swipe` - software/GPU  
 This transition performs simple 2D affine transformations for source videos transitions, with configurable effect origin  
 Options:  
 * from ('left'): direction of video 2 entry. Possible values are:  
@@ -436,6 +456,9 @@ This transition performs cross-fade of source videos
 This transition performs fade to color of source videos  
 Options:  
 * color ('black'): color to fade to  
+
+## Transition `wipe` - software/GPU  
+This transition performs cross-fade of source videos  
   
   
 
