@@ -156,9 +156,8 @@ Let's move our logo and blink our text !
 {"start_time": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
     {"values": [true, false, true], "targets": ["text@active"], "mode": "discrete"},
     {"values": [75, 0, 75], "targets": ["logo@x"], "mode": "interp = interp*interp*interp;"}
-]
+ ]
 }
-
 ]
 ```
 
@@ -217,7 +216,6 @@ The `mix_ratio` property can of course be animated:
   {"values": [0, 1, 0], "targets": ["scene1@mix_ratio"]}
  ]
 }
-
 ]
 ```
 
@@ -259,7 +257,6 @@ Let's load the following
 { "id": "seq1", "start": -1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 { "id": "scene1", "sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100}
 ]}
-
 ]
 ```
 
