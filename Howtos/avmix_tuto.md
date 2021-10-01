@@ -14,6 +14,7 @@ The filter is playlist based, using a JSON format. We assume the name of your pl
 
 
 The filter outputs raw (uncompressed) audio and video, which can be later used in a filter chain. 
+
 To play the result:
 ```
 #audio only
@@ -26,6 +27,7 @@ gpac avmix aout vout
 ```
 
 To encode the result:
+
 `gpac avmix @ enc:c=avc:b=1m @1 enc:c=aac:b=128k @ @1 record.mp4`
 
 By default, the filter will run in live mode, and will never stop. You can run in offline using [live=0](avmix#live) option, or using a `config` object in the playlist:
