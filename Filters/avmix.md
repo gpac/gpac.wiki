@@ -56,6 +56,7 @@ Root objects types can be indicated through a `type` property:
 * url: a `source` object (if used as root, a default `sequence` object will be created)  
 * scene: a `scene` object  
 * timer: a `timer` object  
+* config: a `config` object  
   
 The `type` property of root objects is usually not needed as the parser guesses the object types from its properties.  
   
@@ -83,7 +84,7 @@ Properties for `sequence` objects:
    - if negative number or less than `start`, sequence will stop only when over  
    - otherwise, date or `now`.  
  * transition (null): a `transition` object to apply between sources of the sequence  
- * seq ([]): array of one or more `source objects`  
+ * seq ([]): array of one or more `source` objects  
   
 Properties for `source` objects:  
 * id (null): source identifier, used when reloading the playlist  
@@ -123,9 +124,15 @@ Properties for `scene` objects:
 * js ('shape'): scene type, either builtin (see below) or path to a JS module  
 * sources ([]): list of identifiers of sequences used by this scene  
 * x (0): horizontal coordinate of the scene top-left corner, in percent of the output width (0 means left edge, 100 means right edge)  
-* x (0): vertical coordinate of the scene top-left corner, in percent of the output height (0 means top edge, 100 means bottom edge)  
-* width (100): width of the scene, in percent of the output width. Special value `height` indicates to use scene height  
-* height (100): height of the scene, in percent of the output height. Special value `width` indicates to use scene width  
+  - special value `y` indicates scene `scene.y`  
+  - special value `-y` indicates `output_height - scene.y - scene.height`  
+* y (0): vertical coordinate of the scene top-left corner, in percent of the output height (0 means top edge, 100 means bottom edge)  
+  - special value `x` indicates scene `scene.x`  
+  - special value `-x` indicates `output_width - scene.w - scene.width`  
+* width (100): width of the scene, in percent of the output width.  
+  - special value `height` indicates to use scene height  
+* height (100): height of the scene, in percent of the output height  
+  - special value `width` indicates to use scene width  
 * zorder (0): display order of the scene  
 * active (true): indicate if the scene is active or not. An inactive scene will not be refreshed nor rendered  
 * rotation (0): rotation angle of the scene in degrees (the rotation is counter-clockwise, around the scene center)  
@@ -149,9 +156,9 @@ Properties for `transition` objects:
 Properties for `timer` objects:  
 * id (null): id of the timer  
 * dur (0): duration of the timer in seconds  
-* loop (false): loops timer when `stop_time` is not set  
-* start_time (-1): start time, as offset in seconds from current video time (number) or as date (string) or `now`  
-* stop_time (-1): stop time, as offset in seconds from current video time (number) or as date (string) or `now`, ignored if less than `start_time`  
+* loop (false): loops timer when `stop` is not set  
+* start (-1): start time, as offset in seconds from current video time (number) or as date (string) or `now`  
+* stop (-1): stop time, as offset in seconds from current video time (number) or as date (string) or `now`, ignored if less than `start`  
 * keys ([]): list of keys used for interpolation, ordered list between 0.0 and 1.0  
 * anims ([]): list of `animation` objects  
   
@@ -210,7 +217,7 @@ A `sourceURL` object is not tracked for modification, only evaluated when activa
   
 A `scene` object modified between two reloads is notified of each changed value.  
   
-A `timer` object modified between two reloads is shut down and restarted. Consequently, `animation` objects are not tracked between updates.  
+A `timer` object modified between two reloads is shut down and restarted. Consequently, `animation` objects are not tracked between reloads.  
   
 A `transition` object may change between two reloads, but any modification on the object will only be taken into consideration when restarting the effect.  
   
@@ -231,11 +238,54 @@ Example
   "transition": { "dur": 1, "type": "mix"}  
  },  
  {"id": "scene1", "sources": ["seq1"]},  
- {"start_time": 0, "dur": 10, "keys": [0, 1], "anims":  
+ {"start": 0, "dur": 10, "keys": [0, 1], "anims":  
   [  
    {"values": [50, 0],  "targets": ["scene1@x", "scene1@y"]},  
    {"values": [0, 100],  "targets": ["scene1@width", "scene1@height"]}  
   ]  
+ }  
+]
+```  
+  
+  
+
+# Updates Format  
+  
+  
+Updates can be sent to modify the playlist, rather than reloading the entire playlist.  
+Updates are read from a separate file specified in `updates`, inactive by default.  
+  
+
+__Warning: The `updates` file is only read when modified _AFTER_ the initialization of the filter.__  
+  
+  
+  
+The `updates` file content shall be either a single JSON object or an array of JSON objects.  
+The properties of these objects are:  
+* skip: if true or 1, ignores the update, otherwise apply it  
+* replace: string identifying the target replacement. Syntax is:  
+  * ID@name: indicate property name of element with given ID to replace  
+  * ID@name[idx]: indicate the index in the property name of element with given ID to replace  
+* with: replacement value, must be of the same type as the target value.  
+  
+  
+The following playlist elements of a playlist can be updated:  
+* scene: all properties except `js` and `sources`  
+* sequence: `start`, `stop`, `loop` and `transition` properties  
+* timer: `start`, `stop`, `loop` and `dur` properties  
+* transition: all properties  
+  - for sequence transitions, most of these properties will only be updated at next reload  
+  - for active scene transitions, whether these changes are applied right away depend on the transition module  
+  
+  
+IDs cannot be updated.  
+  
+  
+Example
+```
+[  
+ {"replace": "scene1@x", "with": 20},  
+ {"replace": "seq1@start", "with": "now"}  
  }  
 ]
 ```  
@@ -326,7 +376,7 @@ Example
 "shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el);"
 ```  
   
-The following global can be used:  
+The global variables and functions are available (c.f. `gpac -h avmix:global`):  
  * get_media_time(): return media time in seconds (float) of output  
  * get_media_time(SRC): get time of source with id `SRC`, return -4 if not found, -3 if not playing, -2 if in prefetch, -1 if timing not yet known, media time in seconds (float) otherwise  
  * current_utc_clock: current UTC time in ms  
@@ -338,8 +388,8 @@ The following global can be used:
 If your path needs to be reevaluated on regular basis, set the value `this.reload` to the timeout to next reload, in milliseconds.  
   
 Options:  
-* rx (0): horizontal radius for rounded rect in percent of width  
-* ry (0): vertical radius for rounded rect in percent of height  
+* rx (0): horizontal radius for rounded rect in percent of width, negative value will use `ry`  
+* ry (0): vertical radius for rounded rect in percent of height, negative value will use `rx`  
 * tl (true): top-left corner rounded  
 * bl (true): bottom-left corner rounded  
 * tr (true): top-right corner rounded  
@@ -482,6 +532,7 @@ This transition performs cross-fade of source videos
 <a id="lwait">__lwait__</a> (uint, default: _1000_): timeout in ms before considering no signal is present  
 <a id="ltimeout">__ltimeout__</a> (uint, default: _4000_): timeout in ms before restarting child processes (see filter help)  
 <a id="maxdur">__maxdur__</a> (dbl, default: _0_): run for given seconds and exit, will not abort if 0 (used for live mode tests)  
+<a id="updates">__updates__</a> (str): local JSON files for playlist updates  
 <a id="vsize">__vsize__</a> (v2d, default: _1920x1080_): output video size  
 <a id="fps">__fps__</a> (frac, default: _25_): output video frame rate  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _yuv_): output pixel format. Use `rgba` in GPU mode to force alpha channel  

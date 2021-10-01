@@ -153,7 +153,7 @@ Let's move our logo and blink our text !
 {"x": 0, "y": 90, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
 {"id": "text", "x": 0, "y": 90, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"},
 
-{"start_time": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
+{"start": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
     {"values": [true, false, true], "targets": ["text@active"], "mode": "discrete"},
     {"values": [75, 0, 75], "targets": ["logo@x"], "mode": "interp = interp*interp*interp;"}
  ]
@@ -211,7 +211,7 @@ The `mix_ratio` property can of course be animated:
 	"mix_ratio": 0.5
 },
 
-{"start_time": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims":
+{"start": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims":
  [
   {"values": [0, 1, 0], "targets": ["scene1@mix_ratio"]}
  ]
@@ -222,8 +222,6 @@ The `mix_ratio` property can of course be animated:
 ## Playlist updates
 
 The playlist file will be updated whenever modified. This is mostly used for live mode, but can be used in offline mode.
-
-_Note: Sending partial updates of the playlist is work in progress._
 
 When updating a playlist, you must assign IDs to root elements of the playlist in order to identify them across reloads.
 For example, load:
@@ -270,7 +268,7 @@ You should now see "no input" message when playing. Without closing the player, 
 ```
 And the video sequence will start ! You can use for start and stop time values:
 - "now": will resolve to current UTC time
-- integer: will resolve to current UTC time plus the specified integer
+- integer: will resolve to current UTC time plus the number of seconds specified by the integer
 - date: will use the date as the start/stop time
 
  
@@ -388,6 +386,33 @@ In this example, the generic process is gpac, delivering over a pipe an MPEG-2 T
 ]
 ```
 
-## To be continued ...
+## Playlist updates
 
+A playlist can be modified through updates, in order to aavoid reloading a complete playlist for simple modifications.
 
+To simplify the workflow, the playlist update is done through a dedicated files, so tha t you only update the playlist for consequent changes such as adding a new media or a new scene.
+
+Updates file is specified by the `updates` option of the filter, and reloaded whenever modified.
+
+To update a scene position:  
+```
+[
+{ "replace": "scene1@x", "with": 100},
+{ "replace": "scene1@y", "with": 100}
+]
+```
+
+To start an inactive sequence and a timer 4s after
+```
+[
+{ "replace": "seq1@start", "with": "now"},
+{ "replace": "timer1@start", "with": 4}
+]
+```
+
+To update a transition on a sequence:  
+```
+[
+{ "replace": "seq1@transition", "with": {"type": "fade", "color": "white"}}
+]
+```
