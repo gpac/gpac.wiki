@@ -16,6 +16,7 @@
 - [GPAC and Python](python)  
 - [In-place Editing](mp4box-inplace)  
 - [Filters One-Liners](filters-oneliners)  
+- [Audio-Video Mixer](avmix_tuto)  
  
 **Categories**
 - [[DASH & HLS|DASH-intro]]  
