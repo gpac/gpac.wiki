@@ -164,7 +164,7 @@ Let's move our logo and blink our text !
 
 We blink the text by simply activating or deactivating the associated scene, using discrete interpolation. This avoids invalidating the underlying vector graphics data.
 We also use here a pre-interpolation custom function to modify the interpolation factor rather than the simpler `linear` mode. 
-If you need to animate with the same value multiple targets, simply add more targets, e.g. `"targets": ["logo@x", "logo@y"]`.
+If you need to animate multiple targets with the same value, simply add more targets, e.g. `"targets": ["logo@x", "logo@y"]`.
  
 ## Media Sequences
 
