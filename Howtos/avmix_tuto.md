@@ -6,7 +6,7 @@
 
 We discuss here how to use the [AVMix Filter](avmix) filter to do offline or live video editing.
 This filter is a [JS filter](jsf) and can be modified fairly simply.
-The [AVMix scripts](https://github.com/gpac/testsuite/tree/filters/media/avmix) in the gpac test suite are also a good source of examples.
+The [AVMix scripts](https://github.com/gpac/testsuite/tree/master/media/avmix) in the gpac test suite are also a good source of examples.
 
 Before reading any further, read the filter [documentation](avmix) !
 
