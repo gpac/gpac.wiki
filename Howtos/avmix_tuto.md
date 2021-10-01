@@ -50,7 +50,7 @@ You need to declare a sequence with your source. Typically
 
 Your media can be any URL supported by GPAC, not simply local files.
 
-The default behaviour is to play once the media, from its begining to its end.  To play a given time range:
+The default behavior is to play once the media, from its beginning to its end.  To play a given time range:
 
 ```
 [
@@ -66,7 +66,7 @@ _Note: Media cannot play in loop, only sequences can._
 
 This basic playlist can now be played, it will result in a possible resizing of the video and/or resampling of the audio.
 
-In case your media comes from severa sources (e.g., video in one file, audio in the other), you will have to specify as many inputs as needed:
+In case your media comes from several sources (e.g., video in one file, audio in the other), you will have to specify as many inputs as needed:
 
 ```
 [
@@ -82,7 +82,7 @@ In case your media comes from severa sources (e.g., video in one file, audio in 
 ```
 
 The formats and protocols used by the different inputs do not have to be the same.
-The synchronization is done by assuming that the first media frame received corresponds to the desired start time, this might be furher improved in the future.
+The synchronization is done by assuming that the first media frame received corresponds to the desired start time, this might be further improved in the future.
 
 ## Declaring a scene
 
@@ -134,7 +134,7 @@ Scenes can be animated through timer objects providing value interpolation instr
 - a duration for the interpolation period
 - a set of animation values and their targets
 
-In order to use a timer witha scene, we need a scene ID.
+In order to use a timer with a scene, we need a scene ID.
 
 Let's move our logo and blink our text !
 
@@ -225,7 +225,7 @@ The playlist file will be updated whenever modified. This is mostly used for liv
 
 _Note: Sending partial updates of the playlist is work in progress._
 
-When updatng a playlist, you must assign IDs to root elements of the playlist in order to identify them across reloads.
+When updating a playlist, you must assign IDs to root elements of the playlist in order to identify them across reloads.
 For example, load:
 
 ```
@@ -240,7 +240,7 @@ then load (updating `loop` parameter):
 ]
 ```
 
-Upon reloading, the initial sequence won't be find in the new playlist, so associated sources will be stoped and new sequence will be evaluated.
+Upon reloading, the initial sequence won't be find in the new playlist, so associated sources will be stopped and new sequence will be evaluated.
 Specifying an identifier on the sequence avoids that.
 
  
@@ -261,7 +261,7 @@ Let's load the following
 ]
 ```
 
-You should now see "no input" message when playing. Without closing the player, reload playlist by modyfing `start` to `"now"`:
+You should now see "no input" message when playing. Without closing the player, reload playlist by modifying `start` to `"now"`:
 
 ```
 [
@@ -361,7 +361,7 @@ For each of these mode, the `keep_alive` option is used to decide if the child p
 - if no more data is received after `rtimeout`.
 - stream is in end of stream but child process exited with an error code greater than 2.
 
-The default behaviour for pipe and TCP modes is to use raw (uncompressed) data exchange, as usually unexpected issues come from a mix of demultiplexing/decoding.
+The default behavior for pipe and TCP modes is to use raw (uncompressed) data exchange, as usually unexpected issues come from a mix of demultiplexing/decoding.
 
 ### Pipe example
 
@@ -372,7 +372,7 @@ The default behaviour for pipe and TCP modes is to use raw (uncompressed) data e
 ```
 
 ### TCP example
-We use keep-alive and force the child gpac process to crash after 1s. We specify `seek` here to try to restart the source at the estimated ellapsed time since our source is on demand.
+We use keep-alive and force the child gpac process to crash after 1s. We specify `seek` here to try to restart the source at the estimated elapsed time since our source is on demand.
 
 ```
 [
