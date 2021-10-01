@@ -39,10 +39,10 @@ By default, the filter will run in live mode, and will never stop. You can run i
 # General concepts
 ## Declaring media
 
-You need to declare a sequence with your source. Typically
+To declare media for the mixer, you need to use a sequence object along with your media source. Typically:
 ```
 [
-{ "id": "seq1", "seq":
+{"seq":
  [
   { "src": [{"in": "media.mp4"}]}
  ]
@@ -132,7 +132,7 @@ For more information on the default `shape` scene and its multiple capabilities,
 ## Animating a scene
 
 Scenes can be animated through timer objects providing value interpolation instructions. A timer provides:
-- a start time, stop time and loop
+- a start time, stop time and a loop count
 - a duration for the interpolation period
 - a set of animation values and their targets
 
@@ -163,8 +163,8 @@ Let's move our logo and blink our text !
 ```
 
 We blink the text by simply activating or deactivating the associated scene, using discrete interpolation. This avoids invalidating the underlying vector graphics data.
-We also use here a pre-interpolation custom function to modify the interpolation factor rather than the simpler \'linear\` mode. 
-If you need to animate with the same value multiple targets, simply add more targets, e.g. \`"targets": ["logo@x", "logo@y"]\`.
+We also use here a pre-interpolation custom function to modify the interpolation factor rather than the simpler `linear` mode. 
+If you need to animate with the same value multiple targets, simply add more targets, e.g. `"targets": ["logo@x", "logo@y"]`.
  
 ## Media Sequences
 
