@@ -4,7 +4,7 @@
 
 # Overview
 
-We discuss here how to use the AVMix filter filter to do offline or live video editing.
+We discuss here how to use the AVMix filter to do offline or live video editing.
 This filter is a [JS filter](jsf) and can be modified fairly simply.
 The [AVMix scripts](https://github.com/gpac/testsuite/tree/master/media/avmix) in the gpac test suite are also a good source of examples.
 
@@ -342,7 +342,7 @@ Here we construct a mosaic of 4 videos, all muted
 # Advanced topics
 ## Source monitoring
 
-If your sources are unreliable and lead to crashes or failures in the demultiplexing or decoding pipeline, this usually result to gpac crashing or exiting with failure.
+If your sources are unreliable and lead to crashes or failures in the demultiplexing or decoding pipeline, this usually result to gpac exiting with failure.
 This is problematic if you use AVMix to generate a live feed supposed to be up 24/7.
 
 To prevent this, the filter allows launching the sources as dedicated child processes. When the child process exits unexpectedly, or when source data is no longer received, the filter can then kill and relaunch the child process.
@@ -388,9 +388,9 @@ In this example, the generic process is gpac, delivering over a pipe an MPEG-2 T
 
 ## Playlist updates
 
-A playlist can be modified through updates, in order to aavoid reloading a complete playlist for simple modifications.
+A playlist can be modified through updates, in order to avoid reloading a complete playlist for simple modifications.
 
-To simplify the workflow, the playlist update is done through a dedicated files, so tha t you only update the playlist for consequent changes such as adding a new media or a new scene.
+To simplify the workflow, the playlist update is done through a dedicated files, so that you only update the playlist for consequent changes such as adding a new media or a new scene.
 
 Updates file is specified by the `updates` option of the filter, and reloaded whenever modified.
 
