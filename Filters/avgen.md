@@ -20,7 +20,6 @@ When video is generated, beep is synchronized to video at each exact second.
   
 If NTP injection is used, each video packet (but not audio ones) has a `SenderNTP` property set; if video is not used, each audio packet has a `SenderNTP` property set.  
   
-
 # Multistream generation  
   
 More than one output size can be specified. This will result in multiple sources being generated, one per size.  
@@ -31,7 +30,6 @@ Example
 gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:FID=1 enc:c=264:FID=2:clone -o live.mpd:SID=1,2
 ```  
   
-
 # Multiview generation  
   
 In multiview mode, only the animated counter will move in depth backward and forward, as indicated by the [disparity](#disparity) value.  
@@ -39,14 +37,12 @@ When [pack](#pack) is set, a packed stereo couple is generated for each video pa
 Otherwise, when [views](#views) is greater than 2, each view is generated on a dedicated output pid with the property `ViewIdx` set in [1, views].  
 Multi-view output forces usage of [copy](#copy) mode.  
   
-
 # PID Naming  
   
 The audio PID is assigned the name `audio` and ID `1`.  
 If a single video PID is produced, it is assigned the name `video` and ID `2`.  
 If multiple video PIDs are produced, they are assigned the names `videoN` and ID `N+1`, N in [1, sizes].  
 If multiple [views](#views) are generated, they are assigned the names `videoN_vK` and ID `N*views+K-1`, N in [1, sizes], K in [1, views].  
-  
   
 
 # Options    

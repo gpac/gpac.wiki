@@ -12,7 +12,6 @@ The URL syntax is `dvb://CHANNAME[@FRONTEND]`, with:
  * CHANNAME: the channel name as listed in the channel config file  
  * frontend: the index of the DVB adapter to use (optional, default is 0)  
   
-  
 
 # Options    
   

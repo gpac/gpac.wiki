@@ -12,7 +12,6 @@ In regular mode, the filter only accept pid of type file. It will dump to file i
 If the output file name is `std` or `stdout`, writes to stdout.  
 The ouput file name can use gpac templating mechanism, see `gpac -h doc`.The filter watches the property `FileNumber` on incoming packets to create new files.  
   
-  
 
 # Options    
   

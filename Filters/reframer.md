@@ -118,7 +118,6 @@ When [xround](#xround) is not set to `seek`, compressed audio streams will still
 Consequently, these streams will have modified edit lists in ISOBMFF which might not be properly handled by players.  
 This can be avoided using [no_audio_seek](#no_audio_seek), but this will introduce audio delay.  
   
-
 # Other split actions  
   
 The filter can perform splitting of the source using [xs](#xs) option.  
@@ -129,7 +128,6 @@ The additional formats allowed for [xs](#xs) option are:
 * 'S'VAL: split source by chunks of estimated size VAL bytes, VAL can use property multipliers  
   
 _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are implicitly set._  
-  
   
 
 # Options    

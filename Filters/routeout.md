@@ -41,9 +41,7 @@ gpac -i DASH_URL:#ServiceID=1 @ dashin:forward=file:FID=1 -i HLS_URL:#ServiceID=
 gpac -i MOVIE1:#ServiceID=1 @ dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID=2 @ dasher:FID=2:mname=manifest.m3u8 -o atsc://:SID=1,2
 ```  
   
-
 __Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
-  
   
 By default, all streams in a service are assigned to a single route session, and differentiated by ROUTE TSI (see [splitlct](#splitlct)).  
 TSI are assigned as follows:  
@@ -61,14 +59,12 @@ The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PI
   
 The ATSC short service name can be set using PID property `ShortServiceName`. If not found, `ServiceName` is checked, otherwise default to `GPAC`.  
   
-
 # ROUTE mode  
   
 In this mode, only a single service can be distributed by the ROUTE session.  
 _Note: [ip](#ip) is ignored, and [first_port](#first_port) is used if no port is specified in [dst](#dst)._  
 The ROUTE session will include a multi-part MIME unsigned package containing manifest and S-TSID, sent on TSI=0.  
   
-
 # Low latency mode  
   
 When using low-latency mode, the input media segments are not re-assembled in a single packet but are instead sent as they are received.  
@@ -77,7 +73,6 @@ If this is not the case (typically when used with an existing DASH session in fi
 If this fails, the muxer will trigger warnings and send as fast as possible.  
 _Note: The LCT objects are sent with no length (TOL header) assigned until the final segment size is known, potentially leading to a final 0-size LCT fragment signaling only the final size._  
   
-
 # Examples  
   
 Since the ROUTE filter only consumes files, it is required to insert:  
@@ -128,7 +123,6 @@ Example
 gpac -i source.mpd dashin:forward=file @ -o route://225.1.1.0:6000/manifest.mpd
 ```  
 This will force the ROUTE muxer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
-  
   
 
 # Options    

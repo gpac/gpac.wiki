@@ -15,7 +15,6 @@ Streams are grouped in programs based on input PID property ServiceID if present
 - [first_pts](#first_pts) option is overridden by input PID property `"tsmux:force_pts"`  
 - [temi](#temi) option is overridden by input PID property `"tsmux:temi"`  
   
-
 # Time and External Media Information (TEMI)  
   
 The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in streams of a program.  
@@ -65,15 +64,12 @@ temi="#N#D500#PV#T30000#4"
 ```  
 Inserts an external TEMI with ID 4 and timescale 30000, NTP injection and carousel of 500 ms in the video stream of all programs.  
   
-
 __Warning: multipliers (k,m,g) are not supported in TEMI options.__  
   
-
 # Notes  
   
 In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
 The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
-  
   
 
 # Options    

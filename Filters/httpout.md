@@ -142,7 +142,6 @@ This will:
 - load the HTTP server and forward (through `D1`) the dash session to this server using `live.mpd` as manifest name  
 - reuse the HTTP server and regenerate the manifest (through `D2` and `sigfrag` option), using `live_rw.mpd` as manifest name  
   
-  
 
 # Options    
   

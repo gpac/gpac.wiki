@@ -29,7 +29,6 @@ The cached files are assigned the following headers:
   
 If [max_segs](#max_segs) is set, file deletion event will be triggered in the filter chain.  
   
-
 # Source mode  
   
 In source mode, the filter outputs files on a single output pid of type `file`. The files are dispatched once fully received, the output pid carries a sequence of complete files. Repeated files are not sent unless requested.  
@@ -42,7 +41,6 @@ This will grab the files and forward them as output PIDs, consumed by the [fout]
   
 If [max_segs](#max_segs) is set, file deletion event will be triggered in the filter chain.  
   
-
 # Standalone mode  
   
 In standalone mode, the filter does not produce any output pid and writes received files to the [odir](#odir) directory.  
@@ -54,7 +52,6 @@ This will grab the files and write them to `output` directory.
   
 If [max_segs](#max_segs) is set, old files will be deleted.  
   
-
 # File Repair  
   
 In case of losses or incomplete segment reception (during tune-in), the files are patched as follows:  
@@ -63,7 +60,6 @@ In case of losses or incomplete segment reception (during tune-in), the files ar
   
 If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are only partially received, they will be kept.  
   
-
 # Interface setup  
   
 On some systems (OSX), when using VM packet replay, you may need to force multicast routing on your local interface.  
@@ -77,7 +73,6 @@ Example
 ```
 route add -net 239.255.1.4/32 -interface vboxnet0
 ```  
-  
   
 
 # Options    

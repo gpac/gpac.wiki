@@ -10,7 +10,6 @@ This filter parses MHAS files/data and outputs corresponding audio PID and frame
 By default, the filter expects a MHAS stream with SYNC packets set, otherwise tune-in will fail. Using [nosync](#nosync)=false can help parsing bitstreams with no SYNC packets.  
 The default behavior is to dispatch a framed MHAS bitstream. To demultiplex into a raw MPEG-H Audio, use [mpha](#mpha).  
   
-  
 
 # Options    
   

@@ -7,7 +7,6 @@ Register name used to load filter: __dasher__
 This filter may be automatically loaded during graph resolution.  
 This filter requires the graph resolver to be activated.  
   
-
 # GPAC DASH and HLS segmenter  
   
 This filter provides segmentation and manifest generation for MPEG-DASH and HLS formats.  
@@ -55,7 +54,6 @@ Additional replacement strings (not DASH, not generic GPAC replacements but may 
 * $FS$ (FileSuffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
 _Note: these strings are replaced in the manifest templates elements._  
   
-
 ## PID assignment and configuration  
 To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input pid:  
 * Representation: assigns representation ID to input pid. If not set, the default behavior is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
@@ -139,7 +137,6 @@ The segmenter will create muxing filter chains for each representation and will 
 For HLS, the output pid will deliver the master playlist __and__ the variant playlists.  
 The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
   
-
 ## Segmentation  
 The default behavior of the segmenter is to estimate the theoretical start time of each segment based on target segment duration, and start a new segment when a packet with SAP type 1,2,3 or 4 with time greater than the theoretical time is found.  
 This behavior can be changed to find the best SAP packet around a segment theoretical boundary using [sbound](#sbound):  
@@ -152,7 +149,6 @@ The segmenter can also be configured to:
 - completely ignore SAP when segmenting using [sap](#sap).  
 - ignore SAP on non-video streams when segmenting using [strict_sap](#strict_sap).  
   
-
 ## Dynamic (real-time live) Mode  
 The dasher does not perform real-time regulation by default.  
 For regular segmentation, you should enable segment regulation [sreg](#sreg) if your sources are not real-time.  
@@ -202,7 +198,6 @@ Example
 This will fetch time from `http://time.akamai.com`, use it as the UTC reference for segment generation and insert in the MPD a UTCTiming descriptor containing the time server URL.  
 _Note: if not set as a global option using `--utcs=`, you must escape the url using double `::` or use other separators._  
   
-
 ## Cue-driven segmentation  
 The segmenter can take a list of instructions, or Cues, to use for the segmentation process, in which case only these are used to derive segment boundaries. Cues can be set through XML files or injected in input packets.  
   
@@ -219,7 +214,6 @@ The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attrib
 * cts: long integer giving the composition / presentation time stamp of a sample at which splitting shall happen  
 
 __Warning: Cues shall be listed in decoding order.__  
-  
   
 If the `DashCue` property of a PID equals `inband`, the PID will be segmented according to the `CueStart` property of input packets.  
 This feature is typically combined with a list of files as input:  
@@ -264,7 +258,6 @@ Example
 ```  
 This will generate a DASH manifest in live Profile based on the input files. The input file will contain `init.mp4`, `q1/1.m4s`, `q1/2.m4s`...  
   
-
 ## Muxer development considerations  
 Output muxers allowing segmented output must obey the following:  
 - inspect packet properties  
@@ -284,7 +277,6 @@ Output muxers allowing segmented output must obey the following:
 The segmenter will add the following properties to the output PIDs:  
 * DashMode: identifies VoD (single file with global index) or regular DASH mode used by segmenter  
 * DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
-  
   
 
 # Options    
@@ -314,6 +306,7 @@ The segmenter will add the following properties to the output PIDs:
 * off: disables BS switching  
 * on: enables it if same decoder configuration is possible  
 * inband: moves decoder config inband if possible  
+* pps: moves PPS and APS inband, keep VPS,SPS and DCI out of band (used for VVC RPR)  
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  
   

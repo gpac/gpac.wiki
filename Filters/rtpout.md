@@ -32,7 +32,6 @@ The real-time scheduling algorithm works as follows:
 - determine the earliest packet to send next on each input pid, adding [delay](#delay) if any  
 - finally compare the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent  
   
-  
 
 # Options    
   

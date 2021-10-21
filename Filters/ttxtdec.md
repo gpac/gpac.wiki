@@ -9,7 +9,6 @@ This filter may be automatically loaded during graph resolution.
 This filter decodes TTXT/TX3G streams into a BIFS scene graph of the compositor filter.  
 The TTXT documentation is available at https://wiki.gpac.io/TTXT-Format-Documentation  
   
-  
 
 # Options    
   

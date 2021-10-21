@@ -15,7 +15,6 @@ The filter can be used do dump frames as written on the graphics card.
 In this case, the window is not visible and only the listed frames are drawn to the GPU.  
 The pixel format of the dumped frame is always RGB in OpenGL and matches the video backbuffer format in 2D mode.  
   
-  
 
 # Options    
   

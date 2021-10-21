@@ -9,7 +9,6 @@ This filter may be automatically loaded during graph resolution.
 This filter converts a single stream to an NHML output file.  
 NHML documentation is available at https://wiki.gpac.io/NHML-Format  
   
-  
 
 # Options    
   

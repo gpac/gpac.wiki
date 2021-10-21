@@ -35,8 +35,6 @@ Example
 ```  
 This reverts the send order of one random packet in each 100 packet window.  
   
-  
-  
 
 # Options    
   

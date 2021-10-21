@@ -14,14 +14,9 @@ Each tile PID will be assigned the following properties:
 * `ID`: equal to the base PID ID (same as input) plus the 1-based index of the tile in raster scan order.  
 * `TileID`: equal to the 1-based index of the tile in raster scan order.  
   
-
 __Warning: The filter does not check if tiles are independently-coded (MCTS) !__  
   
-  
-
 __Warning: Support for dynamic changes of tiling grid has not been tested !__  
-  
-  
   
 
 # Options    

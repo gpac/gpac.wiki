@@ -41,7 +41,6 @@ Consequently, only DESCRIBE methods are processed for such sessions, other metho
   
 The scheduling algorithm and RTP options are the same as the RTP output filter, see [gpac -h rtpout](rtpout)  
   
-  
 
 # Options    
   

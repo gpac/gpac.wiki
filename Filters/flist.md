@@ -13,7 +13,6 @@ The filter loads any source supported by GPAC: remote or local files or streamin
 The filter forces input demultiplex and recomputes the input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
-
 # Source list mode  
   
 The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enumerate.  
@@ -90,7 +89,6 @@ Each URL can be followed by a chain of one or more filters, using the `@` link d
 A negative link index (e.g. `@-1`) can be used to setup a new filter chain starting from the last specified source in the line.  
 
 __Warning: There shall be a single character, with value space (' '), before and after each link directive.__  
-  
   
 Example
 ```
@@ -172,7 +170,6 @@ src:#Period=main
 This will inject property xlink on the output pids in the splice zone (corresponding to period `main_2`) but not in the rest of the main media.  
   
 Directives `mark`, `keep` and `sprops` are reset at the end of the splice period.  
-  
   
 
 # Options    

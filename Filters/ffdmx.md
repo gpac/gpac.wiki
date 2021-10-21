@@ -13,7 +13,6 @@ This will list both supported input formats and protocols.
 Input protocols are listed with `Description: Input protocol`, and the subclass name identitfes the protocol scheme.  
 For example, if `ffdmx:rtmp` is listed as input protocol, this means `rtmp://` source URLs are supported.  
   
-  
 
 # Options    
   

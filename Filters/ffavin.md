@@ -10,7 +10,6 @@ Reads from audio/video capture devices using FFMPEG.
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported grabbers for your GPAC build, use `gpac -h ffavin:*`.  
   
-
 # Device identification  
   
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
@@ -30,8 +29,6 @@ Example
 ffmpeg -f libndi_newtek -i MY_NDI_TEST ...  
 gpac -i av://:fmt=libndi_newtek:dev=MY_NDI_TEST ...
 ```  
-  
-  
   
 
 # Options    

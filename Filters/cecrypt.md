@@ -12,7 +12,6 @@ The DRM config file can be set per PID using the property `CryptInfo`, or set at
 When the DRM config file is set per PID, the first `CrypTrack` in the DRM config file with the same ID is used, otherwise the first `CrypTrack` is used.  
 If no DRM config file is defined for a given PID, this PID will not be encrypted, or an error will be thrown if [allc](#allc) is specified.  
   
-  
 
 # Options    
   

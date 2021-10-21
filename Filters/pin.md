@@ -13,7 +13,6 @@ __Warning: Input pipes cannot seek.__
 Data format of the pipe may be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
-
 # stdin pipe  
   
 The filter can handle reading from stdin, by using `-` or `stdin` as input file name.  
@@ -23,7 +22,6 @@ gpac -i - vout
 gpac -i stdin vout
 ```  
   
-
 # Named pipes  
   
 The filter can handle reading from named pipes. The associated protocol scheme is `pipe://` when loaded as a generic input (eg, `-i pipe://URL` where URL is a relative or absolute pipe name).  
@@ -48,7 +46,6 @@ This can be useful to pipe raw streams from different process into gpac:
 Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
 Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`  
 The pipe input can be created in blocking mode or non-blocking mode.  
-  
   
 
 # Options    

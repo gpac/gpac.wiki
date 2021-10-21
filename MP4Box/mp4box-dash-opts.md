@@ -6,7 +6,6 @@ Also see:
 - the [dasher `gpac -h dash`](dasher) filter documentation  
 - [[DASH wiki|DASH-intro]].  
   
-
 # Specifying input files  
   
 Input media files to dash can use the following modifiers  
@@ -49,7 +48,6 @@ This will load a filter chain with the second encoder connected to the output of
   
 _Note: `@f` must be placed after all other options._  
   
-
 # Options  
   
 <a id="dash">__-dash__</a> (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  
@@ -132,6 +130,7 @@ __Warning: this does not  modify generated files location__
 * merge: try to merge param sets in a single sample description, fallback to `no`  
 * multi: use several sample description, one per quality  
 * no: use one init segment per quality  
+* pps: use out of band VPS,SPS,DCI, inband for PPS,APS and a single init segment  
 * single: to test with single input  
   
 <a id="moof-sn">__-moof-sn__</a> (int): set sequence number of first moof to given value  

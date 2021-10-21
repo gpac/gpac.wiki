@@ -42,6 +42,9 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * depf: is depended on other packet flag  
 * red: redundant coding flag  
 * ck: clock type used for PCR discontinuities  
+* pcr: MPEG-2 TS last PCR, n/a if not available  
+* pcrd: difference between last PCR and decoding time, n/a if no PCR available  
+* pcrc: difference between last PCR and composition time, n/a if no PCR available  
 * P4CC: 4CC of packet property  
 * PropName: Name of packet property  
 * pid.P4CC: 4CC of PID property  
@@ -56,7 +59,6 @@ This dumps packet number, cts and dts as follows: `PID 1 packet 10 DTS 100 CTS 1
 An unrecognized keyword or missing property will resolve to an empty string.  
   
 _Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original sequence order since the inspector fetches one packet at a time on each PID._  
-  
   
 
 # Options    

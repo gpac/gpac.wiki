@@ -2,7 +2,6 @@
 
 # MPEG-4 Scene Encoding Options  
   
-
 ## General considerations  
 MP4Box supports encoding and decoding of of BT, XMT, VRML and (partially) X3D formats int MPEG-4 BIFS, and encoding and decoding of XSR and SVG into MPEG-4 LASeR  
 Any media track specified through a `MuxInfo` element will be imported in the resulting MP4 file.  
@@ -59,7 +58,6 @@ Runtime options:
 * p: dumps current scene  
 
 # SWF Importer Options  
-  
   
 MP4Box can import simple Macromedia Flash files (".SWF")  
 You can specify a SWF input file with '-bt', '-xmt' and '-mp4' options  

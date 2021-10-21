@@ -16,7 +16,6 @@ The special file name `randsc` is used to generate random data with fake start-c
   
 The filter handles both files and GF_FileIO objects as input URL.  
   
-  
 
 # Options    
   

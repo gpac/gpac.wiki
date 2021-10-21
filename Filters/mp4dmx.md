@@ -20,7 +20,6 @@ The filter can use fragment identifiers of source to select a single track for p
  * #ID=VAL: only use the track with given ID  
  * #VAL: only use the track with given ID  
   
-
 # Scalable Tracks  
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using [smode](#smode) option:  
@@ -32,8 +31,6 @@ and an enhancement decoder config.
  (copied from base) and an enhancement decoder config. This is mostly used for DASHing content.  
 
 __Warning: smode=splitx will result in extractor NAL units still present in the output bitstream, which shall only be true if the output is ISOBMFF based__  
-  
-  
   
 
 # Options    

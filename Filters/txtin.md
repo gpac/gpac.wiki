@@ -21,7 +21,6 @@ The internal frame format is:
 * TTML: ISO/IEC 14496-30 XML subtitles  
 * Others: 3GPP/QT Timed Text  
   
-
 # TTML Support  
   
 The [ttml_dur](#ttml_dur) option controls how TTML are split into packets:  
@@ -40,7 +39,6 @@ A `subtitle zero` may be specified using [ttml_zero](#ttml_zero). This will remo
 
 __Warning: Original time formatting (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
   
-  
 The subtitle zero time __must__ be prefixed with `T` when the option is not set as a global argument:  
 Example
 ```
@@ -49,7 +47,6 @@ MP4Box -add test.ttml:sopt:ttml_zero=T10:00:00 [...]
 gpac -i test.ttml --ttml_zero=10:00:00 [...]  
 MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 ```  
-  
   
 
 # Options    

@@ -9,7 +9,6 @@ This filter requires the graph resolver to be activated.
   
 This filter reads MPEG-DASH, HLS and MS Smooth manifests and produce media output according to its mode.  
   
-
 # Regular mode  
   
 This is the default mode, in which the filter produces media PIDs and frames from sources indicated in the manifest.  
@@ -25,7 +24,6 @@ Example
 gpac -i MANIFEST_URL:split_as fout:dst=$File$.mp4:clone
 ```  
   
-
 # File mode  
   
 When [forward](#forward) is set to `file`, the client forwards media files without demultiplexing them.  
@@ -33,7 +31,6 @@ This is mostly used to expose the DASH session to a file server such as ROUTE or
 In this mode, the manifest is forwarded as an output PID.  
 
 __Warning: This mode cannot be set through inheritance as it changes the link capabilities of the filter. The filter MUST be explicitly declared.__  
-  
   
 To expose a live DASH session to route:  
 Example
@@ -45,7 +42,6 @@ _Note: This mode used to be trigger by [filemode](#filemode) option, still recog
   
 If the source has dependent media streams (scalability) and all qualities and initialization segments need to be forwarded, add [split_as](#split_as).  
   
-
 # Segment bound modes  
   
 When [forward](#forward) is set to `segs` or `mani`, the client forwards media frames (after demux) together with segment and fragment boundaries of source files.  
@@ -87,11 +83,13 @@ Each output PID will have the following properties assigned:
 When the [dasher](dasher) is used together with this mode, this will force all generated segments to have the same name, duration and fragmentation properties as the input ones.  
 It is therefore not recommended for sessions stored/generated on local storage to generate the output in the same directory.  
   
-  
 
 # Options    
   
-<a id="auto_switch">__auto_switch__</a> (uint, default: _0_): switch quality every N segments, disabled if 0  
+<a id="auto_switch">__auto_switch__</a> (sint, default: _0_): switch quality every N segments  
+* positive: go to higher quality or loop to lowest  
+* negative: go to lower quality or loop to highest  
+* 0: disabled  
 <a id="segstore">__segstore__</a> (enum, default: _mem_): enable file caching  
 * mem: all files are stored in memory, no disk IO  
 * disk: files are stored to disk but discarded once played  

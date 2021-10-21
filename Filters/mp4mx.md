@@ -84,7 +84,6 @@ Example
   
 The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
   
-  
 
 # Options    
   
@@ -101,6 +100,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) parameter set for NALU-based video (AVC/HEVC/...)  
 * no: parameter sets are not inband, several sample descriptions might be created  
+* pps: pciture parameter sets are inband, all other parameter sets are in sample description  
 * all: parameter sets are inband, no parameter sets in sample description  
 * both: parameter sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  

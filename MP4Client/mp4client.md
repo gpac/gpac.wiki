@@ -48,7 +48,6 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`
 
 # MP4Client runtime commands  
   
-
 ## Prompt Interaction  
 The following keys are used for prompt interaction:  
 __q:__ quit  
@@ -93,7 +92,6 @@ __g:__ print filter session graph
 __h:__ print this message  
 __M:__ specify video cache memory for 2D objects __! experimental !__  
   
-
 ## Content interaction  
 It is possible to interact with content (interactive or not) using mouse and keyboard.  
 The following commands are available:  

@@ -37,7 +37,6 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
 
 # Filter declaration [_FILTER_]  
   
-
 ## Generic declaration  
 Each filter is declared by its name, with optional filter arguments appended as a list of colon-separated `name=value` pairs. Additional syntax is provided for:  
 * boolean: `value` can be omitted, defaulting to `true` (eg `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
@@ -98,7 +97,6 @@ Specific source or sink filters may also be specified using `filterName:src=URL`
   
 The `src=` and `dst=` syntaxes can also be used in alias for dynamic argument cloning (see `gpac -hx alias`).  
   
-
 ## Forcing specific filters  
 There is a special option called `gfreg` which allows specifying preferred filters to use when handling URLs.  
 Example
@@ -150,8 +148,6 @@ This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on
 
 # Explicit links between filters [_LINK_]  
   
-  
-
 ## Quick links  
 Link between filters may be manually specified. The syntax is an `@` character optionally followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter.  
 The optional integer is a 0-based index to the previous filter declarations, 0 indicating the previous filter declaration, 1 the one before the previous declaration, ...).  
@@ -177,8 +173,6 @@ If no link directives are given, the links will be dynamically solved to fulfill
 
 __Warning: This means that `fA fB fC` and `fA fB @ fC` will likely not give the same result.__  
   
-  
-
 ## Complex links  
 The link directive is just a quick shortcut to set the following arguments:  
 - FID=name, which assigns an identifier to the filter  
@@ -263,7 +257,6 @@ src=vid.mp4 @#Width=640#Height+380 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
-
 __Warning: If a filter PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carefully setup.__  
   
 Example
@@ -382,7 +375,6 @@ Non built-in properties are parsed as follows:
 User-assigned PID properties on filter `fA` will be inherited by all filters dynamically loaded to solve `fA -> fB` connection.  
 If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between `fA` and `fB`.  
   
-
 __Warning: Properties are not filtered and override the properties of the filter's output PIDs, be careful not to break the session by overriding core properties such as width/height/samplerate/... !__  
   
 Example

@@ -9,7 +9,6 @@ This filter may be automatically loaded during graph resolution.
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
 The compositor operates either in media-client or filter-only mode.  
   
-
 # Media-client mode  
   
 In this mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
@@ -17,7 +16,6 @@ The video frames are dispatched to the output video pid in the form of frame poi
 The audio part acts as a regular filter, potentially mixing and resampling the audio inputs to generate its output.  
 User events are directly processed by the filter in this mode.  
   
-
 # Filter mode  
   
 In this mode, the compositor acts as a regular filter generating frames based on the loaded scene.  
@@ -41,7 +39,6 @@ In this case, inplace processing (rasterizing over the input frame data) will be
   
 If 3D graphics are used or display driver is forced, OpenGL will be used on offscreen surface and the output packet will be an OpenGL texture.  
   
-
 # Specific URL syntaxes  
   
 The compositor accepts any URL type supported by GPAC. It also accepts the following schemes for URLs:  
@@ -59,8 +56,6 @@ Example
 ```
 gpac -i mosaic://URL1:URL2 vout
 ```  
-  
-  
   
 
 # Options    
