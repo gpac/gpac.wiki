@@ -96,7 +96,7 @@ This means that a `sequence` not used by any active scene will not be rendered (
 * id (null): source identifier, used when reloading the playlist  
 * src ([]): list of `sourceURL` describing the URLs to play. Multiple sources will be played in parallel  
 * start (0.0): media start time in source  
-* stop (0.0): media stop time in source, <=0 means until the end. Ignored if less than equal to `start`  
+* stop (0.0): media stop time in source, ignored if less than or equal to `start`  
 * mix (true): if true, apply sequence transition or mix effect ratio as audio volume. Otherwise volume is not modified by transitions.  
 * fade ('inout'): indicate how audio should be faded at stream start/end:  
   * in: audio fade-in when playing first frame  
@@ -219,6 +219,8 @@ In offscreen mode, the bounds of the enclosed objects are computed to allocate t
 Enforcing offscreen size is useful when generating textures for later effects.  
   
 Offscreen rendering is always done in software.  
+  
+When enforcing `scaler>1` on a group with `opacity==1`, offscreen rendering will be used and the scaler applied.  
   
 When enforcing `width` and `height` on a group with `opacity<1`, the display may be truncated if children objects are out of the offscreen canvas bounds.  
   
@@ -483,6 +485,17 @@ Example
 ```
 "shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el);"
 ```  
+  
+The default behaviour is to use the shape width and height as reference size for texture mapping.  
+If your custom path is textured, with bounding rectangle size different from the indicated shape size, set the variable `tx_adjust` to true.  
+  
+In the previous example, the texture mapping will not be impacted by the custom path size.  
+  
+Example
+```
+"shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el); tx_adjust = true;"
+```  
+In this example, the texture mapping will be adjusted to the desired size.  
   
 The global variables and functions are available (c.f. `gpac -h avmix:global`):  
  * get_media_time(): return media time in seconds (float) of output  

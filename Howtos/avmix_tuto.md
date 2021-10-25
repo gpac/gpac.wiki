@@ -99,11 +99,11 @@ In the previous example, a default scene was created when loading the playlist. 
  ]
 },
 {"id": "scene0", "js": "clear", "color": "cyan"}, 
-{"id": "scene1", "sources": ["seq1"], "x": 20, "y": 20, "width": 60, "height": 60, "rx":10, "ry":-1} 
+{"id": "scene1", "sources": ["seq1"], "x": 0, "y": 0, "width": 60, "height": 60, "rx":10, "ry":"x"} 
 ]
 ```
 
-The dimensions are given in percent of the output size. 
+Ddimensions and coordinates are given in percent of the output size, the center of the scene being the center of the output frame. 
 _Note A sequence not attached with a scene will not be visible nor played, even if active._
 
 Now let's add :
@@ -119,10 +119,10 @@ Now let's add :
  ]
 },
 {"js": "clear", "color": "cyan"}, 
-{"sources": ["seq1"], "x": 20, "y": 20, "width": 60, "height": 60, "rx":10, "ry":-1},
-{"x": 75, "y": 15, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
-{"x": 0, "y": 90, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
-{"x": 0, "y": 90, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+{"sources": ["seq1"], "x": -5, "y": 5, "width": 90, "height": 90, "rx":10, "ry":"x"},
+{"x": 45, "y": 40, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
+{"x": 0, "y": -45, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
+{"x": 0, "y": -45, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
 ]
 ```
 
@@ -147,15 +147,15 @@ Let's move our logo and blink our text !
   { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5}
  ]
 },
-{"js": "clear", "color": "cyan"}, 
-{"sources": ["seq1"], "x": 20, "y": 20, "width": 60, "height": 60, "rx":10, "ry":-1},
-{"id": "logo", "x": 75, "y": 15, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
-{"x": 0, "y": 90, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
-{"id": "text", "x": 0, "y": 90, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"},
+{"js": "clear", "color": "cyan"},
+{"sources": ["seq1"], "x": -5, "y": 5, "width": 90, "height": 90, "rx":10, "ry":"x"},
+{"id": "logo", "x": 45, "y": 40, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
+{"x": 0, "y": -45, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
+{"id": "text", "x": 0, "y": -45, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"},
 
 {"start": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
     {"values": [true, false, true], "targets": ["text@active"], "mode": "discrete"},
-    {"values": [75, 0, 75], "targets": ["logo@x"], "mode": "interp = interp*interp*interp;"}
+    {"values": [40, -30, 40], "targets": ["logo@y"], "mode": "interp = interp*interp*interp;"}
  ]
 }
 ]
@@ -165,9 +165,96 @@ We blink the text by simply activating or deactivating the associated scene, usi
 We also use here a pre-interpolation custom function to modify the interpolation factor rather than the simpler `linear` mode. 
 If you need to animate multiple targets with the same value, simply add more targets, e.g. `"targets": ["logo@x", "logo@y"]`.
  
+## Grouping scenes
+
+It can be tedious to apply the same transformation (matrix, active, ...) on a subset of the scenes, as you will need to update many parameters in a timer for example.
+The simplest way to do this is to group scenes together, and transform the group.
+
+The following animates:
+- the video from 90% to 100% , sticking it to the top-left corner and animated the rounded rectangle effect
+- the overlay group position from visible to hidden past the bottom-right corner
+
+
+```
+[
+{ "id": "seq1", "seq":
+ [
+  { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5}
+ ]
+},
+{"js": "clear", "color": "cyan"},
+{"id":"v1", "sources": ["seq1"], "x": -5, "y": 5, "width": 90, "height": 90, "rx":10, "ry":"x"},
+
+{"id": "gr1", "scenes": [
+{"id": "logo", "x": 45, "y": 40, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
+{"x": 0, "y": -45, "width": 100, "height": 10, "fill":"linear", "grad_p": [0, 0.5, 1], "grad_c": ["none", "white", "red"]},
+{"id": "text", "x": 0, "y": -45, "width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+]},
+
+{"start": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
+    {"values": [10, 0, 10], "targets": ["v1@rx"]},
+    {"values": [-5, 0, -5], "targets": ["v1@x"]},
+    {"values": [5, 0, 5], "targets": ["v1@y"]},
+    {"values": [90, 100, 90], "targets": ["v1@width", "v1@height"]},
+
+    {"values": [0, 20, 0], "targets": ["gr1@x"]},
+    {"values": [0, -20, 0], "targets": ["gr1@y"]}
+ ]
+}
+```
+
+
+Grouping is also useful when you define an overaly composed of several shapes, and you need to use global transparency on this overlay. A group with `opacity` less than 1 will be rendered offscreen and
+drawn with the desired alpha value: 
+
+```
+[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{"id":"v1", "sources": ["seq1"]},
+
+{"id": "gr1", "y": -45, "opacity": 0.5, "scenes": [
+{"width": 100, "height": 10, "fill":"green"},
+{"y": -3, "width": 90, "height": 2, "fill":"white"},
+{"width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+]}
+]
+```
+You can also use the `scaler` property to change the offscreen resolution of the group, to create a blur effect, here combined with opacity changing: 
+
+```
+[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{"id":"v1", "sources": ["seq1"]},
+
+{"id": "gr1", "y": -45, "opacity": 0.5, "scenes": [
+{"width": 100, "height": 10, "fill":"green"},
+{"y": -3, "width": 90, "height": 2, "fill":"white"},
+{"width": 100, "height": 10, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+]},
+
+{ "start": 0, "loop": true, "dur":2, "keys": [0, 0.5, 1], "anims": [
+	{"values": [1, 20, 1], "targets": ["gr1@scaler"] },
+	{"values": [1, 0, 1], "targets": ["gr1@opacity"] }
+] }
+
+]
+```
+
+
+A group object is also useful to re-use an existing scene or group in a different transformation hierarchy. The following example shows a simple fractal pattern with 20 recursions:
+
+```
+[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{"id":"v1", "sources": ["seq1"]},
+
+{"id": "gr1", "scenes": [
+{"width": 20, "height": "width", "fill":"none", "line_color": "red", "line_width": 2},
+{"use": "gr1", "vscale":0.85, "hscale":0.85, "rotation":10, "use_depth": 20}
+]}
+```
+
+ 
 ## Media Sequences
 
-You will at some point need to chain some videos. AVMix handles this through `sequence` objects descibing how sources are to be chained.
+You will at some point need to chain some videos. AVMix handles this through `sequence` objects describing how sources are to be chained.
 Sequences are designed to:
 - take care of media prefetching to reduce loading times
 - perform transitions between sources, activating / prefetching based on the desired transition duration
@@ -184,7 +271,7 @@ For example, to create a sequence repeated twice with two source and a cross-fad
  "transition": { "type": "mix", "dur": 2}
 },
 {"id": "scene0", "js": "clear", "color": "cyan"}, 
-{"id": "scene1", "sources": ["seq1"], "x": 20, "y": 20, "width": 60, "height": 60, "rx":10, "ry":-1} 
+{"id": "scene1", "sources": ["seq1"], "width": 80, "height": 80, "rx":10, "ry":"x"} 
 ]
 ```
 
@@ -206,7 +293,7 @@ The `mix_ratio` property can of course be animated:
 { "id": "seq2", "seq": [ { "src": [{"in": "s2.mp4"}], "start": 220, "stop": 230} ] },
 
 {"id": "scene0", "js": "clear", "color": "cyan"}, 
-{"id": "scene1", "sources": ["seq1", "seq2"], "x": 20, "y": 20, "width": 60, "height": 60, "rx":10, "ry":-1,
+{"id": "scene1", "sources": ["seq1", "seq2"], "width": 80, "height": 80, "rx":10, "ry":"x",
 	"mix": { "type": "mix", "dur": 2}, 
 	"mix_ratio": 0.5
 },
@@ -234,12 +321,13 @@ For example, load:
 then load (updating `loop` parameter):
 ```
 [
-{"seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] , "loop": -1}
+{"seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] , "loop": "x"}
 ]
 ```
 
 Upon reloading, the initial sequence won't be find in the new playlist, so associated sources will be stopped and new sequence will be evaluated.
 Specifying an identifier on the sequence avoids that.
+
 
  
 ## Live mode
@@ -253,7 +341,7 @@ Let's load the following
 ```
 [
 { "id": "seq1", "start": -1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
-{ "id": "scene1", "sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100}
+{ "id": "scene1", "sources": ["seq1"]}
 ]}
 ]
 ```
@@ -263,7 +351,7 @@ You should now see "no input" message when playing. Without closing the player, 
 ```
 [
 { "id": "seq1", "start": "now", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
-{ "id": "scene1", "sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100}
+{ "id": "scene1", "sources": ["seq1"]}
 ]
 ```
 And the video sequence will start ! You can use for start and stop time values:
@@ -280,8 +368,8 @@ Simplified version of above example, with a single source and logo
 ```
 [
 { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}] } ] },
-{"sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100},
-{"x": 90, "y": 2, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5}
+{"sources": ["seq1"]},
+{"x": 45, "y": 40, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5}
 ]
 ```
 
@@ -291,8 +379,8 @@ Here we insert a text at the top of the video, with black fill color and white o
 ```
 [
 { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}] } ] },
-{"sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100},
-{"x": 0, "y": 10, "width": 100, "height": 10, "text": ["Some nice text !"], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
+{"sources": ["seq1"]},
+{"x": 0, "y": 45, "width": 100, "height": 10, "text": ["Some nice text !"], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
 ]
 ```
 
@@ -304,19 +392,19 @@ Here we insert a text read from file "input.txt". The text file can be modified 
 [
 { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}] } ] },
 {"sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100},
-{"x": 0, "y": 10, "width": 100, "height": 10, "text": ["input.txt", 2], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
+{"x": 0, "y": 45, "width": 100, "height": 10, "text": ["input.txt", 2], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
 ]
 ```
 
 ## Dynamic path
 
-Here we use a dynamic path construction in JS, creating an ellipse with size varying from {0,0} to {width,height} based on the source timing, reloaded 10 times per seconds.
-
+Here we use a dynamic path construction in JS, creating an ellipse with size varying from {0,0} to {2*width,2*height} based on the source timing, reloaded at each frame (assuming 25 fps).
+The texture mapping is not modified in this example, so the result looks like an ellipse ouverture effect over the video.
 ```
 [
 { "id": "seq1", "seq": [ { "id": "s1", "src": [{"in": "media.mp4"}] } ] },
 {"id": "scene0", "js": "clear", "color": "cyan"}, 
-{"sources": ["seq1"], "x": 0, "y": 0, "width": 100, "height": 100, "shape":"let time_sec = ((100*get_media_time('s1')) % 100) / 100; this.path.ellipse(0, 0, this.width*time_sec, this.height*time_sec); this.reload=100; this.sw=this.width*time_sec; this.sh=this.height*time_sec;"}
+{"sources": ["seq1"], "shape":"let time_sec = 2*((100*get_media_time('s1')) % 100) / 100; this.path.ellipse(0, 0, this.width*time_sec, this.height*time_sec); this.reload=40;"}
 ]
 ```
 
@@ -331,10 +419,10 @@ Here we construct a mosaic of 4 videos, all muted
 { "id": "seq3", "seq": [ {"src": [{"in": "media3.mp4"}] } ] },
 { "id": "seq4", "seq": [ {"src": [{"in": "media4.mp4"}] } ] },
 
-{"sources": ["seq1"], "x": 0, "y": 0, "width": 50, "height": 50, "volume":0},
-{"sources": ["seq2"], "x": 50, "y": 0, "width": 50, "height": 50, "volume":0},
-{"sources": ["seq3"], "x": 0, "y": 50, "width": 50, "height": 50, "volume":0},
-{"sources": ["seq4"], "x": 50, "y": 50, "width": 50, "height": 50, "volume":0}
+{"sources": ["seq1"], "x": -25, "y": 25, "width": 50, "height": 50, "volume":0},
+{"sources": ["seq2"], "x": 25, "y": 25, "width": 50, "height": 50, "volume":0},
+{"sources": ["seq3"], "x": -25, "y": -25, "width": 50, "height": 50, "volume":0},
+{"sources": ["seq4"], "x": 25, "y": -25, "width": 50, "height": 50, "volume":0}
 ]
 ```
 
