@@ -77,11 +77,11 @@ Colors are handled as strings, formatted as:
  * start (0): sequence start time:  
   * positive number: offset in seconds from current clock  
   * negative number: sequence is not active  
-  - otherwise date or `now`.  
+  * otherwise: date or `now`  
  * stop (0): sequence stop time:  
   * positive number greater than `start`: offset in seconds from current clock  
   * negative number or less than `start`: sequence will stop only when over  
-  * otherwise: date or `now`.  
+  * otherwise: date or `now`  
  * transition (null): a `transition` object to apply between sources of the sequence  
  * seq ([]): array of one or more `source` objects  
   
@@ -128,7 +128,7 @@ When launching child process, the input filter is created first and the child pr
 __Warning: when launching child process directly (e.g. `in="ffmpeg ..."`), any relative URL used in `in` must be relative to the current working directory.__  
   
 ## 2D transformation  
-### Common properties for `group` and `group` objects  
+### Common properties for `group` and `scene` objects  
   
 * active (true): indicate if the object is active or not. An inactive object will not be refreshed nor rendered  
 * x (0): horizontal translation  
@@ -144,7 +144,7 @@ __Warning: when launching child process directly (e.g. `in="ffmpeg ..."`), any r
 * hskew (0): horizontal skewing factor to apply to the scene  
 * vskew (0): vertical skewing factor to apply to the scene  
 * zorder (0): display order of the scene or of the offscreen group (ignored for regular groups)  
-* untransform (false): if true, reset current matrix to identity before computing matrix  
+* untransform (false): if true, reset parent tree matrix to identity before computing matrix  
 * mxjs (null): JS code for matrix evaluation  
   
 ### Coordinate System  
@@ -152,11 +152,11 @@ __Warning: when launching child process directly (e.g. `in="ffmpeg ..."`), any r
 Each group or scene is specified in a local coordinate system for which {0,0} represents the center.  
 The local transformation matrix is computed as `rotate(cx, cy, rotation)` * `hskew` * `vskew` * `scale(hscale, vscale)` * `translate(x, y)`.  
   
-The default unit system (`rel`) is relative to the current established reference:  
-- by default, the reference is `{output_width, output_height}`, the origin {0,0} being the center of the output frame   
-- any group with `reference=true`, `width>0` and `height>0` espablishes a new reference `{group.width, group.height}`  
+The default unit system (`rel`) is relative to the current established reference space:  
+- by default, the reference space is `{output_width, output_height}`, the origin {0,0} being the center of the output frame   
+- any group with `reference=true`, `width>0` and `height>0` establishes a new reference space `{group.width, group.height}`  
   
-A reference `R`, relative coordinates are interpreted as follows:  
+Inside a reference space `R`, relative coordinates are interpreted as follows:  
 - For horizontal coordinates, 0 means center, -50 means left edge (`-R.width/2`), 50 means right edge (`+R.width/2`).  
 - For vertical coordinates, 0 means center, -50 means bottom edge (`-R.height/2`), 50 means top edge (`+R.height/2`).  
 - For `width`, 100 means `R.width`.  
@@ -189,7 +189,7 @@ The code specified in `mxjs` can modify the following variables:
   
 The current scene object is exposed with the name `scene`. Results are undefined if  `mxjs` code modifies this object.  
 All scene and group properties are available. Additional variables:  
-* scene.current_depth: for groups with use, indicate the recursion level of the use  
+* scene.current_depth: for groups with `use`, indicate the recursion level of the used element. A value of 0 inidcates this is a direct render of the element, otheriwse it is a render through `use`  
   
 ## Grouping  
 ### Properties for `group` objects  
@@ -204,19 +204,19 @@ All scene and group properties are available. Additional variables:
   * dual: same as `color` but allows group to be displayed  
 * scaler (1): when opacity or offscreen rendering is used, offscreen canvas size is divided by this factor (>=1)  
 * back_color ('none'): when opacity or offscreen rendering is used, fill offscreen canvas with the given color.  
-* width (-1): when opacity or offscreen rendering is used, limit offscreen width to given value  
-* height (-1): when opacity or offscreen rendering is used, limit offscreen height to given value  
+* width (-1): when opacity or offscreen rendering is used, limit offscreen width to given value (see below)  
+* height (-1): when opacity or offscreen rendering is used, limit offscreen height to given value (see below)  
 * use (null): id of group or scene to re-use  
 * use_depth (-1): number of recursion allowed for the used element, negative means global max branch depth as indicated by `maxdepth`  
 * reverse (false): reverse scenes order before draw  
-* reference (false): group acts as reference for relative coordinate of children nodes   
+* reference (false): group is a reference space for relative coordinate of children nodes   
   
 ### Notes  
   
 The maximum depth of a branch in the scene graph is `maxdepth` (traversing aborts after this limit).  
   
 In offscreen mode, the bounds of the enclosed objects are computed to allocate the offscreen surface, unless `width` and  `height` are both greater or equal to 0.  
-Enforcing offscreen size is usefull when generating textures for later effects.  
+Enforcing offscreen size is useful when generating textures for later effects.  
   
 Offscreen rendering is always done in software.  
   
@@ -228,11 +228,11 @@ When enforcing `width` and `height` on a group with `opacity<1`, the display may
 * id (null): scene identifier  
 * js ('shape'): scene type, either builtin (see below) or path to a JS module, cannot be animated or updated  
 * sources ([]): list of identifiers of sequences or offscreen groups used by this scene, cannot be animated or updated  
-* width (-1): width of the scene, -1 means output video width (regardless of `units` value)  
-* height (-1): height of the scene, -1 means output video height (regardless of `units` value)  
+* width (-1): width of the scene, -1 means reference space width  
+* height (-1): height of the scene, -1 means reference space height  
 * mix (null): a `transition` object to apply if more than one source is set, ignored otherwise  
 * mix_ratio (-1): mix ratio for transition effect, <=0 means first source only, >=1 means second source only  
-* volume (1.0): audio volume (0: silence, 1: input volume), this value is not clamped.  
+* volume (1.0): audio volume (0: silence, 1: input volume), this value is not clamped by the mixer.  
 * fade ('inout'): indicate how audio should be faded at scene activate/deactivate:  
   * in: audio fade-in when playing first frame after scene activation  
   * out: audio fade-out when playing last frame at scene activation  
@@ -253,7 +253,7 @@ Properties for `transition` objects:
 * id (null): transition identifier  
 * type: transition type, either builtin (see below) or path to a JS module  
 * dur: transition duration (transitions always end at source stop time). Ignored if transition is specified for a scene `mix`.  
-* fun (null): JS code modifying the ratio effect called `ratio`, eg `fun="ratio = ratio*ratio;"`  
+* fun (null): JS code modifying the ratio effect called `ratio` (e.g. `fun="ratio = ratio*ratio;"`)  
 - any other property exposed by the underlying transition module.  
   
 ### Notes  
@@ -295,7 +295,7 @@ Currently, only `scene`, `group` and `transition` objects can be modified throug
 ## Filter configuration  
 The playlist may specify configuration options of the filter, using a root object of type 'config':  
 - property names are the same as the filter options  
-- property values are given in the native type, or as strings (fractions, vectors, enums)  
+- property values are given in the native type, or as strings for fractions (format `N/D`), vectors (format `WxH`) or enums  
 - each declared property overrides the filter option of the same name (whether default or set at filter creation)  
   
 A configuration object in the playlist is only parsed when initially loading the playlist, and ignored when reloading it.  
@@ -303,7 +303,7 @@ A configuration object in the playlist is only parsed when initially loading the
 The following additional properties are defined for testing:  
 * reload_tests([]): list of playlists to reload  
 * reload_timeout(1.0): timeout in seconds before playlist reload  
-* reload_loop (0): number of times to repeat the reload tests (not including orignal playlist which is not reloaded)  
+* reload_loop (0): number of times to repeat the reload tests (not including original playlist which is not reloaded)  
   
 ## Playlist modification  
 The playlist file can be modified at any time.  
@@ -384,7 +384,7 @@ Example
 # Scene modules  
   
 ## Scene `mask`  
-This scene sets the canvas alpa mask mode.  
+This scene sets the canvas alpha mask mode.  
   
 The canvas alpha mask is always full screen.  
   
@@ -396,7 +396,7 @@ Options:
   * on: mask is enabled, further draw operations will take place on mask  
   * use: mask is enabled, further draw operations will be filtered by mask  
   * use_inv: mask is enabled, further draw operations will be filtered by 1-mask  
-  * rec: mask is in record mode, further draw operations will be drawn on output and will set mask avlue to 0   
+  * rec: mask is in record mode, further draw operations will be drawn on output and will set mask value to 0   
    
 
 ## Scene `clear`  
@@ -404,7 +404,7 @@ This scene clears the canvas area covered by the scene with a given color.
   
 The default clear color of the mixer is `black`.  
   
-The clear area is always axis-aligned in output frame, so when skew/rotation are present, the axis-aligned bounding box of the scene area will be cleared.  
+The clear area is always axis-aligned in output frame, so when skew/rotation are present, the axis-aligned bounding box of the transformed scene area will be cleared.  
   
 Options:  
 * color ('none'): clear color  
@@ -412,17 +412,17 @@ Options:
 ## Scene `clip`  
 This scene resets the canvas clipper or sets the canvas clipper to the scene area.  
   
-The clipper is always axis-aligned in output frame, so when skew/rotation are present, the axis-aligned bounding box of the clipper will be used.  
+The clipper is always axis-aligned in output frame, so when skew/rotation are present, the axis-aligned bounding box of the transformed clipper will be used.  
   
-Clippers are handled through a stack, reseting the cliper pops the stack and restores previous clipper.  
+Clippers are handled through a stack, resetting the clipper pops the stack and restores previous clipper.  
 If a clipper is already defined when setting the clipper, the clipper set is the intersection of the two clippers.  
   
 Options:  
 * reset (false): if set, reset clipper otherwise set it to scene position and size  
-* stack (true): if false, clipper is set/reset independently of the clipper stack (no itersection, no push/pop of the stack)  
+* stack (true): if false, clipper is set/reset independently of the clipper stack (no intersection, no push/pop of the stack)  
 
 ## Scene `shape`  
-The default scene handler can be used to setup a shape, its outline and specify the fill and strike modes.  
+This scene can be used to setup a shape, its outline and specify the fill and strike modes.  
 Supported shapes include:  
 - a variety of rectangles, ellipse and other polygons  
 - custom paths specified from JS  
@@ -441,7 +441,7 @@ All options can be updated at run time.
 The module accepts 0, 1 or 2 sequences as input.  
   
 Color replacement operations can be specified for base scenes using source videos by specifying the `replace` option. The replacement source is:  
-- the image data if `img` is set, potentially altered using `keep_ar_rep`, `txmx_rep` and `cmx_rep` options  
+- the image data if `img` is set, potentially altered using `*_rep` options  
 - otherwise a linear gradient if `fill=linear` or a radial gradient if `fill=radial` (NOT supported in GPU mode, use an offscreen group for this).  
   
 __Warning: Color replacement operations cannot be used with transition or mix effects.__  
@@ -597,7 +597,7 @@ Options:
 # Transition modules  
   
 ## Transition `gltrans` - GPU only  
-This transition module wraps gl-transitions, see https://gl-transitions.com/  
+This transition module wraps gl-transitions, see https://gl-transitions.com/ and `gpac -h avmix:gltrans` for builtin transitions  
 Options:  
 * fx (''): effect name for built-in effects, or path to gl-transition GLSL file  
 
@@ -625,9 +625,9 @@ Options:
 This transition performs cross-fade of source videos  
 
 ## Transition `fade` - software/GPU  
-This transition performs fade to color of source videos  
+This transition performs fade to/from color of source videos  
 Options:  
-* color ('black'): color to fade to  
+* color ('black'): fade color  
   
 
 # Options    

@@ -12,4 +12,5 @@ This filter reaggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in 
 # Options    
   
 <a id="tiledrop">__tiledrop__</a> (uintl, default: __, updatable): specify indexes of tiles to drop  
+<a id="ttimeout">__ttimeout__</a> (uint, default: _10000_, updatable): number of milliseconds to wait until considering a tile packet lost, 0 waits forever  
   

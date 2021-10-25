@@ -90,7 +90,7 @@ gpac -i mosaic://URL1:URL2 vout
 <a id="sclock">__sclock__</a> (bool, default: _false_, updatable): force synchronizing all streams on a single clock  
 <a id="sgaze">__sgaze__</a> (bool, default: _false_, updatable): simulate gaze events through mouse  
 <a id="ckey">__ckey__</a> (uint, default: _0_, updatable): color key to use in windowless mode (0xFFRRGGBB). GPAC currently does not support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of the output, if supported  
-<a id="timeout">__timeout__</a> (uint, default: _10000_, updatable): timeout in ms after which a source is considered dead  
+<a id="timeout">__timeout__</a> (uint, default: _10000_, updatable): timeout in ms after which a source is considered dead (0 disable timeout)  
 <a id="fps">__fps__</a> (frac, default: _30/1_, updatable): simulation frame rate when animation-only sources are played (ignored when video is present)  
 <a id="timescale">__timescale__</a> (uint, default: _0_, updatable): timescale used for output packets when no input video pid. A value of 0 means fps numerator  
 <a id="autofps">__autofps__</a> (bool, default: _true_): use video input fps for output. If no video or not set, uses [fps](#fps). Ignored in player mode  
@@ -100,7 +100,7 @@ gpac -i mosaic://URL1:URL2 vout
 <a id="mode2d">__mode2d__</a> (enum, default: _defer_, updatable): specify whether immediate drawing should be used or not  
 * immediate: the screen is completely redrawn at each frame (always on if passthrough mode is detected)  
 * defer: object positioning is tracked from frame to frame and dirty rectangles info is collected in order to redraw the minimal amount of the screen buffer  
-* debug: only renders changed areas, reseting other areas  
+* debug: only renders changed areas, resetting other areas  
 Whether the setting is applied or not depends on the graphics module and player mode  
   
 <a id="amc">__amc__</a> (bool, default: _true_): audio multichannel support; if disabled always downmix to stereo. Useful if the multichannel output does not work properly  
