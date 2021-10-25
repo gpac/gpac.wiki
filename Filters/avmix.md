@@ -75,13 +75,13 @@ Colors are handled as strings, formatted as:
  * id (null): sequence identifier  
  * loop (0): number of loops for the sequence (0 means no loop, -1 will loop forever)  
  * start (0): sequence start time:  
-  * positive number: offset in seconds from current clock  
-  * negative number: sequence is not active  
-  * otherwise: date or `now`  
+   * positive number: offset in seconds from current clock  
+   * negative number: sequence is not active  
+   * otherwise: date or `now`  
  * stop (0): sequence stop time:  
-  * positive number greater than `start`: offset in seconds from current clock  
-  * negative number or less than `start`: sequence will stop only when over  
-  * otherwise: date or `now`  
+   * positive number greater than `start`: offset in seconds from current clock  
+   * negative number or less than `start`: sequence will stop only when over  
+   * otherwise: date or `now`  
  * transition (null): a `transition` object to apply between sources of the sequence  
  * seq ([]): array of one or more `source` objects  
   
