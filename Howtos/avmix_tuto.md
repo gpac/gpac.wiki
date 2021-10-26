@@ -103,8 +103,10 @@ In the previous example, a default scene was created when loading the playlist. 
 ]
 ```
 
-Ddimensions and coordinates are given in percent of the output size, the center of the scene being the center of the output frame. 
-_Note A sequence not attached with a scene will not be visible nor played, even if active._
+Dimensions and coordinates are given in percent of the output size, the origin `{x=0,y=0}` of the scene being the center of the output frame. 
+
+_Note_
+A sequence not attached with a scene will not be visible nor played, even if active.
 
 Now let's add :
 - a logo
@@ -128,6 +130,7 @@ Now let's add :
 
 For more information on the default `shape` scene and its multiple capabilities, see [gpac -h avmix:shape](avmix#scene-shape).
  
+In the following examples, we always use [relative coordinates system](avmix#coordinate-system), but you can also specify coordinates and dimensions in pixels using [`units` property](avmix#common-properties-for-group-and-scene-objects).
 
 ## Animating a scene
 
@@ -142,11 +145,7 @@ Let's move our logo and blink our text !
 
 ```
 [
-{ "id": "seq1", "seq":
- [
-  { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5}
- ]
-},
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ]},
 {"js": "clear", "color": "cyan"},
 {"sources": ["seq1"], "x": -5, "y": 5, "width": 90, "height": 90, "rx":10, "ry":"x"},
 {"id": "logo", "x": 45, "y": 40, "width": 10, "height": "width", "img":"logo.png", "alpha":0.5},
@@ -167,6 +166,7 @@ If you need to animate multiple targets with the same value, simply add more tar
  
 ## Grouping scenes
 
+### Transforming multiple scenes
 It can be tedious to apply the same transformation (matrix, active, ...) on a subset of the scenes, as you will need to update many parameters in a timer for example.
 The simplest way to do this is to group scenes together, and transform the group.
 
@@ -177,11 +177,7 @@ The following animates:
 
 ```
 [
-{ "id": "seq1", "seq":
- [
-  { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5}
- ]
-},
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 {"js": "clear", "color": "cyan"},
 {"id":"v1", "sources": ["seq1"], "x": -5, "y": 5, "width": 90, "height": 90, "rx":10, "ry":"x"},
 
@@ -203,12 +199,15 @@ The following animates:
 }
 ```
 
+### Group opacity
 
-Grouping is also useful when you define an overaly composed of several shapes, and you need to use global transparency on this overlay. A group with `opacity` less than 1 will be rendered offscreen and
-drawn with the desired alpha value: 
+Grouping is also needed when you define an overaly composed of several shapes and want a global transparency on this overlay; in such cases, setting alpha on each scene will not achieve the same result, as objects will blend over the previously drawn canvas.
+
+A group with `opacity` less than 1 will be rendered offscreen and drawn with the desired alpha value: 
 
 ```
-[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 {"id":"v1", "sources": ["seq1"]},
 
 {"id": "gr1", "y": -45, "opacity": 0.5, "scenes": [
@@ -218,10 +217,11 @@ drawn with the desired alpha value:
 ]}
 ]
 ```
-You can also use the `scaler` property to change the offscreen resolution of the group, to create a blur effect, here combined with opacity changing: 
+You can also use the `scaler` property to change the offscreen resolution of the group, to create a pixelated effect, here combined with opacity changing: 
 
 ```
-[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 {"id":"v1", "sources": ["seq1"]},
 
 {"id": "gr1", "y": -45, "opacity": 0.5, "scenes": [
@@ -234,25 +234,43 @@ You can also use the `scaler` property to change the offscreen resolution of the
 	{"values": [1, 20, 1], "targets": ["gr1@scaler"] },
 	{"values": [1, 0, 1], "targets": ["gr1@opacity"] }
 ] }
-
 ]
 ```
 
+### Group or scene re-use
 
-A group object is also useful to re-use an existing scene or group in a different transformation hierarchy. The following example shows a simple fractal pattern with 20 recursions:
+A group object can act as a re-use of an existing scene or group in a different transformation hierarchy, through the `use` property. In case this reuse result in a recursive draw, the `use_depth` property allows you to control how many recursions shall be drawn.
+ 
+The following example shows a simple fractal pattern with 20 recursions:
 
 ```
-[ { "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 {"id":"v1", "sources": ["seq1"]},
 
 {"id": "gr1", "scenes": [
 {"width": 20, "height": "width", "fill":"none", "line_color": "red", "line_width": 2},
 {"use": "gr1", "vscale":0.85, "hscale":0.85, "rotation":10, "use_depth": 20}
 ]}
+]
 ```
+
+This works with video scenes too:
+
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{"id": "gr1", "scenes": [
+{"id":"v1", "sources": ["seq1"]},
+{"use": "gr1", "vscale":0.85, "hscale":0.85, "rotation":10, "use_depth": 20}
+]}
+]
+```
+
 
  
 ## Media Sequences
+### Transitions
 
 You will at some point need to chain some videos. AVMix handles this through `sequence` objects describing how sources are to be chained.
 Sequences are designed to:
@@ -275,7 +293,7 @@ For example, to create a sequence repeated twice with two source and a cross-fad
 ]
 ```
 
-## Sequence Mixing
+### Mixing
 
 There are many cases where one needs to mix videos running in parallel with a given amount of mix effect.
 AVMix handles this by allowing scenes to use more than one sequence as input, and mix the videos from these sequences.
@@ -504,3 +522,4 @@ To update a transition on a sequence:
 { "replace": "seq1@transition", "with": {"type": "fade", "color": "white"}}
 ]
 ```
+
