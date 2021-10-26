@@ -523,3 +523,133 @@ To update a transition on a sequence:
 ]
 ```
 
+## Offscreen groups
+
+Groups can be defined to be offscreen and reused later on. 
+Offscreen groups are only redrawn whenever a change in the child scene happens.
+
+There are two common places where an offscreen group can be used, as detailed below.
+In both cases, the offscreen group is handled as a regular sequence for texturing and will follows parent coordinate systemes transformations.
+
+### As input source to a scene
+By listing the offscreen group ID in the `sources` array of a scene, you instruct the scene to use the offscreen group as if it was a sequence.
+This allows applying transition effects between a video source and an offscreen source.
+
+ 
+
+The following shows a cross-fade between the two:
+
+```
+[
+{ "id": "seq1", "loop": 1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+
+{"id": "gr1", "offscreen":"color", "width": 20, "height": 20, "reference": true, "scenes": [
+{"width": 100, "height": 100, "fill":"white"},
+{"y": -40, "width": 90, "height": 20, "fill":"red"},
+{"width": 100, "height": 40, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+]},
+
+{"id":"v1", "sources": ["seq1", "gr1"], "mix": {"type":"mix"}, "mix_ratio":0.5 },
+
+
+{ "start": 0, "loop": true, "dur":2, "keys": [0, 0.5, 1], "anims": [
+	{"values": [1, 0, 1], "targets": ["v1@mix_ratio"] }
+] }
+
+]
+```
+
+Note that we change the reference coordinate system in this example, so that scenes in the offscreen group are given in percent of the group offscreen size and not in percent of the ouput frame size. 
+
+In this mode, the texturing parameters used by the offscreen group are the same as the ones applying to a regular sequence.
+
+### As additional input to scene modules
+
+The [shape](avmix#scene-shape) module allows specifying a replacement image  `img`  along with some replacement operations  `replace`. The image can be a sequence or an offscreen group. 
+
+ 
+The following shows a cross-fade of two inputs using an offscreen group in alphagrey color mode as the source for alpha blending value:
+
+```
+[
+{ "id": "seq1", "loop": 1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "seq2", "loop": 1, "seq": [ { "src": [{"in": "media2.mp4"}], "start": 0, "stop": 10} ] },
+
+{"id": "gr1", "offscreen":"mask", "width": 20, "height": 20, "reference": true, "scenes": [
+	{"id": "b1", "width": 100, "height": 100, "fill":"white"},
+	{"y": -40, "width": 90, "height": 20, "fill":"red"},
+	{"width": 100, "height": 40, "text": ["Super Text"], "size": 50, "align": "center", "fill": "black"}
+]},
+
+{"id":"v1", "sources": ["seq1", "seq2"], "img": "gr1", "replace":"xa"},
+
+
+{ "start": 0, "loop": true, "dur":2, "keys": [0, 0.5, 1], "anims": [
+	{"values": [1, 0, 1], "targets": ["b1@alpha"] }
+] }
+]
+```
+In this mode, the texturing parameters used by the offscreen group can be modified using the properties `*_rep`of the shape object.
+
+
+## Masking
+
+AVMix can use a global alpha mask (covering the entire output frame) for draw operations, through the [mask](avmix#scene-mask) scene module.
+
+This differs from using an offscreen group as an alpha operand input to [shape](avmix#scene-shape) as discussed above as follows:
+- the mask is global and not subject to any transformation
+- the mask is always cleared at the begining of a frame
+- the mask is only one alpha channel
+- the mask operations can be accumulated between draws
+
+The following example shows using a mask in regular mode:
+- enable and clear mask
+- draw a circle with alpha 0.4
+- use mask and draw video, which will be blended only where the circle was drawn using alpha= 0.4
+- enable mask without clearing
+- draw the same circle at the same place with alpha 0.4, resulting in composite alpha of 0.8
+- draw the same circle next to first one with alpha 0.4, resulting in composite alpha of 0.4
+- use mask and draw second, which will be blended only where the circles were drawn with different alpha
+
+
+```
+[
+{ "id": "seq1", "loop": 1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "seq2", "loop": 1, "seq": [ { "src": [{"in": "media2.mp4"}], "start": 0, "stop": 10} ] },
+
+{"js":"mask", "mode":"on"},
+{"id": "b1", "x": -25, "width": 50, "height": "width", "shape":"ellipse", "fill": "white", "alpha": 0.4},
+
+{"js":"mask", "mode":"use"},
+{"sources": ["seq1"]},
+
+{"js":"mask", "mode":"onkeep"},
+{"use": "b1"},
+{"x": 50, "use": "b1"},
+
+{"js":"mask", "mode":"use"},
+{"sources": ["seq2"]}
+]
+```
+
+
+The mask can also be updated while drawing using a record mode. In this mode, the mask acts as a binary filter, any pixel drawn to the mask will no longer get drawn.
+
+The following draws:
+- an ellipse with first video at half opacity, appearing blended on the background
+- the entire second video at full opacity, which will only appear where mask was not set
+
+```
+[
+{ "id": "seq1", "loop": 1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "seq2", "loop": 1, "seq": [ { "src": [{"in": "media2.mp4"}], "start": 0, "stop": 10} ] },
+
+{"js":"clear", "color":"cyan"},
+
+{"js":"mask", "mode":"rec"},
+{"sources": ["seq1"], "x": -25, "width": 50, "height": 50, "shape":"ellipse", "alpha": 0.5},
+
+{"js":"mask", "mode":"use"},
+{"sources": ["seq2"]}
+]
+```
