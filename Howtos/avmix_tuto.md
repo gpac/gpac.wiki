@@ -360,7 +360,6 @@ Let's load the following
 [
 { "id": "seq1", "start": -1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
 { "id": "scene1", "sources": ["seq1"]}
-]}
 ]
 ```
 
@@ -496,7 +495,7 @@ In this example, the generic process is gpac, delivering over a pipe an MPEG-2 T
 
 A playlist can be modified through updates, in order to avoid reloading a complete playlist for simple modifications.
 
-To simplify the workflow, the playlist update is done through a dedicated files, so that you only update the playlist for consequent changes such as adding a new media or a new scene.
+To simplify the workflow, the playlist update is done through a dedicated file, so that you only update the playlist for consequent changes such as adding/removig  media, scene and groups.
 
 Updates file is specified by the `updates` option of the filter, and reloaded whenever modified.
 
@@ -522,6 +521,87 @@ To update a transition on a sequence:
 { "replace": "seq1@transition", "with": {"type": "fade", "color": "white"}}
 ]
 ```
+
+## Scripting
+### Simple scripting
+
+It is possible to embed scripts to be executed, either at each frame or on a script-driven timeout.
+
+
+```
+[
+{ "id": "seq1", "start": -1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "s1", "sources": ["seq1"]}
+
+{ "script": "file.js"}
+]
+```
+
+This will load the content of `file.js` and execute it. The `script` objects are designed for very simple scripts, with no possible function definitions and module import.
+
+Now let's code the script. Globals used for most scripts are explained in [gpac -h avmix:playlist](avmix#scripts).
+Our script changes a scene rotation every 2.5 seconds.
+
+```
+//get a scene
+let s = get_scene("s1");
+//get current rotation value
+let rot = s.get("rotation");
+rot += 10;
+if (rot>360) rot=0;
+//set new rotation value
+s.set("rotation", rot);
+//ask to be updated in 2.5 seconds
+return 2.5;
+```
+
+### Complex scripting
+
+If your script requires external modules and performs quite complex things, you will need to use a JS scene module not drawing anything.
+
+```
+[
+{ "id": "seq1", "start": -1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "s1", "sources": ["seq1"]}
+
+{ "js": "mymodule.js"}
+]
+```
+
+The `mymodule.js` script will need to export a `load` function returning an object implementing a `update` function. All other callbacks are not needed if you don't draw.
+ 
+```
+//content of mymodule.js
+import {XMLHttpRequest} from 'xhr'
+
+export function load() { return {
+
+rot: 0,
+next: 0,
+
+update: function()
+{
+//manage how often you want to perform our tasks, here only once every 2 seconds
+if (this.next>video_time) return 0;
+this.next += 2*video_timescale;
+
+print('In callback !');
+//do your logic here, XHR and co - here we force rotation on scene 's1'
+
+this.rot += 10;
+if (rot>360) rot=0;
+//set new rotation value
+let s = get_scene("s1").set("rotation", rot);
+
+//always return 0 meaning "don't draw scene"
+return 0;
+}
+
+
+}; }
+
+```
+ 
 
 ## Offscreen groups
 
