@@ -495,7 +495,7 @@ In this example, the generic process is gpac, delivering over a pipe an MPEG-2 T
 
 A playlist can be modified through updates, in order to avoid reloading a complete playlist for simple modifications.
 
-To simplify the workflow, the playlist update is done through a dedicated file, so that you only update the playlist for consequent changes such as adding/removig  media, scene and groups.
+To simplify the workflow, the playlist update is done through a dedicated file, so that you only update the playlist for consequent changes such as adding/removing media, scene and groups.
 
 Updates file is specified by the `updates` option of the filter, and reloaded whenever modified.
 
@@ -602,6 +602,63 @@ return 0;
 
 ```
  
+Your module can also control the playlist through several functions:
+- remove_element(id_or_elem): removes a scene, group or sequence from playlist
+- parse_element(JSON_obj): parses a root JSON object and add to the playlist
+- parse_scene(JSON_obj, parent_group): parses a scene from its JSON object and add it to parent_group, or to root if parent_group is null
+- parse_group(JSON_obj, parent_group): parses a group from its JSON object and add it to parent_group, or to root if parent_group is null
+- reload_playlist(JSON_obj): parses a new playlist from its JSON object. If the calling scene is no longer in the resulting scene tree, it will be added to the root of the scene tree.
+
+__Warning All these functions MUST be called from within the `update()` function.__
+
+
+````
+//resets a playlist to empty, but our module update() function will still be called after that
+reload_playlist([]);
+
+//reloads a playlist to something different
+reload_playlist(
+[
+	//new sequence
+	{"id": "seq2", "start": 0, "loop": -1, "seq": [ {"src": [{"in": "media2.mp4", "media":"v"}] } ]},
+	//new scene
+	{"id": "s1", "sources": ["seq2"], "width": 60, "height": 60, "shape": "ellipse"}
+]);
+
+//remove a sequence: the associated scene will no longer display the video
+remove_element("seq1");
+
+//insert a sequence with same ID as removed one: the associated scene will now display the new sequence
+let seq = {"id": "seq1", "start": 0, "loop": -1, "seq": [ {"src": [{"in": "media2.mp4", "media":"v"}]} ]};
+parse_playlist_element(seq);
+
+
+//removes a scene
+remove_element("s1");
+
+//insert a scene in a given group, using an already running sequence
+let scene_json = {"id": "s1", "sources": ["seq1"], "width": 60, "height": 60, "shape": "ellipse"};
+let g = get_group("g1");
+let new_scene = parse_scene(scene_json, g);
+//if needed, move new_scene at desired location in g.scenes
+````
+
+A script can also modify elements of a playlist.
+- Scene and group objects can be retrieved using `get_scene` and `get_group`, and properties can be accessed through `elt.get('propName')` and set through `elt.set('propName', value)`.
+- Other elements cannot be directly access, but their properties can be queried and updated: 
+  - use  `query_element(id, 'propName')` to query a property value on an element (returns property if success, undefined otherwise). The returned property shall not be modified.
+  - use  `update_element(id, 'propName', value)` to modify a property (returns true if success, false otherwise).
+
+Note that the `update_element` and  `query_element` functions can also be used on groups and scenes.
+
+For example, to pause and resume a timer with ID `t1`, use
+```
+//pauses the timer
+update_element('t1', 'pause', true);
+//resumes the timer
+update_element('t1', 'pause', false);
+``` 
+
 
 ## Offscreen groups
 
@@ -639,7 +696,7 @@ The following shows a cross-fade between the two:
 ]
 ```
 
-Note that we change the reference coordinate system in this example, so that scenes in the offscreen group are given in percent of the group offscreen size and not in percent of the ouput frame size. 
+Note that we change the reference coordinate system in this example, so that scenes in the offscreen group are given in percent of the group offscreen size and not in percent of the output frame size. 
 
 In this mode, the texturing parameters used by the offscreen group are the same as the ones applying to a regular sequence.
 
@@ -678,7 +735,7 @@ AVMix can use a global alpha mask (covering the entire output frame) for draw op
 
 This differs from using an offscreen group as an alpha operand input to [shape](avmix#scene-shape) as discussed above as follows:
 - the mask is global and not subject to any transformation
-- the mask is always cleared at the begining of a frame
+- the mask is always cleared at the beginning of a frame
 - the mask is only one alpha channel
 - the mask operations can be accumulated between draws
 
