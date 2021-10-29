@@ -823,7 +823,7 @@ If you need to modify something other than group or scene:
 ```
 {"watch": "s1@x", "target": "update_element('timer', 'loop',  (x<0) ? false : true);"},
 ```
-This will pause the timer `timer` whener the x coordinate of `s1` is greater than 0, and resume the timer otherwise.
+This will pause the timer `timer` whenever the x coordinate of `s1` is greater than 0, and resume the timer otherwise.
 
 
 As indicated in the scripting section, you can also add watcher redirecting to module functions, using `target=moduleID.function` syntax:
