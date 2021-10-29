@@ -790,3 +790,66 @@ The following draws:
 {"sources": ["seq2"]}
 ]
 ```
+
+
+## Monitoring changes
+
+AVMix allows for simple monitoring of changes in the scene tree. Any property that can be animated or updated can be monitored through object called `watchers`.
+
+The simplest usage of a watcher is to forward a property to another object property, typically for translations and such
+
+```
+[
+{ "id": "seq1", "loop": 1, "seq": [ { "src": [{"in": "media.mp4"}], "start": 1, "stop": 5} ] },
+{ "id": "seq2", "loop": 1, "seq": [ { "src": [{"in": "media2.mp4"}], "start": 0, "stop": 10} ] },
+
+{"js":"clear", "color":"cyan"},
+
+{"id":"s1", "sources": ["seq1"], "x": -25, "width": 100, "height": 10, "shape":"ellipse", "alpha": 0.5},
+{"id":"s2","sources": ["seq2"]},
+
+{"watch": "s1@x", "target": "s2@x"},
+{"watch": "s1@y", "target": "s2@y"}
+]
+```
+In this example, any modification to `s1.x` (resp `s1.y`) through timers, playlist update or other JS code will automatically copy the values to  `s2.x` (resp `s2.y`) .
+
+If you want to modify the value, simply use a script instead of a builtin target:
+
+```
+{"watch": "s1@x", "target": "get_scene('s2').set('x', value/2);"},
+```
+If you need to modify something other than group or scene:
+```
+{"watch": "s1@x", "target": "update_element('timer', 'loop',  (x<0) ? false : true);"},
+```
+This will pause the timer `timer` whener the x coordinate of `s1` is greater than 0, and resume the timer otherwise.
+
+
+As indicated in the scripting section, you can also add watcher redirecting to module functions, using `target=moduleID.function` syntax:
+
+```
+{"id": "mod", "js": "mymod.js"},
+{"watch": "s1@x", "target": "mod.on_x"},
+```
+And in `mymod.js`:
+
+```
+export function load() { return {
+
+update: function()
+{
+return 0;
+},
+
+//the function is called with uses 3 arguments: the first one is the value, the second is the ID of the watched object, the third the property name
+on_x: function(value)
+{
+print('x changed to ' + x);
+return 0;
+}
+
+}; }
+
+```
+
