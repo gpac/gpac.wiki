@@ -40,7 +40,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="fullscreen">__fullscreen__</a> (bool, default: _false_, updatable): use fullscreen  
 <a id="buffer">__buffer__</a> (uint, default: _100_): set playout buffer in ms  
 <a id="mbuffer">__mbuffer__</a> (uint, default: _0_): set max buffer occupancy in ms (if less than buffer, use buffer)  
-<a id="rbuffer">__rbuffer__</a> (uint, default: _0_, updatable): rebuffer trigger in ms (if 0 or more than buffer, disable rebuffering  
+<a id="rbuffer">__rbuffer__</a> (uint, default: _0_, updatable): rebuffer trigger in ms (if 0 or more than buffer, disable rebuffering)  
 <a id="dumpframes">__dumpframes__</a> (uintl): ordered list of frames to dump, 1 being first frame - see filter help. Special value 0 means dump all frames  
 <a id="out">__out__</a> (str, default: _dump_): radical of dump frame filenames. If no extension is provided, frames are exported as $OUT_%d.PFMT  
 <a id="owsize">__owsize__</a> (v2di): output window size (readonly)  

@@ -263,12 +263,24 @@ Example
 ```
 src=video.264.mp4 @ reframer dst=dump.mp4
 ```  
-This will link src `file.mp4` PID (type `file`) to dst `dump.mp4` filter (type `file`) because dst has no sourceID and therefore will accept input from src. Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
+This will link src `file.mp4` PID (type `file`) to dst `dump.mp4` filter (type `file`) because dst has no sourceID and therefore will accept input from src with the same format (extension or mime). Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
 Example
 ```
 src=file.mp4 reframer @ dst=dump.mp4
 ```  
 This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remultiplexing of the source file.  
+  
+An exception is made for destinations: if at least one option set on the destination is not an option of that destination filter, the destination filter will not accept files as input, potentially forcing a demultiplexing of the source.  
+Example
+```
+src=file.mp4 dst=dump.mp4:mode=frag
+```  
+This will prevent direct connection of PID of type `file` to dst, remuxing the file.  
+Example
+```
+src=file.mp4 dst=dump.mp4
+```  
+This will result in a direct file copy.  
   
 _Note: the linker will prevent cycles in the graph, and a given filter can never have the same PID connected twice as an input, whether directly or through a filter chain._  
 

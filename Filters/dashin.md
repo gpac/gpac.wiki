@@ -168,4 +168,5 @@ It is therefore not recommended for sessions stored/generated on local storage t
 * on: use MPD chaining once over, fallback if MPD load failure  
 * error: use MPD chaining once over or if error (MPD or segment download)  
   
+<a id="asloop">__asloop__</a> (bool, default: _false_): when auto switch is enabled, iterates back and forth from highest to lowest qualities  
   

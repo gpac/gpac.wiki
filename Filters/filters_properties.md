@@ -476,6 +476,7 @@ prores,ap4h | ProRes Video 4444
 ffmpeg | FFMPEG unmapped codec    
 tmcd | QT TimeCode    
 vvc,266,h266 | VVC Video    
+vvs1 | VVC Subpicture Video    
 usac,xheaac | xHEAAC / USAC Audio    
 v210 | v210 YUV 422 10 bits    
 
