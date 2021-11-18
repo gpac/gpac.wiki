@@ -3,13 +3,13 @@
 
 # Foreword
 
-This page contains one-liners illustarting the many possibilities of GPAC filters architecture. For a more detailed information, it is highly recommended that you read:
+This page contains one-liners illustrating the many possibilities of GPAC filters architecture. For a more detailed information, it is highly recommended that you read:
 - the [general concepts](filters_general) page 
 - the [gpac application](gpac_general)  help
 
-To get a better understanding of each command illustraed in this case, it is recomended
+To get a better understanding of each command illustrated in this case, it is recommended
 - run the same command with `-graph` specified to see the filter graph associated
-- read the help of the diffferent filters in this graph using `gpac -h filter_name`
+- read the help of the different filters in this graph using `gpac -h filter_name`
 
 Whenever an option is specified, eg `dest.mp4:foo`, you can get more info and locate the parent filter of this option  using `gpac -h foo`.
 
@@ -136,13 +136,13 @@ Generating a HLS with single file and MPD from a source
 Generating a live profile, dynamic offering 
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic`
 
-Generating a live profile, dynamic offering with time regultaion at each segment 
+Generating a live profile, dynamic offering with time regulation at each segment 
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic:sreg`
 
-Generating a live profile, low-latency, dynamic offering with time regultaion at each frame 
+Generating a live profile, low-latency, dynamic offering with time regulation at each frame 
  `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o dash/live.mpd:dmode=dynamic:segdur=1:cdur=0.1`
 
-Generating a live profile, low-latency, dynamic offering with time regultaion at each frame and offering it as HTTP, with 1h timeshift 
+Generating a live profile, low-latency, dynamic offering with time regulation at each frame and offering it as HTTP, with 1h timeshift 
  `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
 
 Looping sources to simulate a live over http
