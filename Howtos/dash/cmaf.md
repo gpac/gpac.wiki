@@ -39,7 +39,7 @@ gpac -i source.mp4 -o live/manifest.mpd:cmaf=cmfc @1 -o live2/manifest.mpd:cmaf=
 
 Note that usage of CMAF packaging is independent of the DASH profile chosen. 
 
-# CMAF Validation
+# CMAF Muxing Validation status
 
 _Note: Currently GPAC only ensures conformance of the container, not the codec level._
 
@@ -47,7 +47,7 @@ Color information, when not present in input file, is extracted from VUI if pres
 
 Constraints on SPS (VUI, cropping) and PPS  in AVC or HEVC are not checked for the moment.
 
-Constraints on CENC (AVC slice header clear, bytesOfProtectedData multiple of 16 in `cenc` )  are not checked, it is assumed the encryption configuration is CENC compatible. Be careful when seting up your encryption - see [encryption XML format](Common-Encryption) for more details.
+Constraints on CENC (AVC slice header clear, bytesOfProtectedData multiple of 16 in `cenc` )  are not checked, it is assumed the encryption configuration is CENC compatible. Be careful when setting up your encryption - see [encryption XML format](Common-Encryption) for more details.
 
 
 TTML packaging should be aligned with CMAF specification (injection of a `mime` box with properly formatted mime type in the sample description). 
