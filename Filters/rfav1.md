@@ -15,6 +15,7 @@ This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and out
 <a id="index">__index__</a> (dbl, default: _-1.0_): indexing window length. If 0, bitstream is not probed for duration. A negative value skips the indexing if the source file is larger than 100M (slows down importers) unless a play with start range > 0 is issued, otherwise uses the positive value  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer  
 <a id="deps">__deps__</a> (bool, default: _false_): import samples dependencies information  
+<a id="notime">__notime__</a> (bool, default: _false_): ignore input timestamps, rebuild from 0  
 <a id="bsdbg">__bsdbg__</a> (enum, default: _off_): debug NAL parsing in parser@debug logs  
 * off: not enabled  
 * on: enabled  

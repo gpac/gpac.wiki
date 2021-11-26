@@ -16,4 +16,5 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 <a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
 <a id="vfr">__vfr__</a> (bool, default: _false_): set variable frame rate import  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import results  
+<a id="notime">__notime__</a> (bool, default: _false_): ignore input timestamps, rebuild from 0  
   

@@ -80,7 +80,7 @@ Options:
 <a id="topsize">__-topsize__</a> (string): print to stdout the number of bytes of top-level boxes matching types given as parameter, formatted as `4cc_1,4cc_2N` or `all` for all boxes  
 <a id="bin">__-bin__</a>:      convert input XML file using NHML bitstream syntax to binary  
 <a id="mpd-rip">__-mpd-rip__</a>: fetch MPD and segment to disk  
-<a id="udp-write">__-udp-write__</a> `IP[:port]`: write input name to UDP (default port 2345)  
+<a id="udp-write">__-udp-write__</a> (string, default: __IP[:port]__): write input name to UDP (default port 2345)  
 <a id="raw-cat">__-raw-cat__</a> (string): raw concatenation of given file with input file  
 <a id="wget">__-wget__</a> (string): fetch resource from http(s) URL  
 <a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  

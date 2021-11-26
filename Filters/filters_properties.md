@@ -238,6 +238,8 @@ ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual 
 ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
 FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
 ChromaLoc | uint | D | Indicate chroma location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
+ContentLightLevel | mem | D | Indicate content light level, payload of clli box (see ISO/IEC 14496-12) | CLLI    
+MasterDisplayColour | mem | D | Indicate master display colour info, payload of mdcv box (see ISO/IEC 14496-12) | MDCV    
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
