@@ -4,7 +4,7 @@
 
 GPAC supports both sending and receiving data using the ROUTE (Real-time Object delivery over Unidirectional Transport) protocol.
 
-In the media field ROUTE typically allows to broadcast local filesystems. This is useful to transport a [DASH](https://github.com/gpac/gpac/wiki/DASH-Introduction) session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
+In the media field ROUTE is typically used for multicast ABR. Technically ROUTE allows to broadcast local filesystems. This is useful to transport a [DASH](https://github.com/gpac/gpac/wiki/DASH-Introduction) session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
 
 Receiving ROUTE implies to dump the local filesystem described in the ROUTE session. GPAC allows to process this input, including (but not limited to) dumping the files on disk or exposing them through the GPAC embedded HTTP server. This behaviour of re-exposing the data using another protocol is commonly named "Gateway".
 
@@ -65,16 +65,16 @@ See the [playback](Playback) howto for more details on content playback with GPA
 
 #### Using the GPAC HTTP server
 
-You may want to re-expose a ROUTE session as HTTP (typically to be played back by a third-party player), having gpac act as a gateway.
+You may want to re-expose a ROUTE session as HTTP (typically to be played back by a third-party player), having ```gpac``` act as a gateway.
 
-Let's consider a HTTP local server address and port at 127.0.0.1:8080.
+Let's consider a HTTP local server address and port at 127.0.0.1:8080:
 
 ```
 gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file @ httpout:port=10000 --rdirs=temp --reqlog=* --cors=auto
 ```
 
 __Discussion__
-- the [dashin](dashin) filter is required here to indicate we process the ROUTE+DASH session in file mode (no demultiplexing of content). Pushing files using [gcache=false](routein#gcache) is possible but more complex and limited to full segments only for the time being (no low-latency push).  
+- The [dashin](dashin) filter is required here to indicate we process the ROUTE+DASH session in file mode (no demultiplexing of content). Pushing files using [gcache=false](routein#gcache) is possible but more complex and limited to full segments only for the time being (no low-latency push).  
 - The  [max_segs](routein#max_segs) option limits the number of segments kept on disk, set it to 0 to store the entire session. The number of segments stored on disk is currently NOT derived from the timeshift buffer information of the session. 
 
 
