@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » DASH Support
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Support
 
 MP4Box can be used to generate content conformant to the MPEG-DASH specification, aka ISO/IEC 23009-1 available in [ISO Publicly Available Standards](http://standards.iso.org/ittf/PubliclyAvailableStandards/).
 
