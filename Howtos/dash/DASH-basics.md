@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-basics)
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro)
 
 ## DASH Basics: MPD and Segments
 
