@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » DASH Sequences
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Sequences
 
 Telecom ParisTech has been generating a set of DASH sequences, and is making them available for DASH conformance testing. 
 
