@@ -1,9 +1,9 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-Introduction) » DASH Low Latency
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-basics) » DASH Low Latency
 
 # Foreword
-Please make sure you are familiar with [DASH terminology](DASH-Introduction) before reading. 
+Please make sure you are familiar with [DASH terminology](DASH-basics) before reading. 
 
-In this howto, we will study various setups for DASH live streaming in low latency mode, using both [MP4Box](MP4Box) and [gpac](gpac_general).
+In this howto, we will study various setups for DASH live streaming in low latency mode, using both [MP4Box](MP4Box) and [gpac](gpac_general). This approach follows standards. It is compatible with any low-latency aware DASH implementation such as [dash.js](https://dashif.org/tools/dashjs/)
 
 As a reminder, you can always get more info on option `foo in GPAC by using:
 ```
