@@ -33,8 +33,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * size: size of packet  
 * csize: cumulated size of packets  
 * crc: 32 bit CRC of packet  
-* lf: insert linefeed  
-* cr: insert carriage return  
+* lf or n: insert new line  
 * t: insert tab  
 * data: hex dump of packet (_big output!_)  
 * lp: leading picture flag  
