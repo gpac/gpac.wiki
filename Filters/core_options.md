@@ -73,7 +73,7 @@
 <a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  
 <a id="no-argchk">__-no-argchk__</a>: disable tracking of argument usage (all arguments will be considered as used)  
-<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list)  
+<a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list). If first character is '-', this is a whitelist, i.e. only filters listed in the given string will be allowed  
 <a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
 <a id="switch-vres">__-switch-vres__</a>: select smallest video resolution larger than scene size, otherwise use current video resolution  
