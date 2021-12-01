@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-basics) » DASH Low Latency
+[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Low Latency
 
 # Foreword
 Please make sure you are familiar with [DASH terminology](DASH-basics) before reading. 
