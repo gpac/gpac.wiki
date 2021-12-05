@@ -52,10 +52,10 @@ This is equivalent to specifying `vout:buffer=100 aout:buffer=10`.
 
 __Warning: This syntax only applies to regular filter options. It cannot be used with builtin shortcuts (gfreg, enc, ...).__  
   
-Meta-filter options can be set in the same way using the syntax `-+OPT_NAME=VAL`.  
+Meta-filter options can be set in the same way using the syntax `--OPT_NAME=VAL`.  
 Example
 ```
--+profile=Baseline -i file.cmp -o dump.264
+--profile=Baseline -i file.cmp -o dump.264
 ```  
 This is equivalent to specifying `-o dump.264:profile=Baseline`.  
     

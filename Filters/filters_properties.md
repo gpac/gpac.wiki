@@ -231,7 +231,7 @@ DFManifest | str | D | Value of manifest in forward mode | DMPD
 DFVariant | strl | D | Value of variant playlist in forward mode | DHLV    
 DFVariantName | strl | D | Value of variant playlist name in forward mode | DHLN    
 DFPStart | luint | D | Value of active period start time in forward mode | DPST    
-HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS creation, Key URI for decoding | HLSK    
+HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS full segment encryption creation, Key URI otherwise ( decoding and sample-AES) | HLSK    
 HLSIV | mem |  | Init Vector for HLS decode | HLSI    
 ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
 ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
@@ -336,6 +336,7 @@ extgl | extgl |  | External OpenGL texture of unknown format, to be used with sa
  --- | --- | ---    
 u8 | pc8 | 8 bit PCM    
 s16 | pcm | 16 bit PCM Little Endian    
+s16b | pcmb | 16 bit PCM Big Endian    
 s24 | s24 | 24 bit PCM    
 s32 | s32 | 32 bit PCM Little Endian    
 flt | flt | 32-bit floating point PCM    

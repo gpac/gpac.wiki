@@ -38,6 +38,7 @@ The [compositor](compositor) filter is a quite large piece of software in charge
 Assume you want to insert some text and logo over a video. To do this with GPAC, you can:
 - use a BIFS/BT/XMT scene
 - use a [JavaScript drawing](evg) filter
+- use the [AVMix](avmix) filter (see [howto](avmix_tuto) )
 
 In this HowTo, we will only talk about using the compositor filter.
 

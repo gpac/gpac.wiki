@@ -94,7 +94,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * noedit: ignore edit lists and does not shift timeline  
 * negctts: uses ctts v1 with possibly negative offsets and no edit lists  
   
-<a id="idur">__idur__</a> (frac, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
+<a id="dur">__dur__</a> (frac, default: _0_): only import the specified duration. If negative, specify the number of coded frames to import  
 <a id="pack3gp">__pack3gp__</a> (uint, default: _1_): pack a given number of 3GPP audio frames in one sample  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import progress  
 <a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  

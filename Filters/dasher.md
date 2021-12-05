@@ -300,7 +300,6 @@ The segmenter will add the following properties to the output PIDs:
 * keep: leaves input packet NTP untouched  
   
 <a id="no_sar">__no_sar__</a> (bool, default: _false_): do not check for identical sample aspect ratio for adaptation sets  
-<a id="m2ts">__m2ts__</a> (bool, default: _false_): generate MPEG-2 TS output  
 <a id="bs_switch">__bs_switch__</a> (enum, default: _def_): bitstream switching mode (single init segment)  
 * def: resolves to off for onDemand and inband for live  
 * off: disables BS switching  

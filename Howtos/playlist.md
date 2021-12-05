@@ -16,22 +16,22 @@ The filter will move to the next item once all PIDs are done playing. It will th
 # File list mode
  
 ```
-gpac flist=srcs=file.mp4:floop=-1 vout
+gpac flist:srcs=file.mp4:floop=-1 vout
 ```
 The above command will play  `file.mp4`, looping it forever. The source may have any number of streams
 
 ```
-gpac flist=srcs=f1.mp4,f2.mp4 vout
+gpac flist:srcs=f1.mp4,f2.mp4 vout
 ```
 The above command will play  `f1.mp4` then `f2.mp4`. 
 
 ```
-gpac flist=srcs=images/*.png:fdur=1/25 vout
+gpac flist:srcs=images/*.png:fdur=1/25 vout
 ```
 The above command will play all files with extension `png` in directory `images`, each image lasting for 40 milliseconds.
 
 ```
-gpac flist=srcs=images/*.png:fdur=1:fsort=date -o slide.mp4
+gpac flist:srcs=images/*.png:fdur=1:fsort=date -o slide.mp4
 ```
 The above command will gather all files with extension `png` in directory `images` ordered by their file creation date, each image lasting for 1 second, and output as a PNG track in MP4 format.
 

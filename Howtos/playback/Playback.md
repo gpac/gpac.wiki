@@ -31,3 +31,8 @@ gpac -gui source_url
 
 The main difference with launching the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
 
+The default [alias](gpac_general#using-aliases) `-mp4c`  is equivalent to MP4Client with no GUI and a single thread:
+```
+#Playing the target URL through the compositor:
+gpac -mp4c source_url
+```
