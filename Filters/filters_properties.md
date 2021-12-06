@@ -238,8 +238,8 @@ ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual 
 ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
 FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
 ChromaLoc | uint | D | Indicate chroma location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
-ContentLightLevel | mem | D | Indicate content light level, payload of clli box (see ISO/IEC 14496-12) | CLLI    
-MasterDisplayColour | mem | D | Indicate master display colour info, payload of mdcv box (see ISO/IEC 14496-12) | MDCV    
+ContentLightLevel | mem | D | Indicate content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
+MasterDisplayColour | mem | D | Indicate master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
 SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
 NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
@@ -269,6 +269,7 @@ CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | 
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 SceneNode | bool |  | Indicate the PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
 OrigCryptoScheme | uint |  | Indicate the original cryptor scheme on a decrypted PID | POCS    
+TSBSegs | uint |  | Indicate the time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 SkipBegin | uint | P | Amount of media to skip from begining of packet in PID timescale | PCKS    
 SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    

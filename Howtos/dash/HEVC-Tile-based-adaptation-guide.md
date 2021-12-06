@@ -122,7 +122,7 @@ gpac -i video://
  ffsws:FID=S
  
  #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
- -+kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
+ --kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
  
  #first encoding at 1 mbps with tile spliter, forcing intra every second (see below)
  enc:SID=S:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1

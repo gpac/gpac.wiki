@@ -96,6 +96,9 @@ gpac -i SOURCE reframer:rt=on @ -o http://localhost:8080/live.mpd --rdirs=temp -
 ```  
 In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputting files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     
+The server can store incoming files to memory mode by setting the read directory to "gmem".  
+In this mode, each incoming pid will store at most "max_mem_segs" files in memory, trashing older files.  
+    
 
 # HTTP client sink  
   
@@ -179,4 +182,5 @@ This will:
 <a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC` logs file writing start/end  
 <a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode - see filter help  
 <a id="max_client_errors">__max_client_errors__</a> (uint, default: _20_): force disconnection after specified number of consecutive errors from HTTTP 1.1 client (ignored in H/2 or when `close` is set)  
+<a id="max_mem_segs">__max_mem_segs__</a> (uint, default: _3_): set maximum mem segment per HAS quality in memory mode  
   
