@@ -269,7 +269,8 @@ CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | 
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 SceneNode | bool |  | Indicate the PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
 OrigCryptoScheme | uint |  | Indicate the original cryptor scheme on a decrypted PID | POCS    
-TSBSegs | uint |  | Indicate the time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
+TSBSegs | uint | D | Indicate the time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
+IsManifest | bool | D | Indicate the PID is a HAS manifest | PHSM    
 SkipBegin | uint | P | Amount of media to skip from begining of packet in PID timescale | PCKS    
 SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    
