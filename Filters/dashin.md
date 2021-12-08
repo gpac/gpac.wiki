@@ -44,7 +44,7 @@ If the source has dependent media streams (scalability) and all qualities and in
   
 # Segment bound modes  
   
-When [forward](#forward) is set to `segs` or `mani`, the client forwards media frames (after demux) together with segment and fragment boundaries of source files.  
+When [forward](#forward) is set to `segb` or `mani`, the client forwards media frames (after demux) together with segment and fragment boundaries of source files.  
   
 This mode can be used to process media data and regenerating the same manifest/segmentation.  
   
