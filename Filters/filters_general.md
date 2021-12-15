@@ -282,6 +282,14 @@ src=file.mp4 dst=dump.mp4
 ```  
 This will result in a direct file copy.  
   
+The special option `remux` is used to force remultiplexing without specifying any muxer option (ignored for non-sink filters).  
+This is equivalent to specifying a dummy option not tracked (eg `:gfopt:dummy`).  
+Example
+```
+-i file.mp4 -o dump.mp4:remux
+```  
+This will result in a remuxing of the file.  
+  
 _Note: the linker will prevent cycles in the graph, and a given filter can never have the same PID connected twice as an input, whether directly or through a filter chain._  
 
 # Arguments inheriting  

@@ -72,6 +72,8 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * CropOrigin: indicates x and y coordinates of video for SRD (size is video size)  
 * SRD: indicates SRD position and size of video for SRD, ignored if `CropOrigin` is set  
 * SRDRef: indicates global width and height of SRD, ignored if `CropOrigin` is set  
+* HLSMExt: list of extensions to add to master playlist entries, ['foo','bar=val'] added as `,foo,bar=val`  
+* HLSVExt: list of extensions to add to variant playlist, ['#foo','#bar=val'] added as `#foo \n #bar=val`  
 * Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced, Codec. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
     
 Example
@@ -406,6 +408,7 @@ The segmenter will add the following properties to the output PIDs:
 * brsf: generate two sets of manifest, one for byte-range and one for files (`_IF` added before extension of manifest)  
   
 <a id="hlsdrm">__hlsdrm__</a> (str): cryp file info for HLS full segment encryption  
+<a id="hlsx">__hlsx__</a> (strl): list of string to append to master HLS header before variants with `['#foo','#bar=val']` added as `#foo \n #bar=val`  
 <a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  

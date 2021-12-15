@@ -79,6 +79,10 @@ Each output PID will have the following properties assigned:
 * `FileName`: set to associated init segment if any  
 * `Representation`: set to the associated representation ID in the manifest  
 * `DashDur`: set to the average segment duration as indicated in the manifest  
+* `source_template`: set to true to indicate the source template is known  
+* `stl_timescale`: timescale used by SegmentTimeline, or 0 if no SegmentTimeline  
+* `init_url`: unresolved intialization URL (as it appears in the manifest)  
+* `manifest_url`: manifest URL  
   
 When the [dasher](dasher) is used together with this mode, this will force all generated segments to have the same name, duration and fragmentation properties as the input ones.  
 It is therefore not recommended for sessions stored/generated on local storage to generate the output in the same directory.  
@@ -156,7 +160,7 @@ It is therefore not recommended for sessions stored/generated on local storage t
 <a id="forward">__forward__</a> (enum, default: _none_): segment forwarding mode  -see filter help  
 * none: regular DASH read  
 * file: do not demux files and forward them as file pids (imply `segstore=mem`)  
-* segb: turn on [split_as](#split_as), segment and fragment bounds signaling and DASH cue insertion  
+* segb: turn on [split_as](#split_as), segment and fragment bounds signaling (`sigfrag`) in sources and DASH cue insertion  
 * mani: same as `segb` and also forward manifests  
   
 <a id="fmodefwd">__fmodefwd__</a> (bool, default: _yes_): forward packet rather than copy them in `file` forward mode. Packet copy might improve performances in low latency mode  

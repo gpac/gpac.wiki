@@ -208,7 +208,7 @@ ASID | uint | D | ID of parent DASH AS | DAID
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by muxer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
 DashDur | frac | D | DASH target segment duration in seconds | DDUR    
-Role | strl | D | List of roles for this pid | ROLE    
+Role | strl | D | List of roles for this pid, where each role string can be a DASH role, a `URN:role-value` or any other string (this will throw a warning and use a custom URI for the role) | ROLE    
 PDesc | strl | D | List of descriptors for the DASH period containing this pid | PDES    
 ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
 ASCDesc | strl | D | List of common descriptors for the DASH AdaptationSet containing this pid | AADS    
@@ -220,6 +220,8 @@ xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK
 ClampDur | lfrac | D | Max media duration to process from pid in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
+HLSMExt | strl | D | List of extensions to add to the master playlist for this pid | HLMX    
+HLSVExt | strl | D | List of extensions to add to the variant playlist for this pid | HLVX    
 DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
 DSegs | uint | D | Number of DASH segments defined by the DASH cue info | DCNS    
 Codec | str | D | codec parameter string to force. If starting with '.', appended to ISOBMF code point; otherwise replace the codec string | CODS    
