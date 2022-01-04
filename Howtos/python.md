@@ -50,12 +50,14 @@ Running this should print your current GPAC version.
  
 # Tuning up GPAC
 
-The first thing to do is to initialize libgpac. This is not done while importing the bindings in order to let the python script decides if it wants to enable memory tracking or a custom configuration profile.
+The first thing to do is to initialize libgpac. This is done by default while importing the bindings with the following settings:
+- no memory tracking
+- default GPAC profile used
 
-You will most of the time want neither of these, so just do:
+If you want to change these, you need to re-init libgpac right after import:
 
 ```
-gpac.init()
+gpac.init(1, "customprofile")
 ```
 
 
@@ -118,14 +120,14 @@ gpac.close()
 A non-blocking session will need to be called on regular basis to process pending filter tasks. It is useful if you need to do other tasks while the session is running and do not want to use callbacks from GPAC for that.
 
 ```
-fs = gpac.FilterSession(gpac.GF_FS_FLAG_NO_MAIN_THREAD)
+fs = gpac.FilterSession(gpac.GF_FS_FLAG_NON_BLOCKING)
 f1 = fs.load_src("file.mp4")
 f2 = fs.load("vout")
 while True:
 	#do things
 
 	#call session
-	fs.run_step()
+	fs.run()
 
 	#if last task, GPAC session is done
 	if fs.last_task:
