@@ -14,13 +14,14 @@ These information can be stored at the file root level, as is the case for HEIF/
 <a id="add-item">__-add-item__</a> (string): add resource to meta, with parameter syntax `file_path[:opt1:optN]`  
 * file_path `this` or `self`: item is the file itself  
 * tk=tkID: meta location (file, moov, track)  
-* name=str: item name  
+* name=str: item name, none if not set  
 * type=itype: item 4cc type (not needed if mime is provided)  
-* mime=mtype: item mime type  
-* encoding=enctype: item content-encoding type  
+* mime=mtype: item mime type, none if not set  
+* encoding=enctype: item content-encoding type, none if not set  
 * id=ID: item ID  
 * ref=4cc,id: reference of type 4cc to an other item (can be set multiple times)  
 * group=id,type: indicate the id and type of an alternate group for this item  
+* replace: replace existing item by new item  
   
 <a id="add-image">__-add-image__</a> (string): add the given file as HEIF image item, with parameter syntax `file_path[:opt1:optN]`. If `filepath` is omitted, source is the input MP4 file  
 * name, id, ref: see [-add-item](#add-item)  
@@ -46,6 +47,10 @@ These information can be stored at the file root level, as is the case for HEIF/
 * ref: do not copy the data but refer to the final sample/item location, ignored if `filepath` is set  
 * agrid[=AR]: creates an automatic grid from the image items present in the file, in their declaration order. The grid will __try to__ have `AR` aspect ratio if specified (float), or the aspect ratio of the source otherwise. The grid will be the primary item and all other images will be hidden  
 * av1_op_index: select the AV1 operating point to use via a1op box  
+* replace: replace existing image by new image, keeping props listed in `keep_props`  
+* keep_props=4CCs: coma-separated list of properties types to keep when replacing the image, e.g. `keep_props=auxC`  
+* auxt=URN: mark image as auxiliary using given `URN`  
+* auxd=FILE: use data from `FILE` as auxiliary extensions (cf `auxC` box)  
 - any other options will be passed as options to the media importer, see [-add](#add)  
   
 <a id="add-derived-image">__-add-derived-image__</a> (string): create an image grid, overlay or identity item, with parameter syntax `:type=(grid|iovl|iden)[:opt1:optN]`  
