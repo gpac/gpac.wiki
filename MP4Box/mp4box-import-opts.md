@@ -166,7 +166,11 @@ __colr__ (string):             `S` set color profile for imported video content 
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
   
-__dv-profile__ (int):          `S` set the Dolby Vision profile  
+__dv-profile__ (string):       `S` set the Dolby Vision profile on imported track  
+- Profile is an integer, 0 removes DV signaling  
+- Profile can be suffixed with compatibility ID, e.g. `5.hdr10`  
+- Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`  
+  
 __fullrange__ (string):        `S` force the video fullrange type in VUI for the AVC|H264 content (value `yes`, `on` or `no`, `off`)  
 __videofmt__ (string):         `S` force the video format in VUI for AVC|H264 and HEVC content, value can be `component`, `pal`, `ntsc`, `secam`, `mac`, `undef`  
 __colorprim__ (string):        `S` force the colour primaries in VUI for AVC|H264 and HEVC (int or string, cf `-h cicp`)  

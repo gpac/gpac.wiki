@@ -31,6 +31,21 @@ _Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may
 <a id="seirw">__seirw__</a> (bool, default: _true_): rewrite AVC sei messages for ISOBMFF constraints  
 <a id="audelim">__audelim__</a> (bool, default: _false_): keep Access Unit delimiter in payload  
 <a id="notime">__notime__</a> (bool, default: _false_): ignore input timestamps, rebuild from 0  
+<a id="dv_mode">__dv_mode__</a> (enum, default: _auto_): profile injection for DolbyVision  
+* none: never signal DV profile  
+* auto: signal DV profile if RPU or EL are found  
+* force: always signal DV profile  
+  
+<a id="dv_profile">__dv_profile__</a> (uint, default: _5_): profile for DolbyVision (currently defined profiles are 4, 5, 7, 8, 9)  
+<a id="dv_compatid">__dv_compatid__</a> (enum, default: _none_): cross-compatibility ID for DolbyVision  
+* none: do not signal compatibility  
+* hdr10: CTA HDR10, as specified by EBU TR 03  
+* bt709: SDR BT.709  
+* hlg709: HLG BT.709 gamut in ITU-R BT.2020  
+* hlg2100: HLG BT.2100 gamut in ITU-R BT.2020  
+* bt2020: SDR BT.2020  
+* brd: Ultra HD Blu-ray Disc HDR  
+  
 <a id="bsdbg">__bsdbg__</a> (enum, default: _off_): debug NAL parsing in parser@debug logs  
 * off: not enabled  
 * on: enabled  
