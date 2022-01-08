@@ -68,8 +68,12 @@ __Warning: multipliers (k,m,g) are not supported in TEMI options.__
   
 # Notes  
   
-In DASH mode, the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
-The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
+In DASH and HLS mode:  
+- the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
+- unless `nb_pack` is specified, 200 TS packets will be used as pack output in DASH mode.  
+- `pes_pack=none` is forced since some demuxers have issues with non-aligned ADTS PES.  
+  
+The filter watches the property `FileNumber` on incoming packets to create new files, or new segments in DASH mode.  
   
 
 # Options    

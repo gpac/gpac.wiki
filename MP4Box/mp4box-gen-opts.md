@@ -119,7 +119,7 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 <a id="moovpad">__-moovpad__</a> (int): specify amount of padding to keep after moov box for later inplace editing - if 0, moov padding is disabled  
   
 <a id="no-inplace">__-no-inplace__</a>: disable inplace rewrite  
-<a id="hdr">__-hdr__</a> (string): update HDR information based on given XML  
+<a id="hdr">__-hdr__</a> (string): update HDR information based on given XML, 'none' removes HDR info  
 <a id="time">__-time__</a> `[tkID=]DAY/MONTH/YEAR-H:M:S`: set movie or track creation time  
 <a id="mtime">__-mtime__</a> `tkID=DAY/MONTH/YEAR-H:M:S`: set media creation time  
 
@@ -156,7 +156,7 @@ Options:
 * VAL: search for option named `VAL` (without `-` or `--`) in MP4Box, libgpac core and all filters  
   
   
-<a id="hx">__-hx__</a> (string): look for given string in all possible options  
+<a id="hx">__-hx__</a> (string): look for given string in name and descriptions of all MP4Box and filters options  
 <a id="nodes">__-nodes__</a>:  list supported MPEG4 nodes  
 <a id="nodex">__-nodex__</a>:  list supported MPEG4 nodes and print nodes  
 <a id="node">__-node__</a> (string): get given MPEG4 node syntax and QP infolist  
@@ -170,4 +170,4 @@ Options:
 <a id="graph">__-graph__</a>,__-fgraph__: print filter session graph (import/export/encrypt/decrypt/dashing)  
 <a id="v">__-v__</a>:          verbose mode  
 <a id="version">__-version__</a>: get build version  
-<a id="--">__---__</a> `INPUT`: escape option if INPUT starts with `-` character  
+<a id="-">__--__</a> `INPUT`:  escape option if INPUT starts with `-` character  

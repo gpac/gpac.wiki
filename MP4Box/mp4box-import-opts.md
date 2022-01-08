@@ -165,11 +165,14 @@ __colr__ (string):             `S` set color profile for imported video content 
   * nclx,p,t,m,r: same as `nclx` with r full range flag (`yes`, `on` or `no`, `off`)  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
+  * 'none': removes color info  
   
+__hdr__ (string):              `S` set HDR info on track (see [-hdr](mp4box-gen-opts/#hdr) ), 'none' removes HDR info  
 __dv-profile__ (string):       `S` set the Dolby Vision profile on imported track  
-- Profile is an integer, 0 removes DV signaling  
+- Profile is an integer, or `none` to remove DV signaling  
 - Profile can be suffixed with compatibility ID, e.g. `5.hdr10`  
-- Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`  
+- Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`, or interger value as per DV spec  
+- Profile can be prefixed with 'f' to force DV codec type signaling, e.g. `f8.2`  
   
 __fullrange__ (string):        `S` force the video fullrange type in VUI for the AVC|H264 content (value `yes`, `on` or `no`, `off`)  
 __videofmt__ (string):         `S` force the video format in VUI for AVC|H264 and HEVC content, value can be `component`, `pal`, `ntsc`, `secam`, `mac`, `undef`  
