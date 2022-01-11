@@ -9,7 +9,7 @@ See https://wiki.gpac.io/MPEG-4-BIFS-Textual-Format and related pages.
 
 ## Scene Random Access  
 MP4Box can encode BIFS or LASeR streams and insert random access points at a given frequency. This is useful when packaging content for broadcast, where users will not turn in the scene at the same time. In MPEG-4 terminology, this is called the _scene carousel_.## BIFS Chunk Processing  
-The BIFS chunk encoding mode alows encoding single BIFS access units from an initial context and a set of commands.  
+The BIFS chunk encoding mode allows encoding single BIFS access units from an initial context and a set of commands.  
 The generated AUs are raw BIFS (not SL-packetized), in files called FILE-ESID-AUIDX.bifs, with FILE the basename of the input file.  
 Commands with a timing of 0 in the input will modify the carousel version only (i.e. output context).  
 Commands with a timing different from 0 in the input will generate new AUs.  
@@ -27,7 +27,7 @@ Options:
 <a id="resolution">__-resolution__</a> (int): resolution factor (-8 to 7, default 0) for LASeR encoding, and all coordinates are multiplied by `2^res` before truncation (LASeR encoding)  
 <a id="coord-bits">__-coord-bits__</a> (int): number of bits used for encoding truncated coordinates (0 to 31, default 12) (LASeR encoding)  
 <a id="scale-bits">__-scale-bits__</a> (int): extra bits used for encoding truncated scales (0 to 4, default 0) (LASeR encoding)  
-<a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but coord-bits and scale-bits are infered (LASeR encoding)  
+<a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but coord-bits and scale-bits are inferred (LASeR encoding)  
 <a id="global-quant">__-global-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but the res is inferred (BIFS encoding)  
 
 # Live Scene Encoder Options  

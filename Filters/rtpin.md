@@ -42,4 +42,5 @@ The filter produces either media PIDs and compressed media frames, or file PIDs 
 <a id="stats">__stats__</a> (uint, default: _500_): update statistics to the user every given MS, 0 disables reporting  
 <a id="max_sleep">__max_sleep__</a> (sint, default: _1000_): set max sleep in milliseconds. A negative value -N means to always sleep for N ms, a positive value N means to sleep at most N ms but will sleep less if frame duration is shorter  
 <a id="rtcpsync">__rtcpsync__</a> (bool, default: _true_): use RTCP to adjust synchronization  
+<a id="forceagg">__forceagg__</a> (bool, default: _false_): force RTSP control aggregation (patch for buggy servers)  
   

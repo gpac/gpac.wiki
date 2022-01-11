@@ -69,7 +69,7 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 * W, H, HO, VO: clap width, clap height, clap horizontal offset, clap vertical offset  
   
   
-<a id="mx">__-mx__</a> `tkID=MX`: set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point intergers or hexa  
+<a id="mx">__-mx__</a> `tkID=MX`: set track matrix, with MX is M1:M2:M3:M4:M5:M6:M7:M8:M9 in 16.16 fixed point integers or hexa  
 <a id="kind">__-kind__</a> `tkID=schemeURI=value`: set kind for the track or for all tracks using `all=schemeURI=value`  
 <a id="kind-rem">__-kind-rem__</a> `tkID=schemeURI=value`: remove kind if given schemeID for the track or for all tracks with `all=schemeURI=value`  
 <a id="name">__-name__</a> `tkID=NAME`: set track handler name to NAME (UTF-8 string)  

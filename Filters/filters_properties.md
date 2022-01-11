@@ -273,7 +273,7 @@ SceneNode | bool |  | Indicate the PID is a scene node decoder (AFX BitWrapper i
 OrigCryptoScheme | uint |  | Indicate the original cryptor scheme on a decrypted PID | POCS    
 TSBSegs | uint | D | Indicate the time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 IsManifest | bool | D | Indicate the PID is a HAS manifest | PHSM    
-SkipBegin | uint | P | Amount of media to skip from begining of packet in PID timescale | PCKS    
+SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
 SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    
 LLHLS | uint | D | HLS low latency mode | HLSL    
