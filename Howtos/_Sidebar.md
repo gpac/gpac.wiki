@@ -14,6 +14,7 @@
 - [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
 - [GPAC and Python](python)  
+- [GPAC and NodeJS](nodejs)  
 - [In-place Editing](mp4box-inplace)  
 - [Filters One-Liners](filters-oneliners)  
 - [Audio-Video Mixer](avmix_tuto)  

@@ -615,10 +615,79 @@ if not f2:
 #run the session in blocking mode
 fs.run()
 
+```
 
+## FileIO Wrapping
+
+GPAC allows usage of wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from Python.
+
+A FileIO wrapper is constructed using:
+- the URL this wrapper encapsule
+- a 'factory' object providing the callbacks for GPAC.
+
+Let's define a factory that simply calls python file system calls:
+
+```
+class MyFileIO:
+	def __init__(self):
+		self.file = None
+		self.is_eof=False
+
+	def open(self, url, mode):
+		if mode.find('r')>=0 and not os.path.isfile(url):
+			return False
+		self.file = open(url, mode)
+		self.url = url
+		return True
+
+	def close(self):
+		self.file.close()
+		self.file=None
+
+	def write(self, np_arr, _size):
+		self.file.write(np_arr)
+		return np.size(np_arr)
+
+	def read(self, np_array, _size):
+		tmp = np.fromfile(self.file, dtype=np.ubyte, count=np.size(np_array))
+		size = np.size(tmp)
+		np_array[:size] = tmp
+		if size==0:
+			self.is_eof=True
+		return size
+
+	def seek(self, pos, whence):
+		self.file.seek(pos, whence)
+		self.is_eof=False
+		return 0
+
+	def tell(self):
+		return self.file.tell()
+
+	def eof(self):
+		return self.is_eof
+
+	def exists(self, url):
+		if not os.path.isfile(url):
+			return False
+		return True
+```
+
+You can then wrap an input url using:
+
+```
+fio_factory = MyFileIO()
+src_wrap = gpac.FileIO("mysource.hvc", fio_factory)
+dst_wrap = gpac.FileIO("mydest.mp4", fio_factory)
+f1 = fs.load_src(src_wrap.url)
+f2 = fs.load_dst(dst_wrap.url+':option')
 
 ```
 
+The wrapping can be usefull when you don't want to do any IO with the produced content, or if your source content is not a file.
+
+When opening a file, the factory object is cloned and the 'open' callback is called on the clone. 
+This allows handling, with a single wrapper, cases where a URL resolves in multiple URLs when processing, for example DASH or HLS with manifest file(s) and media segments.
 
 # Advanced example
 
