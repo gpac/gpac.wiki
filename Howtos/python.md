@@ -622,7 +622,7 @@ fs.run()
 GPAC allows usage of wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from Python.
 
 A FileIO wrapper is constructed using:
-- the URL this wrapper encapsule
+- the URL you want to wrap
 - a 'factory' object providing the callbacks for GPAC.
 
 Let's define a factory that simply calls python file system calls:
@@ -684,7 +684,7 @@ f2 = fs.load_dst(dst_wrap.url+':option')
 
 ```
 
-The wrapping can be usefull when you don't want to do any IO with the produced content, or if your source content is not a file.
+The wrapping can be useful when you don't want to do any IO with the produced content, or if your source content is not a file.
 
 When opening a file, the factory object is cloned and the 'open' callback is called on the clone. 
 This allows handling, with a single wrapper, cases where a URL resolves in multiple URLs when processing, for example DASH or HLS with manifest file(s) and media segments.

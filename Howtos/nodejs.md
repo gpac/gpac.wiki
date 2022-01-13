@@ -5,16 +5,14 @@
 
 We discuss here how to use [GPAC Filters](Filters) in NodeJS. 
 
-This GPAC node-API provides bindings to GPAC filter session. The design is almost identical to the [python](python) bindings, closely inspired from the [JS FilterSession](jssession) API used in GPAC.
+This GPAC node-API provides bindings to GPAC filter session. The design is almost identical to the [Python](python) bindings, closely inspired from the [JS FilterSession](jssession) API used in GPAC.
 
 The GPAC Node API is [documented here](https://doxygen.gpac.io/group__nodejs__grp.html).
 
 You can also have a look at the  [test script](https://github.com/gpac/gpac/tree/master/share/nodejs/) in the GPAC repository.
 
 
-__Warning__
-
-GPAC NodeJS bindings are only available starting from GPAC 1.1-DEV.
+__Warning GPAC NodeJS bindings are only available starting from GPAC 1.1-DEV.__
 
 # Before you begin
    
@@ -65,7 +63,7 @@ The build is usually located in `$GPAC_SRC/share/node/build/Release` so you will
 const gpac = require('./build/Release/gpac');
 ```
 
-or if you want to use the provideid `index.js`, simply use:
+or if you want to use the provided `index.js`, simply use:
 ```
 const gpac = require(path/to/gpac/share/nodejs);
 ```
@@ -171,10 +169,9 @@ To run the session in non-blocking mode while still allowing NodeJS to run its m
 
 ```
 //create session in non-blocking mode:
-let	fs = new gpac.FilterSession(gpac.GF_FS_FLAG_NON_BLOCKING);
+let fs = new gpac.FilterSession(gpac.GF_FS_FLAG_NON_BLOCKING);
 
 //setup your filters
-
 
 //Run session as Promise
 const FilterSessionPromise = (fs_run_task) => {
@@ -197,7 +194,7 @@ console.log('Entering NodeJS EventLoop');
 
 ## Callbacks in sessions
 
-Regarless of the way you run the session, you can request for being called back once or on regular basis. This is achieved by posting tasks to the GPAC session scheduler. A task object shall provide an `execute` method to be called. This function may return:
+Regardless of the way you run the session, you can request for being called back once or on regular basis. This is achieved by posting tasks to the GPAC session scheduler. A task object shall provide an `execute` method to be called. This function may return:
 -  `false` to cancel the task, 
 - `true` to reschedule the task asap
 - a positive integer giving the time of next task callback in milliseconds
@@ -244,7 +241,7 @@ You can query the number of input and output PIDs of a filter, the source filter
 
 Please check the  [API documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html) and refer to the [NodeJS example](https://github.com/gpac/gpac/tree/master/share/nodejs/gpac.js).
 
-Note that  (as in GPAC JS or Python) properties refering to constant values are not exposed as their native types but as strings. This is the case for these important types:
+Note that  (as in GPAC JS or Python) properties referring to constant values are not exposed as their native types but as strings. This is the case for these important types:
 
 - StreamType: string containing the stream type name (e.g. 'Visual', 'Audio', ...)
 - CodecID: string containing the codec name
@@ -262,7 +259,7 @@ Custom filters are created through the `new_filter` function of the filter sessi
 - `Bool process_event(evt)` method called whenever an event is passing through the filter or one of its pids
 - `GF_Err reconfigure_output(pid)` method called whenever an output PID should be reconfigured
 
-These callbacks are all optionals, but `process` should be set if you want your filter to perform any action.
+These callbacks are all optional, but `process` should be set if you want your filter to perform any action.
 
 Filters accepting input pids and/or producing output pids must configure their capabilities using `push_cap` function.
 
@@ -513,7 +510,7 @@ fs.run();
 GPAC allows usage of wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from NodeJS.
 
 A FileIO wrapper is constructed using:
-- the URL this wrapper encapsule
+- the URL you want to wrap
 - a 'factory' object providing the callbacks for GPAC.
 - an optional boolean indicating if direct memory should be used (default), or if array buffers are copied between GPAC and NodeJS.
  
@@ -622,7 +619,7 @@ f2 = fs.load_dst(dst_wrap.url+':option');
 
 ```
 
-The wrapping can be usefull when you don't want to do any IO with the produced content, or if your source content is not a file.
+The wrapping can be useful when you don't want to do any IO with the produced content, or if your source content is not a file.
 
 When opening a file, a new empty object is created and the 'open' callback is called with this new object as `this`.
 
