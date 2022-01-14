@@ -673,7 +673,7 @@ class MyFileIO:
 		return True
 ```
 
-You can then wrap an input url using:
+You can then wrap input or output URLs using:
 
 ```
 fio_factory = MyFileIO()
@@ -684,7 +684,7 @@ f2 = fs.load_dst(dst_wrap.url+':option')
 
 ```
 
-The wrapping can be useful when you don't want to do any IO with the produced content, or if your source content is not a file.
+File IO wrapping can be useful when you want to distribute produced content through other means that GPAC built-in sinks, or if your source content is not a file.
 
 When opening a file, the factory object is cloned and the 'open' callback is called on the clone. 
 This allows handling, with a single wrapper, cases where a URL resolves in multiple URLs when processing, for example DASH or HLS with manifest file(s) and media segments.

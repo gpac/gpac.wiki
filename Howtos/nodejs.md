@@ -22,8 +22,8 @@ The binding is called gpac_napi.c, and is hosted in GPAC [source tree](https://g
 
 You will need to build the module using `node-gyp`, potentially editing `share/nodejs/binding.gyp` as required for your system.
 The `binding.gyp` provided is for GPAC:
-- build in regular shared library mode for libgpac (i.e. NodeJS module is not compatible with mp4box-only build)
-- installed on your system (gpac headers available in a standard include folder), typically done with `sudo make install` after building gpac
+- built in regular shared library mode for libgpac (i.e. NodeJS module is not compatible with mp4box-only build)
+- installed on your system (gpac headers available in a standard include directory, libgpac in standard lib directory), typically done with `sudo make install` after building gpac
 
 
 You can then build using:
@@ -57,7 +57,6 @@ You will also likely need to update the `libraries` property to add the path to 
 ```
 
 The build is usually located in `$GPAC_SRC/share/node/build/Release` so you will need to specify the full path to the module in your JS file:
-
 
 ```
 const gpac = require('./build/Release/gpac');
@@ -628,3 +627,46 @@ This allows handling, with a single wrapper, cases where a URL resolves in multi
 Note that all FileIO methods must be synchronous.
 
 _NOTE When running the session in multi-thread mode, file IO callbacks are always executed by the main thread (NodeJS main)._
+
+
+
+# Multithread support
+
+Multithreaded filter sessions can be used with NodeJS, however the binding currently only supports callbacks into node from the main JS thread. 
+This implies a few limitations detailed below.
+
+## Remotery handling
+
+Remotery messages are always queued, and flushed while running a session. If no filter session is active, remotery messages will not be dispatched.
+If you want to flush these messages indepentently from your media sessions, the simplest way is to create a non-blocking session with a user task running for ever.
+
+```
+gpac.set_rmt_fun( (msg) => {
+	console.log('RMT got message ' + msg);
+	gpac.rmt_send('ACK for ' + msg);
+}); 
+
+let fs_rmt = new gpac.FilterSession(gpac.GF_FS_FLAG_NON_BLOCKING);
+//create a simple task running forever every 100 ms - you can return false once you are done
+let rmt_task = {
+	execute: function() { return 100; }
+};
+fs_rmt.post_task(rmt_task);
+//run as promise
+```
+
+
+## Custom filters
+
+In multi-threaded mode, custom filters are always scheduled on the main thread. 
+
+If your custom filter is sending packets requiring callbacks into NodeJS, typically shared data with JS packet finalizer, these packets will force all consuming filters to be scheduled on the main thread.
+
+You should therefore avoid using shared JS data in your custom filter whenever possible to ensure more efficient thread usage.
+
+
+## Custom bindings
+
+In multi-threaded mode, custom filter bindings (`dashin` filter for now) must be called on the main thread. This implies that the filter bound will be forced to run on the main thread.
+
+
