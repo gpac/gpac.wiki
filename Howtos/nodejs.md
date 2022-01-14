@@ -654,6 +654,8 @@ If no filter session is active, remotery messages will not be dispatched.
 If you want to flush these messages indepentently from your media sessions, the simplest way is to create a non-blocking session with a user task running until the end of your program.
 
 ```
+gpac.set_args(['libgpac', '-rmt']);
+
 gpac.set_rmt_fun( (msg) => {
 	console.log('RMT got message ' + msg);
 	gpac.rmt_send('ACK for ' + msg);
