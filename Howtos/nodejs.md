@@ -106,6 +106,8 @@ You can also pass the command line arguments so that you can specify GPAC option
 gpac.set_args(process.argv);
 ```
 
+__WARNING: the arguments must all be set together, only the first call to set_args() will be taken into account__
+ 
 You may want to adjust the log tools and levels of GPAC:
 ```
 gpac.set_logs("dash@info");
@@ -632,13 +634,24 @@ _NOTE When running the session in multi-thread mode, file IO callbacks are alway
 
 # Multithread support
 
-Multithreaded filter sessions can be used with NodeJS, however the binding currently only supports callbacks into node from the main JS thread. 
+Multithreaded filter sessions can be used with NodeJS, however the binding currently only supports executing callbacks into NodeJS from the main thread (main NodeJS or worker). 
+
+A multithreaded session is created by specifying the `-threads=N` option to libgpac:
+
+```
+gpac.set_args(['libgpac', '-threads=2']);
+
+```
+ 
 This implies a few limitations detailed below.
 
 ## Remotery handling
 
-Remotery messages are always queued, and flushed while running a session. If no filter session is active, remotery messages will not be dispatched.
-If you want to flush these messages indepentently from your media sessions, the simplest way is to create a non-blocking session with a user task running for ever.
+Remotery executes in its own thread, therefore remotery messages are always queued and flushed while running a session.
+
+If no filter session is active, remotery messages will not be dispatched.
+
+If you want to flush these messages indepentently from your media sessions, the simplest way is to create a non-blocking session with a user task running until the end of your program.
 
 ```
 gpac.set_rmt_fun( (msg) => {
@@ -667,6 +680,9 @@ You should therefore avoid using shared JS data in your custom filter whenever p
 
 ## Custom bindings
 
-In multi-threaded mode, custom filter bindings (`dashin` filter for now) must be called on the main thread. This implies that the filter bound will be forced to run on the main thread.
+In multi-threaded mode, custom filter bindings (`dashin` filter for now) must be called on the main thread. 
+
+This implies that the filter bound will be forced to run on the main thread. Packets dispatched by a JS-bound filter may still be processed by other threads, unless they are JS shared data packets.
+
 
 
