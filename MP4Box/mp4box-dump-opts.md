@@ -84,6 +84,7 @@ Options:
 <a id="raw-cat">__-raw-cat__</a> (string): raw concatenation of given file with input file  
 <a id="wget">__-wget__</a> (string): fetch resource from http(s) URL  
 <a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  
+<a id="check-xml">__-check-xml__</a>: check XML output format for -dnal*, -diso* and -dxml options  
     
 
 # File splitting  

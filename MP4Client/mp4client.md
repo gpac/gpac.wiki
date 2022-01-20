@@ -7,7 +7,7 @@ Usage: MP4Client [options] [filename]
 The player accepts any URL supported by GPAC.  
 Specific URLs shortcuts are available, see [GPAC Compositor (gpac -h compositor)](compositor)  
 Version: 1.1.0-DEV  
-(c) 2000-2021 Telecom Paris distributed under LGPL v2.1+ - http://gpac.io  
+(c) 2000-2022 Telecom Paris distributed under LGPL v2.1+ - http://gpac.io  
   
 Please cite our work in your research:  
 	GPAC Filters: https://doi.org/10.1145/3339825.3394929  

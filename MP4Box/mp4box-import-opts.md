@@ -190,6 +190,11 @@ __lastsampdur__ (string):      `S` set duration of the last sample. Value is for
   * integer: indicate the duration in milliseconds  
   * N/D: indicate the duration as fractional second  
   
+__ID__ (int):                  `S` set target ID  
+  - a value of 0 (default) will try to keep source track ID  
+  - a value of -1 will ignore source track ID  
+  - other value will try to set track ID to this value if no other track with same ID is present  
+  
 __stats__,__-fstat__:          `C` print filter session stats after import  
 __graph__,__-fgraph__:         `C` print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
