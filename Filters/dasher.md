@@ -404,11 +404,13 @@ The segmenter will add the following properties to the output PIDs:
 <a id="llhls">__llhls__</a> (enum, default: _off_): HLS low latency type  
 * off: do not use LL-HLS  
 * br: use LL-HLS with byte-range for segment parts, pointing to full segment (DASH-LL compatible)  
-* sf: use separated files for segment parts  
+* sf: use separate files for segment parts (post-fixed .1, .2 etc.)  
 * brsf: generate two sets of manifest, one for byte-range and one for files (`_IF` added before extension of manifest)  
   
 <a id="hlsdrm">__hlsdrm__</a> (str): cryp file info for HLS full segment encryption  
 <a id="hlsx">__hlsx__</a> (strl): list of string to append to master HLS header before variants with `['#foo','#bar=val']` added as `#foo \n #bar=val`  
+<a id="ll_preload_hint">__ll_preload_hint__</a> (bool, default: _true_): inject preload hint for LL-HLS  
+<a id="ll_rend_rep">__ll_rend_rep__</a> (bool, default: _true_): inject rendition reports for LL-HLS  
 <a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  

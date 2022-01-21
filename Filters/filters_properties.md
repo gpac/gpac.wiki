@@ -199,6 +199,7 @@ HandlerName | str | D | ISOBMFF track handler name | IHDL
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
 TrackMatrix | sintl | D | ISOBMFF track header matrix | ITKM    
 AltGroup | uint | D | ISOBMFF alt group ID | IALG    
+ForceNCTTS | bool | D | ISOBMFF force negative CTS offsets | IFNC    
 Disable | bool | D | ISOBMFF disable flag | ITKD    
 Period | str | D | ID of DASH period | PEID    
 PStart | lfrac | D | DASH Period start - cf dasher help | PEST    
