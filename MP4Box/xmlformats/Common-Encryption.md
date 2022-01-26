@@ -4,8 +4,8 @@ MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specificat
 
 In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all information about crypto/DRM system and the information needed to encrypt a given track, hereafter referred as `drm_file`. Sample files are available in [GPAC's test suite](https://github.com/gpac/testsuite/tree/filters/media/encryption). 
 
-The file is an XML with a root element called `GPACDRM`with one or more `CrypTrack` children and zero or more DRMInfo children.
-Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8. 
+The file is an XML with a root element called `GPACDRM` with one or more `CrypTrack` children, zero or more `DRMInfo` children and  zero or more `DRMInfoTemplate` children.
+Just like any XML file, the file must begin with the usual xml header. The file MUST be encoded in UTF-8. 
 
 ## XML Syntax
 
@@ -120,6 +120,8 @@ The following example shows a simple GPAC DRM system info:
     *   **roll[=N]** : use multi-key and roll the key every N VCL NAL / video OBU (a value of 0 disable key roll, using a single key for each subsample)
     *   **subs=a,b,c** : use indicated key index per VCL NAL/OBU. Value 0 means leave VCL unencrypted. If more subsamples than keys, remaining subsamples are left unencrypted
 
+*   `random` : generates random number for IV, keys and KIDs, typically used together with `DRMInfoTemplate`. If set to `true` or `yes`, all key defintions are ignored.
+
 ## Key Element Semantics
 The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CrypTrack` Element.
 The key ID and value must be specified as a 32 bytes hex string, using an improper length will result in an error. At least one key shall be defined. Key selection policy and key rolling are defined by `keyRoll` attribute.
@@ -131,6 +133,44 @@ If the KID attribute is not specified, the key will match any KID in the file. S
 *    `hlsInfo`: the associated info for HLS, must contain at least `URI="..."`  and may also contain other params of EXT-X-KEY, except `METHOD` which is set by GPAC. Multiple key options may be specified using `URI="uri1",KEYFORMAT="identity",URI="uri1",KEYFORMAT="myown"` (the code will look for `,URI` as a separator.
 *   `IV_size` : the IV size of the key. If not set, use the one defined at the CryptTrack level.
 *   `constant_IV` : constant IV associated with key. If not set, use the one defined at the CryptTrack level.
+
+
+## DRMInfoTemplate Element Semantics
+The `DRMInfoTemplate` element describes information for a Content Protection System to be injected at each key change.
+This is typically used when `DRMInfo` contains information about a root key, and keys are then delivered inband crypted with this root key.
+
+The children of this element use the binary XML construction of GPAC to build the CENC PSSH payload. 
+
+The payload of a DRMInfoTemplate describing a PSSH blob is not encrypted, however the key value is encrypted using AES-128 in CTR, CBC or ECB mode.
+
+*   `version`: if 0, indicates the payload is a PSSH version 0 (no key IDs given after the 16-bytes SystemID), otherwise a version 1 or more of PSSH. Default value is 1.
+*   `system`: indicates the systemID, as written in pssh (16 bytes). It must be provided.
+*   `key`: indicates the cypher key to use (16 bytes). It must be provided.
+*    `mode`: indicate cypher mode, either `cbc` (default) , `ctr` or `ecb`
+*   `IV`: indicates the cypher IV to use (16 bytes) for `cbc` or  `ctr` encryption, set to 0 if not present.
+
+There can be multiple `DRMInfoTemplate`, typically one per system ID.
+
+When a new key is activated, each `DRMInfoTemplate` will be serialized with the following templating:
+-  in the first child `<BS>` element with an attribute `ID128` set to `KEY`, attribute value is replaced with the encrypted value of the new key (encrypted with `DRMInfoTemplate@key`)
+-  in the first child `<BS>` element with an attribute `ID128` set to `KID`, attribute value is replaced with the new key ID (usually not needed if using pssh version 1)
+
+The following example shows a simple DRMInfoTemplate info:
+    
+```xml
+<DRMInfoTemplate version="1" system="6770616363656E6364726D746F6F6C31" KEY="0x5344694d47473326622665665a396b30">
+<BS ID128="KEY"/>
+</DRMInfoTemplate>
+```
+
+This will generate a PSSH blob version 1 (including the new KID) with the new key value as payload of PSSH.
+
+You can customize the payload with other `<BS>` elements.
+
+__WARNING Non-fragmented files produced with this approach are not CENC-compatible as multiple PSSHs varying over time cannot be represented in CENC at the current time.
+GPAC uses a sample group of type `PSSH` to store this info, each entry being the concatenation of box content of all active PSSHs (cf `CENC_PSSH` [property](filters_properties) ).__
+
+_Note: templating is only supported for single key mode, multi-keys per sample cannot use templating at the current time._
 
 # Encrypting/Decrypting a MP4 file with GPAC
 

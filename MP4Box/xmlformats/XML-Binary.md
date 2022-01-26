@@ -12,6 +12,7 @@ It is possible to describe bit sequences when importing XML data. This applies t
 - Blob generation using MP4Box
 
 The XML syntax used is a sequence of one or more `BS` elements specifying a value and a number of bits to use.
+If a non `BS` element is found, its content is recursively parsed for `BS` elements.
 
 ### Syntax
 
@@ -35,7 +36,15 @@ The XML syntax used is a sequence of one or more `BS` elements specifying a valu
 *   `data64`: writes data given encoded in base64. If `bits` is set, first writes the size of the data using `bits` bits.
 *   `data`: writes data given in hexadecimal. If `bits` is set, first writes the size of the data using `bits` bits.
 *   `endian`: if set to **little**, writes integers in little endian formats (for 16 and 32 bits only), otherwise in big endian format.
+*   `base64`: writes tag as base64 encoded date. Possible values are:
+  * `true`, `yes`: the given tag is writtent as base64, except if base64 context is active (see below)
+  * `start`: starts base64 context or ignored if base64 context is already started : all following elements are written in a secondary bitstream
+  * `end`: closes base64 context or ignored if no base64 context is started: the separate bitstream content is written as base 64 encoded data
+*   `base64Prefix`: when closing base64 context, prepend base64 string length on given number of bits. If 16, 32 or 64 bits are used, use `endian` to indicate endianness. Default value is 0 (no prefix).
 
+_Note_: When recursive parsing is used, a new base64 encoding context is created for each child parsed.
+
+  
 ## NHML Example
 
 This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It shows how the bitstream constructor is used to create a custom font sample description fntC in the stsd entry called fnt1. The duration on the last sample is used to extend the duration of the track.
@@ -108,3 +117,19 @@ xml
 
 This box patch inserts at the begining of the `moov` box a new box of type `GPAC` with a payload of 8 bytes `0x0000000100000002`.
 
+
+### Base64 binary XML
+
+```
+<?xml version="1.0" encoding="UTF-8" />
+<SomeRoot>
+ <SomeChild>
+  <BS bits="32" value="100" />
+  <BS bits="32" value="1000" base64="start"/>
+  <BS bits="32" value="10000"/>
+  <BS bits="32" value="100000" base64="end"/>
+ </SomeChild>
+</SomeRoot>
+```
+
+This will write the value 100 in a 32 bit field big-endian, followed by the base64 data resulting of the encoding of the three values `1000`, `10000` and `100000` (all coded here as 32 bits big endian values).

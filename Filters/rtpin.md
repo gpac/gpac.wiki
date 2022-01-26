@@ -22,7 +22,7 @@ The filter produces either media PIDs and compressed media frames, or file PIDs 
 <a id="ttl">__ttl__</a> (uint, default: _127_, minmax: 0-127): multicast TTL  
 <a id="reorder_len">__reorder_len__</a> (uint, default: _1000_): reorder length in packets  
 <a id="reorder_delay">__reorder_delay__</a> (uint, default: _50_): max delay in RTP reorderer, packets will be dispatched after that  
-<a id="block_size">__block_size__</a> (uint, default: _0x200000_): buffer size fur RTP/UDP or RTSP when interleaved  
+<a id="block_size">__block_size__</a> (uint, default: _0x200000_): buffer size for RTP/UDP or RTSP when interleaved  
 <a id="disable_rtcp">__disable_rtcp__</a> (bool, default: _false_): disable RTCP reporting  
 <a id="nat_keepalive">__nat_keepalive__</a> (uint, default: _0_): delay in ms of NAT keepalive, disabled by default (except for SatIP, set to 30s by default)  
 <a id="force_mcast">__force_mcast__</a> (str): force multicast on indicated IP in RTSP setup  
