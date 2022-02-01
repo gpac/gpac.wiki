@@ -7,7 +7,12 @@ Register name used to load filter: __probe__
 This filter is not checked during graph resolution and needs explicit loading.  
   
 The Probe filter is used by applications (typically `MP4Box`) to query demuxed pids available in a source chain.  
-The filter does not produce any output nor feedback, it is up to the app developer to query input pids of the prober and take appropriated decisions.  
   
-No options  
+The filter outputs the number of input pids in the file specified by [log](#log).  
+It is up to the app developer to query input pids of the prober and take appropriated decisions.  
+  
+
+# Options    
+  
+<a id="log">__log__</a> (str, default: _stdout_, minmax: fileName, stderr, stdout or null): set probe log filename to print number of streams  
   

@@ -7,7 +7,7 @@ This page contains one-liners illustrating the many possibilities of GPAC filter
 - the [general concepts](filters_general) page 
 - the [gpac application](gpac_general)  help
 
-To get a better understanding of each command illustrated in this case, it is recommended
+To get a better understanding of each command illustrated in this case, it is recommended to:
 - run the same command with `-graph` specified to see the filter graph associated
 - read the help of the different filters in this graph using `gpac -h filter_name`
 
@@ -16,11 +16,16 @@ Whenever an option is specified, eg `dest.mp4:foo`, you can get more info and lo
 The filter session is by default quiet, except for warnings and error reporting. To get information on the session while running, use [-r](gpac_general#r) option. To get more runtime information, use the [log system](core_logs).
 
 
+The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well.
+
+
 _Reminder_
 Most filters are never specified at the prompt, they are dynamically loaded during the graph resolution.
 GPAC filters can use either:
 - global options, eg `--foo`, applying to each instance of any filter defining the `foo` option,
 - local options to a given filter and any filters dynamically loaded, eg `:foo`. This is called [argument inheriting](filters_general#arguments-inheriting).  
+
+
 
 _NOTE This page is under permanent construction, feel free to contribute !_
 
@@ -64,11 +69,24 @@ Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writeg
 Extract all tracks - _see [filter](writegen)_  
  `gpac -i source reframer @ -o dump_$ID$:dynext:clone`
 
+Extract all audio tracks - _see [doc](filters_general#complex-links)_  
+ `gpac -i source reframer @#audio -o dump_$ID$:dynext:clone`
+
+Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_  
+ `gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext:clone`
+
+Count all AC3 audio tracks - _see [filter](probe)_,  [doc](filters_general#complex-links)_  
+ ```
+res = `gpac -i source reframer @#CodecID=ac3 -o dump_$ID$:dynext:clone`
+```
+
 # Muxing
 
 Mux sources to MP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4`
 
+Mux sources to MP4 specifying language - _see [doc](filters_general#assigning-pid-properties)_  
+ `gpac -i source -i source2:#Language=fr -o dst.mp4`
 
 Mux sources to fMP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4:frag`
@@ -100,6 +118,14 @@ Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc
 
 Setting FFmpeg and x264 options - _see [filter](ffenc)_  
  `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 @ -o dst.mp4`
+
+# Encryption
+
+Encrypt and dash several sources using a single drm configuration - _see [filter](cecrypt)_  
+ `gpac -i source1.mp4 -i source2.aac cecrypt:cfile=drm.xml @ -o live.mpd`
+
+Encrypt and dash several sources using one drm configuration per source - _see [filter](cecrypt)_  
+ `gpac -i source1.mp4:#CryptInfo=drm1.xml -i source2.aac:#CryptInfo=drm1.xml cecrypt @ -o live.mpd`
 
 
 # Piping
