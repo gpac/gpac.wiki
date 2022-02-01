@@ -114,7 +114,7 @@ Encode an MP3 to AAC in MP4 file at 100 kbps - _see [filter](ffenc)_
  `gpac -i source.mp3 enc:c=aac:b=100k -o dst.mp4`
 
 Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc)_  
- `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=2:FID=2 -o dst.mp4::SID=1,2`
+ `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=2:FID=2 -o dst.mp4:SID=1,2`
 
 
 Setting FFmpeg and x264 options - _see [filter](ffenc)_  
@@ -129,7 +129,7 @@ Encrypt and dash several sources using one drm configuration per source - _see [
  `gpac -i source1.mp4:#CryptInfo=drm1.xml -i source2.aac:#CryptInfo=drm1.xml cecrypt @ -o live.mpd`
 
 
-# Piping
+# Piping and sockets
 
 Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
  `gpac -i - @#video reframer:saps=1 @ -o stdout:ext=264`
@@ -137,6 +137,10 @@ Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-vid
 
 Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filter](pout)   [howto](pipes)_   
  `gpac -i udp://234.0.0.1:1234 -o pipe://mypipe:ext=mp4:mkp:frag`
+
+Mux source to real-time M2TS UDP multicast stream - _see  [filter](m2tsmx)   [howto](sockets)_   
+ `gpac -i source.mp4 -o udp://234.0.0.1:1234/:ext=ts:realtime`
+
 
 
 # DASH and HLS generation
@@ -195,3 +199,38 @@ Audio only playback  - _see [howto](filters-playback)_
 
 Single-threaded GUI playback  - _see [howto](filters-playback)_  
 `gpac -gui source`
+
+
+# FFMPEG support
+
+Set gpac as RTMP server:
+`gpac -i src.mp4 -o rtmp://127.0.0.1:8888/live:gpac:ffmt=flv:rtmp_listen=1`
+
+Read from RTMP server:
+
+`gpac -i rtmp://127.0.0.1:8888/live vout aout`
+
+Read audio and video from device:
+
+`gpac -i av:// vout aout`
+
+Read video from device:
+
+`gpac -i video:// vout`
+
+Read audio from device:
+
+`gpac -i audio:// aout`
+
+Use audio filter from libavfilter (compressor here)
+`gpac -i audio.mp4 ffavf:afmt=s16:sr=44100::f=acompressor @ aout`
+
+Use video filter from libavfilter (negate here)
+`gpac -i video.mp4 ffavf::f=negate @ vout`
+
+Use audio to video filter from libavfilter (showspectrum here)
+`gpac -i audio.mp4 ffavf:pfmt=yuv::f=showspectrum=size=320x320 aout vout`
+
+Use 2 video to video filter from libavfilter (showspectrum here)
+`gpac -i video1.mp4:#ffid=a -i video2.mp4:#ffid=b ffavf::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout`
+
