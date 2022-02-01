@@ -115,43 +115,43 @@ Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filt
 # DASH and HLS generation
 See Howtos [DASH](DASH-intro),  [DASH Low Latency](dash_low_latency) and [dasher](dasher) filter.
 
-Generating a live profile, static MPD
+Generating a live profile, static MPD  
  `gpac -i source.mp4 -i source2.mp4  -o dash/live.mpd`
 
-Generating a onDemand profile, static MPD from a source
+Generating a onDemand profile, static MPD from a source  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:profile=onDemand`
 
-Generating a HLS with one file per segment
+Generating a HLS with one file per segment  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.m3u8`
  
-Generating a HLS with single file from a source
+Generating a HLS with single file from a source  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.m3u8:sfile`
 
-Generating a HLS and MPD with one file per segment
+Generating a HLS and MPD with one file per segment  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dual`
  
-Generating a HLS with single file and MPD from a source
+Generating a HLS with single file and MPD from a source  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dual:profile=onDemand`
 
-Generating a live profile, dynamic offering 
+Generating a live profile, dynamic offering  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic`
 
-Generating a live profile, dynamic offering with time regulation at each segment 
+Generating a live profile, dynamic offering with time regulation at each segment  
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic:sreg`
 
-Generating a live profile, low-latency, dynamic offering with time regulation at each frame 
+Generating a live profile, low-latency, dynamic offering with time regulation at each frame  
  `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o dash/live.mpd:dmode=dynamic:segdur=1:cdur=0.1`
 
-Generating a live profile, low-latency, dynamic offering with time regulation at each frame and offering it as HTTP, with 1h timeshift 
+Generating a live profile, low-latency, dynamic offering with time regulation at each frame and offering it as HTTP, with 1h timeshift  
  `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
 
-Looping sources to simulate a live over http
+Looping sources to simulate a live over http  
  `gpac --floop=-1 flist:srcs=source.mp4 flist:srcs=source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
 
-Live UTC counter single resolution over  HTTP in low latency
+Live UTC counter single resolution over  HTTP in low latency  
  `gpac avgen enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=1:FID=2 -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
 
-Live UTC counter 2 resolutions over  HTTP in low latency
+Live UTC counter 2 resolutions over  HTTP in low latency  
  `gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2:clone -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
 
 
