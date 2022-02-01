@@ -113,8 +113,8 @@ They are however restricted as follows:
 For example:
 ```
 source_vid -> rescale -> encode1 \
-					  -> encode2 -> dasher
-					  -> encode3 /
+                      -> encode2 -> dasher
+                      -> encode3 /
 ```
 This cannot be described using MP4Box, this must be converted into something like:
 ```
