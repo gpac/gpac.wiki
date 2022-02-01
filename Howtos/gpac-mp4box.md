@@ -152,11 +152,13 @@ You should use gpac rather than MP4Box in the following cases:
 - monitoring of the filter session (`gpac -r`)
 - the MP4Box pipeline combines several filter-session related aspects (`-dash`, `-split`, `-crypt`, `-add`, `-frag`)
 - need for complex filter graph connections, reusing non-source filters in the graph
+- the pipeline has multiple outputs (e.g. dash/hls and live TS multicast)
 - the pipeline processes an unknown number of streams that must be redirected to different outputs, requiring URL templating.
 - pipeline involves playback or composition, using [vout](vout), [aout](aout) or [compositor](compositor) filters
 - input (live or not) inspection before ISOBMFF packaging
 - remux input(s) without ISOBMFF conversion (e.g. audio + video to MPEG2 TS)
 - distributed processing (using GSF or other formats through pipes, sockets or other means)
+- any other complex use case we never thought of :)
 
 
 Another good reason to use gpac to test a pipeline is when you plan on using GPAC bindings in [Python](python) or [NodeJS](nodejs) scripts.
