@@ -6,6 +6,7 @@
 - [Encoding](encoding)  
 - [Using data pipes](pipes)  
 - [Using sockets](sockets)  
+- [MP4Box vs gpac](gpac-mp4box)  
 - [MP4Box and filters](mp4box-filters)  
 - [Custom ISOBMFF files](custom-boxes)
 - [Simulating Real-Time sources](realtime)
