@@ -6,7 +6,7 @@ Following the introduction of the filter architecture and the gpac application, 
  
 Before going any further, we assume:
 -  you are familiar with [MP4Box](MP4Box)
--  you undertsand the principles of GPAC [filters](filters_general) and are somehow familiar with using the [gpac](gpac_gen) application
+-  you undertsand the principles of GPAC [filters](filters_general) and are somehow familiar with using the [gpac](gpac_general) application
 
 We recommand that you quickly read the article on GPAC [re-architecture](Rearchitecture).
 
