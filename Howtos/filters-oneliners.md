@@ -203,34 +203,36 @@ Single-threaded GUI playback  - _see [howto](filters-playback)_
 
 # FFMPEG support
 
-Set gpac as RTMP server:
+Set gpac as RTMP server  
 `gpac -i src.mp4 -o rtmp://127.0.0.1:8888/live:gpac:ffmt=flv:rtmp_listen=1`
 
-Read from RTMP server:
-
+Read from RTMP server  
 `gpac -i rtmp://127.0.0.1:8888/live vout aout`
 
-Read audio and video from device:
-
+Read audio and video from device  
 `gpac -i av:// vout aout`
 
-Read video from device:
-
+Read video from device  
 `gpac -i video:// vout`
 
-Read audio from device:
-
+Read audio from device  
 `gpac -i audio:// aout`
 
-Use audio filter from libavfilter (compressor here)
+read from screen on OSX  
+`gpac -i video://:fmt=avfoundation:dev=screen0 vout`
+
+read from screen on Linux
+`gpac -i video://:fmt=x11grab:dev=:0.0 vout`
+
+Use audio filter from libavfilter (compressor here)  
 `gpac -i audio.mp4 ffavf:afmt=s16:sr=44100::f=acompressor @ aout`
 
-Use video filter from libavfilter (negate here)
+Use video filter from libavfilter (negate here)  
 `gpac -i video.mp4 ffavf::f=negate @ vout`
 
-Use audio to video filter from libavfilter (showspectrum here)
+Use audio to video filter from libavfilter (showspectrum here)  
 `gpac -i audio.mp4 ffavf:pfmt=yuv::f=showspectrum=size=320x320 aout vout`
 
-Use 2 video to video filter from libavfilter (showspectrum here)
-`gpac -i video1.mp4:#ffid=a -i video2.mp4:#ffid=b ffavf::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout`
+Use 2 video to video filter from libavfilter (overlay here)
+`gpac -i video1.mp4:#ffid=a -i video2.mp4:#ffid=b ffavf:pfmt=yuv::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout`
 
