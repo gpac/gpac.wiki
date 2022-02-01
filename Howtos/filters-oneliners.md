@@ -16,7 +16,8 @@ Whenever an option is specified, eg `dest.mp4:foo`, you can get more info and lo
 The filter session is by default quiet, except for warnings and error reporting. To get information on the session while running, use [-r](gpac_general#r) option. To get more runtime information, use the [log system](core_logs).
 
 
-The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well.
+_NOTE The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well._
+
 
 
 _Reminder_
@@ -77,7 +78,7 @@ Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_
 
 Count all AC3 audio tracks - _see [filter](probe),  [doc](filters_general#complex-links)_  
  ```
-res = `gpac -i source reframer @#CodecID=ac3 -o dump_$ID$:dynext:clone`
+res = `gpac -i source @#CodecID=ac3 probe`
 ```
 
 # Muxing
