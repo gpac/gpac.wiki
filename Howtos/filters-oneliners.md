@@ -75,7 +75,7 @@ Extract all audio tracks - _see [doc](filters_general#complex-links)_
 Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_  
  `gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext:clone`
 
-Count all AC3 audio tracks - _see [filter](probe)_,  [doc](filters_general#complex-links)_  
+Count all AC3 audio tracks - _see [filter](probe),  [doc](filters_general#complex-links)_  
  ```
 res = `gpac -i source reframer @#CodecID=ac3 -o dump_$ID$:dynext:clone`
 ```
