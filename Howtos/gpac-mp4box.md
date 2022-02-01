@@ -57,7 +57,7 @@ If `-dash`, then:
 - run a filter session on each input file names using the [dasher](dasher) filter
 - exit
 
-If `-crypt`, then:
+If `-crypt` or `-decrypt` , then:
 - run a filter session for file encryption/decryption (potentially using fragmented mode)
 - exit
 
