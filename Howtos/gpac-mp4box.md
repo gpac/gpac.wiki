@@ -166,3 +166,4 @@ Another good reason to use gpac to test a pipeline is when you plan on using GPA
 - remaping an MP4Box pipeline to the bindings will first require rewriting the MP4Box command line as a gpac one.
 
 
+Check the [gpac one-liner](filters-oneliners) page for more examples !
