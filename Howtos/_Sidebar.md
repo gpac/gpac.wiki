@@ -1,5 +1,7 @@
 [**HOME**](Home) » [**HOWTOs**](Howtos)
 
+- [Filters One-Liners](filters-oneliners)  
+
 **Various Topic**
 - [File Inspection](inspecting)  
 - [Using RAW formats](raw-formats)  
@@ -17,7 +19,6 @@
 - [GPAC and Python](python)  
 - [GPAC and NodeJS](nodejs)  
 - [In-place Editing](mp4box-inplace)  
-- [Filters One-Liners](filters-oneliners)  
 - [Audio-Video Mixer](avmix_tuto)  
  
 **Categories**
