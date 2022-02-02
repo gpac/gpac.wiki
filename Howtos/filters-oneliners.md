@@ -19,7 +19,6 @@ The filter session is by default quiet, except for warnings and error reporting.
 _NOTE The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well._
 
 
-
 _Reminder_
 Most filters are never specified at the prompt, they are dynamically loaded during the graph resolution.
 GPAC filters can use either:
@@ -49,6 +48,15 @@ Analyze packets of a file - _see [filter](inspect), [howto](inspecting)_
 
 _Note_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-opts#dnal) option
 
+Count all streams - _see [filter](probe),  [doc](filters_general#complex-links)_  
+ ```
+res = `gpac -i source probe`
+```
+
+Count all AC3 audio streams - _see [filter](probe),  [doc](filters_general#complex-links)_  
+ ```
+res = `gpac -i source @#CodecID=ac3 probe`
+```
 
 # Dumping and decoding
 
@@ -67,6 +75,9 @@ Decode AVC track to YUV 420 - _see [filter](writegen)_
 Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)_  
  `gpac -i source -o dst_$Width_$Height$.yuv:start=2:dur=1`
 
+Dump AVC track key frames to PNG _see [filter](reframer)_  
+ `gpac -i source reframer:saps=1 @ -o dump/$num$.png`
+
 Extract all tracks - _see [filter](writegen)_  
  `gpac -i source reframer @ -o dump_$ID$:dynext:clone`
 
@@ -75,11 +86,6 @@ Extract all audio tracks - _see [doc](filters_general#complex-links)_
 
 Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_  
  `gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext:clone`
-
-Count all AC3 audio tracks - _see [filter](probe),  [doc](filters_general#complex-links)_  
- ```
-res = `gpac -i source @#CodecID=ac3 probe`
-```
 
 # Muxing
 
@@ -184,6 +190,15 @@ Live UTC counter single resolution over  HTTP in low latency
 
 Live UTC counter 2 resolutions over  HTTP in low latency  
  `gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2:clone -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
+
+
+# Playlists
+
+Loop file forever playback  - _see [filter](flist)_  
+`gpac flist:srcs=source.mp4:floop=-1 aout vout`
+
+Read all PNGs from a directory, sorting by creation date  - _see [filter](flist)_  
+`gpac flist:srcs=src/*.png:fsort=date vout`
 
 
 # Playback
