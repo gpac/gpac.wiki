@@ -215,6 +215,9 @@ Audio only playback  - _see [howto](filters-playback)_
 Single-threaded GUI playback  - _see [howto](filters-playback)_  
 `gpac -gui source`
 
+Single-threaded compositor playback (available as alias `-mp4c` and equivalent to `MP4Client -threads=0 source`)  - _see [howto](filters-playback)_  
+`gpac compositor:player=base:src=source`
+
 
 # FFMPEG support
 
