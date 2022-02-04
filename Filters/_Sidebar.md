@@ -129,6 +129,7 @@
 [[TrueHD reframer (rftruehd)|rftruehd]]  
 [[CryptFile input (cryptin)|cryptin]]  
 [[CryptFile output (cryptout)|cryptout]]  
+[[Packet timestamp rewriter (restamp)|restamp]]  
 [[DekTec SDIOut (dtout)|dtout]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
 [[Audio Video Mixer (avmix)|avmix]]  

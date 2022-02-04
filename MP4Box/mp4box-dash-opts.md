@@ -37,12 +37,12 @@ __Warning: This does not modify generated files location (see segment template).
   - a new filter chain will be created if separated by a double `@@`. In this case, no representation ID is assigned to the source.  
 Example
 ```
-source.mp4:@enc:c=avc:b=1M@@enc:c=avc:b=500k
+source.mp4:@c=avc:b=1M@@c=avc:b=500k
 ```  
 This will load a filter chain with two encoders connected to the source and to the dasher.  
 Example
 ```
-source.mp4:@enc:c=avc:b=1M@enc:c=avc:b=500k
+source.mp4:@c=avc:b=1M@c=avc:b=500k
 ```  
 This will load a filter chain with the second encoder connected to the output of the first (!!).  
   

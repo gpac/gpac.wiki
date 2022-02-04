@@ -59,7 +59,7 @@ Example
 ```  
 This is equivalent to specifying `-o dump.264:profile=Baseline`.  
     
-For both syntax, it is possible to specify the filter registry name of the option, using `--FNAME@OPTNAME=VAL`.  
+For both syntax, it is possible to specify the filter registry name of the option, using `--FNAME:OPTNAME=VAL` or `--FNAME@OPTNAME=VAL`.  
 In this case the option will only be set for filters which are instances of registry FNAME. This is used when several registries use same option names.  
 Example
 ```

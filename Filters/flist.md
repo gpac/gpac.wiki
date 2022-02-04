@@ -17,9 +17,9 @@ At each new source, the filter tries to remap input PIDs to already declared out
   
 The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enumerate.  
 The syntax for directory enumeration is:  
-* dir/*: enumerates everything in dir  
-* foo/*.png: enumerates all files with extension png in foo  
-* foo/*.png;*.jpg: enumerates all files with extension png or jpg in foo  
+* dir, dir/ or dir/*: enumerates everything in directory `dir`  
+* foo/*.png: enumerates all files with extension png in directory `foo`  
+* foo/*.png;*.jpg: enumerates all files with extension png or jpg in directory `foo`  
   
 The resulting file list can be sorted using [fsort](#fsort).  
 If the sort mode is `datex` and source files are images or single frame files, the following applies:  
@@ -28,7 +28,11 @@ If the sort mode is `datex` and source files are images or single frame files, t
 - the first frame is assigned a timestamp of 0  
 - each frame (coming from each file) is assigned a duration equal to the difference of modification time between the file and the next file  
 - the last frame is assigned the same duration as the previous one  
-
+  
+When sorting by names:  
+- shorter filenames are inserted before longer filenames  
+- alphabetical sorting is used if same filename length  
+  
 # Playlist mode  
   
 The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, default extensions `m3u`, `txt` or `pl`).  

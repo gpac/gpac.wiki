@@ -114,13 +114,14 @@ By default filters chain will be resolved without any decoding/encoding if the d
 * pfmt=NAME: indicates the target pixel format name (see [properties (-h props)](filters_properties) ) of the source, if supported by codec  
 * all_intra=BOOL: indicates all frames should be intra frames, if supported by codec  
   
-    
 Other options will be passed to the filter if it accepts generic argument parsing (as is the case for ffmpeg).  
 Example
 ```
 src=dump.yuv:size=320x240:fps=25 enc:c=avc:b=150000:g=50:cgop=true:fast=true dst=raw.264
 ```  
 This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using closed gop and fast encoding settings for ffmpeg.  
+  
+The shortcut syntax `c=TYPE` (e.g. `c=aac:opts`) is also supported.  
   
 The inverse operation (forcing a decode to happen) is possible using the _reframer_ filter.  
 Example
@@ -145,8 +146,39 @@ Example
 f:a=foo::b=bar:c::d=fun
 ```  
 This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter.  
-
-# Explicit links between filters [_LINK_]  
+  
+# Filter linking [_LINK_]  
+  
+## Implicit linking  
+Implicit linking is enabled by the gpac application if the command line has:  
+- no link directives (`@`, `FID=`, `SID=`)  
+- a single output (`-o`, `-dst`, `-ob`)  
+- [-fl](gpac_general/#fl) option is not set  
+In this mode, a PID will be linked only once to the first matching filter in declaration order (so argument order really matters in this case).  
+This allows specifying linear processing chains (no PID fan-out) without giving the link directives, simplifying command lines for common cases.  
+  
+Example
+```
+-i file.mp4 c=avc -o output
+```  
+If the file has a video PID, it will connect to `enc` but not to `output`. The output PID of `enc` will connect to `output`.  
+If the file has other PIDs than video, they will connect to `output`, since this `enc` filter accepts only video.  
+  
+Example
+```
+-i file.mp4 c=avc c=aac -o output
+```  
+If the file has a video PID, it will connect to `c=avc` but not to `output`. The output PID of `c=avc` will connect to `output`.  
+If the file has an audio PID, it will connect to `c=aac` but not to `output`. The output PID of `c=aac` will connect to `output`.  
+If the file has other PIDs than audio or video, they will connect to `output`.  
+  
+Example
+```
+-i file.mp4 ffswf=osize:128x720 c=avc resample=osr=48k c=aac -o output
+```  
+This will force:  
+- `SRC(video)->ffsws->enc(video)->output` and prevent `SRC(video)->output` and `ffsws->output` connections.  
+- `SRC(audio)->resample->enc(audio)->output` and prevent `SRC(audio)->output` and `resample->output` connections.  
   
 ## Quick links  
 Link between filters may be manually specified. The syntax is an `@` character optionally followed by an integer (0 if omitted). This indicates that the following filter specified at prompt should be linked only to a previous listed filter.  
@@ -169,9 +201,7 @@ fA fB fC ... @@1 fZ
 ```  
 This indicates that `fZ` only accepts inputs from `fB`.  
   
-If no link directives are given, the links will be dynamically solved to fulfill as many connections as possible (_see below_).  
-
-__Warning: This means that `fA fB fC` and `fA fB @ fC` will likely not give the same result.__  
+If no link directives are given and [-fl](gpac_general/#fl) is set, the links will be dynamically solved to fulfill as many connections as possible (_see below_).  
   
 ## Complex links  
 The link directive is just a quick shortcut to set the following arguments:  
@@ -257,41 +287,33 @@ src=vid.mp4 @#Width=640#Height+380 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
-__Warning: If a filter PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carefully setup.__  
+__Warning: If a PID gets connected to an explicitly loaded filter, no further dynamic link resolution will be done to connect it to other filters, unless sourceIDs are set. Link directives should be carefully setup.__  
   
 Example
 ```
-src=video.264.mp4 @ reframer dst=dump.mp4
+fA @ reframer fB
 ```  
-This will link src `file.mp4` PID (type `file`) to dst `dump.mp4` filter (type `file`) because dst has no sourceID and therefore will accept input from src with the same format (extension or mime). Since the PID is connected, the filter engine will not try to solve a link between src and `reframer`. The result is a direct copy of the source file, `reframer` being unused.  
-Example
-```
-src=file.mp4 reframer @ dst=dump.mp4
-```  
-This will force dst to accept only from reframer, a muxer will be loaded to solve this link, and src PID will be linked to `reframer` (no source ID), loading a demuxer to solve the link. The result is a complete remultiplexing of the source file.  
+If `fB` accepts inputs provided by `fA` but `reframer` does not, this will link `fA` PID to `fB` filter since `fB` has no sourceID.  
+Since the PID is connected, the filter engine will not try to solve a link between `fA` and `reframer`.  
   
-An exception is made for destinations: if at least one option set on the destination is not an option of that destination filter, the destination filter will not accept files as input, potentially forcing a demultiplexing of the source.  
-Example
-```
-src=file.mp4 dst=dump.mp4:mode=frag
-```  
-This will prevent direct connection of PID of type `file` to dst, remuxing the file.  
+An exception is made for local files: by default, a local file destination will force a remux of input pids from a local file.  
 Example
 ```
 src=file.mp4 dst=dump.mp4
 ```  
-This will result in a direct file copy.  
+This will prevent direct connection of PID of type `file` to dst `file.mp4`, remuxing the file.  
   
-The special option `remux` is used to force remultiplexing without specifying any muxer option (ignored for non-sink filters).  
-This is equivalent to specifying a dummy option not tracked (eg `:gfopt:dummy`).  
+The special option `nomux` is used to allow direct connections (ignored for non-sink filters).  
 Example
 ```
--i file.mp4 -o dump.mp4:remux
+src=file.mp4 dst=dump.mp4:nomux
 ```  
-This will result in a remuxing of the file.  
+This will result in a direct file copy.  
   
-_Note: the linker will prevent cycles in the graph, and a given filter can never have the same PID connected twice as an input, whether directly or through a filter chain._  
-
+_Note: this only applies to local files destination. For pipes, sockets or other file outputs (HTTP, ROUTE):_  
+- direct copy is enabled by default  
+- `nomux=0` can be used to force remux  
+  
 # Arguments inheriting  
   
 Unless explicitly disabled (see [-max-chain](core_options/#max-chain)), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
@@ -343,7 +365,7 @@ Destination URLs can be templated using the same mechanism as MPEG-DASH, where `
 Templating can be useful when encoding several qualities in one pass.  
 Example
 ```
-src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 enc:c=avc:b=1M @2 enc:c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
+src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
 ```  
 This will create a cropped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the cropped version and `dump_0x0x640x360.264` for the non-cropped one.  
 
@@ -364,7 +386,7 @@ src=img.heif dst=dump_$ItemID$.jpg:clone
 In this case, the destination will be cloned for each item, and all will be exported to different JPEGs thanks to URL templating.  
 Example
 ```
-src=vid.mpd enc:c=avc:FID=1:clone dst=transcode.mpd:SID=1
+src=vid.mpd c=avc:FID=1:clone dst=transcode.mpd:SID=1
 ```  
 In this case, the encoder will be cloned for each video PIDs in the source, and the destination will only use PIDs coming from the encoders.  
 
@@ -381,7 +403,28 @@ src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*
 src=source.ts dst=file_$ServiceID$.mp4:SID=#ServiceID=
 ```  
 In this case, each new `ServiceID` value found when connecting PIDs to the destination will create a new destination file.  
-
+  
+When implicit linking is enabled, all filters are by default clonable.  
+This allows duplicating the processing for each PIDs of the same type.  
+Example
+```
+-i dual_audio resample:osr=48k c=aac -o dst
+```  
+The `resampler` filter will be cloned for each audio PID, and the encoder will be cloned for each resampler output.  
+You can explicetly deactivate the cloning instructions:  
+Example
+```
+-i dual_audio resample:osr=48k:clone=0 c=aac -o dst
+```  
+The first audio will connect to the `resample` filter, the second to the `enc` filter and the resampler output will connect to a clone of the `enc` filter.  
+  
+Cloning in implicit mode applies to output as well:  
+Example
+```
+-i dual_audio -o dst_$PID$.aac
+```  
+Each audio track will be dumped to aac (potentially reencoding if needed).  
+  
 # Assigning PID properties  
   
 It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, eg `#Name=Value`.  

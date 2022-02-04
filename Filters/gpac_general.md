@@ -8,17 +8,16 @@ _FILTER_: a single filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...)
 _[LINK]_: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see [gpac -h doc](filters_general#explicit-links-between-filters-link).  
 _[options]_: one or more option strings, each starting with a `-` character.  
   - an option using a single `-` indicates an option of gpac (see [gpac -hx](gpac_general#h)) or of libgpac (see [gpac -hx core](core_options))  
-  - an option using `--` indicates a global filter or meta-filter (eg FFMPEG) option, for example `--block_size=1000` (see [gpac -h doc](core_config#global-filter-options))  
-  - an option using `-+` indicates a global option only targetting meta-filters (eg FFMPEG), for example `-+profile=Baseline` (see [gpac -h doc](core_config#global-filter-options)) (DEPRECATED)  
+  - an option using `--` indicates a global filter or meta-filter (e.g. FFMPEG) option, e.g. `--block_size=1000` or `--profile=Baseline` (see [gpac -h doc](core_config#global-filter-options))  
     
 Filter declaration order may impact the link resolver which will try linking in declaration order. Most of the time for simple graphs, this has no impact. However, for complex graphs with no link declarations, this can lead to different results.    
 Options do not require any specific order, and may be present anywhere, including between link statements or filter declarations.    
 Boolean values do not need any value specified. Other types shall be formatted as `opt=val`, except [-i](#i), `-src`, [-o](#o), `-dst` and [-h](#h) options.  
   
+The session can be interrupted at any time using `ctrl+c`, which can also be used to toggle global reporting.  
+  
 The possible options for gpac are:  
   
-<a id="mem-track">__-mem-track__</a>: enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
 <a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds  
@@ -47,6 +46,7 @@ The possible options for gpac are:
   
 <a id="ib">__-ib__</a> (string): specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="ob">__-ob__</a> (string): specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="fl">__-fl__</a>:        force full linking when no link directive are set  
 <a id="step">__-step__</a>:    test step mode in non-blocking session  
 <a id="h">__-h__</a>,__-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all.    
 _Note: The `@` character can be used in place of the `*` character. String parameter can be:_  

@@ -15,6 +15,16 @@ Whenever an option is specified, eg `dest.mp4:foo`, you can get more info and lo
 
 The filter session is by default quiet, except for warnings and error reporting. To get information on the session while running, use [-r](gpac_general#r) option. To get more runtime information, use the [log system](core_logs).
 
+Given the configurable nature of the filter architecture, most examples given in one context can be reused in another context. For example:
+- from the dump examples:
+ `gpac -i source reframer:saps=1 @ -o dump/$num$.png`
+
+- from the encode examples:
+ `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m @ -o dst.mp4`
+
+This can be recombine as dump key frames to png while rescaling:
+ `gpac -i source reframer:saps=1 @ ffsws:osize=128x72 @ -o dump/$num$.png`
+
 
 _NOTE The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well._
 
@@ -98,6 +108,12 @@ Mux sources to MP4 specifying language - _see [doc](filters_general#assigning-pi
 Mux sources to fMP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4:frag`
 
+Force remux an MP4 (all syntaxes are equivalent) - _see [filter](mp4mx)_  
+ `gpac -i source.mp4 reframer @ -o dst.mp4`
+ `gpac -i source.mp4 -o dst.mp4:remux`
+ `gpac -i source.mp4 -o dst.mp4:store=inter`
+ `gpac -i source.mp4 -o dst.mp4:inter`
+
 Mux sources to single program MPEG-2 TS - _see [filter](m2tsmx)_  
  `gpac -i source -i source2 -o dst.ts`
 
@@ -120,11 +136,21 @@ Encode an MP3 to AAC in MP4 file at 100 kbps - _see [filter](ffenc)_
  `gpac -i source.mp3 enc:c=aac:b=100k -o dst.mp4`
 
 Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc)_  
- `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=2:FID=2 -o dst.mp4:SID=1,2`
+ `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=1m:fintra=2:FID=2 -o dst.mp4:SID=1,2`
 
+Rescale to AVC at 1m - _see [filter](ffenc)_  
+ `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m @ -o dst.mp4`
+
+Rescale to 48khz - _see [filter](ffenc)_  
+`gpac -i source resample:sr=48k @ -o dump.pcm`
 
 Setting FFmpeg and x264 options - _see [filter](ffenc)_  
  `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 @ -o dst.mp4`
+
+Transcode to AVC 1mbps and aac 128k while monitoring video output - _see [filter](ffenc)_  
+ `gpac -i source enc:c=avc:b=1m enc:c=aac:b=128k @ @1 -o dst.mp4 @2 vout:vsync=0`
+
+
 
 # Encryption
 
