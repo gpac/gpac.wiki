@@ -19,6 +19,8 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`
 # Options    
   
     
+<a id="mem-track">__-mem-track__</a>: enable memory tracker  
+<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="rti">__-rti__</a> (string): log run-time info (FPS, CPU, Mem usage) to given file  
 <a id="rtix">__-rtix__</a> (string): same as -rti but driven by GPAC logs  
 <a id="size">__-size__</a> (string): specify visual size WxH. If not set, scene size or video size is used  

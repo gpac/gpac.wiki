@@ -9,6 +9,10 @@ This filter is not checked during graph resolution and needs explicit loading.
 The inspect filter can be used to dump pid and packets. It may also be used to check parts of payload of the packets.  
   
 The default options inspect only pid changes.  
+If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID properties are formated in human-readable form, one pid per line.  
+Otherwise, all properties are dumped.  
+_Note: specifying [xml](#xml), [analyze](#analyze), [fmt](#fmt) or using `-for-test` will force [full](#full) to true._  
+  
 The packet inspector can be configured to dump specific properties of packets using [fmt](#fmt).  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by `$TOKEN$` are printed. You may use '$', '@' or '%' for `TOKEN` separator. `TOKEN` can be:  
 * pn: packet (frame in framed mode) number  
@@ -79,6 +83,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$' or "pid"  
 <a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stopping when all pids are found  
 <a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
+<a id="full">__full__</a> (bool, default: _false_, updatable): full dump of PID properties (always on if XML)  
 <a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  

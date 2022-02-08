@@ -280,3 +280,11 @@ Use audio to video filter from libavfilter (showspectrum here)
 Use 2 video to video filter from libavfilter (overlay here)
 `gpac -i video1.mp4:#ffid=a -i video2.mp4:#ffid=b ffavf:pfmt=yuv::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout`
 
+Compute PSNR
+`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]psnr=f=psnr.log' @ -o null`
+
+Compute SSIM
+`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]ssim=f=ssim.log' @ -o null`
+
+Compute PSNR and SSIM
+`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]psnr=f=psnr2.log' @ -o null ffavf::f='[dist][ref]ssim=f=ssim2.log' @ -o null`

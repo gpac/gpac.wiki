@@ -18,6 +18,8 @@ The session can be interrupted at any time using `ctrl+c`, which can also be use
   
 The possible options for gpac are:  
   
+<a id="mem-track">__-mem-track__</a>: enable memory tracker  
+<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
 <a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds  
@@ -29,7 +31,7 @@ The possible options for gpac are:
 <a id="k">__-k__</a>:          enable keyboard interaction from command line  
 <a id="r">__-r__</a> (string): enable reporting  
 * r: runtime reporting  
-* r=FA[,FB]: runtime reporting but only print given filters, eg `r=mp4mx` for ISOBMFF muxer only  
+* r=FA[,FB]: runtime reporting but only print given filters, e.g. `r=mp4mx` for ISOBMFF muxer only  
 * r=: only print final report  
   
 <a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to separate various arguments  
@@ -46,7 +48,8 @@ The possible options for gpac are:
   
 <a id="ib">__-ib__</a> (string): specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="ob">__-ob__</a> (string): specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
-<a id="fl">__-fl__</a>:        force full linking when no link directive are set  
+<a id="cl">__-cl__</a>:        force complete mode when no link directive are set - see [filters help (-h doc)](filters_general)  
+  
 <a id="step">__-step__</a>:    test step mode in non-blocking session  
 <a id="h">__-h__</a>,__-help,-ha,-hx,-hh__ (string): print help. Use `-help` or `-h` for basic options, `-ha` for advanced options, `-hx` for expert options and `-hh` for all.    
 _Note: The `@` character can be used in place of the `*` character. String parameter can be:_  
@@ -67,7 +70,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * links: print possible connections between each supported filters (use -hx to view src->dst cap bundle detail)  
 * links FNAME: print sources and sinks for filter `FNAME` (either builtin or JS filter)  
 * FNAME: print filter `FNAME` info (multiple FNAME can be given)  
-  - For meta-filters, use `FNAME:INST`, eg `ffavin:avfoundation`  
+  - For meta-filters, use `FNAME:INST`, e.g. `ffavin:avfoundation`  
   - Use `*` to print info on all filters (_big output!_), `*:*` to print info on all filters including meta filter instances (_really big output!_)  
   - By default only basic filter options and description are shown. Use `-ha` to show advanced options capabilities, `-hx` for expert options, `-hh` for all options and filter capabilities including on filters disabled in this build  
 * FNAME.OPT: print option `OPT` in filter `FNAME`  
@@ -138,7 +141,7 @@ Aliases can use arguments from the command line. The allowed syntaxes are:
   
 The specified index can be:  
 * forward index: a strictly positive integer, 1 being the first argument after the alias  
-* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by `-x` to rewind arguments (eg `@{n-1}` is the before last argument)  
+* backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by `-x` to rewind arguments (e.g. `@{n-1}` is the before last argument)  
   
 Arguments not used by any aliases are kept on the command line, other ones are removed  
   

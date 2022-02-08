@@ -240,6 +240,7 @@ ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM
 ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
 ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
 FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
+Chroma | uint | D | Indicate chroma format (see ISO/IEC 23001-8 / 23091-2) | CFMT    
 ChromaLoc | uint | D | Indicate chroma location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 ContentLightLevel | mem | D | Indicate content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
 MasterDisplayColour | mem | D | Indicate master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
