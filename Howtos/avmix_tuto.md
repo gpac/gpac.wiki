@@ -28,7 +28,7 @@ gpac avmix aout vout
 
 To encode the result:
 
-`gpac avmix @ enc:c=avc:b=1m @1 enc:c=aac:b=128k @ @1 record.mp4`
+`gpac avmix enc:c=avc:b=1m enc:c=aac:b=128k record.mp4`
 
 By default, the filter will run in live mode, and will never stop. You can run in offline using [live=0](avmix#live) option, or using a `config` object in the playlist:
 ```
