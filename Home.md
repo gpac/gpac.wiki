@@ -37,7 +37,6 @@ Additional resources
 - tips and tricks in our [github discussions](https://github.com/gpac/gpac/issues?utf8=%E2%9C%93&q=) and our old [sourceforge forums](https://sourceforge.net/p/gpac/discussion/)
 
 
-***Warning: The documentation in this wiki applies for GPAC 0.9.0 or above. The HowTos also assume GPAC 0.9.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.***
-
-_Note: It is by no means exhaustive and might contain some errors or outdated information. Please raise any issue about the wiki, or GPAC in general, in the [GPAC issue tracker](https://github.com/gpac/gpac/issues)._
+***The documentation in this wiki applies to latest GPAC master. 
+  The HowTos also assume GPAC 0.9.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.***
 
