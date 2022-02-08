@@ -12,7 +12,13 @@ We discuss here how to use the [inspect](inspect) filter to get information on s
 gpac -i source.mp4 inspect
 ```
 
-The above command will open the given `source.mp4` file and print properties of each PID found in the source to stdout. Once all PIDs are found (that is, once a packet is delivered on each PID), inspection will stop.
+The above command will open the given `source.mp4` file and print information for each PID found in the source to stdout. Once all PIDs are found (that is, once a packet is delivered on each PID), inspection will stop.
+
+```
+gpac -i source.mp4 inspect:full
+```
+
+This is the same as previous command but with complete PID properties report.
 
 ```gpac -i source.ts inspect:log=stderr:allp```
 
@@ -28,7 +34,7 @@ gpac -i source1.h264 -i source2.aac inspect
 
 And any filter chain can be inspected. For example, the following inspects the decoded output of a source: 
 ```
-gpac -i source1.h264 reframer:raw @ inspect
+gpac -i source1.h264 reframer:raw inspect
 ```
 
 
@@ -40,7 +46,7 @@ gpac -i source.mp4 inspect:deep
 
 The above command will open the given `source.mp4` file and print properties of each PID found in the source and properties of each packet of each PID. There is no guarantee of the order of packets, depending on source type, scheduling modes, etc.   
 
-To force separate reporting per pid, use
+To force separate reporting per PID, use
 
 ```
 gpac -i source.mp4 inspect:deep:interleave=false
@@ -52,7 +58,7 @@ The start and duration of the inspection can be modified:
 ```
 gpac -i source.mp4 inspect:deep:start=10:dur=1
 ```
-This will for ce inspecting from start time 10 second (or previous access point) for 1 second.
+This will force inspecting from start time 10 second (or previous access point) for 1 second.
 
 # Filtering the inspection
 

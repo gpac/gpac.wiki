@@ -54,7 +54,7 @@ The reframer real-time mode is enabled by the [rt](reframer#rt) option.
 In this example, we regulate the session with independent real-time clocks for each of the PIDs handled by the reframer:
 
 ```
-gpac -i source.mp4 reframer:rt=on @ -o dest.mp4
+gpac -i source.mp4 reframer:rt=on -o dest.mp4
 ```
 
 The PIDs do not share any time base: the first frame of each PID will be dispatched as soon as received, and the subsequent ones after the previous frame duration.
@@ -63,7 +63,7 @@ The PIDs do not share any time base: the first frame of each PID will be dispatc
 In this example, we regulate the session with a single real-time clock for all PIDs handled by the reframer:
 
 ```
-gpac -i source.mp4 reframer:rt=sync @ -o dest.mp4
+gpac -i source.mp4 reframer:rt=sync -o dest.mp4
 ```
 
 The PIDs share a single time base: the first frame of each PID will be first be probed, the first frame with the earliest time will be dispatched as soon as received, and all other frames will be delivered according to their timestamp and the system clock at first dispatched frame.
@@ -74,13 +74,13 @@ The PIDs share a single time base: the first frame of each PID will be first be 
 In this example, we use a local source to generate a low-latency DASH session. Since in low-latency mode, a segment is divided in several subsegments (e.g. CMAF chunks), not using a real-time regulation would produce all these subsegments way too early. Injecting the reframer allows the subsegments to be dispatched only when the last frame of the subsegment is produced.
 
 ```
-gpac -i source.mp4 reframer:rt=sync @ -o live.mpd:dur=2:cdur=0.1:dmode=dynamic:profile=live
+gpac -i source.mp4 reframer:rt=sync -o live.mpd:dur=2:cdur=0.1:dmode=dynamic:profile=live
 ```
 
 If we now want to simulate a forever running session, we just need to change the source to use the [file list](flist) filter:
 
 ```
-gpac flist:srcs=source.mp4:floop=-1 reframer:rt=sync @ -o live.mpd:dur=2:cdur=0.1:dmode=dynamic:profile=live
+gpac flist:srcs=source.mp4:floop=-1 reframer:rt=sync -o live.mpd:dur=2:cdur=0.1:dmode=dynamic:profile=live
 ```
 
 ## Icecast-like server
@@ -89,7 +89,7 @@ In this example, we use a local playlist to generate an icecast server. If we do
 - send all packets way too fast when clients are connected
 
 ```
-gpac -i playlist.m3u:floop=-1 reframer:rt=on @ -o http://localhost:8080/
+gpac -i playlist.m3u:floop=-1 reframer:rt=on -o http://localhost:8080/
 ```
 
 Note that in this example we loop the playlist, but as discussed [here](flist#playlist-mode), we could also override the playlist with new content on regular basis.

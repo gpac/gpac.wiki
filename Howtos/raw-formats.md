@@ -33,26 +33,31 @@ You are obviously not limited to physical file output, this works as well with p
 
 ```
 gpac -i source.mp4 -o pipe://mypipe:ext=yuv
-gpac -i source.mp4 -o tcp://127.0.0.1:1234:ext=yuv
-gpac -i source.mp4 -o udp://127.0.0.1:1234:ext=yuv
+gpac -i source.mp4 -o tcp://127.0.0.1:1234/:ext=yuv
+gpac -i source.mp4 -o udp://127.0.0.1:1234/:ext=yuv
 ```
 
 Note that in case of pipes or socket, the `ext` option shall be set to the desired format to solve the chain. See [pipes](pipes) and [sockets](sockets).
  
 ## Extracting and resizing raw video from a file
 
-```gpac -i source.mp4 ffsws:osize=128x128 @ -o test.yuv```
+```gpac -i source.mp4 ffsws:osize=128x128 -o test.yuv```
 
 The above command will dump the video content from `source.mp4` into a YUV420 8-bits resized to 128x128 pixels `test.yuv`.   
 
 __Discussion__  
-The link directive `@` is used to prevent the decoded YUV/RGB data PID to link against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#expliciting-links-between-filters-link). 
+Prior to GPAC 1.1-DEV, the following command had to be used:
+
+```gpac -i source.mp4 ffsws:osize=128x128 @ -o test.yuv```
+
+The link directive `@` is used to prevent the decoded YUV/RGB data PID to link against the `test.yuv` destination, by enforcing the destination to only accept PIDs coming from `ffsws`, as described in the [general documentation](filters_general#filter-linking-link). GPAC-1.1-DEV and above simplified command line processing to avoid link directives in most cases.
+
 
 The simplest way to resize a video in GPAC at the current time is to use the ffmpeg-based [rescaler](ffsws).
 
 The [writegen](writegen) filter used in the extraction process can be used to specify an extraction range using its [start](writegen#start) and [dur](writegen#dur) options:
 
-```gpac -i source.mp4 ffsws:osize=128x128 @ -o test.yuv:start=10:dur=5```
+```gpac -i source.mp4 ffsws:osize=128x128 -o test.yuv:start=10:dur=5```
 
 This will resize and extract the video from start time 10s until end range 15s.
 
@@ -66,18 +71,18 @@ The above command will dump each video track from `source.mp4` into a YUV420 8-b
 
 ```gpac -i source.mp4 -o dump_$num$.yuv```
 
-The above command will dump each video frame  from `source.mp4` into a YUV420 8-bits  `test_N.yuv`, with `N`the frame number.
+The above command will dump each video frame  from `source.mp4` into a YUV420 8-bits  `test_N.yuv`, with `N` the frame number.
 
 You can also simply extract to compressed formats by changing destination type (here dump to PNG):
 ```gpac -i source.mp4 -o dump_$num$.png```
 
 Resizing images while extracting is similar as previously:
 
-```gpac -i source.mp4 ffsws:osize=128x128 @ -o dump_$num$.png```
+```gpac -i source.mp4 ffsws:osize=128x128 -o dump_$num$.png```
 
 The [writegen](writegen) filter used in the extraction process can be used to specify an extraction range using its [start](writegen#start) and [dur](writegen#dur) options:
 
-```gpac -i source.mp4 ffsws:osize=128x128 @ -o dump_$num$.png:start=10:dur=5```
+```gpac -i source.mp4 ffsws:osize=128x128 -o dump_$num$.png:start=10:dur=5```
 
 This will resize and extract the video frames from start time 10s until end range 15s.
 
@@ -98,7 +103,7 @@ The above command will dump the audio content from `source.mp4` into a 16-bit li
 
 ## Extracting and resampling raw audio from a file
 
-```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm```
+```gpac -i source.mp4 resample:sr=44100:ch=2 -o test.pcm```
 
 The above command will dump the audio content from `source.mp4` into a 16-bit little endian PCM at   `test.pcm` using 44100 Hz sample rate and two channels.   
 
@@ -116,7 +121,11 @@ The above command will do a one pass raw extraction of audio and video content f
 
 ## Extraction with processing of raw data
 
-```gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws:osize=128x128 @ -o test.yuv```
+```
+gpac -i source.mp4 resample:sr=44100:ch=2 ffsws:osize=128x128 -o test.pcm -o test.yuv
+#or with link directives
+gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws:osize=128x128 @ -o test.yuv
+```
 
-The above command will do a one pass raw extraction of audio and video content from `source.mp4`, performing audio resampling to 44100 Hz stereo and video resizing to 128x128 pixels.   
+The above command lines will do a one pass raw extraction of audio and video content from `source.mp4`, performing audio resampling to 44100 Hz stereo and video resizing to 128x128 pixels.   
 

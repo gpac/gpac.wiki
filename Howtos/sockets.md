@@ -59,6 +59,7 @@ gpac -i source.mp4 -o tcp://127.0.0.1:1234/:ext=avc
 ```
 
 The above command will open the file `source.mp4`, open/connect the socket  `127.0.0.1:1234` and send ([potentially transcoding](encoding)) the AVC|H264 data to this socket. Obviously you can use whatever input and processing:
+
 ```gpac -i source.yuv ffsws:osize=640x360 -o tcp://127.0.0.1:1234/:ext=avc```
 
 This will grab the source, resize it, encode it and write it to the socket.

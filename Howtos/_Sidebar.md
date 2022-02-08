@@ -14,7 +14,6 @@
 - [Simulating Real-Time sources](realtime)
 - [Playlists/Splicing/Ad Insertion](playlist)  
 - [ROUTE & ATSC3.0 services](route)  
-- [[Language tagging|Language tagging in GPAC]]  
 - [[Logging in GPAC|The GPAC Log System]]  
 - [GPAC and Python](python)  
 - [GPAC and NodeJS](nodejs)  

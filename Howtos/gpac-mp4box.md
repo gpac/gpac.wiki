@@ -79,7 +79,7 @@ The intermediate file is only deleted once the encryption session is done.
 
 This can be slightly faster with less IOs and no temporary edit file using gpac:
 ```
-gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options cecrypt:cfile=DRM.xml @ -o result.mp4
+gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options cecrypt:cfile=DRM.xml -o result.mp4
 ```
 
 In both cases, we still use temporary storage for the final file interleaving. So let's add fragmentation to avoid this:
@@ -90,7 +90,7 @@ MP4Box -add video.264:options -add audio_en.264:options -add audio_fr.264:option
 We got rid of the temporary storage due do file interleaving, but we still need an intermediate file to store the import result.
 
 ```
-gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options cecrypt:cfile=DRM.xml @ -o result.mp4:frag:cdur=100
+gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options cecrypt:cfile=DRM.xml -o result.mp4:frag:cdur=100
 ```
 We use no longer use temprary storage.
 
@@ -132,7 +132,7 @@ This will work as expected, but with three rescaler filters doing all the same t
 
 Using gpac, this is much simpler
 ```
-gpac -i video.264 ffsws:osize=1280x720 --fintra=2 enc:c=avc:b=4m @@1 enc:c=avc:b=2m @@1 enc:c=avc:b=1m @ @1 @2 -o result.mp4
+gpac -i video.264 ffsws:osize=1280x720 --fintra=2 enc:c=avc:b=4m @@1 enc:c=avc:b=2m @@1 enc:c=avc:b=1m -o result.mp4
 ```
 
 
