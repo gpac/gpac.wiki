@@ -53,7 +53,7 @@ __Discussion__
 
 Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted frames, in which case reverse playback will not be possible. However for MP4 inputs (and only them at the time being), the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter might help in this case:
 
-```gpac -i source.mp4 rewind @ vout:speed=-1```
+```gpac -i source.mp4 rewind vout:speed=-1```
 
 
 

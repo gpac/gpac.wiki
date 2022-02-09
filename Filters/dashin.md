@@ -35,7 +35,7 @@ __Warning: This mode cannot be set through inheritance as it changes the link ca
 To expose a live DASH session to route:  
 Example
 ```
-gpac -i MANIFEST_URL dashin:forward=file @ -o route://225.0.0.1:8000/
+gpac -i MANIFEST_URL dashin:forward=file -o route://225.0.0.1:8000/
 ```  
   
 _Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
@@ -50,13 +50,13 @@ This mode can be used to process media data and regenerating the same manifest/s
   
 Example
 ```
-gpac -i MANIFEST_URL:forward=mani cecrypt:cfile=DRM.xml @ -o encrypted/live.mpd:pssh=mv
+gpac -i MANIFEST_URL:forward=mani cecrypt:cfile=DRM.xml -o encrypted/live.mpd:pssh=mv
 ```  
 This will encrypt an existing DASH session, inject PSSH in manifest and segments.  
   
 Example
 ```
-gpac -i MANIFEST_URL:forward=segb cecrypt:cfile=DRM.xml @ -o encrypted/live.m3u8
+gpac -i MANIFEST_URL:forward=segb cecrypt:cfile=DRM.xml -o encrypted/live.m3u8
 ```  
 This will encrypt an existing DASH session and republish it as HLS, using same segment names and boundaries.  
   

@@ -15,7 +15,7 @@ MP4Box encryption is a direct wrapper around a filter chain using the source ISO
 The encryption filter in GPAC is described [here](cecrypt). It takes a single parameter locating the [DRM config file](Common-Encryption) used by the filter. This filter must be explicetely loaded in your graph, it is ignored during the graph link resolution.
 
  ```
- gpac -i source.mp4 cecrypt:cfile=drm.xml @ -o dest.mp4
+ gpac -i source.mp4 cecrypt:cfile=drm.xml -o dest.mp4
  ```
 
 This is strictly equivalent to:
@@ -35,14 +35,14 @@ With your filter chain in place, you can now modify the output to the desired fo
 The following example performs CENC encryption and dashing in a single pass:
 
 ```
-gpac -i source.mp4 cecrypt:cfile=drm.xml @ -o dest.mpd:profile=live
+gpac -i source.mp4 cecrypt:cfile=drm.xml -o dest.mpd:profile=live
 
 ```
 
 The following example performs ISMA encryption and RTP streaming in a single pass:
 
 ```
-gpac -i source.mp4 cecrypt:cfile=isma.xml @ -o session.sdp
+gpac -i source.mp4 cecrypt:cfile=isma.xml -o session.sdp
 
 ```
 
@@ -52,7 +52,7 @@ You can also change your source format.
 The following example performs encryption and live dashing from a live MPEG-2 TS source over udp:
 
 ```
-gpac -i udp://localhost:1234 cecrypt:cfile=drm.xml @ -o dest.mpd:profile=live:dmode=dynamic
+gpac -i udp://localhost:1234 cecrypt:cfile=drm.xml -o dest.mpd:profile=live:dmode=dynamic
 
 ```
 
@@ -66,7 +66,7 @@ gpac -i udp://localhost:1234/:FID=in cecrypt:cfile=drm_audio.xml:SID=in#audio:FI
 
 Another possibility is to define the `CryptInfo` PID property rather than using a global DRM config file. Combining this with conditional PID property assignment you get:
 ```
-gpac -i udp://localhost:1234/:#CrypTrack=(audio)drm_audio.xml,(video)drm_video.xml cecrypt @ -o dest.mpd:profile=live:dmode=dynamic
+gpac -i udp://localhost:1234/:#CrypTrack=(audio)drm_audio.xml,(video)drm_video.xml cecrypt -o dest.mpd:profile=live:dmode=dynamic
 ```
 This example assigns:
 - a `CryptInfo` property to `drm_audio.xml` for PIDs of type audio

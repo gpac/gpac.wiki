@@ -61,19 +61,19 @@ The important thing to remember about this mode is that it changes the link capa
 
 Recording on disk:
 ```
-gpac -i $HAS_URL dashin:forward=file @ -o grab/record_$File$:dynext:clone
+gpac -i $HAS_URL dashin:forward=file -o grab/record_$File$:dynext:clone
 ```
 
 Acting as an HTTP proxy:
 ```
-gpac -i $HAS_URL dashin:forward=file @ -o http://localhost:8080/:gpac:rdirs=output_dir
+gpac -i $HAS_URL dashin:forward=file -o http://localhost:8080/:gpac:rdirs=output_dir
 ```
-__WARNING__ In this mode, files grabbed are not deleted (Work in progress) !
+__WARNING__ In this mode, files grabbed are be not deleted (Work in progress) !
 
 
 [ROUTE](route) forwarding:
 ```
-gpac -i $HAS_URL dashin:forward=file @ -o route://225.1.1.0:6000
+gpac -i $HAS_URL dashin:forward=file -o route://225.1.1.0:6000
 ```
 
 
@@ -89,15 +89,14 @@ This mode is quite useful to do some media processing on a DASH session and outp
 Take for example:
 
 ```
-gpac -i $HAS_URL reframer @ -o re_has.mpd
+gpac -i $HAS_URL reframer -o re_has.mpd
 ```
 This will read the HAS session and invoke a dash muxer which will operate with the default settings, i.e. 1s dash duration, ignoring completely the segmentation properties of the source.
 
-_Note_ The reframer filter is only present to avoid a direct copy of the manifest.
 
 When forcing segment boundaries signalling:
 ```
-gpac -i $HAS_URL --forward:segb reframer @ -o re_has.mpd
+gpac -i $HAS_URL --forward:segb reframer -o re_has.mpd
 ```
 
 then the dasher will operate in [cue-driven mode](dasher#cue-driven-segmentation) and will reproduce the same boundaries as the input, using the input default segment duration. It will also use the same file name for segments as the source ones.
@@ -105,7 +104,7 @@ then the dasher will operate in [cue-driven mode](dasher#cue-driven-segmentation
 By replacing the reframer with a media processor, for example an encrypter:
 
 ```
-gpac -i $HAS_URL --forward:segb cecrypt:cfile=DRM.xml @ -o encrypted_has.mpd
+gpac -i $HAS_URL --forward:segb cecrypt:cfile=DRM.xml -o encrypted_has.mpd
 ```
 
 this creates a DASH/HLS encryption gateway. And, as usual, the output can be a ROUTE session, an HTTP server or an HTTP push sink.
@@ -114,10 +113,10 @@ this creates a DASH/HLS encryption gateway. And, as usual, the output can be a R
 In this mode, the dasher will however recreate its own manifest. If the source manifest had extensions or features not handled by GPAC, they will get lost in the process.
 To avoid this, the `mani` mode can then be used to tell the dasher to use the source manifest, patch it and republish it.
 
-__WARNING This work under development, is lilely not stable and mostly tested for MPD (no HLS rewrite yet).__ 
+__WARNING This work under development, is likely not stable and mostly tested for MPD (no HLS rewrite yet).__ 
  
 ```
-gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml @ -o encrypted_dash.mpd
+gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml -o encrypted_dash.mpd
 ```
 
 

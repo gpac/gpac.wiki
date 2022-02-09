@@ -28,7 +28,7 @@ MP4Box -add video_tiled.hvc:split_tiles -new video_tiled.mp4
 ```
 Or using gpac [tilesplit](tilesplit) filter:
 ```
-gpac -i video_tiled.hvc tilesplit @ -o video_tiled.mp4
+gpac -i video_tiled.hvc tilesplit -o video_tiled.mp4
 ```
 
 For a NxM tiling, the resulting file will contain 1+NxM video tracks, a "base tile track" of type hvc2/hev2 containing parameter sets and/or SEI messages, if any, and NxM tile track of type hvt1 containing tile data.
@@ -45,7 +45,7 @@ You should then see a video with a clean cut, green area in place of the removed
 
 You can also do this in one pass using gpac by combining  [tilesplit](tilesplit)  and  [tileagg](tileagg) filters:
 ```
-gpac -i video_tiled.hvc tilesplit:tiledrop=2 @ tileagg @ -o test_tile_lost.mp4
+gpac -i video_tiled.hvc tilesplit:tiledrop=2 tileagg -o test_tile_lost.mp4
 ```
 
 __Note__
@@ -63,7 +63,7 @@ or with gpac:
 ```
 gpac -i video_tiled.mp4 -o dash_tiled.mpd
 #alternative version spliting tiles and tiling from raw bitstream in one pass
-gpac -i video_tiled.hvc tilesplit @ -o dash_tiled.mpd
+gpac -i video_tiled.hvc tilesplit -o dash_tiled.mpd
 ```
 
 The MPD will contain as many adaptation sets as there are tile tracks and tile base tracks in the source file. 
@@ -91,7 +91,7 @@ Using external Kvazaar encoding, you will need to pipe its output into GPAC and 
 ```
 MP4Box -dash-live 1000 -profile live -out live.mpd source_pipe:@tilesplit 
 
-gpac -i source_pipe tilesplit @ -o live.mpd
+gpac -i source_pipe tilesplit -o live.mpd
 
 ```
 The drawback of this approach is that making multiple quality encodings becomes quite tricky and heavy.
@@ -103,27 +103,29 @@ You can then setup a filter chain (here a 1 mbps encoding):
 ```
 gpac -i source
  enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda
- @ -o dest
+ -o dest
 ```
 
 You can split the output of the encoder directly:
 ```
 gpac -i source
  enc:c=libkvazaar:b=1m::kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda
- @ tilesplit @ -o dest
+ tilesplit -o dest
 ```
 
 The following is an example of a live tiled encoding from webcam using 2 qualities. Do not change Kvazaar options of the two instances, this could result in incompatible decoder configurations preventing tile adaptation to work.
 
 
 ```
-gpac -i video:// 
+gpac
+  #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
+ --kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
+
+ -i video:// 
+ 
  #setup a video rescaler for pixel format conversion (see below)
  ffsws:FID=S
- 
- #kvazaar parameters passed as global meta arguments since they apply to all our kvazaar instances
- --kvazaar-params=tiles=3x3,slices=tiles,mv-constraint=frametilemargin,rc-algorithm=lambda 
- 
+  
  #first encoding at 1 mbps with tile spliter, forcing intra every second (see below)
  enc:SID=S:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
  
@@ -133,6 +135,7 @@ gpac -i video://
  #dasher in dynamic mode, consuming only PIDs from tile spliters
  -o live.mpd:SID=1,2:dmode=dynamic
 ```
+
 
 The resulting filter graph is quite fun (use `-graph` to check it) and shows:
 - only one (or 0 depending on your webcam formats) pixel converter filter is used in the chain to feed both Kvazaar instances

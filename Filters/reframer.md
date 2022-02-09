@@ -34,7 +34,7 @@ For example, this can be used to extract only specific key frame of a video to c
 This filter can force input media streams to be decoded using the [raw](#raw) option.  
 Example
 ```
-gpac src=m.mp4 reframer:raw=av @ [dst]
+gpac src=m.mp4 reframer:raw=av [dst]
 ```  
 
 # Real-time Regulation  
@@ -43,7 +43,7 @@ The filter can perform real-time regulation of input packets, based on their tim
 For example to simulate a live DASH:  
 Example
 ```
-gpac src=m.mp4 reframer:rt=on @ dst=live.mpd:dynamic
+gpac src=m.mp4 reframer:rt=on dst=live.mpd:dynamic
 ```  
     
 

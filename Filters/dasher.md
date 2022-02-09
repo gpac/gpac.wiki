@@ -22,7 +22,7 @@ The filter does perform per-segment real-time regulation using [sreg](#sreg).
 If you need per-frame real-time regulation on non-real-time inputs, insert a [reframer](reframer) before to perform real-time regulation.  
 Example
 ```
-src=file.mp4 reframer:rt=on @ -o live.mpd:dmode=dynamic
+src=file.mp4 reframer:rt=on -o live.mpd:dmode=dynamic
 ```  
 
 ## Template strings  
@@ -166,24 +166,24 @@ For low latency segmentation with fMP4, you will need to specify the following o
 If your sources are not real-time, insert a reframer filter with real-time regulation  
 Example
 ```
-gpac -i source.mp4 reframer:rt=on @ -o live.mpd:segdur=2:cdur=0.2:asto=1.8:profile=live:dmode=dynamic
+gpac -i source.mp4 reframer:rt=on -o live.mpd:segdur=2:cdur=0.2:asto=1.8:profile=live:dmode=dynamic
 ```  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and indicate to the client that requests can be made 1.8 seconds earlier than segment complete availability on server.  
 Example
 ```
-gpac -i source.mp4 reframer:rt=on @ -o live.m3u8:segdur=2:cdur=0.2:llhls=br:dmode=dynamic
+gpac -i source.mp4 reframer:rt=on -o live.m3u8:segdur=2:cdur=0.2:llhls=br:dmode=dynamic
 ```  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using byte ranges in the final segment.  
 Example
 ```
-gpac -i source.mp4 reframer:rt=on @ -o live.m3u8:segdur=2:cdur=0.2:llhls=sf:dmode=dynamic
+gpac -i source.mp4 reframer:rt=on -o live.m3u8:segdur=2:cdur=0.2:llhls=sf:dmode=dynamic
 ```  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using dedicated files.  
   
 You can combine LL-HLS and DASH-LL generation:  
 Example
 ```
-gpac -i source.mp4 reframer:rt=on @ -o live.mpd:dual:segdur=2:cdur=0.2:asto=1.8:llhls=br:profile=live:dmode=dynamic
+gpac -i source.mp4 reframer:rt=on -o live.mpd:dual:segdur=2:cdur=0.2:asto=1.8:llhls=br:profile=live:dmode=dynamic
 ```  
   
 For DASH, the filter will use the local clock for UTC anchor points in DASH.  

@@ -35,13 +35,13 @@ This will remove properties of type 4CC1 and properties (built-in or not) of nam
 By default the filter only accepts framed media streams as input PID, not files. This can be changed by explicitly loading the filter with [ext](#ext) or [dst](#dst) set.  
 Example
 ```
-gpac -i source.mp4 gsfmx:dst=manifest.mpd @ -o dump.gsf
+gpac -i source.mp4 gsfmx:dst=manifest.mpd -o dump.gsf
 ```  
 This will DASH the source and store every files produced as PIDs in the GSF mux.  
 In order to demux such a file, the GSF demuxer will likely need to be explicitly loaded:  
 Example
 ```
-gpac -i mux.gsf gsfdmx @ -o dump/$File$:dynext:clone
+gpac -i mux.gsf gsfdmx -o dump/$File$:dynext:clone
 ```  
 This will extract all files from the GSF mux.  
   
@@ -49,7 +49,7 @@ When working in file mode, the filter by default only accepts PID of type `file`
 To allow a mix of files and streams, use [mixed](#mixed):  
 Example
 ```
-gpac -i source.mp4 gsfmx:dst=manifest.mpd:mixed @ -o dump.gsf
+gpac -i source.mp4 gsfmx:dst=manifest.mpd:mixed -o dump.gsf
 ```  
 This will DASH the source, store the manifest file and the media streams with their packet properties in the GSF mux.  
   

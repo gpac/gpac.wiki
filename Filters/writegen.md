@@ -7,7 +7,7 @@ Register name used to load filter: __writegen__
 This filter may be automatically loaded during graph resolution.  
   
 Generic single stream to file converter, used when extracting/converting PIDs.  
-The writegen filter should usually not be explicitly loaded without a source ID specified, since the filter would likely match any pid connection.  
+The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any pid connection.  
   
 
 # Options    

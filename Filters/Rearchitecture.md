@@ -134,8 +134,8 @@ MP4Box -decrypt DRM.xml protected.mp4 -out unprotected.mp4
 This is equivalent to  
 
 ```
-gpac -i source.mp4 cecrypt:cfile=DRM.xml @ -o protected.mp4:xps_inband=auto
-gpac -i protected.mp4 cdcrypt:cfile=DRM.xml @ -o unprotected.mp4:xps_inband=auto
+gpac -i source.mp4 cecrypt:cfile=DRM.xml -o protected.mp4:xps_inband=auto
+gpac -i protected.mp4 cdcrypt:cfile=DRM.xml -o unprotected.mp4:xps_inband=auto
 ```  
 
 File splitting has been replaced by a filter session used to split source file.
@@ -147,7 +147,7 @@ MP4Box -splitx 2:4 source.mp4 -out dest.mp4
 This is equivalent to  
 
 ```
-gpac -i source.mp4 reframer:xround=closest:splitrange:xs=2:xe=4 @ -o dest.mp4
+gpac -i source.mp4 reframer:xround=closest:splitrange:xs=2:xe=4 -o dest.mp4
 ```  
 
 
@@ -167,7 +167,7 @@ All avi/raw extraction functions from MP4Client have been deprecated, as they ar
 
 no longer works, but is now achieved using
 
-```gpac -i test.bt compositor @ -o test.avi```
+```gpac -i test.bt compositor -o test.avi```
 
 See [compositor filter](compositor) for options such as fps, duration, etc.
 
@@ -204,6 +204,9 @@ For example, this will produce a dash session using a single source and two qual
 
 ```gpac -i source.avc:FID=1 ffsws:osize=512x512:SID=1 @ ffenc:c=avc:fintra=1:FID=EV1 ffsws:osize=256x256:SID=1 @ ffenc:c=avc:fintra=1:FID=EV2 -o file.mpd:profile=live:SID=EV1,EV2```
 
+or using GPAC 1.1-DEV implicit linking:
+
+```gpac -i source ffsws:osize=512x512 c=avc:fintra=1 @@ ffsws:osize=256x256 c=avc:fintra=1 -o dash/file.mpd -graph```
   
 You can also use a live audio/video grabber using the filter [ffavin](ffavin), or any other filter you want!
 

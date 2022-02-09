@@ -94,7 +94,7 @@ The above commands do not perform fragment regulation, which means that the cont
 
 ```
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live -out res/live.mpd source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o res/live.mpd:segdur=10:cdur=1:profile=live:dmode=dynamic
+gpac -i source1 -i source2 reframer:rt=on -o res/live.mpd:segdur=10:cdur=1:profile=live:dmode=dynamic
 ```
 The `-frag-rt` simply injects a [reframer](reframer) in the filter graph performing real-time regulation on media frames. This will ensure that both segments and fragments are written to disk in real-time.
 
@@ -129,8 +129,7 @@ MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://localhost:8080/live.mpd:gpac:rdirs=outdir source1 source2
 
 
-gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:asto=9
+gpac -i source1 -i source2 reframer:rt=on -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:asto=9
 ```
 
 Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
@@ -138,7 +137,7 @@ Note that since this example only uses a single DASH session, all options specif
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://localhost:8080/live.mpd --rdirs=outdir --wdir=outdir source1 source2
 
-gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd
+gpac -i source1 -i source2 reframer:rt=on -o http://localhost:8080/live.mpd
 	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9  --rdirs=outdir
 ```
 
@@ -155,7 +154,7 @@ MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:hmode=push source1 source2
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:asto=9:profile=live:dmode=dynamic:hmode=push
+	-o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:asto=9:profile=live:dmode=dynamic:hmode=push
 ```
 
 Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
@@ -163,7 +162,7 @@ Note that since this example only uses a single DASH session, all options specif
 MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd --hmode=push source1 source2
 
-gpac -i source1 -i source2 reframer:rt=on @ -o http://ORIG_SERVER_IP_PORT/live.mpd 
+gpac -i source1 -i source2 reframer:rt=on -o http://ORIG_SERVER_IP_PORT/live.mpd 
 	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --asto=9 --hmode=push
 ```
 

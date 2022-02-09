@@ -17,13 +17,13 @@ The filter session is by default quiet, except for warnings and error reporting.
 
 Given the configurable nature of the filter architecture, most examples given in one context can be reused in another context. For example:
 - from the dump examples:
- `gpac -i source reframer:saps=1 @ -o dump/$num$.png`
+ `gpac -i source reframer:saps=1 -o dump/$num$.png`
 
 - from the encode examples:
- `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m @ -o dst.mp4`
+ `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m -o dst.mp4`
 
 This can be recombine as dump key frames to png while rescaling:
- `gpac -i source reframer:saps=1 @ ffsws:osize=128x72 @ -o dump/$num$.png`
+ `gpac -i source reframer:saps=1 ffsws:osize=128x72 -o dump/$num$.png`
 
 
 _NOTE The command lines given here are usually using a local file for source or destination URLs, but they can work with remote URLs as well._
@@ -86,10 +86,10 @@ Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writeg
  `gpac -i source -o dst_$Width_$Height$.yuv:start=2:dur=1`
 
 Dump AVC track key frames to PNG _see [filter](reframer)_  
- `gpac -i source reframer:saps=1 @ -o dump/$num$.png`
+ `gpac -i source reframer:saps=1 -o dump/$num$.png`
 
 Extract all tracks - _see [filter](writegen)_  
- `gpac -i source reframer @ -o dump_$ID$:dynext:clone`
+ `gpac -i source reframer -o dump_$ID$:dynext:clone`
 
 Extract all audio tracks - _see [doc](filters_general#complex-links)_  
  `gpac -i source reframer @#audio -o dump_$ID$:dynext:clone`
@@ -109,7 +109,7 @@ Mux sources to fMP4 - _see [filter](mp4mx)_
  `gpac -i source -i source2 -o dst.mp4:frag`
 
 Force remux an MP4 (all syntaxes are equivalent) - _see [filter](mp4mx)_  
- `gpac -i source.mp4 reframer @ -o dst.mp4`
+ `gpac -i source.mp4 reframer -o dst.mp4`
  `gpac -i source.mp4 -o dst.mp4:remux`
  `gpac -i source.mp4 -o dst.mp4:store=inter`
  `gpac -i source.mp4 -o dst.mp4:inter`
@@ -139,32 +139,35 @@ Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc
  `gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=1m:fintra=2:FID=2 -o dst.mp4:SID=1,2`
 
 Rescale to AVC at 1m - _see [filter](ffenc)_  
- `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m @ -o dst.mp4`
+ `gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m -o dst.mp4`
 
 Rescale to 48khz - _see [filter](ffenc)_  
-`gpac -i source resample:sr=48k @ -o dump.pcm`
+`gpac -i source resample:sr=48k -o dump.pcm`
 
 Setting FFmpeg and x264 options - _see [filter](ffenc)_  
- `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 @ -o dst.mp4`
+ `gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 -o dst.mp4`
 
 Transcode to AVC 1mbps and aac 128k while monitoring video output - _see [filter](ffenc)_  
- `gpac -i source enc:c=avc:b=1m enc:c=aac:b=128k @ @1 -o dst.mp4 @2 vout:vsync=0`
+ `gpac -i source enc:c=avc:b=1m enc:c=aac:b=128k -o dst.mp4 vout:vsync=0`
+
+Downscale and transcode to AVC 1mbps and aac 128k while monitoring video output - _see [filter](ffenc)_  
+ `gpac -i source ffsws:osize=256x144 enc:c=avc:b=1m enc:c=aac:b=128k -o dst.mp4 vout:vsync=0`
 
 
 
 # Encryption
 
 Encrypt and dash several sources using a single drm configuration - _see [filter](cecrypt)_  
- `gpac -i source1.mp4 -i source2.aac cecrypt:cfile=drm.xml @ -o live.mpd`
+ `gpac -i source1.mp4 -i source2.aac cecrypt:cfile=drm.xml -o live.mpd`
 
 Encrypt and dash several sources using one drm configuration per source - _see [filter](cecrypt)_  
- `gpac -i source1.mp4:#CryptInfo=drm1.xml -i source2.aac:#CryptInfo=drm1.xml cecrypt @ -o live.mpd`
+ `gpac -i source1.mp4:#CryptInfo=drm1.xml -i source2.aac:#CryptInfo=drm1.xml cecrypt -o live.mpd`
 
 
 # Piping and sockets
 
 Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
- `gpac -i - @#video reframer:saps=1 @ -o stdout:ext=264`
+ `gpac -i - @#video reframer:saps=1 -o stdout:ext=264`
 
 
 Grab a TS UDP stream and remux as fragmented mp4 over a named pipe - _see  [filter](pout)   [howto](pipes)_   
@@ -203,13 +206,13 @@ Generating a live profile, dynamic offering with time regulation at each segment
  `gpac -i source.mp4 -i source2.mp4 -o dash/live.mpd:dmode=dynamic:sreg`
 
 Generating a live profile, low-latency, dynamic offering with time regulation at each frame  
- `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o dash/live.mpd:dmode=dynamic:segdur=1:cdur=0.1`
+ `gpac -i source.mp4 -i source2.mp4 reframer:rt=on -o dash/live.mpd:dmode=dynamic:segdur=1:cdur=0.1`
 
 Generating a live profile, low-latency, dynamic offering with time regulation at each frame and offering it as HTTP, with 1h timeshift  
- `gpac -i source.mp4 -i source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
+ `gpac -i source.mp4 -i source2.mp4 reframer:rt=on -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
 
-Looping sources to simulate a live over http  
- `gpac --floop=-1 flist:srcs=source.mp4 flist:srcs=source2.mp4 reframer:rt=on @ -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
+Looping two sources to simulate a live over http  
+ `gpac --floop=-1 flist:srcs=source.mp4 flist:srcs=source2.mp4 reframer:rt=on -o http://127.0.0.1:8080/live.mpd:gpac:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp:tsb=3600`
 
 Live UTC counter single resolution over  HTTP in low latency  
  `gpac avgen enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=1:FID=2 -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
@@ -268,11 +271,11 @@ read from screen on OSX
 read from screen on Linux
 `gpac -i video://:fmt=x11grab:dev=:0.0 vout`
 
-Use audio filter from libavfilter (compressor here)  
-`gpac -i audio.mp4 ffavf:afmt=s16:sr=44100::f=acompressor @ aout`
+Read audio after filter from libavfilter (compressor here)  
+`gpac -i audio.mp4 ffavf:afmt=s16:sr=44100::f=acompressor aout`
 
-Use video filter from libavfilter (negate here)  
-`gpac -i video.mp4 ffavf::f=negate @ vout`
+Read video after filter from libavfilter (negate here)  
+`gpac -i video.mp4 ffavf::f=negate vout`
 
 Use audio to video filter from libavfilter (showspectrum here)  
 `gpac -i audio.mp4 ffavf:pfmt=yuv::f=showspectrum=size=320x320 aout vout`
@@ -281,10 +284,13 @@ Use 2 video to video filter from libavfilter (overlay here)
 `gpac -i video1.mp4:#ffid=a -i video2.mp4:#ffid=b ffavf:pfmt=yuv::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout`
 
 Compute PSNR
-`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]psnr=f=psnr.log' @ -o null`
+`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]psnr=f=psnr.log' -o null`
 
 Compute SSIM
-`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]ssim=f=ssim.log' @ -o null`
+`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]ssim=f=ssim.log' -o null`
 
 Compute PSNR and SSIM
-`gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref ffavf::'f=[dist][ref]psnr=f=psnr2.log' @ -o null ffavf::f='[dist][ref]ssim=f=ssim2.log' @ -o null`
+```gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref
+	@@ @@1 ffavf::'f=[dist][ref]psnr=f=psnr2.log' @ -o null
+	@@ @@1 ffavf::f='[dist][ref]ssim=f=ssim2.log' @ -o null
+```

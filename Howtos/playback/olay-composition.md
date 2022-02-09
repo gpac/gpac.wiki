@@ -13,21 +13,25 @@ Assume you have a source (MP4, RTP, DASH, ...) and you want to output the raw de
 The simplest way to do this in GPAC is to use the [reframer](reframer) filter, enforcing it to use RAW data.
  
 ```
-gpac -i $SOURCE reframer:raw @ -o dump.yuv
-gpac -i $SOURCE reframer:raw @ -o dump.pcm
-gpac -i $SOURCE reframer:raw @ -o dump.pcm @1 -o dump.yuv
+gpac -i $SOURCE reframer:raw -o dump.yuv
+gpac -i $SOURCE reframer:raw -o dump.pcm
+gpac -i $SOURCE reframer:raw -o dump.pcm -o dump.yuv
 ```
-
-__Discussion__  
-The  `@1`  link argument indicates here that the following filter (file dump.yuv) only accepts input from the previous minus one declared filter, here reframer, as [documented here](filters_general#quick-links).
 
 If you need to perform say resampling and resizing:
 
+Prior to GPAC-1.1-DEV
 ```gpac -i $SOURCE reframer:raw:FID=1 resample:sr=48k:ch=1:SID=1 @ -o dump.pcm ffsws:osize=256x256:SID=1 @ -o dump.yuv```
 
- You can obviously replace the output filters with any filters you like.
-```gpac -i $SOURCE reframer:raw @ pipe://videopipe @1 udp://127.0.0.1:1234/```
+With GPAC-1.1-DEV, syntax can be simplified (old syntax still working)
+```gpac -i $SOURCE resample:sr=48k:ch=1 ffsws:osize=256x256 -o dump.pcm -o dump.yuv```
 
+
+ You can obviously replace the output filters with any filters you like.
+```gpac -i $SOURCE reframer:raw @ -o pipe://videopipe:ext=yuv @1 -o udp://127.0.0.1:1234/:ext=pcm```
+
+With GPAC-1.1-DEV:
+```gpac -i $SOURCE reframer:raw -o pipe://videopipe:ext=yuv -o udp://127.0.0.1:1234/:ext=pcm```
 
 # Complex AV scene
 
@@ -47,7 +51,7 @@ In order to perform overlays, you need to use a Background2D node with a url `gp
 
 You can then compose the scene as follows:
 
-```gpac -i $SOURCE -i $BTSCENE compositor @ -o dump.pcm @1 -o dump.rgb```
+```gpac -i $SOURCE -i $BTSCENE compositor -o dump.pcm -o dump.rgb```
 
 In this mode, the compositor will generate a new visual frame for each incoming video frame (keeping its timing info), update the scene time based on that frame time and then render animations and mix audio according to this clock.  
 This is a work in progress in GPAC, we might want to use the overlay facility with SVG or VRML/X3D as well (but these scene graphs don't have the convenient notion of 2D video background).
@@ -59,5 +63,5 @@ The compositor is quite flexible and provides many options. It can be instructed
 ## Complexe scenes
 This is very similar to overlaying, except you don't need to use any specific `gpid://` url. Just take your scene and dump it:
 
-```gpac -i $SCENE compositor @ -o dump.pcm @1 -o dump.rgb```
+```gpac -i $SCENE compositor -o dump.pcm -o dump.rgb```
 

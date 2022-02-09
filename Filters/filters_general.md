@@ -120,7 +120,7 @@ This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using clo
 The inverse operation (forcing a decode to happen) is possible using the _reframer_ filter.  
 Example
 ```
-src=file.mp4 reframer:raw=av @ -o null
+src=file.mp4 reframer:raw=av -o null
 ```  
 This will force decoding media from `file.mp4` and trash (send to `null`) the result (doing a decoder benchmark for example).  
   

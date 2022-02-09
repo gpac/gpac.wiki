@@ -37,8 +37,8 @@ Example
 If multiple services with different formats are needed, you will need to explicit your filters:  
 Example
 ```
-gpac -i DASH_URL:#ServiceID=1 @ dashin:forward=file:FID=1 -i HLS_URL:#ServiceID=2 @ dashin:forward=file:FID=2 -o atsc://:SID=1,2  
-gpac -i MOVIE1:#ServiceID=1 @ dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID=2 @ dasher:FID=2:mname=manifest.m3u8 -o atsc://:SID=1,2
+gpac -i DASH_URL:#ServiceID=1 dashin:forward=file:FID=1 -i HLS_URL:#ServiceID=2 dashin:forward=file:FID=2 -o atsc://:SID=1,2  
+gpac -i MOVIE1:#ServiceID=1 dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID=2 dasher:FID=2:mname=manifest.m3u8 -o atsc://:SID=1,2
 ```  
   
 __Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
@@ -82,22 +82,22 @@ Since the ROUTE filter only consumes files, it is required to insert:
 Muxing an existing DASH session in route:  
 Example
 ```
-gpac -i source.mpd dashin:forward=file @ -o route://225.1.1.0:6000/
+gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/
 ```  
 Muxing an existing DASH session in atsc:  
 Example
 ```
-gpac -i source.mpd dashin:forward=file @ -o atsc://
+gpac -i source.mpd dashin:forward=file -o atsc://
 ```  
 Dashing and muxing in route:  
 Example
 ```
-gpac -i source.mp4 dasher:profile=live @ -o route://225.1.1.0:6000/manifest.mpd
+gpac -i source.mp4 dasher:profile=live -o route://225.1.1.0:6000/manifest.mpd
 ```  
 Dashing and muxing in route Low Latency (experimental):  
 Example
 ```
-gpac -i source.mp4 dasher @ -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
+gpac -i source.mp4 dasher -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
 ```  
   
 Sending a single file in ROUTE using half a second upload time, 2 seconds carousel:  
@@ -114,15 +114,15 @@ gpac -i source.mpd -o route://225.1.1.0:6000/
 This will only send the manifest file as a regular object and will not load the dash session.  
 Example
 ```
-gpac -i source.mpd dasher @ -o route://225.1.1.0:6000/  
-gpac -i source.mpd dasher @ -o route://225.1.1.0:6000/manifest.mpd
-```  
-These will load the dash session, instantiate a new dasher filter (hence a new DASH manifest), sending the output of the dasher to ROUTE  
-Example
-```
-gpac -i source.mpd dashin:forward=file @ -o route://225.1.1.0:6000/manifest.mpd
+gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/manifest.mpd
 ```  
 This will force the ROUTE muxer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
+Example
+```
+gpac -i source.mpd dasher -o route://225.1.1.0:6000/  
+gpac -i source.mpd dasher -o route://225.1.1.0:6000/manifest.mpd
+```  
+These will demultiplex the input, re-dash it and send the output of the dasher to ROUTE  
   
 
 # Options    

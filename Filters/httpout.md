@@ -67,7 +67,7 @@ In this example, the server waits for client requests on `/live.mp3` and will th
 If the source is not real-time, you can inject a reframer filter performing realtime regulation.  
 Example
 ```
-gpac -i MP3_SOURCE reframer:rt=on @ -o http://localhost/live.mp3
+gpac -i MP3_SOURCE reframer:rt=on -o http://localhost/live.mp3
 ```  
 In this example, the server will push each input packet to all connected clients, or trash the packet if no connected clients.  
     
@@ -92,7 +92,7 @@ Upon client GET request, the server will check if the requested URL matches the 
 This mode is typically used for origin server in HAS sessions where clients may request files while they are being produced (low latency DASH).  
 Example
 ```
-gpac -i SOURCE reframer:rt=on @ -o http://localhost:8080/live.mpd --rdirs=temp --dmode=dynamic --cdur=0.1
+gpac -i SOURCE reframer:rt=on -o http://localhost:8080/live.mpd --rdirs=temp --dmode=dynamic --cdur=0.1
 ```  
 In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputting files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     

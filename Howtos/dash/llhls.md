@@ -23,13 +23,13 @@ In file mode, each part file is the full segment name appended with `.N`, with `
   
 ```
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live -out res/live.m3u8:llhls=br source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o res/live.m3u8:segdur=10:cdur=1:profile=live:dmode=dynamic:llhls=br
+gpac -i source1 -i source2 reframer:rt=on -o res/live.m3u8:segdur=10:cdur=1:profile=live:dmode=dynamic:llhls=br
 ```
 In the above example, we indicate the LLHLS parts are byte-ranges in the segment being produced. 
 
 ```
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live -out res/live.m3u8:llhls=sf source1 source2
-gpac -i source1 -i source2 reframer:rt=on @ -o res/live.m3u8:segdur=10:cdur=1:profile=live:dmode=dynamic:llhls=sf
+gpac -i source1 -i source2 reframer:rt=on -o res/live.m3u8:segdur=10:cdur=1:profile=live:dmode=dynamic:llhls=sf
 ```
 In the above example, we indicate the LLHLS parts are independent files. 
 
@@ -48,7 +48,7 @@ MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live
 
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:llhls=br
+	-o http://localhost:8080/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:rdirs=outdir:llhls=br
 ```
 
 Note that since this example only uses a single DASH session, all options specified for the dasher can be set globally:
@@ -56,7 +56,7 @@ Note that since this example only uses a single DASH session, all options specif
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://localhost:8080/live.mpd --rdirs=outdir --llhls=br source1 source2
 
-gpac -i source1 -i source2 reframer:rt=on @ -o http://localhost:8080/live.mpd
+gpac -i source1 -i source2 reframer:rt=on -o http://localhost:8080/live.mpd
 	--segdur=10 --cdur=1 --profile=live --dmode=dynamic --rdirs=outdir --llhls=br
 ```
 
@@ -73,7 +73,7 @@ MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:hmode=push:llhls=br source1 source2
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push:llhls=br
+	-o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push:llhls=br
 ```
 
 
@@ -89,7 +89,7 @@ MP4Box -ast-offset 9000 -frag-rt -dash-live 10000 -frag 1000 -profile live
 	-out http://ORIG_SERVER_IP_PORT/live.mpd:gpac:dual:llhls=br:rdirs=outdir source1 source2
 
 gpac -i source1 -i source2 reframer:rt=on
-	@ -o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:dual:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push:llhls=br:asto=9:rdirs=outdir
+	-o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:dual:segdur=10:cdur=1:profile=live:dmode=dynamic:hmode=push:llhls=br:asto=9:rdirs=outdir
 ```
 
 

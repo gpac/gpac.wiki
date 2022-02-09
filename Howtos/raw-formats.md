@@ -124,7 +124,7 @@ The above command will do a one pass raw extraction of audio and video content f
 ```
 gpac -i source.mp4 resample:sr=44100:ch=2 ffsws:osize=128x128 -o test.pcm -o test.yuv
 #or with link directives
-gpac -i source.mp4 resample:sr=44100:ch=2 @ -o test.pcm ffsws:osize=128x128 @ -o test.yuv
+gpac -i source.mp4 resample:sr=44100:ch=2 ffsws:osize=128x128 -o test.pcm -o test.yuv
 ```
 
 The above command lines will do a one pass raw extraction of audio and video content from `source.mp4`, performing audio resampling to 44100 Hz stereo and video resizing to 128x128 pixels.   
