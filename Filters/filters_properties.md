@@ -165,7 +165,7 @@ CryptType | uint |  | OMA encryption type | OMCT
 ContentID | str |  | OMA Content ID | OMID    
 TextualHeaders | str |  | OMA textual headers | OMTH    
 PlaintextLen | luint |  | OMA size of plaintext data | OMPT    
-CryptInfo | str | D | URL (local file only) of crypt info file for this pid | ECRI    
+CryptInfo | str | D | URL (local file only) of crypt info file for this pid, use `clear` to force passthrough | ECRI    
 DecryptInfo | str | D | URL (local file only) of crypt info file for this pid - see decrypter help | EDRI    
 SenderNTP | luint | DP | NTP time at sender side or grabber side | NTPS    
 ReceiverNTP | luint | DP | Receiver NTP time (usually associated with the sender NTP property) | NTPR    

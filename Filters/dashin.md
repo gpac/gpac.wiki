@@ -67,6 +67,8 @@ Each first packet of a segment will have the following properties attached:
 * `FileNumber`: current segment number  
 * `FileName`: current segment file name without manifest base url  
   
+If this first packet is also the first in the period, it will have the property `DFPStart` set with value 0.  
+  
 If [forward](#forward) is set to `mani`, the first packet of a segment dispatched after a manifest update will also carry the manifest payload as a property:  
 * `DFManifest`: contains main manifest (MPD, M3U8 master)  
 * `DFVariant`: contains list of HLS child playlists as strings for the given quality  

@@ -223,7 +223,9 @@ Example
 ```
 -i list.m3u:sigcues -o res/live.mpdThis will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.
 ```  
-
+  
+If the [cues](#cues) option equals `none`, the `DashCue` property of input PIDs will be ignored.  
+  
 ## Manifest Generation only mode  
 The segmenter can be used to generate manifests from already fragmented ISOBMFF inputs using [sigfrag](#sigfrag).  
 In this case, segment boundaries are attached to each packet starting a segment and used to drive the segmentation.  
@@ -259,6 +261,33 @@ Example
 -i seglist.txt:Template=$XInit=init$$q1/$Number$ -o dash.mpd:sigfrag:profile=live
 ```  
 This will generate a DASH manifest in live Profile based on the input files. The input file will contain `init.mp4`, `q1/1.m4s`, `q1/2.m4s`...  
+  
+## Cue Generation only mode  
+The segmenter can be used to only generate segment boundaries from a set of inputs using [gencues](#gencues), without generating manifests or output files.  
+In this mode, output PIDs are declared directly rather than redirected to media segment files.  
+The segmentation logic is not changed, and packets are forwarded with the same information and timing as in regular mode.  
+  
+Output PIDs are forwarded with `DashCue=inband` property, so that any subsequent dasher follows the same segmentation process (see above).  
+  
+The first packet in a segment has:  
+- property `FileNumber` (and, if multiple files, `FileName`) set as usual  
+- property `CueStart` set  
+- property `DFPStart=0` set if this is the first packet in a period  
+  
+This mode can be used to pre-segment the streams for later processing that must take place before final dashing.  
+Example
+```
+-i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
+```  
+This will allow the encrypter to locate dash boundaries and roll keys at segment boundaries.  
+Example
+```
+-i s1.mp4 -i s2.mp4:#CryptInfo=clear:#Period=3 -i s3.mp4:#Period=3 dasher:gencues cecrypt:cfile=roll_period.xml -o live.mpd
+```  
+If the DRM file uses `keyRoll=period`, this will generate:  
+- first period crypted with one key  
+- second period clear  
+- third period crypted with another key  
   
 ## Muxer development considerations  
 Output muxers allowing segmented output must obey the following:  
@@ -418,4 +447,5 @@ The segmenter will add the following properties to the output PIDs:
   
 <a id="chain">__chain__</a> (str): URL of next MPD for regular chaining  
 <a id="chain_fbk">__chain_fbk__</a> (str): URL of fallback MPD  
+<a id="gencues">__gencues__</a> (bool, default: _false_): only insert segment boundaries and do not generate manifests  
   

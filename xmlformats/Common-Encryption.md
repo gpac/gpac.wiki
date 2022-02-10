@@ -90,10 +90,12 @@ The following example shows a simple GPAC DRM system info:
 *   `saiSavedBox` : type of the box where we save the CENC sample auxiliary information. The possible values are:
     *   **uuid\_psec** : box type 'uuid', extend-type = 0xA2394F52-5A9B-4f14-A244-6C427C648DF4, according to The Protected Interoperable File Format (PIFF) specification of Microsoft.
     *   **senc** : box type 'senc', according to HbbTV 1.5 and CFF 1.0.5 specifications. This is the default value.
-*   `keyRoll` : key selection policy and key rolling configuration. The possible values are:
-    *   **idx=N** : use only key whose index is N for encrypting this track. By default, the first key is used. (Note: we use the zero-based index)
-    *   **roll=N** : Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. If this option is set, each N `encrypted` samples will share the same key. The first key is assigned to the first set of samples, and key index is incremented every N samples, rolling back to 0 if greater than number of defined keys.
-    *   **rap** : roll keys at each SAP type 1 or 2 packet (closed gop) for streams having SAPs, do not roll key for others (all-intra, audio, ...)
+*   `keyRoll` : key selection policy and key rolling configuration. Common Encryption allows groups of samples within the track to use different keys. The encryption parameters (i.e KID, initialization vector size and encryption flag) are contained in a 'SampleGroupDescriptionBox' and will override the default parameters for this track. The first key is assigned to the first set of samples, and key index is incremented based on the roll type and roll number `N`, and rolls back to 0 if greater than number of defined keys. If roll number `N` is not set or is 0, value 1 is assumed. The possible values are:
+    *   **idx=N** : use only key whose index is N (zero-based index) for encrypting this track. By default, the first key (N=0) is used.
+    *   **samp[=N]** or **roll[=N]** :  roll keys at every `N` samples.
+    *   **rap[=N]** : roll keys at every N packets of SAP type 1 or 2 (closed gop) for streams having SAPs, do not roll key for others (all-intra, audio, ...)
+    *   **seg[=N]** : roll keys every N DASH/HLS segment. Input must use segment boundary signaling.
+    *   **period[=N]** : roll keys every N DASH periods. Input must use segment boundary signaling.
 *   `skip_byte_block` : number of 16-bytes blocks in the clear at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 9 is assumed for NAL-based tracks and 0 for other tracks.
 *   `crypt_byte_block` : number of 16-bytes blocks encrypted at the beginning of the encryption pattern. When not set and the scheme type uses pattern (cens, cbcs), a value of 1 is assumed.
 *   `constant_IV_size` : size of constant IV used in pattern encryption mode. When not set, guessed from the size of the `constant_IV` attribute.
