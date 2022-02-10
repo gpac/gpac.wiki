@@ -12,15 +12,3 @@
 - [[Scene Description|mp4box-scene-opts]]  
 - [[Other Features|mp4box-other-opts]]  
 
-
-**Syntax for Internal XML Formats**
-
-- [[Common Encryption]]  
-- [[ISMACryp]]  
-- [[OMA DRM]]  
-- [[TTXT Format|TTXT Format Documentation]]  
-- [[XML Binary Format|XML-Binary]]  
-- [[XML Box Patch Format|BoxPatch]]  
-- [[NHML Format]]  
-- [[NHNT Format]]  
-

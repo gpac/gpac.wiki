@@ -220,6 +220,8 @@ Live UTC counter single resolution over  HTTP in low latency
 Live UTC counter 2 resolutions over  HTTP in low latency  
  `gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2:clone -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp`
 
+Generate trick mode from source1 and use both source1 A+V, source2 V and trick mode in dash:
+` gpac -i source1.mp4 @#video reframer:saps=1 -i source2.mp4#video @ @1 @@ -o dash/live.mpd`
 
 # Playlists
 
