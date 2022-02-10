@@ -2,8 +2,8 @@
 
 
 - [[Common Encryption]]  
-- [[ISMACryp]]  
-- [[OMA DRM]]  
+  - [[ISMACryp]]  
+  - [[OMA DRM]]  
 - [[TTXT Format|TTXT Format Documentation]]  
 - [[XML Binary Format|XML-Binary]]  
 - [[XML Box Patch Format|BoxPatch]]  
