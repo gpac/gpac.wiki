@@ -24,27 +24,25 @@ gpac -i stdin vout
   
 # Named pipes  
   
-The filter can handle reading from named pipes. The associated protocol scheme is `pipe://` when loaded as a generic input (eg, `-i pipe://URL` where URL is a relative or absolute pipe name).  
+The filter can handle reading from named pipes. The associated protocol scheme is `pipe://` when loaded as a generic input (e.g. `-i pipe://URL` where URL is a relative or absolute pipe name).  
 On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set.  
-Example
-```
-dst=mypipe resolves in \\.\pipe\gpac\mypipe  
-dst=\\.\pipe\myapp\mypipe resolves in \\.\pipe\myapp\mypipe
-```  
+`dst=mypipe` resolves in `\\.\pipe\gpac\mypipe`  
+`dst=\\.\pipe\myapp\mypipe` resolves in `\\.\pipe\myapp\mypipe`  
 Any destination name starting with `\\` is used as is, with `\` translated in `/`.  
   
 Input pipes are created by default in non-blocking mode.  
   
 The filter can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction.  
-  
+    
 Input pipes can be setup to run forever using [ka](#ka). In this case:  
 - any potential pipe close on the writing side will be ignored  
 - end of stream will be triggered upon pipe close if [sigeos](#sigeos) is set  
 - final end of stream will be triggered upon session close.  
+    
 This can be useful to pipe raw streams from different process into gpac:  
-Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
-Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`  
+* Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
+* Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`    
 The pipe input can be created in blocking mode or non-blocking mode.  
   
 
@@ -54,8 +52,8 @@ The pipe input can be created in blocking mode or non-blocking mode.
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to read pipe  
 <a id="ext">__ext__</a> (str): indicate file extension of pipe data  
 <a id="mime">__mime__</a> (str): indicate mime type of pipe data  
-<a id="blk">__blk__</a> (bool, default: _false_): open pipe in block mode - see filter help  
-<a id="ka">__ka__</a> (bool, default: _false_): keep-alive pipe when end of input is detected - see filter help  
-<a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found - see filter help  
-<a id="sigeos">__sigeos__</a> (bool, default: _false_): signal end of stream whenever a pipe breaks in keep-alive mode - see filter help  
+<a id="blk">__blk__</a> (bool, default: _false_): open pipe in block mode  
+<a id="ka">__ka__</a> (bool, default: _false_): keep-alive pipe when end of input is detected  
+<a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found  
+<a id="sigeos">__sigeos__</a> (bool, default: _false_): signal end of stream whenever a pipe breaks in keep-alive mode  
   

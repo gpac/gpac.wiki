@@ -304,7 +304,7 @@ In this case, the texture properties are derived from the canvas properties. Thi
 
 
 
-Once the texture data is setup, you will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (eg, center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (eg 100, 100) and translated to the center of the local coordinate system (eg 50, 50).
+Once the texture data is setup, you will then need to setup the base transformation of your texture. This implies scaling the texture to the desired size in object local coordinate system, and translating it at the right position (e.g. center). If we take the example of our circle with 100 pixel, diameter, the texture must be scaled to occupy the full width and height (e.g. 100, 100) and translated to the center of the local coordinate system (e.g. 50, 50).
 
 ```
 let mmx = new evg.Matrix2D();

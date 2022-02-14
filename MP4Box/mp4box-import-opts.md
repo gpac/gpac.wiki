@@ -21,7 +21,7 @@ To select a desired media track from a source, a fragment identifier '#' can be 
 By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding original ISOBMF file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](mp4box-gen-opts/#flat) option, but this disables media interleaving.  
     
 If you wish to create an interleaved new file with no temporary storage, use the [-newfs](mp4box-gen-opts/#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on muxer input scheduling (each execution might lead to a slightly different result). Additionally in this mode:   
- - Some muxing options (marked with `X` below) will be activated for all inputs (e.g it is not possible to import one AVC track with `xps_inband` and another without).  
+ - Some muxing options (marked with `X` below) will be activated for all inputs (e.g. it is not possible to import one AVC track with `xps_inband` and another without).  
  - Some muxing options (marked as `D` below) cannot be used as they require temporary storage for file edition.  
  - Usage of [-cat](#cat) is possible, but concatenated sources will not be interleaved in the output. If you wish to perform more complex cat/add operations without temp file, use a [playlist](flist).  
     
@@ -205,8 +205,8 @@ _Note: `sopt`, `dopt` and `@f` must be placed after all other options._
 
 # Global import options  
   
-<a id="add">__-add__</a> (string): add given file tracks to file. Multiple inputs can be specified using `+`, eg `-add url1+url2`  
-<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`, eg `-cat url1+url2`.    
+<a id="add">__-add__</a> (string): add given file tracks to file. Multiple inputs can be specified using `+`, e.g. `-add url1+url2`  
+<a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`, e.g/ `-cat url1+url2`.    
 _Note: This aligns initial timestamp of the file to be concatenated_  
 <a id="catx">__-catx__</a> (string): same as [-cat](#cat) but new tracks can be imported before concatenation by specifying `+ADD_COMMAND` where `ADD_COMMAND` is a regular [-add](#add) syntax  
 <a id="catpl">__-catpl__</a> (string): concatenate files listed in the given playlist file (one file per line, lines starting with # are comments).    
@@ -218,7 +218,7 @@ __Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__
   
 <a id="keep-sys">__-keep-sys__</a>: keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
 <a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developing content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.    
-_Note: Data referencing may fail on some files because it requires the framed data (eg an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
+_Note: Data referencing may fail on some files because it requires the framed data (e.g. an IsoMedia sample) to be continuous in the original file, which is not always the case depending on the original interleaving or bitstream format (_AVC_ or _HEVC_ cannot use this option)_  
 <a id="no-drop">__-no-drop__</a>,__-nodrop__: force constant FPS when importing AVI video  
 <a id="packed">__-packed__</a>: force packed bitstream when importing raw MPEG-4 part 2 Advanced Simple Profile  
 <a id="sbr">__-sbr__</a>:      backward compatible signaling of AAC-SBR  

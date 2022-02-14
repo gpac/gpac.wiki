@@ -16,7 +16,7 @@ This filter decodes HEVC and LHVC (HEVC scalable extensions) from one or more PI
 * frame: parallel decoding of frames  
 * slice: parallel decoding of slices  
   
-<a id="nb_threads">__nb_threads__</a> (uint, default: _0_): set number of threads. If 0, uses number of cores minus one  
+<a id="nb_threads">__nb_threads__</a> (uint, default: _0_): set number of threads (if 0, uses number of cores minus one)  
 <a id="no_copy">__no_copy__</a> (bool, default: _false_): directly dispatch internal decoded frame without copy  
 <a id="pack_hfr">__pack_hfr__</a> (bool, default: _false_): pack 4 consecutive frames in a single output  
 <a id="seek_reset">__seek_reset__</a> (bool, default: _false_): reset decoder when seeking  

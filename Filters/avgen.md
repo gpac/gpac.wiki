@@ -34,7 +34,7 @@ gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M c=aac:FID=1 c=264:FID=2:clone -o
   
 In multiview mode, only the animated counter will move in depth backward and forward, as indicated by the [disparity](#disparity) value.  
 When [pack](#pack) is set, a packed stereo couple is generated for each video packet.  
-Otherwise, when [views](#views) is greater than 2, each view is generated on a dedicated output pid with the property `ViewIdx` set in [1, views].  
+Otherwise, when [views](#views) is greater than 2, each view is generated on a dedicated output PID with the property `ViewIdx` set in [1, views].  
 Multi-view output forces usage of [copy](#copy) mode.  
   
 # PID Naming  
@@ -67,7 +67,7 @@ If multiple [views](#views) are generated, they are assigned the names `videoN_v
 <a id="ntp">__ntp__</a> (bool, default: _true_): send NTP along with packets  
 <a id="copy">__copy__</a> (bool, default: _false_): copy the framebuffer into each video packet instead of using packet references  
 <a id="dur">__dur__</a> (frac, default: _0/0_): run for the given time in second  
-<a id="adjust">__adjust__</a> (bool, default: _true_): adjust start time to synchronize counter and UTC - see filter help  
+<a id="adjust">__adjust__</a> (bool, default: _true_): adjust start time to synchronize counter and UTC  
 <a id="pack">__pack__</a> (enum, default: _no_): packing mode for stereo views  
  * no: no packing  
  * ss: side by side packing, forces [views](#views) to 2  

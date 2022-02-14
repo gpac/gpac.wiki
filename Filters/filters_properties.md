@@ -47,14 +47,14 @@ Flags can be:
 Name | type | Flags | Description | 4CC    
 --- | --- | --- | --- | ---    
 ID | uint |  | Stream ID | PIDI    
-ESID | uint | D | MPEG-4 ESID of pid | ESID    
+ESID | uint | D | MPEG-4 ESID of PID | ESID    
 ItemID | uint |  | ID of image item in HEIF, same value as ID | ITID    
 ItemNumber | uint |  | Number (1-based) of image item in HEIF, in order of declaration in file | ITIX    
 TrackNumber | uint |  | Number (1-based) of track in order of declaration in file | PIDX    
 ServiceID | uint | D | ID of parent service | PSID    
-ClockID | uint | D | ID of clock reference pid | CKID    
+ClockID | uint | D | ID of clock reference PID | CKID    
 DependencyID | uint |  | ID of layer dependended on | DPID    
-SubLayer | bool |  | pid is a sublayer of the stream depended on rather than an enhancement layer | DPSL    
+SubLayer | bool |  | PID is a sublayer of the stream depended on rather than an enhancement layer | DPSL    
 PlaybackMode | uint | D | Playback mode supported:  <br/>* 0: no time control  <br/>* 1: play/pause/seek,speed=1  <br/>* 2: play/pause/seek,speed>=0  <br/>* 3: play/pause/seek, reverse playback | PBKM    
 Scalable | bool |  | Scalable stream | SCAL    
 TileBase | bool |  | Tile base stream | SABT    
@@ -67,17 +67,17 @@ StreamSubtype | 4cc | D | Media subtype 4CC (auxiliary, pic sequence, etc ..), m
 ISOMSubtype | 4cc | D | ISOM media subtype 4CC (avc1 avc2...) | PIST    
 OrigStreamType | uint |  | Original stream type before encryption | POST    
 CodecID | uint |  | Codec ID (MPEG-4 OTI or ISOBMFF 4CC) | POTI    
-InitialObjectDescriptor | bool |  | Indicates if pid is declared in the IOD for MPEG-4 | PIOD    
-Unframed | bool |  | Indicates that the media data is not framed, i.e. each packet is not a complete AU/frame or is not in internal format (eg annexB for avc/hevc, adts for aac) | PFRM    
-UnframedAU | bool |  | Indicates that the unframed media still has correct AU boundaries: one packet is one full AU, but the packet format might not be the internal one (eg annexB for avc/hevc, adts for aac) | PFRF    
-LATM | bool |  | Indicates media is unframed AAC in LATM format | LATM    
+InitialObjectDescriptor | bool |  | PID is declared in the IOD for MPEG-4 | PIOD    
+Unframed | bool |  | The media data is not framed, i.e. each packet is not a complete AU/frame or is not in internal format (e.g. annexB for avc/hevc, adts for aac) | PFRM    
+UnframedAU | bool |  | The unframed media still has correct AU boundaries: one packet is one full AU, but the packet format might not be the internal one (e.g. annexB for avc/hevc, adts for aac) | PFRF    
+LATM | bool |  | Media is unframed AAC in LATM format | LATM    
 Duration | lfrac |  | Media duration | PDUR    
 NumFrames | uint | D | Number of frames in the stream | NFRM    
 FrameOffset | uint | D | Index of first frame in the stream (used for reporting) | FRMO    
 ConstantFrameSize | uint |  | Size of the frames for constant frame size streams | CFRS    
 TimeshiftDepth | frac | D | Depth of the timeshift buffer | PTSD    
-TimeshiftTime | dbl | D | Time in the timeshift buffer in seconds - changes are signaled through pid info (no reconfigure) | PTST    
-TimeshiftState | uint | D | State of timeshift buffer: 0 is OK, 1 is underflow, 2 is overflow - changes are signaled through pid info (no reconfigure) | PTSS    
+TimeshiftTime | dbl | D | Time in the timeshift buffer in seconds - changes are signaled through PID info (no reconfigure) | PTST    
+TimeshiftState | uint | D | State of timeshift buffer: 0 is OK, 1 is underflow, 2 is overflow - changes are signaled through PID info (no reconfigure) | PTSS    
 Timescale | uint |  | Media timescale (a timestamp delta of N is N/timescale seconds) | TIMS    
 ProfileLevel | uint | D | MPEG-4 profile and level | PRPL    
 DecoderConfig | mem |  | Decoder configuration data | DCFG    
@@ -92,7 +92,7 @@ AudioFormat | afmt |  | Audio sample format | AFMT
 AudioPlaybackSpeed | dbl | D | Audio playback speed, only used for audio output reconfiguration | ASPD    
 Delay | lsint |  | Delay of presentation compared to composition timestamps, in media timescale. Positive value imply holding (delaying) the stream. Negative value imply skipping the beginning of stream | MDLY    
 CTSShift | uint |  | CTS offset to apply in case of negative ctts | MDTS    
-SkipPriming | bool |  | Indicate audio priming is not to be removed when initializing decoding | ASKP    
+SkipPriming | bool |  | Audio priming shall not to be removed when initializing decoding | ASKP    
 Width | uint |  | Visual Width (video / text / graphics) | WIDT    
 Height | uint |  | Visual Height (video / text / graphics) | HEIG    
 PixelFormat | pfmt |  | Pixel format | PFMT    
@@ -103,27 +103,27 @@ BitDepthLuma | uint |  | Bit depth for luma components | YBPS
 BitDepthChroma | uint |  | Bit depth for chroma components | CBPS    
 FPS | frac |  | Video framerate | VFPF    
 Interlaced | bool |  | Video is interlaced | VILC    
-SAR | frac |  | Sample (ie pixel) aspect ratio | PSAR    
+SAR | frac |  | Sample (i.e. pixel) aspect ratio | PSAR    
 PAR | frac | D | Picture aspect ratio | VPAR    
 MaxWidth | uint |  | Maximum width (video / text / graphics) of all enhancement layers | MWID    
 MaxHeight | uint |  | Maximum height (video / text / graphics) of all enhancement layers | MHEI    
 ZOrder | sint |  | Z-order of the video, from 0 (first) to max int (last) | VZIX    
 TransX | sint |  | Horizontal translation of the video | VTRX    
 TransY | sint |  | Vertical translation of the video | VTRY    
-Hidden | bool |  | Indicates the PID is hidden in visual/audio rendering | HIDE    
+Hidden | bool |  | PID is hidden in visual/audio rendering | HIDE    
 CropOrigin | v2di |  | Position in source window, X,Y indicates coord in source | VCXY    
 OriginalSize | v2di |  | Original resolution of video | VOWH    
 SRD | v4di |  | Position and size of the video in the referential given by SRDRef | SRD     
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
 SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
-Alpha | bool |  | Indicates the video in this pid is an alpha map | VALP    
-Mirror | uint |  | Indicates a mirror mode (0: no mirror, 1: along Y-axis, 2: along X-axis) | VMIR    
-Rotate | uint |  | Indicates the video rotation as value*90 degree anti-clockwise | VROT    
+Alpha | bool |  | Video in this PID is an alpha map | VALP    
+Mirror | uint |  | Mirror mode (0: no mirror, 1: along Y-axis, 2: along X-axis) | VMIR    
+Rotate | uint |  | Video rotation as value*90 degree anti-clockwise | VROT    
 ClapW | frac |  | Width of clean aperture in luma pixels | CLPW    
 ClapH | frac |  | Height of clean aperture in luma pixels | CLPH    
 ClapX | frac |  | Horizontal offset of clean aperture center in luma pixels, 0 at image center | CLPX    
 ClapY | frac |  | Vertical offset of clean aperture center in luma pixels, 0 at image center | CLPY    
-NumViews | uint |  | Indicates the number of views packed in a frame (top-to-bottom only) | PNBV    
+NumViews | uint |  | Number of views packed in a frame (top-to-bottom only) | PNBV    
 Bitrate | uint |  | Bitrate in bps | RATE    
 Maxrate | uint |  | Max bitrate in bps | MRAT    
 TargetRate | uint |  | Target bitrate in bps, used to setup encoders | TBRT    
@@ -136,16 +136,16 @@ RedirectURL | str | D | Redirection URL of source | RELO
 SourcePath | str | D | Path of source file on file system | FSRC    
 MIMEType | str | D | MIME type of source | MIME    
 Extension | str | D | File extension of source | FEXT    
-Cached | bool | D | indicates the file is completely cached | CACH    
-DownloadRate | uint | D | Download rate of resource in bits per second - changes are signaled through pid info (no reconfigure) | DLBW    
+Cached | bool | D | File is completely cached | CACH    
+DownloadRate | uint | D | Download rate of resource in bits per second - changes are signaled through PID info (no reconfigure) | DLBW    
 DownloadSize | luint | D | Size of resource in bytes | DLSZ    
-DownBytes | luint | D | Number of bytes downloaded - changes are signaled through pid info (no reconfigure) | DLBD    
+DownBytes | luint | D | Number of bytes downloaded - changes are signaled through PID info (no reconfigure) | DLBD    
 ByteRange | lfrac | D | Byte range of resource | FBRA    
-DisableProgressive | uint |  | indicates that some blocks in file need patching (replace or insertion) upon closing, potentially disabling progressive upload | NPRG    
-IsoAltBrands | 4ccl | D | indicates ISOBMFF brands associated with PID/file | ABRD    
-IsoBrand | 4cc | D | indicates ISOBMFF major brand associated with PID/file | MBRD    
-MovieTime | lfrac | D | indicates ISOBMFF movie header duration and timescale | MHTS    
-HasSync | bool | D | indicates ISOBMFF track has sync points | PSYN    
+DisableProgressive | uint |  | Some blocks in file need patching (replace or insertion) upon closing, potentially disabling progressive upload | NPRG    
+IsoAltBrands | 4ccl | D | ISOBMFF brands associated with PID/file | ABRD    
+IsoBrand | 4cc | D | ISOBMFF major brand associated with PID/file | MBRD    
+MovieTime | lfrac | D | ISOBMFF movie header duration and timescale | MHTS    
+HasSync | bool | D | PID has sync points | PSYN    
 ServiceWidth | uint | D | Display width of service | DWDT    
 ServiceHeight | uint | D | Display height of service | DHGT    
 CarouselRate | uint | D | Repeat rate in ms for systems carousel data | CARA    
@@ -158,18 +158,18 @@ ProtectionScheme | 4cc |  | Protection scheme type (4CC) used | SCHT
 SchemeVersion | uint |  | Protection scheme version used | SCHV    
 SchemeURI | str |  | Protection scheme URI | SCHU    
 KMS_URI | str |  | URI for key management system | KMSU    
-SelectiveEncryption | bool |  | Indicates if ISMA/OMA selective encryption is used | ISSE    
+SelectiveEncryption | bool |  | ISMA/OMA selective encryption is used | ISSE    
 IVLength | uint |  | ISMA IV size | ISIV    
 KILength | uint |  | ISMA KeyIndication size | ISKI    
 CryptType | uint |  | OMA encryption type | OMCT    
 ContentID | str |  | OMA Content ID | OMID    
 TextualHeaders | str |  | OMA textual headers | OMTH    
 PlaintextLen | luint |  | OMA size of plaintext data | OMPT    
-CryptInfo | str | D | URL (local file only) of crypt info file for this pid, use `clear` to force passthrough | ECRI    
-DecryptInfo | str | D | URL (local file only) of crypt info file for this pid - see decrypter help | EDRI    
+CryptInfo | str | D | URL (local file only) of crypt info file for this PID, use `clear` to force passthrough | ECRI    
+DecryptInfo | str | D | URL (local file only) of crypt info file for this PID - see decrypter help | EDRI    
 SenderNTP | luint | DP | NTP time at sender side or grabber side | NTPS    
 ReceiverNTP | luint | DP | Receiver NTP time (usually associated with the sender NTP property) | NTPR    
-Encrypted | bool |  | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through pid_set_info (no reconfigure) | EPCK    
+Encrypted | bool |  | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through PID info change (no reconfigure) | EPCK    
 OMAPreview | luint |  | OMA Preview range  | ODPR    
 CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data] | PSSH    
 CENC_SAI | mem | P | CENC SAI for the packet, formatted as (char(IV_Size))IV(u16)NbSubSamples [(u16)ClearBytes(u32)CryptedBytes] | SAIS    
@@ -179,18 +179,18 @@ CENCStore | 4cc |  | Storage location 4CC of SAI data | CSTR
 CENCstsdMode | uint |  | Mode for CENC sample description when using clear samples:  <br/>* 0: single sample description is used  <br/>* 1: a clear clone of the sample description is created, inserted before the CENC sample description  <br/>* 2: a clear clone of the sample description is created, inserted after the CENC sample description | CSTM    
 AMRModeSet | uint |  | ModeSet for AMR and AMR-WideBand | AMST    
 SubSampleInfo | mem |  | Binary blob describing N subsamples of the sample, formatted as N [(u32)flags(u32)size(u32)codec_param(u8)priority(u8) discardable]. Subsamples for a given flag MUST appear in order, however flags can be interleaved | SUBS    
-NALUMaxSize | uint |  | Max size of NAL units in stream - changes are signaled through pid_set_info (no reconfigure) | NALS    
+NALUMaxSize | uint |  | Max size of NAL units in stream - changes are signaled through PID info change (no reconfigure) | NALS    
 FileNumber | uint | P | Index of file when dumping to files | FNUM    
 FileName | str | P | Name of output file when dumping / dashing. Must be set on first packet belonging to new file | FNAM    
 IDXName | str | P | Name of index file when dashing MPEG-2 TS. Must be set on first packet belonging to new file | INAM    
 FileSuffix | str | P | File suffix name, replacement for $FS$ in tile templates | FSUF    
 EODS | bool | P | End of DASH segment | EODS    
 CueStart | bool | P | Set on packets marking the beginning of a DASH/HLS segment for cue-driven segmentation - see dasher help | PCUS    
-MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through pid_set_info (no reconfigure) | MFRS    
-AvgFrameSize | uint | D | Average size of frame in stream (isobmff only, static property) | AFRS    
-MaxTSDelta | uint | D | Maximum DTS delta between frames (isobmff only, static property) | MTSD    
-MaxCTSOffset | uint | D | Maximum absolute CTS offset (isobmff only, static property) | MCTO    
-ConstantDuration | uint | D | Constant duration of samples, 0 means variable duration (isobmff only, static property) | SCTD    
+MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through PID info change (no reconfigure) | MFRS    
+AvgFrameSize | uint | D | Average size of frame in stream (ISOBMFF only, static property) | AFRS    
+MaxTSDelta | uint | D | Maximum DTS delta between frames (ISOBMFF only, static property) | MTSD    
+MaxCTSOffset | uint | D | Maximum absolute CTS offset (ISOBMFF only, static property) | MCTO    
+ConstantDuration | uint | D | Constant duration of samples, 0 means variable duration (ISOBMFF only, static property) | SCTD    
 TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ITKT    
 TrexTemplate | mem | D | ISOBMFF serialized trex box for this PID - used by isomuxer to remux empty init segments | ITXT    
 STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ISTD    
@@ -209,60 +209,60 @@ ASID | uint | D | ID of parent DASH AS | DAID
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by muxer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
 DashDur | frac | D | DASH target segment duration in seconds | DDUR    
-Role | strl | D | List of roles for this pid, where each role string can be a DASH role, a `URN:role-value` or any other string (this will throw a warning and use a custom URI for the role) | ROLE    
-PDesc | strl | D | List of descriptors for the DASH period containing this pid | PDES    
-ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet containing this pid. If a pid with the same property type but different value is found, the pids will be in different AdaptationSets | ACDS    
-ASCDesc | strl | D | List of common descriptors for the DASH AdaptationSet containing this pid | AADS    
-RDesc | strl | D | List of descriptors for the DASH Representation containing this pid | RDES    
-BUrl | strl | D | List of base URLs for this pid | BURL    
-Template | str |  | Template to use for DASH generation for this pid | DTPL    
-StartNumber | uint |  | Start number to use for this pid - cf dasher help | DRSN    
+Role | strl | D | List of roles for this PID, where each role string can be a DASH role, a `URN:role-value` or any other string (this will throw a warning and use a custom URI for the role) | ROLE    
+PDesc | strl | D | List of descriptors for the DASH period containing this PID | PDES    
+ASDesc | strl | D | List of conditional descriptors for the DASH AdaptationSet containing this PID. If a PID with the same property type but different value is found, the PIDs will be in different AdaptationSets | ACDS    
+ASCDesc | strl | D | List of common descriptors for the DASH AdaptationSet containing this PID | AADS    
+RDesc | strl | D | List of descriptors for the DASH Representation containing this PID | RDES    
+BUrl | strl | D | List of base URLs for this PID | BURL    
+Template | str |  | Template to use for DASH generation for this PID | DTPL    
+StartNumber | uint |  | Start number to use for this PID - cf dasher help | DRSN    
 xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK    
-ClampDur | lfrac | D | Max media duration to process from pid in DASH mode | DCMD    
+ClampDur | lfrac | D | Max media duration to process from PID in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
-HLSMExt | strl | D | List of extensions to add to the master playlist for this pid | HLMX    
-HLSVExt | strl | D | List of extensions to add to the variant playlist for this pid | HLVX    
-DCue | str | D | Name of a cue list file for this pid - see dasher help | DCUE    
+HLSMExt | strl | D | List of extensions to add to the master playlist for this PID | HLMX    
+HLSVExt | strl | D | List of extensions to add to the variant playlist for this PID | HLVX    
+DCue | str | D | Name of a cue list file for this PID - see dasher help | DCUE    
 DSegs | uint | D | Number of DASH segments defined by the DASH cue info | DCNS    
 Codec | str | D | codec parameter string to force. If starting with '.', appended to ISOBMF code point; otherwise replace the codec string | CODS    
-SingleScale | bool | D | Indicates the movie header should use the media timescale of the first track added | DSTS    
-RequireReorder | bool | D | Indicates the PID packets come from source with losses and reordering happening (UDP) | PUDP    
-Primary | bool | D | Indicates this is a primary item in isobmf | PITM    
-DFMode | uint | D | Indicates that forward mode is used for this PID. If 2, indicates the manifest is also carried in packet propery | DFWD    
+SingleScale | bool | D | Movie header should use the media timescale of the first track added | DSTS    
+RequireReorder | bool | D | PID packets come from source with losses and reordering happening (UDP) | PUDP    
+Primary | bool | D | Primary item in ISOBMFF | PITM    
+DFMode | uint | D | DASH forward mode is used for this PID. If 2, the manifest is also carried in packet propery | DFWD    
 DFManifest | str | D | Value of manifest in forward mode | DMPD    
 DFVariant | strl | D | Value of variant playlist in forward mode | DHLV    
 DFVariantName | strl | D | Value of variant playlist name in forward mode | DHLN    
 DFPStart | luint | D | Value of active period start time in forward mode | DPST    
 HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS full segment encryption creation, Key URI otherwise ( decoding and sample-AES) | HLSK    
 HLSIV | mem |  | Init Vector for HLS decode | HLSI    
-ColorPrimaries | cprm | D | Indicate color primaries for a visual pid | CPRM    
-ColorTransfer | ctfc | D | Indicate color transfer characteristics for a visual pid | CTRC    
-ColorMatrix | cmxc | D | Indicate color matrix coefficient for a visual pid  | CMXC    
-FullRange | bool | D | Indicate color full range flag for a visual pid | CFRA    
-Chroma | uint | D | Indicate chroma format (see ISO/IEC 23001-8 / 23091-2) | CFMT    
-ChromaLoc | uint | D | Indicate chroma location for a visual pid (see ISO/IEC 23001-8 / 23091-2) | CLOC    
-ContentLightLevel | mem | D | Indicate content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
-MasterDisplayColour | mem | D | Indicate master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
-SrcMagic | luint | D | Indicate a magic number to store in the track, only used by importers | PSMG    
-MuxIndex | luint | D | Indicate target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
-NoTSLoop | bool |  | Indicate the timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
-MHAProfiles | uintl | D | Indicate a list of compatible profiles for this MPEG-H Audio object | MHCP    
-FragStart | uint | DP | Indicate if packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
-FragRange | lfrac | DP | Indicate start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
-SIDXRange | lfrac | DP | Indicate start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
+ColorPrimaries | cprm | D | Color primaries | CPRM    
+ColorTransfer | ctfc | D | Color transfer characteristics | CTRC    
+ColorMatrix | cmxc | D | Color matrix coefficient | CMXC    
+FullRange | bool | D | Color full range flag | CFRA    
+Chroma | uint | D | Chroma format (see ISO/IEC 23001-8 / 23091-2) | CFMT    
+ChromaLoc | uint | D | Chroma location (see ISO/IEC 23001-8 / 23091-2) | CLOC    
+ContentLightLevel | mem | D | Content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
+MasterDisplayColour | mem | D | Master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
+SrcMagic | luint | D | Magic number to store in the track, only used by importers | PSMG    
+MuxIndex | luint | D | Target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
+NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
+MHAProfiles | uintl | D | List of compatible profiles for this MPEG-H Audio object | MHCP    
+FragStart | uint | DP | Packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
+FragRange | lfrac | DP | Start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
+SIDXRange | lfrac | DP | Start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
 MoofTemplate | mem | DP | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
 InitSeg | bool | P | Set to true if packet is a complete DASH init segment file | PCKI    
-RawGrab | bool | D | Indicate PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
-KeepAfterEOS | bool | D | Indicate the PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
-CoverArt | mem | D | Indicate PID cover art image data. If associated data is NULL, the data is carried in the PID | PCOV    
-BufferLength | uint | D | Indicate playout buffer in ms | PBPL    
-MaxBuffer | uint | D | Indicate maximum buffer occupancy in ms | PBMX    
-ReBuffer | uint | D | Indicate rebuffer threshold in ms, 0 disable rebuffering | PBRE    
-ViewIdx | uint | D | Indicate view index for multiview (1 being left) | VIDX    
-FragURL | str | D | Indicate fragment URL (without '#') of original URL (used by dash demux to set the property on media PIDs) | OFRA    
-ROUTEIP | str | D | Indicate ROUTE session IP address | RSIP    
-ROUTEPort | uint | D | Indicate ROUTE session port number | RSPN    
+RawGrab | bool | D | PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
+KeepAfterEOS | bool | D | PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
+CoverArt | mem | D | PID cover art image data. If associated data is NULL, the data is carried in the PID | PCOV    
+BufferLength | uint | D | Playout buffer in ms | PBPL    
+MaxBuffer | uint | D | Maximum buffer occupancy in ms | PBMX    
+ReBuffer | uint | D | Rebuffer threshold in ms, 0 disable rebuffering | PBRE    
+ViewIdx | uint | D | View index for multiview (1 being left) | VIDX    
+FragURL | str | D | Fragment URL (without '#') of original URL (used by dash demux to set the property on media PIDs) | OFRA    
+ROUTEIP | str | D | ROUTE session IP address | RSIP    
+ROUTEPort | uint | D | ROUTE session port number | RSPN    
 ROUTEName | str | D | Name (location) of raw file to advertise in ROUTE session | RSFN    
 ROUTECarousel | frac | D | Carousel period in seconds of raw file in ROUTE session | RSCR    
 ROUTEUpload | frac | D | Upload time in seconds of raw file in ROUTE session | RSST    
@@ -271,12 +271,12 @@ Projection | uint | D | Projection type of video | PPJT
 InitalPose | v3di | D | Initial pose for 360 video, in degrees expressed as 16.16 bits (x is yaw, y is pitch, z is roll) | PPOS    
 CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | PCMP    
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
-SceneNode | bool |  | Indicate the PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
-OrigCryptoScheme | uint |  | Indicate the original cryptor scheme on a decrypted PID | POCS    
-TSBSegs | uint | D | Indicate the time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
-IsManifest | bool | D | Indicate the PID is a HAS manifest | PHSM    
+SceneNode | bool |  | PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
+OrigCryptoScheme | uint |  | Original crypto scheme on a decrypted PID | POCS    
+TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
+IsManifest | bool | D | PID is a HAS manifest | PHSM    
 SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
-SkipPres | bool | P | Indicate the packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
+SkipPres | bool | P | Packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    
 LLHLS | uint | D | HLS low latency mode | HLSL    
 LLHLSFragNum | uint | P | LLHLS fragment number | HLSN    

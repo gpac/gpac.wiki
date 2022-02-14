@@ -74,5 +74,5 @@ MP4Box/GPAC players will attempt to load the keys from a KMS URI as follows:
 
 In all other cases:
 
-*   For MP4Box: You will need to provide a drm\_file for decryption (eg, `MP4Box -decrypt drm_file myfile.mp4`).
+*   For MP4Box: You will need to provide a drm\_file for decryption (e.g. `MP4Box -decrypt drm_file myfile.mp4`).
 *   For GPAC client: key fetching will fail and the stream will be decoded WITHOUT being decrypted.

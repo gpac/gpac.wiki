@@ -10,7 +10,7 @@ This filter requires the graph resolver to be activated.
 This filter can be used to play playlist files or a list of sources.  
   
 The filter loads any source supported by GPAC: remote or local files or streaming sessions (TS, RTP, DASH or other).  
-The filter forces input demultiplex and recomputes the input timestamps into a continuous timeline.  
+The filter demultiplexes inputs and recomputes input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
 # Source list mode  
@@ -35,8 +35,8 @@ When sorting by names:
   
 # Playlist mode  
   
-The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, default extensions `m3u`, `txt` or `pl`).  
-In this mode, directives can be given in a comment line, i.e. a line starting with '#' before the line with the file name.  
+The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, no BOM, default extensions `m3u`, `txt` or `pl`).  
+In this mode, directives can be given in a comment line, i.e. a line starting with `#` before the line with the file name.  
 Lines stating with `##` are ignored.  
   
 The playlist file is refreshed whenever the next source has to be reloaded in order to allow for dynamic pushing of sources in the playlist.  
@@ -49,34 +49,34 @@ Playlist refreshing will abort:
 
 ## Playlist directives  
 A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
-* repeat=N: repeats N times the content (hence played N+1).  
-* start=T: tries to play the file from start time T seconds (double format only). This may not work with some files/formats not supporting seeking.  
-* stop=T: stops source playback after T seconds (double format only). This works on any source (implemented independently from seek support).  
+* repeat=N: repeats `N` times the content (hence played N+1).  
+* start=T: tries to play the file from start time `T` seconds (double format only). This may not work with some files/formats not supporting seeking.  
+* stop=T: stops source playback after `T` seconds (double format only). This works on any source (implemented independently from seek support).  
 * cat: specifies that the following entry should be concatenated to the previous source rather than opening a new source. This can optionally specify a byte range if desired, otherwise the full file is concatenated.  
 _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO objects, the concatenation will be automatically detected._  
-* srange=T: when cat is set, indicates the start T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
-* send=T: when cat is set, indicates the end T (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
-* props=STR: assigns properties described in `STR` to all pids coming from the listed sources on next line. `STR` is formatted according to `gpac -h doc` using the default parameter set.  
+* srange=T: when cat is set, indicates the start `T` (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
+* send=T: when cat is set, indicates the end `T` (64 bit decimal, default 0) of the byte range from the next entry to concatenate.  
+* props=STR: assigns properties described in `STR` to all PIDs coming from the listed sources on next line. `STR` is formatted according to `gpac -h doc` using the default parameter set.  
 * del: specifies that the source file(s) must be deleted once processed, true by default if [fdel](#fdel) is set.  
 * out=V: specifies splicing start time (cf below).  
 * in=V: specifies splicing end time (cf below).  
 * nosync: prevents timestamp adjustments when joining sources (implied if `cat` is set).  
 * keep: keeps spliced period in output (cf below).  
 * mark: only inject marker for the splice period and do not load any replacement content (cf below).  
-* sprops=STR: assigns properties described in `STR` to all pids of the main content during a splice (cf below). `STR` is formatted according to `gpac -h doc` using the default parameter set.  
+* sprops=STR: assigns properties described in `STR` to all PIDs of the main content during a splice (cf below). `STR` is formatted according to `gpac -h doc` using the default parameter set.  
   
 The following global options (applying to the filter, not the sources) may also be set in the playlist:  
 * ka=N: force [ka](#ka) option to `N` millisecond refresh.  
 * floop=N: set [floop](#floop) option from within playlist.  
 * raw: set [raw](#raw) option from within playlist.  
   
-The default behavior when joining sources is to realign the timeline origin of the new source to the maximum time in all pids of the previous sources.  
-This may create gaps in the timeline in case each pid are not of equal duration (quite common with most audio codecs).  
+The default behavior when joining sources is to realign the timeline origin of the new source to the maximum time in all PIDs of the previous sources.  
+This may create gaps in the timeline in case previous source PIDs are not of equal duration (quite common with most audio codecs).  
 Using `nosync` directive will disable this realignment and provide a continuous timeline but may introduce synchronization errors depending in the source encoding (use with caution).  
 
 ## Source syntax  
 The source lines follow the usual source syntax, see `gpac -h`.  
-Additional pid properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
+Additional PID properties can be added per source (see `gpac -h doc`), but are valid only for the current source, and reset at next source.  
 The loaded sources do not inherit arguments from the parent playlist filter.  
   
 The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
@@ -111,7 +111,7 @@ Example
 ```
 src.mp4 @#video reframer:rt=on
 ```  
-This will inject a reframer with real-time regulation between video pid of source and `flist` filter.  
+This will inject a reframer with real-time regulation between video PID of source and `flist` filter.  
   
 When using filter chains, the `flist` filter will only accept PIDs from the last declared filter in the chain.  
 In order to accept other PIDs from the source, you must specify a final link directive with no following filter.  
@@ -119,14 +119,14 @@ Example
 ```
 src.mp4 @#video reframer:rt=on @-1#audio
 ```  
-This will inject a reframer with real-time regulation between video pid of source and `flist` filter, and will also allow audio pids from source to connect to `flist` filter.  
+This will inject a reframer with real-time regulation between video PID of source and `flist` filter, and will also allow audio PIDs from source to connect to `flist` filter.  
   
 The empty link directive can also be used on the last declared filter  
 Example
 ```
 src.mp4 @ reframer:rt=on @#audio
 ```  
-This will inject a reframer with real-time regulation between source and `flist` filter and only connect audio pids to `flist` filter.  
+This will inject a reframer with real-time regulation between source and `flist` filter and only connect audio PIDs to `flist` filter.  
 
 ## Splicing  
 The playlist can be used to splice content with other content following a media in the playlist.  
@@ -171,7 +171,7 @@ Example
 #out=2 in=4 mark sprops=#xlink=http://foo.bar/  
 src:#Period=main
 ```  
-This will inject property xlink on the output pids in the splice zone (corresponding to period `main_2`) but not in the rest of the main media.  
+This will inject property xlink on the output PIDs in the splice zone (corresponding to period `main_2`) but not in the rest of the main media.  
   
 Directives `mark`, `keep` and `sprops` are reset at the end of the splice period.  
   
@@ -179,20 +179,20 @@ Directives `mark`, `keep` and `sprops` are reset at the end of the splice period
 # Options    
   
 <a id="floop">__floop__</a> (sint, default: _0_): loop playlist/list of files, `0` for one time, `n` for n+1 times, `-1` for indefinitely  
-<a id="srcs">__srcs__</a> (strl): list of files to play - see filter help  
-<a id="fdur">__fdur__</a> (frac, default: _1/25_): for source files with a single frame, sets frame duration. 0/NaN fraction means reuse source timing which is usually not set!  
-<a id="revert">__revert__</a> (bool, default: _false_): revert list of files (not playlist)  
-<a id="timescale">__timescale__</a> (uint, default: _0_): force output timescale on all pids. 0 uses the timescale of the first pid found  
-<a id="ka">__ka__</a> (uint, default: _0_): keep playlist alive (disable loop), waiting the for a new input to be added or `#end` to end playlist. The value specifies the refresh rate in ms  
-<a id="timeout">__timeout__</a> (luint, default: _-1_): timeout in ms after which the playlist is considered dead. `-1` means indefinitely  
+<a id="srcs">__srcs__</a> (strl): list of files to play  
+<a id="fdur">__fdur__</a> (frac, default: _1/25_): frame duration for source files with a single frame (0/NaN fraction means reuse source timing which is usually not set!)  
+<a id="revert">__revert__</a> (bool, default: _false_): revert list of files ([srcs](#srcs), not playlist)  
+<a id="timescale">__timescale__</a> (uint, default: _0_): force output timescale on all PIDs (0 uses the timescale of the first PID found)  
+<a id="ka">__ka__</a> (uint, default: _0_): keep playlist alive (disable loop), waiting for a new input to be added or `#end` directive to end playlist. The value specifies the refresh rate in ms  
+<a id="timeout">__timeout__</a> (luint, default: _-1_): timeout in ms after which the playlist is considered dead (`-1` means indefinitely)  
 <a id="fsort">__fsort__</a> (enum, default: _no_): sort list of files  
 * no: no sorting, use default directory enumeration of OS  
 * name: sort by alphabetical name  
 * size: sort by increasing size  
 * date: sort by increasing modification time  
-* datex: sort by increasing modification time - see filter help  
+* datex: sort by increasing modification time  
   
-<a id="sigcues">__sigcues__</a> (bool, default: _false_): inject CueStart property at each source begin (new or repeated) for DASHing  
+<a id="sigcues">__sigcues__</a> (bool, default: _false_): inject `CueStart` property at each source begin (new or repeated) for DASHing  
 <a id="fdel">__fdel__</a> (bool, default: _false_): delete source files after processing in playlist mode (does not delete the playlist)  
 <a id="raw">__raw__</a> (enum, default: _no_): force input AV streams to be in raw format  
 * no: do not force decoding of inputs  

@@ -6,11 +6,11 @@
 Register name used to load filter: __ffenc__  
 This filter may be automatically loaded during graph resolution.  
   
-Encodes audio and video streams.  
+This filter encodes audio and video streams using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported encoders for your GPAC build, use `gpac -h ffenc:*`.  
   
-The filter will try to resolve the codec name in [c](#c) against a libavcodec codec name (eg `libx264`) and use it if found.  
+The filter will try to resolve the codec name in [c](#c) against a libavcodec codec name (e.g. `libx264`) and use it if found.  
 If not found, it will consider the name to be a GPAC codec name and find a codec for it. In that case, if no pixel format is given, codecs will be enumerated to find a matching pixel format.  
   
 Options can be passed from prompt using `--OPT=VAL` (global options) or appending `::OPT=VAL` to the desired encoder filter.  
@@ -20,6 +20,7 @@ The filter will look for property `TargetRate` on input PID to set the desired b
 The filter will force a closed gop boundary:  
 - at each packet with a `FileNumber` property set or a `CueStart` property set to true.  
 - if [fintra](#fintra) and [rc](#rc) is set.  
+  
 When forcing a closed GOP boundary, the filter will flush, destroy and recreate the encoder to make sure a clean context is used, as currently many encoders in libavcodec do not support clean reset when forcing picture types.  
 If [fintra](#fintra) is not set and the output of the encoder is a DASH session in live profile without segment timeline, [fintra](#fintra) will be set to the target segment duration and [rc](#rc) will be set.  
   

@@ -153,7 +153,7 @@ The above command will invoke two encoding filter chains in AVC|H264 format with
 
 
 __Discussion__   
-The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use complex chains (eg encoding or encrypting) and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be processed (encoded, encrypted) multiple times, at least up to the current DASH time. 
+The filter chain will be run at each invocation of MP4Box. Therefore it is not recommended to use complex chains (e.g. encoding or encrypting) and [-dash-ctx](mp4box-dash-opts#dash-ctx) or [-dash-live](mp4box-dash-opts#dash-live) together, as the content would be processed (encoded, encrypted) multiple times, at least up to the current DASH time. 
 
 You may ask yourself whether using MP4Box or gpac is more efficient for such an operation. If  you don't use `-add` options, MP4Box and gpac are strictly equivalent, a single filter session is used by both to dash the content.
 

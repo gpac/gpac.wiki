@@ -24,6 +24,6 @@ This filter parses AAC files/data and outputs corresponding audio PID and frames
 * imp: backward-compatible PS signaling (audio signaled as AAC-LC)  
 * exp: explicit PS signaling (audio signaled as AAC-PS)  
   
-<a id="expart">__expart__</a> (bool, default: _false_): expose pictures as a dedicated video pid  
+<a id="expart">__expart__</a> (bool, default: _false_): expose pictures as a dedicated video PID  
 <a id="aacchcfg">__aacchcfg__</a> (sint, default: _0_): set AAC channel configuration to this value if missing from ADTS header, use negative value to always override  
   

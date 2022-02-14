@@ -7,7 +7,7 @@ Register name used to load filter: __bsagg__
 This filter is not checked during graph resolution and needs explicit loading.  
 Filters of this class can connect to each-other.  
   
-This filter aggregates layers and sublayers into a single output pid.  
+This filter aggregates layers and sublayers into a single output PID.  
   
 The filter supports AVC|H264, HEVC and VVC stream reconstruction, and is passthrough for other codec types.  
   

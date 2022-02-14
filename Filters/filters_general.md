@@ -37,7 +37,7 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
   
 ## Generic declaration  
 Each filter is declared by its name, with optional filter arguments appended as a list of colon-separated `name=value` pairs. Additional syntax is provided for:  
-* boolean: `value` can be omitted, defaulting to `true` (e.g. `:noedit`). Using `!` before the name negates the result (eg `:!moof_first`)  
+* boolean: `value` can be omitted, defaulting to `true` (e.g. `:noedit`). Using `!` before the name negates the result (e.g. `:!moof_first`)  
 * enumerations: name can be omitted, e.g. `:disp=pbo` is equivalent to `:pbo`.  
   
     
@@ -113,14 +113,14 @@ The shortcut syntax `c=TYPE` (e.g. `c=aac:opts`) is also supported.
   
 Example
 ```
-src=dump.yuv:size=320x240:fps=25 enc:c=avc:b=150000:g=50:cgop=true:fast=true dst=raw.264
+gpac -i dump.yuv:size=320x240:fps=25 enc:c=avc:b=150000:g=50:cgop=true:fast=true -o raw.264
 ```  
 This creates a 25 fps AVC at 175kbps with a gop duration of 2 seconds, using closed gop and fast encoding settings for ffmpeg.  
   
 The inverse operation (forcing a decode to happen) is possible using the _reframer_ filter.  
 Example
 ```
-src=file.mp4 reframer:raw=av -o null
+gpac -i file.mp4 reframer:raw=av -o null
 ```  
 This will force decoding media from `file.mp4` and trash (send to `null`) the result (doing a decoder benchmark for example).  
   
@@ -165,7 +165,7 @@ For each filter `DST` accepting a connection from the PID, directly or with inte
   
 Example
 ```
--i file.mp4 c=avc -o output
+gpac -i file.mp4 c=avc -o output
 ```  
 With this setup in _implicit mode_:  
 - if the file has a video PID, it will connect to `enc` but not to `output`. The output PID of `enc` will connect to `output`.  
@@ -173,7 +173,7 @@ With this setup in _implicit mode_:
   
 Example
 ```
--cl -i file.mp4 c=avc -o output
+gpac -cl -i file.mp4 c=avc -o output
 ```  
 With this setup in _complete mode_:  
 - if the file has a video PID, it will connect both to `enc` and to `output`, and the output PID of `enc` will connect to `output`.  
@@ -182,7 +182,7 @@ With this setup in _complete mode_:
 Furthermore in _implicit mode_, filter connections are restricted to filters defined between the last source and the sink(s).  
 Example
 ```
--i video1 reframer:saps=1 -i video2 ffsws:osize=128x72 -o output
+gpac -i video1 reframer:saps=1 -i video2 ffsws:osize=128x72 -o output
 ```  
 This will connect:  
 - `video1` to `reframer` then `reframer` to `output` but will prevent `reframer` to `ffsws` connection.  
@@ -190,7 +190,7 @@ This will connect:
   
 Example
 ```
--i video1 -i video2 reframer:saps=1 ffsws:osize=128x72 -o output
+gpac -i video1 -i video2 reframer:saps=1 ffsws:osize=128x72 -o output
 ```  
 This will connect `video1` AND `video2` to `reframer->ffsws->output`  
   
@@ -200,7 +200,7 @@ __Warning: Argument order really matters in implicit mode!__
   
 Example
 ```
--i file.mp4 c=avc c=aac -o output
+gpac -i file.mp4 c=avc c=aac -o output
 ```  
 If the file has a video PID, it will connect to `c=avc` but not to `output`. The output PID of `c=avc` will connect to `output`.  
 If the file has an audio PID, it will connect to `c=aac` but not to `output`. The output PID of `c=aac` will connect to `output`.  
@@ -208,7 +208,7 @@ If the file has other PIDs than audio or video, they will connect to `output`.
   
 Example
 ```
--i file.mp4 ffswf=osize:128x72 c=avc resample=osr=48k c=aac -o output
+gpac -i file.mp4 ffswf=osize:128x72 c=avc resample=osr=48k c=aac -o output
 ```  
 This will force:  
 - `SRC(video)->ffsws->enc(video)->output` and prevent `SRC(video)->output`, `SRC(video)->enc(video)` and `ffsws->output` connections which would happen in _complete mode_.  
@@ -289,34 +289,34 @@ fA fB @1#video fC
 This indicates that `fC` only accepts inputs from `fA`, and of type video.  
 Example
 ```
-src=img.heif @#ItemID=200 vout
+gpac -i img.heif @#ItemID=200 vout
 ```  
 This indicates to connect to `vout` only PIDs with `ItemID` property equal to `200`.  
 Example
 ```
-src=vid.mp4 @#PID=1 vout
+gpac -i vid.mp4 @#PID=1 vout
 ```  
 This indicates to connect to `vout` only PIDs with `ID` property equal to `1`.  
 Example
 ```
-src=vid.mp4 @#Width=640 vout
+gpac -i vid.mp4 @#Width=640 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640`.  
 Example
 ```
-src=vid.mp4 @#Width-640 vout
+gpac -i vid.mp4 @#Width-640 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property less than `640`  
 Example
 ```
-src=vid.mp4 @#ID=ItemID#ItemNumber=1 vout
+gpac -i vid.mp4 @#ID=ItemID#ItemNumber=1 vout
 ```  
 This will connect to `vout` only PID with an ID property equal to ItemID property (keep items, discard tracks) and an Item number of 1 (first item).  
   
 Multiple fragment can be specified to check for multiple PID properties.  
 Example
 ```
-src=vid.mp4 @#Width=640#Height+380 vout
+gpac -i vid.mp4 @#Width=640#Height+380 vout
 ```  
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
@@ -329,17 +329,17 @@ fA @ reframer fB
 If `fB` accepts inputs provided by `fA` but `reframer` does not, this will link `fA` PID to `fB` filter since `fB` has no sourceID.  
 Since the PID is connected, the filter engine will not try to solve a link between `fA` and `reframer`.  
   
-An exception is made for local files: by default, a local file destination will force a remux of input pids from a local file.  
+An exception is made for local files: by default, a local file destination will force a remux of input PIDs from a local file.  
 Example
 ```
-src=file.mp4 dst=dump.mp4
+gpac -i file.mp4 -o dump.mp4
 ```  
 This will prevent direct connection of PID of type `file` to dst `file.mp4`, remuxing the file.  
   
 The special option `nomux` is used to allow direct connections (ignored for non-sink filters).  
 Example
 ```
-src=file.mp4 dst=dump.mp4:nomux
+gpac -i file.mp4 -o dump.mp4:nomux
 ```  
 This will result in a direct file copy.  
   
@@ -356,12 +356,12 @@ Filters belonging to different sub-sessions may only link to each-other:
 This is mostly used for _implicit mode_ in `gpac`: each first source filter specified after a sink filter will trigger a new sub-session.  
 Example
 ```
--i in1.mp4 -i in2.mp4 -o out1.mp4 -o out2.mp4
+gpac -i in1.mp4 -i in2.mp4 -o out1.mp4 -o out2.mp4
 ```  
-This will result in both inputs muxed in both outputs.  
+This will result in both inputs multiplexed in both outputs.  
 Example
 ```
--i in1.mp4 -o out1.mp4 -i in2.mp4 -o out2.mp4
+gpac -i in1.mp4 -o out1.mp4 -i in2.mp4 -o out2.mp4
 ```  
 This will result in in1 mixed to out1 and in2 mixed to out2, these last two filters belonging to a different sub-session.  
   
@@ -370,31 +370,31 @@ This will result in in1 mixed to out1 and in2 mixed to out2, these last two filt
 Unless explicitly disabled (see [-max-chain](core_options/#max-chain)), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
 Example
 ```
-src=file.mp4:OPT dst=file.aac dst=file.264
+gpac -i file.mp4:OPT -o file.aac -o file.264
 ```  
 This will pass the `:OPT` to all filters loaded between the source and the two destinations.  
 Example
 ```
-src=file.mp4 dst=file.aac:OPT dst=file.264
+gpac -i file.mp4 -o file.aac:OPT -o file.264
 ```  
 This will pass the `:OPT` to all filters loaded between the source and the file.aac destination.  
 _Note: the destination arguments inherited are the arguments placed __AFTER__ the `dst=` option._  
 Example
 ```
-src=file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
+gpac -i file.mp4 fout:OPTFOO:dst=file.aac:OPTBAR
 ```  
 This will pass the `:OPTBAR` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTFOO`.  
 Arguments inheriting can be stopped by using the keyword `gfloc`: arguments after the keyword will not be inherited.  
 Example
 ```
-src=file.mp4 dst=file.aac:OPTFOO:gfloc:OPTBAR dst=file.264
+gpac -i file.mp4 -o file.aac:OPTFOO:gfloc:OPTBAR -o file.264
 ```  
 This will pass `:OPTFOO` to all filters loaded between `file.mp4` source and `file.aac` destination, but not `OPTBAR`  
 Arguments are by default tracked to check if they were used by the filter chain, and a warning is thrown if this is not the case.  
 It may be useful to specify arguments which may not be consumed depending on the graph resolution; the specific keyword `gfopt` indicates that arguments after the keyword will not be tracked.  
 Example
 ```
-src=file.mp4 dst=file.aac:OPTFOO:gfopt:OPTBAR dst=file.264
+gpac -i file.mp4 -o file.aac:OPTFOO:gfopt:OPTBAR -o file.264
 ```  
 This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`.  
     
@@ -421,7 +421,7 @@ Destination URLs can be templated (dynamically constructed). Pattern `$KEYWORD$`
 Templating can be useful when encoding several qualities in one pass.  
 Example
 ```
-src=dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k dst=dump_$CropOrigin$x$Width$x$Height$.264:clone
+gpac -i dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k -o dump_$CropOrigin$x$Width$x$Height$.264:clone
 ```  
 This will create a cropped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the cropped version and `dump_0x0x640x360.264` for the non-cropped one.  
 
@@ -430,32 +430,32 @@ This will create a cropped version of the source, encoded in AVC at 1M, and a fu
 When a filter accepts a single connection and has a connected input, it is no longer available for dynamic resolution. There may be cases where this behavior is undesired. Take a HEIF file with N items and do:  
 Example
 ```
-src=img.heif dst=dump_$ItemID$.jpg
+gpac -i img.heif -o dump_$ItemID$.jpg
 ```  
 In this case, only one item (likely the first declared in the file) will connect to the destination.  
 Other items will not be connected since the destination only accepts one input PID.  
 There is a special option `clone` allowing filters to be cloned with the same arguments. The cloned filters have the same ID as the original one.  
 Example
 ```
-src=img.heif dst=dump_$ItemID$.jpg:clone
+gpac -i img.heif -o dump_$ItemID$.jpg:clone
 ```  
 In this case, the destination will be cloned for each item, and all will be exported to different JPEGs thanks to URL templating.  
 Example
 ```
-src=vid.mpd c=avc:FID=1:clone dst=transcode.mpd:SID=1
+gpac -i vid.mpd c=avc:FID=1:clone -o transcode.mpd:SID=1
 ```  
 In this case, the encoder will be cloned for each video PIDs in the source, and the destination will only use PIDs coming from the encoders.  
   
 When implicit linking is enabled, all filters are by default clonable. This allows duplicating the processing for each PIDs of the same type.  
 Example
 ```
--i dual_audio resample:osr=48k c=aac -o dst
+gpac -i dual_audio resample:osr=48k c=aac -o dst
 ```  
 The `resampler` filter will be cloned for each audio PID, and the encoder will be cloned for each resampler output.  
 You can explicitly deactivate the cloning instructions:  
 Example
 ```
--i dual_audio resample:osr=48k:clone=0 c=aac -o dst
+gpac -i dual_audio resample:osr=48k:clone=0 c=aac -o dst
 ```  
 The first audio will connect to the `resample` filter, the second to the `enc` filter and the `resample` output will connect to a clone of the `enc` filter.  
   
@@ -468,15 +468,15 @@ __Warning: This feature should only be called with a single property set to `*` 
   
 Example
 ```
-src=source.ts dst=file_$ServiceID$.mp4:SID=*#ServiceID=*  
-src=source.ts dst=file_$ServiceID$.mp4:SID=#ServiceID=
+gpac -i source.ts -o file_$ServiceID$.mp4:SID=*#ServiceID=*  
+gpac -i source.ts -o file_$ServiceID$.mp4:SID=#ServiceID=
 ```  
 In this case, each new `ServiceID` value found when connecting PIDs to the destination will create a new destination file.  
   
 Cloning in implicit linking mode applies to output as well:  
 Example
 ```
--i dual_audio -o dst_$PID$.aac
+gpac -i dual_audio -o dst_$PID$.aac
 ```  
 Each audio track will be dumped to aac (potentially reencoding if needed).  
   
@@ -497,7 +497,7 @@ __Warning: Properties are not filtered and override the properties of the filter
   
 Example
 ```
--i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
+gpac -i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
 ```  
 This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
   
@@ -540,7 +540,7 @@ Options in an option file may point to other option files, with a maximum redire
 An option file declaration (`filter:myopts.txt`) follows the same inheritance rules as regular options.  
 Example
 ```
-src=source.mp4:myopts.txt:foo=bar dst
+gpac -i source.mp4:myopts.txt:foo=bar -o dst
 ```  
 Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options and PID properties given in `myopts.txt`.  
 

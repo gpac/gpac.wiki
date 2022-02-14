@@ -56,7 +56,7 @@ The above command will play sources in sequence and feed them to the [dasher](da
 
 Each source specified is a regular GPAC source, and can be a local file, a remote http(s) resource, a broadcast session, a DASH session, a source generator filter, another `flist` instance, etc ...
 
-If the sources are isobmff fragments, concatenation will be done automatically at the input side (in terms of internal filters logic, we issue a source switch event rather than loading a new source).
+If the sources are ISOBMFF fragments, concatenation will be done automatically at the input side (in terms of internal filters logic, we issue a source switch event rather than loading a new source).
 
 The syntax is the same as the one used by `gpac`.
 ```

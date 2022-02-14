@@ -177,7 +177,7 @@ The syntax for `start` and  `stop` fields is:
   * pipe: launch a gpac process to play the source using GSF format over pipe  
   * tcp, tcpu: launch a gpac process to play the source using GSF format over TCP socket (`tcp`) or unix domain TCP socket (`tcpu`)  
   * not specified or empty string: loads source using the current process  
-  * other: use value as input filter declaration and launch `in` as a dedicated process (e.g., `in="ffmpeg ..." port="pipe://..."`)  
+  * other: use value as input filter declaration and launch `in` as a dedicated process (e.g. `in="ffmpeg ..." port="pipe://..."`)  
 * opts (null): options for the gpac process instance when using a dedicated gpac process, ignored otherwise  
 * media ('all'): filter input media by type, `a` for audio, `v` for video, `t` for text (several characters allowed, e.g. `av` or `va`), `all` accept all input media  
 * raw (true): indicate if input port is decoded AV (true) or compressed AV (false) when using a dedicated gpac process, ignored otherwise  
@@ -871,7 +871,7 @@ Options:
 # Options    
   
 <a id="pl">__pl__</a> (str, default: _avmix.json_): local playlist file to load  
-<a id="live">__live__</a> (bool, default: _true_): live mode (see filter help)  
+<a id="live">__live__</a> (bool, default: _true_): live mode  
 <a id="gpu">__gpu__</a> (enum, default: _off_): enable GPU usage  
   * off: no GPU  
   * mix: only render textured path to GPU, use software rasterizer for the outlines, solid fills and gradients  
@@ -879,7 +879,7 @@ Options:
   
 <a id="thread">__thread__</a> (sint, default: _-1_): use threads for software rasterizer (-1 for all available cores)  
 <a id="lwait">__lwait__</a> (uint, default: _1000_): timeout in ms before considering no signal is present  
-<a id="ltimeout">__ltimeout__</a> (uint, default: _4000_): timeout in ms before restarting child processes (see filter help)  
+<a id="ltimeout">__ltimeout__</a> (uint, default: _4000_): timeout in ms before restarting child processes  
 <a id="maxdur">__maxdur__</a> (dbl, default: _0_): run for given seconds and exit, will not abort if 0 (used for live mode tests)  
 <a id="updates">__updates__</a> (str): local JSON files for playlist updates  
 <a id="maxdepth">__maxdepth__</a> (uint, default: _100_): maximum depth of a branch in the scene graph  
@@ -889,7 +889,7 @@ Options:
 <a id="dynpfmt">__dynpfmt__</a> (enum, default: _init_): allow dynamic change of output pixel format in software mode  
   * off: pixel format is forced to desired value  
   * init: pixel format is forced to format of fullscreen input in first generated frame  
-  * all: pixel format changes each time a full-screen input pid at same resolution is used  
+  * all: pixel format changes each time a full-screen input PID at same resolution is used  
   
 <a id="sr">__sr__</a> (uint, default: _44100_): output audio sample rate  
 <a id="ch">__ch__</a> (uint, default: _2_): number of output audio channels  

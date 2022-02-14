@@ -58,7 +58,7 @@ This sets up a read-write server running on [port](#port) 8080.
   
 In this mode, the filter will forward input PIDs to connected clients, trashing the data if no client is connected unless [hold](#hold) is specified.  
 The filter does not use any read directory in this mode.  
-This mode is mostly useful to setup live HTTP streaming of media sessions such as MP3, MPEG-2 TS or other muxed representations:  
+This mode is mostly useful to setup live HTTP streaming of media sessions such as MP3, MPEG-2 TS or other multiplexed representations:  
 Example
 ```
 gpac -i MP3_SOURCE -o http://localhost/live.mp3 --hold
@@ -72,7 +72,7 @@ gpac -i MP3_SOURCE reframer:rt=on -o http://localhost/live.mp3
 In this example, the server will push each input packet to all connected clients, or trash the packet if no connected clients.  
     
 In this mode, ICECast meta-data can be inserted using [ice](#ice). The default inserted values are `ice-audio-info`, `icy-br`, `icy-pub` (set to 1) and `icy-name` if input `ServiceName` property is set.  
-The server will also look for any property called `ice-*` on the input pid and inject them.  
+The server will also look for any property called `ice-*` on the input PID and inject them.  
 Example
 ```
 gpac -i source.mp3:#ice-Genre=CoolRock -o http://IP/live.mp3 --ice
@@ -94,10 +94,10 @@ Example
 ```
 gpac -i SOURCE reframer:rt=on -o http://localhost:8080/live.mpd --rdirs=temp --dmode=dynamic --cdur=0.1
 ```  
-In this example, a real-time dynamic DASH session with chunks of 100ms is created, outputting files in `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
+In this example, a real-time dynamic DASH session with chunks of 100ms is created, writing files to `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     
-The server can store incoming files to memory mode by setting the read directory to "gmem".  
-In this mode, each incoming pid will store at most "max_mem_segs" files in memory, trashing older files.  
+The server can store incoming files to memory mode by setting the read directory to `gmem`.  
+In this mode, each incoming PID will store at most [max_mem_segs](#max_mem_segs) files in memory, trashing older files.  
     
 
 # HTTP client sink  
@@ -139,7 +139,7 @@ When running in server mode, multiple HTTP outputs with same URL/port may be use
   
 Example
 ```
--i dash.mpd dashin:forward=file:SID=D1 dashin:forward=segb:SID=D2 -o http://localhost:80/live.mpd:SID=D1:rdirs=dash -o http://localhost:80/live_rw.mpd:SID=D2:sigfrag
+gpac -i dash.mpd dashin:forward=file:SID=D1 dashin:forward=segb:SID=D2 -o http://localhost:80/live.mpd:SID=D1:rdirs=dash -o http://localhost:80/live_rw.mpd:SID=D2:sigfrag
 ```  
 This will:  
 - load the HTTP server and forward (through `D1`) the dash session to this server using `live.mpd` as manifest name  
@@ -148,26 +148,26 @@ This will:
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): location of destination resource - see filter help  
+<a id="dst">__dst__</a> (cstr): location of destination resource  
 <a id="port">__port__</a> (uint, default: _0_): server port  
 <a id="ifce">__ifce__</a> (str): default network interface to use  
-<a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read - see filter help  
-<a id="wdir">__wdir__</a> (str): directory to expose for write - see filter help  
+<a id="rdirs">__rdirs__</a> (strl): list of directories to expose for read  
+<a id="wdir">__wdir__</a> (str): directory to expose for write  
 <a id="cert">__cert__</a> (str): certificate file in PEM format to use for TLS mode  
 <a id="pkey">__pkey__</a> (str): private key file in PEM format to use for TLS mode  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read and write TCP socket  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (bool, default: _false_): close HTTP connection after each request  
 <a id="maxc">__maxc__</a> (uint, default: _100_): maximum number of connections, 0 is unlimited  
-<a id="maxp">__maxp__</a> (uint, default: _6_): maximum number of connections for one peer, 0 is unlimited  
-<a id="cache_control">__cache_control__</a> (str): specify the `Cache-Control` string to add; `none` disable ETag  
+<a id="maxp">__maxp__</a> (uint, default: _6_): maximum number of connections for one peer (0 is unlimited)  
+<a id="cache_control">__cache_control__</a> (str): specify the `Cache-Control` string to add (`none` disable cache control and ETag)  
 <a id="hold">__hold__</a> (bool, default: _false_): hold packets until one client connects  
-<a id="hmode">__hmode__</a> (enum, default: _default_): filter operation mode, ignored if [wdir](#wdir) is set. See filter help for more details. Mode can be  
-* default: run in server mode (see filter help)  
-* push: run in client mode using PUT or POST (see filter help)  
+<a id="hmode">__hmode__</a> (enum, default: _default_): filter operation mode, ignored if [wdir](#wdir) is set  
+* default: run in server mode  
+* push: run in client mode using PUT or POST  
 * source: use server as source filter on incoming PUT/POST  
   
-<a id="timeout">__timeout__</a> (uint, default: _30_): timeout in seconds for persistent connections; 0 disable timeout  
+<a id="timeout">__timeout__</a> (uint, default: _30_): timeout in seconds for persistent connections (0 disable timeout)  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="quit">__quit__</a> (bool, default: _false_): exit server once all input PIDs are done and client disconnects (for test purposes)  
@@ -180,7 +180,7 @@ This will:
 * auto: enable CORS when `Origin` is found in request  
   
 <a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC` logs file writing start/end  
-<a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode - see filter help  
+<a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode  
 <a id="max_client_errors">__max_client_errors__</a> (uint, default: _20_): force disconnection after specified number of consecutive errors from HTTTP 1.1 client (ignored in H/2 or when `close` is set)  
 <a id="max_mem_segs">__max_mem_segs__</a> (uint, default: _3_): set maximum mem segment per HAS quality in memory mode  
   

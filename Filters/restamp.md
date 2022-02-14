@@ -15,7 +15,7 @@ The specified [fps](#fps) can be either 0, positive or negative.
 - if 0 or if the stream is audio, stream rate is not modified.  
 - otherwise if negative, stream rate is multiplied by `-fps.num/fps.den`.  
 - otherwise if positive and the stream is not video, stream rate is not modified.  
-- otherwise (video pid), constant frame rate is assumed and:  
+- otherwise (video PID), constant frame rate is assumed and:  
   - if [rawv=no](#rawv=no), video frame rate is changed to the specified rate (speed-up or slow-down).  
   - if [rawv=force](#rawv=force), input video stream is decoded and video frames are dropped/copied to match the new rate.  
   - if [rawv=dyn](#rawv=dyn), input video stream is decoded if not all-intra and video frames are dropped/copied to match the new rate.  
@@ -25,12 +25,12 @@ _Note: frames are simply copied or droped with no motion compensation._
 
 # Options    
   
-<a id="fps">__fps__</a> (frac, default: _0/1_): target fps - see filter help  
+<a id="fps">__fps__</a> (frac, default: _0/1_): target fps  
 <a id="delay_v">__delay_v__</a> (frac, default: _0/1_, updatable): delay to add to video streams  
 <a id="delay_a">__delay_a__</a> (frac, default: _0/1_, updatable): delay to add to audio streams  
 <a id="delay_t">__delay_t__</a> (frac, default: _0/1_, updatable): delay to add to text streams  
 <a id="delay_o">__delay_o__</a> (frac, default: _0/1_, updatable): delay to add to other streams  
-<a id="rawv">__rawv__</a> (enum, default: _no_): copy video frames - see filter help  
+<a id="rawv">__rawv__</a> (enum, default: _no_): copy video frames  
 * no: no raw frame copy/drop  
 * force: force decoding all video streams  
 * dyn: decoding video streams if not all intra  

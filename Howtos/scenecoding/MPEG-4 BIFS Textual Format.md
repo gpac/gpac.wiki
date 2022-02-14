@@ -86,7 +86,7 @@ fontNode
 
 `frameRate` : overrides the source media framerate when possible (same as `MP4Box -fps`).
 
-`noFrameDrop` : optional boolean for AVI import only, specifies that video shall be imported at constant frame rate, eg non coded frames in AVI file shall be kept in MP4. cf '-nodrop' option in MP4Box.
+`noFrameDrop` : optional boolean for AVI import only, specifies that video shall be imported at constant frame rate, e.g. non coded frames in AVI file shall be kept in MP4. cf '-nodrop' option in MP4Box.
 
 `SBR_Type` : optional string for AAC-SBR import only, either "implicit" or "explicit" - cf MP4Box -sbr and -sbrx options.
 

@@ -26,14 +26,14 @@ The filter session API can only be loaded once per session. The implies that usi
 __Discussion__  
 Since the session API is available in a JSFilter, you can load a script directly using `gpac script.js`. This will however create a JSFilter inside the session, but this filter will be automatically disabled (not used in the graph resolution, leaving it not connected) if the following conditions are met after initialization:
 - filter did not assign any capabilities
-- filter did not create any output pid
+- filter did not create any output PID
 - filter did not post any task using filter.post_task
  
 # Listing filters in a session
 
 
 __WARNING__  
-The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JavaScript Filter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, pids and so on on a given filter.
+The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JavaScript Filter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, PIDs and so on on a given filter.
 
 
 Due to the dynamic nature of a filter session (multithreading, dynamic filter chain configuration), getting a listing of filters should be done in exclusive mode:
@@ -163,7 +163,7 @@ for(let propertyName in f) {
 You can query the number of input and output PIDs of a filter, and enumerate their properties:
 
 ```
-//input pid
+//input PID
 print("Filter num input PIDs: " + f.nb_ipid);
 for (i=0; i<f.nb_ipid; i++) {
 	//enum props
@@ -173,7 +173,7 @@ for (i=0; i<f.nb_ipid; i++) {
 	let st = f.ipid_props(i, 'StreamType');
 }
 
-//output pid
+//output PID
 print("Filter num output PIDs: " + f.nb_opid);
 for (i=0; i<f.nb_opid; i++) {
 	f.opid_props(i, (name, type, val) => { print('output pid prop ' + name + ' type ' + type + ' val ' + val);})

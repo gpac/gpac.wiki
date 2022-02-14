@@ -217,11 +217,11 @@ class MyFilter(gpac.FilterCustom):
 
 	#callbacks must be defined before instantiating an object from this class
 
-	#we accept one or more input video pid, we must configure them
+	#we accept one or more input video PID, we must configure them
 	def configure_pid(self, pid, is_remove):
 		if is_remove:
 			return 0
-		#pid is already registered with our filter, this is a reconfiguration
+		#PID is already registered with our filter, this is a reconfiguration
 		if pid in self.ipids:
 			print('PID reconfigured')
 		#otherwise this is our first configure
@@ -277,7 +277,7 @@ class MyFilter(gpac.FilterCustom):
 		self.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT_OUTPUT)
 		self.nb_pck=0
 
-	#configure input pids
+	#configure input PIDs
 	def configure_pid(self, pid, is_remove):
 		if is_remove:
 			return 0
@@ -285,7 +285,7 @@ class MyFilter(gpac.FilterCustom):
 			print('PID reconfigured')
 		else:
 			print('New PID !')
-			#create associated output pid
+			#create associated output PID
 			opid = self.new_pid()
 			#copy properties - this should always be done unless you have a good reason not to
 			opid.copy_props(pid)
@@ -412,7 +412,7 @@ class MyFilter(gpac.FilterCustom):
         #change this to test no inplace access
         self.inplace=True
 
-    #configure input pids
+    #configure input PIDs
     def configure_pid(self, pid, is_remove):
         if is_remove:
             return 0
@@ -420,7 +420,7 @@ class MyFilter(gpac.FilterCustom):
             print('PID reconfigured')
         else:
             print('New PID !')
-            #create associated output pid
+            #create associated output PID
             opid = self.new_pid()
             pid.opid = opid
 
@@ -458,7 +458,7 @@ class MyFilter(gpac.FilterCustom):
                 opck.copy_props(pck)
                 odata = opck.data
             else:
-                #no inplace processing (typically the output data size differs from input, ie resize/plane spliter/...)
+                #no inplace processing (typically the output data size differs from input, i.e. resize/plane spliter/...)
                 #we need to get read-only access to the frame data
                 #if packet is a frame interface (GPU texture, codec internal mem), direct access to the data from python is not possible (at the time being)
                 #we therefore clone the packet which will read back the private data into a read/write memory, and access the new packet data as NPArray
@@ -763,7 +763,7 @@ class MyFilter(gpac.FilterCustom):
         #cached packed for grabbing video for GPU decoders
         self.tmp_pck = None
 
-    # configure input pids
+    # configure input PIDs
     def configure_pid(self, pid, is_remove):
         if is_remove:
             return 0
@@ -796,7 +796,7 @@ class MyFilter(gpac.FilterCustom):
 
     # process
     def process(self):
-		#only ony pid in this example
+		#only ony PID in this example
         for pid in self.ipids:
 
             title = 'GPAC cv2'

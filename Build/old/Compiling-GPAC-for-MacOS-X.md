@@ -36,7 +36,7 @@ This allows compiling a 10.5 binary with a 10.4 compatible dyld (dyn. loader). F
 
 ## Custom flags for OSX 10.6 32 bits only
 
-If you are on a 10.6 platform with default targeting to x86\_64 (ie x86\_64 compatible cpu, whatever is your kernel configuration), you still may want to generate i386 binaries. Uncomment the `build_arch i386` line of `/opt/local/etc/macports/macports.conf`. Also comment the `universal_archs` feature as MacPorts may end up in an unpredictable state and you won't be able to compile GPAC with most features:
+If you are on a 10.6 platform with default targeting to x86\_64 (i.e. x86\_64 compatible cpu, whatever is your kernel configuration), you still may want to generate i386 binaries. Uncomment the `build_arch i386` line of `/opt/local/etc/macports/macports.conf`. Also comment the `universal_archs` feature as MacPorts may end up in an unpredictable state and you won't be able to compile GPAC with most features:
 
 ```
 build_arch i386

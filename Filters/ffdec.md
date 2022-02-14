@@ -6,7 +6,7 @@
 Register name used to load filter: __ffdec__  
 This filter may be automatically loaded during graph resolution.  
   
-Decodes audio and video streams.  
+This filter decodes audio and video streams using FFMPEG.  
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported decoders for your GPAC build, use `gpac -h ffdec:*`.  
   

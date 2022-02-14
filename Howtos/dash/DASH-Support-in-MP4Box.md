@@ -106,7 +106,7 @@ The files may be assigned periods, descriptors and other options using the `[:OP
 **`:BaseURL=NAME`** sets the BaseURL. Set multiple times for multiple BaseURLs.  
 **`:bandwidth=VALUE`** sets the representation's bandwidth to a given value.  
 **`:xlink=VALUE`** sets the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used.  
-**`:duration=VALUE`** Increases the duration of this period by the given duration in seconds. Only used when no input media is specified (remote period insertion), eg when using   :period=X:xlink=Z:duration=Y as an input. If used on a regular input source, this overrides the target segment duration for this representation to VALUE, expressed in dash timescale (cf -dash-scale); this will potentially create non time aligned segments.  
+**`:duration=VALUE`** Increases the duration of this period by the given duration in seconds. Only used when no input media is specified (remote period insertion), e.g. when using   :period=X:xlink=Z:duration=Y as an input. If used on a regular input source, this overrides the target segment duration for this representation to VALUE, expressed in dash timescale (cf -dash-scale); this will potentially create non time aligned segments.  
 **`:role=VALUE`** sets the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  
 **`:desc_p=VALUE`** adds a descriptor at the Period level. Value must be a properly formatted XML element.  
 **`:desc_as=VALUE`** adds a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Two input files with different values will be in different AdaptationSet elements.  

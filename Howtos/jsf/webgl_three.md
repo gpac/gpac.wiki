@@ -297,7 +297,7 @@ We will now load a video as a texture in Three.js. Again, no `video` tag to help
 
 We will try to load the given resource as an EVG texture, and if this fails we try to load the resource as a filter. This implies:
 - your filter will now accept video inputs
-- you will have to relink input pids to sources
+- you will have to relink input PIDs to sources
 
 The first thing to do is accept incoming raw video for your filter, typically in initialize():
 ```
@@ -307,7 +307,7 @@ filter.initialize = function()
   this.set_cap({id: "StreamType", value: "Video", inout: true} );
   this.set_cap({id: "CodecID", value: "raw", inout: true} );
 
-  //declare output pid
+  //declare output PID
 }
 ```
 
@@ -403,7 +403,7 @@ filter.configure_pid = function(pid)
 }
 ```
 
-Now the input pid is associated to the EVG texture, we just need to update the texture in the filter `proces` function:
+Now the input PID is associated to the EVG texture, we just need to update the texture in the filter `proces` function:
 
 ```
   //browse all sources, and update packets 

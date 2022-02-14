@@ -6,7 +6,7 @@
 Register name used to load filter: __nvdec__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter decodes MPEG-2, MPEG-4 Part 2, AVC|H264 and HEVC streams through NVideia decoder. It allows GPU frame dispatch or direct frame copy.  
+This filter decodes MPEG-2, MPEG-4 Part 2, AVC|H264 and HEVC streams through NVidia decoder. It allows GPU frame dispatch or direct frame copy.  
   
 
 # Options    

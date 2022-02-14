@@ -14,5 +14,5 @@ For more information on how to use JS filters, please check https://wiki.gpac.io
 # Options    
   
 <a id="js">__js__</a> (cstr):  location of script source  
-<a id="*">__*__</a> (str):     any possible options defined for the script. See `gpac -hx jsf:js=$YOURSCRIPT`  
+<a id="*">__*__</a> (str):     any possible options defined for the script (see `gpac -hx jsf:js=$YOURSCRIPT` or `gpac -hx $YOURSCRIPT`)  
   

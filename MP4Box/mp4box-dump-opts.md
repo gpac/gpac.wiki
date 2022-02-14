@@ -102,7 +102,7 @@ Time ranges are specified as follows:
     
 MP4Box splitting runs a filter session using the `reframer` filter as follows:  
 - `splitrange` option of the reframer is always set  
-- source is demuxed with `alltk` option set  
+- source is demultiplexed with `alltk` option set  
 - start and end ranges are passed to `xs` and `xe` options of the reframer  
 - for `-splitz`, options `xadjust` and `xround=after` are enforced  
 - for `-splitg`, options `xadjust` and `xround=before` are enforced  

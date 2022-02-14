@@ -14,9 +14,9 @@ The filter options are used to override the JS global variables of the TTML rend
 # Options    
   
 <a id="script">__script__</a> (str, default: _$GSHARE/scripts/ttml-renderer.js_): location of TTML SVG JS renderer  
-<a id="font">__font__</a> (str, default: _SANS_, updatable): font to use  
-<a id="fontSize">__fontSize__</a> (flt, default: _20_, updatable): font size to use  
-<a id="color">__color__</a> (str, default: _white_, updatable): color to use  
+<a id="font">__font__</a> (str, default: _SANS_, updatable): font  
+<a id="fontSize">__fontSize__</a> (flt, default: _20_, updatable): font size  
+<a id="color">__color__</a> (str, default: _white_, updatable): text color  
 <a id="valign">__valign__</a> (enum, default: _bottom_, updatable): vertical alignment  
 * bottom: align text at bottom of text area  
 * center: align text at center of text area  

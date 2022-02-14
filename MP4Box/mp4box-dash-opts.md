@@ -21,7 +21,7 @@ Input media files to dash can use the following modifiers
 __Warning: This does not modify generated files location (see segment template).__  
   
 * :bandwidth=VALUE: set the representation's bandwidth to a given value  
-* :pdur=VALUE: sets the duration of the associated period to VALUE seconds (fraction) (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), eg `:period=X:xlink=Z:pdur=Y`  
+* :pdur=VALUE: sets the duration of the associated period to VALUE seconds (fraction) (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), e.g. `:period=X:xlink=Z:pdur=Y`  
 * :ddur=VALUE: override target DASH segment duration to VALUE seconds (fraction) for this input (alias for duration:VALUE)  
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
 * :asID=VALUE: set the AdaptationSet ID to NAME  
@@ -145,7 +145,7 @@ __Warning: this does not  modify generated files location__
 * rep: sets ContentProtection in Representation element  
 * both: sets ContentProtection in both elements  
   
-<a id="start-date">__-start-date__</a> (string): for live mode, set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ). Default is current UTC  
+<a id="start-date">__-start-date__</a> (string): for live mode, set start date (as xs:date, e.g. YYYY-MM-DDTHH:MM:SSZ). Default is current UTC  
 
 __Warning: Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size__  
   

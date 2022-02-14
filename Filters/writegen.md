@@ -7,7 +7,7 @@ Register name used to load filter: __writegen__
 This filter may be automatically loaded during graph resolution.  
   
 Generic single stream to file converter, used when extracting/converting PIDs.  
-The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any pid connection.  
+The writegen filter should usually not be explicetly loaded without a source ID specified, since the filter would likely match any PID connection.  
   
 
 # Options    
@@ -22,7 +22,7 @@ The writegen filter should usually not be explicetly loaded without a source ID 
 * auto: selects between no and first based on media type  
   
 <a id="split">__split__</a> (bool, default: _false_): force one file per decoded frame  
-<a id="frame">__frame__</a> (bool, default: _false_): force single frame dump with no rewrite. In this mode, all codecids are supported  
+<a id="frame">__frame__</a> (bool, default: _false_): force single frame dump with no rewrite. In this mode, all codec types are supported  
 <a id="sstart">__sstart__</a> (uint, default: _0_): start number of frame to forward. If 0, all samples are forwarded  
 <a id="send">__send__</a> (uint, default: _0_): end number of frame to forward. If less than start frame, all samples after start are forwarded  
 <a id="dur">__dur__</a> (frac, default: _0_): duration of media to forward after first sample. If 0, all samples are forwarded  

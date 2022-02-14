@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » NHML parser
+[**HOME**](Home) » [**Filters**](Filters) » NHML reader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# NHML parser  
+# NHML reader  
   
 Register name used to load filter: __nhmlr__  
 This filter may be automatically loaded during graph resolution.  

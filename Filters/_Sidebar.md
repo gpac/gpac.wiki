@@ -58,7 +58,7 @@
 [[H263 reframer (rfh263)|rfh263]]  
 [[M1V/M2V/M4V reframer (rfmpgvid)|rfmpgvid]]  
 [[NHNT reader (nhntr)|nhntr]]  
-[[NHML parser (nhmlr)|nhmlr]]  
+[[NHML reader (nhmlr)|nhmlr]]  
 [[AVC/HEVC reframer (rfnalu)|rfnalu]]  
 [[MPEG PS demuxer (m2psdmx)|m2psdmx]]  
 [[AVI demuxer (avidmx)|avidmx]]  

@@ -44,7 +44,7 @@ The filter does not create aggregator or extractor NAL units.
 
 # Options    
   
-<a id="ltid">__ltid__</a> (strl): temporal and layer ID of output streams - see filter help  
+<a id="ltid">__ltid__</a> (strl): temporal and layer ID of output streams  
 <a id="svcqid">__svcqid__</a> (bool, default: _false_): use qualityID instead of dependencyID for SVC splitting  
 <a id="sig_ltid">__sig_ltid__</a> (bool, default: _false_): signal maximum temporal (`max_temporal_id`) and layer ID (`max_layer_id`) of output streams (mostly used for debug)  
   

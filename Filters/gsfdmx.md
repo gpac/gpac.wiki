@@ -7,7 +7,7 @@ Register name used to load filter: __gsfdmx__
 This filter may be automatically loaded during graph resolution.  
   
 This filter provides GSF (_GPAC Serialized Format_) demultiplexing.  
-It unserializes the stream states (config/reconfig/info update/remove/eos) and packets of input PIDs.  
+It de-serializes the stream states (config/reconfig/info update/remove/eos) and packets in the GSF bytestream.  
 This allows either reading a session saved to file, or receiving the state/data of streams from another instance of GPAC using either pipes or sockets  
   
 The stream format can be encrypted in AES 128 CBC mode, in which case the demux filters must be given a 128 bit key.  

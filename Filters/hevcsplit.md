@@ -9,7 +9,5 @@ This filter is not checked during graph resolution and needs explicit loading.
 This filter splits a motion-constrained tiled HEVC PID into N independent HEVC PIDs.  
 Use hevcmerge filter to merge initially motion-constrained tiled HEVC PID in a single output.  
   
-
-# Options    
-  
+No options  
   

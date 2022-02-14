@@ -6,33 +6,33 @@
 Register name used to load filter: __mp4mx__  
 This filter may be automatically loaded during graph resolution.  
   
-Muxes file according to ISOBMFF (14496-12 and derived specifications) or QuickTime  
+This filter multiplexes streams to ISOBMFF (14496-12 and derived specifications) or QuickTime  
     
 
 # Tracks and Items  
   
-By default all input PIDs with ItemID property set are muxed as items, otherwise they are muxed as tracks.  
-To prevent source items to be muxed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMF demuxer.  
+By default all input PIDs with ItemID property set are multiplexed as items, otherwise they are multiplexed as tracks.  
+To prevent source items to be multiplexed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMF demuxer.  
 Example
 ```
--i source.mp4:itemid=false -o file.mp4
+gpac -i source.mp4:itemid=false -o file.mp4
 ```  
     
-To force non-item streams to be muxed as items, use _#ItemID_ option on that PID:  
+To force non-item streams to be multiplexed as items, use _#ItemID_ option on that PID:  
 Example
 ```
--i source.jpg:#ItemID=1 -o file.mp4
+gpac -i source.jpg:#ItemID=1 -o file.mp4
 ```  
     
 
 # Storage  
   
-The [store](#store) option allows controlling if the file is fragmented ot not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
+The [store](#store) option allows controlling if the file is fragmented or not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
 The [vodcache](#vodcache) option allows controlling how DASH onDemand segments are generated:  
 - If set to `on`, file data is stored to a temporary file on disk and flushed upon completion, no padding is present.  
 - If set to `insert`, SIDX/SSIX will be injected upon completion of the file by shifting bytes in file. In this case, no padding is required but this might not be compatible with all output sinks and will take longer to write the file.  
-- If set to `replace`, SIDX/SSIX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX. If input pids have the properties `DSegs` set, this will be as the number of segments.  
+- If set to `replace`, SIDX/SSIX size will be estimated based on duration and DASH segment length, and padding will be used in the file _before_ the final SIDX. If input PIDs have the properties `DSegs` set, this will used be as the number of segments.  
 The `on` and `insert` modes will produce exactly the same file, while the mode `replace` may inject a `free` box before the sidx.  
     
 
@@ -43,21 +43,21 @@ For movie-level patch, the [boxpatch](#boxpatch) option of the filter should be 
 Per PID box patch can be specified through the PID property `boxpatch`.  
 Example
 ```
-src=source:#boxpatch=myfile.xml dst=mux.mp4
+gpac -i source:#boxpatch=myfile.xml -o mux.mp4
 ```  
 Per Item box patch can be specified through the PID property `boxpatch`.  
 Example
 ```
-src=source:1ItemID=1:#boxpatch=myfile.xml dst=mux.mp4
+gpac -i source:1ItemID=1:#boxpatch=myfile.xml -o mux.mp4
 ```  
     
-The box patch is applied before writing the initial moov box in fragmented mode, or when writing the complete file otherwise.  
+The box patch is applied before writing the initial `moov box in fragmented mode, or when writing the complete file otherwise.`  
 The box patch can either be a filename or the full XML string.  
     
 
 # Tagging  
   
-When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming pid.  
+When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming PID.  
 The built-in tag names are indicated by `MP4Box -h tags`.  
 Other tag class may be specified using `tag_NAME` property names, and will be added if [tags](#tags) is set to `all` using:  
 - `NAME` as a box 4CC if `NAME` is four characters long  
@@ -75,8 +75,8 @@ The muxer will look for the following PID properties to create user data entries
     
 Example
 ```
--i src.mp4:#udta_tagc='My Awsome Tag'  
--i src.mp4:#mudtab=data@box.bin
+gpac -i src.mp4:#udta_tagc='My Awsome Tag' -o tag.mp4  
+gpac -i src.mp4:#mudtab=data@box.bin -o tag.mp4
 ```  
     
 
@@ -88,7 +88,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 # Options    
   
 <a id="m4sys">__m4sys__</a> (bool, default: _false_): force MPEG-4 Systems signaling of tracks  
-<a id="dref">__dref__</a> (bool, default: _false_): only references data from source file - not compatible with all media sources  
+<a id="dref">__dref__</a> (bool, default: _false_): only reference data from source file - not compatible with all media sources  
 <a id="ctmode">__ctmode__</a> (enum, default: _edit_): set composition offset mode for video tracks  
 * edit: uses edit lists to shift first frame to presentation time 0  
 * noedit: ignore edit lists and does not shift timeline  
@@ -104,12 +104,12 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * all: parameter sets are inband, no parameter sets in sample description  
 * both: parameter sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
-* auto: keep source config, or defaults to no if qource is not isobmff  
+* auto: keep source config, or defaults to no if source is not ISOBMFF  
   
 <a id="store">__store__</a> (enum, default: _inter_): file storage mode  
 * inter: perform precise interleave of the file using [cdur](#cdur) (requires temporary storage of all media)  
-* flat: write samples as they arrive and moov at end (fastest mode)  
-* fstart: write samples as they arrive and moov before mdat  
+* flat: write samples as they arrive and `moov` at end (fastest mode)  
+* fstart: write samples as they arrive and `moov` before `mdat`  
 * tight:  uses per-sample interleaving of all tracks (requires temporary storage of all media)  
 * frag: fragments the file using cdur duration  
 * sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
@@ -117,60 +117,61 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="cdur">__cdur__</a> (frac, default: _-1/1_): chunk duration for flat and interleaving modes or fragment duration for fragmentation modes  
 * 0: no specific interleaving but moov first  
 * negative: defaults to 1.0 unless overridden by storage profile  
+  
 <a id="moovts">__moovts__</a> (sint, default: _600_): timescale to use for movie. A negative value picks the media timescale of the first track added  
 <a id="moof_first">__moof_first__</a> (bool, default: _true_): generate fragments starting with moof then mdat  
 <a id="abs_offset">__abs_offset__</a> (bool, default: _false_): use absolute file offset in fragments rather than offsets from moof  
 <a id="fsap">__fsap__</a> (bool, default: _true_): split truns in video fragments at SAPs to reduce file size  
-<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source pid  
+<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source PID  
 <a id="m4cc">__m4cc__</a> (str): 4 character code of empty box to append at the end of a segment  
 <a id="chain_sidx">__chain_sidx__</a> (bool, default: _false_): use daisy-chaining of SIDX  
 <a id="msn">__msn__</a> (uint, default: _1_): sequence number of first moof to N  
-<a id="msninc">__msninc__</a> (uint, default: _1_): sequence number increase between moofs  
-<a id="tfdt">__tfdt__</a> (lfrac, default: _0_): set TFDT of first traf  
-<a id="tfdt_traf">__tfdt_traf__</a> (bool, default: _false_): set TFDT in each traf  
+<a id="msninc">__msninc__</a> (uint, default: _1_): sequence number increase between `moof` boxes  
+<a id="tfdt">__tfdt__</a> (lfrac, default: _0_): set initial decode time (`tfdt`) of first traf  
+<a id="tfdt_traf">__tfdt_traf__</a> (bool, default: _false_): force `tfdt` box in each traf  
 <a id="nofragdef">__nofragdef__</a> (bool, default: _false_): disable default flags in fragments  
 <a id="straf">__straf__</a> (bool, default: _false_): use a single traf per moof (smooth streaming and co)  
 <a id="strun">__strun__</a> (bool, default: _false_): use a single trun per traf (smooth streaming and co)  
-<a id="psshs">__psshs__</a> (enum, default: _moov_): set PSSH boxes store mode  
+<a id="psshs">__psshs__</a> (enum, default: _moov_): set `pssh` boxes store mode  
 * moof: in first moof of each segments  
 * moov: in movie box  
 * none: pssh is discarded  
   
 <a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
-<a id="vodcache">__vodcache__</a> (enum, default: _replace_): enable temp storage for VoD dash modes - see filter help  
+<a id="vodcache">__vodcache__</a> (enum, default: _replace_): enable temp storage for VoD dash modes  
 * on: use temp storage of complete file for sidx and ssix injection  
 * insert: insert sidx and ssix by shifting bytes in output file  
 * replace: precompute pace requirements for sidx and ssix and rewrite file range at end  
   
-<a id="noinit">__noinit__</a> (bool, default: _false_): do not produce initial moov, used for DASH bitstream switching mode  
+<a id="noinit">__noinit__</a> (bool, default: _false_): do not produce initial `moov, used for DASH bitstream switching mode`  
 <a id="tktpl">__tktpl__</a> (enum, default: _yes_): use track box from input if any as a template to create new track  
 * no: disables template  
 * yes: clones the track (except edits and decoder config)  
 * udta: only loads udta  
   
-<a id="mudta">__mudta__</a> (enum, default: _yes_): use udta and other moov extension boxes from input if any  
+<a id="mudta">__mudta__</a> (enum, default: _yes_): use `udta` and other `moov` extension boxes from input if any  
 * no: disables import  
 * yes: clones all extension boxes  
 * udta: only loads udta  
   
-<a id="mvex">__mvex__</a> (bool, default: _false_): set mvex after tracks  
-<a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use sdtp in traf rather than using flags in trun sample entries  
-* no: do not use sdtp  
-* sdtp: use sdtp box to indicate sample dependencies and do not write info in trun sample flags  
-* both: use sdtp box to indicate sample dependencies and also write info in trun sample flags  
+<a id="mvex">__mvex__</a> (bool, default: _false_): set `mvex` boxes after `trak` boxes  
+<a id="sdtp_traf">__sdtp_traf__</a> (enum, default: _no_): use `sdtp` box in `traf` box rather than using flags in trun sample entries  
+* no: do not use `sdtp`  
+* sdtp: use `sdtp` box to indicate sample dependencies and do not write info in `trun` sample flags  
+* both: use `sdtp` box to indicate sample dependencies and also write info in `trun` sample flags  
   
 <a id="trackid">__trackid__</a> (uint, default: _0_): track ID of created track for single track. Default 0 uses next available trackID  
-<a id="fragdur">__fragdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for MP4Box -frag option  
-<a id="btrt">__btrt__</a> (bool, default: _true_): set btrt box in sample description  
-<a id="styp">__styp__</a> (str): set segment styp major brand to the given 4CC[.version]  
-<a id="mediats">__mediats__</a> (sint, default: _0_): set media timescale. A value of 0 means inherit from pid, a value of -1 means derive from samplerate or frame rate  
+<a id="fragdur">__fragdur__</a> (bool, default: _false_): fragment based on fragment duration rather than CTS. Mostly used for `MP4Box -frag` option  
+<a id="btrt">__btrt__</a> (bool, default: _true_): set `btrt` box in sample description  
+<a id="styp">__styp__</a> (str): set segment `styp` major brand (and optionally version) to the given 4CC[.version]  
+<a id="mediats">__mediats__</a> (sint, default: _0_): set media timescale. A value of 0 means inherit from PID, a value of -1 means derive from samplerate or frame rate  
 <a id="ase">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 * v0: use v0 signaling but channel count from stream, recommended for backward compatibility  
 * v0s: use v0 signaling and force channel count to 2 (stereo) if more than 2 channels  
 * v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
 * v1qt: use v1 signaling, QTFF style  
   
-<a id="ssix">__ssix__</a> (bool, default: _false_): create ssix when sidx is present, level 1 mapping I-frames byte ranges, level 0xFF mapping the rest  
+<a id="ssix">__ssix__</a> (bool, default: _false_): create `ssix` box when `sidx` box is present, level 1 mapping I-frames byte ranges, level 0xFF mapping the rest  
 <a id="ccst">__ccst__</a> (bool, default: _false_): insert coding constraint box for video tracks  
 <a id="maxchunk">__maxchunk__</a> (uint, default: _0_): set max chunk size in bytes for runs (only used in non-fragmented mode). 0 means no constraints  
 <a id="noroll">__noroll__</a> (bool, default: _false_): disable roll sample grouping  
@@ -187,23 +188,23 @@ The filter watches the property `FileNumber` on incoming packets to create new f
   
 <a id="fcomp">__fcomp__</a> (bool, default: _false_): force using compress box even when compressed size is larger than uncompressed  
 <a id="otyp">__otyp__</a> (bool, default: _false_): inject original file type when using compressed boxes  
-<a id="trun_inter">__trun_inter__</a> (bool, default: _false_): interleave samples in trun based on the temporal level, the lowest level are stored first - this will create as many trun as required  
+<a id="trun_inter">__trun_inter__</a> (bool, default: _false_): interleave samples in `trun` based on the temporal level, the lowest level are stored first (this will create as many `trun` boxes as required)  
 <a id="truns_first">__truns_first__</a> (bool, default: _false_): store track runs before sample group description and sample encryption information  
 <a id="block_size">__block_size__</a> (uint, default: _10000_): target output block size, 0 for default internal value (10k)  
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
 <a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
 <a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-conformant files)  
-<a id="refrag">__refrag__</a> (bool, default: _false_): indicate to use track fragment defaults from initial file if any rather than computing them from PID properties (used when processing standalone segments/fragments)  
+<a id="refrag">__refrag__</a> (bool, default: _false_): use track fragment defaults from initial file if any rather than computing them from PID properties (used when processing standalone segments/fragments)  
 <a id="itags">__itags__</a> (enum, default: _strict_): tag injection mode  
 * none: do not inject tags  
 * strict: only inject recognized itunes tags  
 * all: inject all possible tags  
   
 <a id="keep_utc">__keep_utc__</a> (bool, default: _false_): force all new files and tracks to keep the source UTC creation and modification times  
-<a id="pps_inband">__pps_inband__</a> (bool, default: _no_): when xps_inband is set, inject PPS in each non SAP 1/2/3 sample  
-<a id="moovpad">__moovpad__</a> (uint, default: _0_): insert free box of given size after moov for future in-place editing  
-<a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines (turns on `mvex`, `truns_first`, `strun`, `straf`, `tfdt_traf`, `chain_sidx` and restricts `subs_sidx` to -1 or 0)  
+<a id="pps_inband">__pps_inband__</a> (bool, default: _no_): when [xps_inband](#xps_inband) is set, inject PPS in each non SAP 1/2/3 sample  
+<a id="moovpad">__moovpad__</a> (uint, default: _0_): insert `free` box of given size after `moov` for future in-place editing  
+<a id="cmaf">__cmaf__</a> (enum, default: _no_): use CMAF guidelines (turns on `mvex`, `truns_first`, `strun`, `straf`, `tfdt_traf`, `chain_sidx` and restricts `subs_sidx` to -1 or 0)  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  
 * cmf2: use CMAF `cmf2` guidelines (turns on `nofragdef`)  

@@ -53,14 +53,14 @@
 <a id="no-h2c">__-no-h2c__</a>: disable HTTP2 upgrade (i.e. over non-TLS)  
 <a id="h2-copy">__-h2-copy__</a>: enable intermediate copy of data in nghttp2 (default is disabled but may report as broken frames in wireshark)  
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
+<a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
 * fanout: disable blocking on fanout, unblocking the PID as soon as one of its destinations requires a packet  
 * all: disable blocking  
   
 <a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
-<a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
+<a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in PID graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
@@ -68,7 +68,7 @@
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  
@@ -85,13 +85,13 @@
 <a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set preferred YUV 4CC for overlays (used by DirectX only)  
 <a id="offscreen-yuv">__-offscreen-yuv__</a>: indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
 <a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
-<a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in openGL  
-<a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in openGL  
-<a id="gl-doublebuf">__-gl-doublebuf__</a>: enable openGL double buffering  
+<a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in OpenGL  
+<a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in OpenGL  
+<a id="gl-doublebuf">__-gl-doublebuf__</a>: enable OpenGL double buffering  
 <a id="sdl-defer">__-sdl-defer__</a>: use defer rendering for SDL  
 <a id="no-colorkey">__-no-colorkey__</a>: disable color keying at the video output level  
 <a id="glfbo-txid">__-glfbo-txid__</a> (int): set output texture ID when using `glfbo` output. The OpenGL context shall be initialized and gf_term_process shall be called with the OpenGL context active  
-<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the openGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the terminal  
+<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the OpenGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the terminal  
 <a id="audio-output">__-audio-output__</a> (string): indicate the name of the audio output module to use  
 <a id="alsa-devname">__-alsa-devname__</a> (string): set ALSA dev name  
 <a id="force-alsarate">__-force-alsarate__</a> (int): force ALSA and OSS output sample rate  

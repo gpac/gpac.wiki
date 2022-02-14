@@ -7,8 +7,8 @@ Register name used to load filter: __tssplit__
 This filter is not checked during graph resolution and needs explicit loading.  
   
 This filter splits an MPEG-2 transport stream into several single program transport streams.  
-Only the PAT table is rewritten, the CAT table, PMT and all program streams are forwarded as is.  
-In [full](#full) mode, global DVB tables of the input multiplex are forwarded to each output mux; otherwise these tables are discarded.  
+Only the PAT table is rewritten, other tables (PAT, PMT) and streams (PES) are forwarded as is.  
+If [dvb](#dvb) is set, global DVB tables of the input multiplex are forwarded to each output mux; otherwise these tables are discarded.  
   
 
 # Options    

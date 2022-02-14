@@ -6,7 +6,7 @@
 Register name used to load filter: __writeqcp__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter converts a single stream to a QCP output file.  
+This filter converts a single QCELP, EVRC or MSV stream to a QCP output file.  
   
 
 # Options    

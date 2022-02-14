@@ -94,7 +94,7 @@ Example
 ```
 gpac -i source.mp4 dasher:profile=live -o route://225.1.1.0:6000/manifest.mpd
 ```  
-Dashing and muxing in route Low Latency (experimental):  
+Dashing and muxing in route Low Latency:  
 Example
 ```
 gpac -i source.mp4 dasher -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
@@ -127,11 +127,11 @@ These will demultiplex the input, re-dash it and send the output of the dasher t
 
 # Options    
   
-<a id="dst">__dst__</a> (cstr): destination URL - see filter help  
+<a id="dst">__dst__</a> (cstr): destination URL  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
-<a id="carousel">__carousel__</a> (uint, default: _1000_): carousel period in ms for repeating signaling and raw file data - see filter help  
+<a id="carousel">__carousel__</a> (uint, default: _1000_): carousel period in ms for repeating signaling and raw file data  
 <a id="first_port">__first_port__</a> (uint, default: _6000_): port number of first ROUTE session in ATSC mode  
 <a id="ip">__ip__</a> (str, default: _225.1.1.0_): mulicast IP address for ROUTE session in ATSC mode  
 <a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for multicast packets  
@@ -144,7 +144,7 @@ These will demultiplex the input, re-dash it and send the output of the dasher t
   
 <a id="korean">__korean__</a> (bool, default: _false_): use Korean version of ATSC 3.0 spec instead of US  
 <a id="llmode">__llmode__</a> (bool, default: _false_): use low-latency mode  
-<a id="brinc">__brinc__</a> (uint, default: _10_): bitrate increase in percent when estimating timing in low latency mode - see filter help  
+<a id="brinc">__brinc__</a> (uint, default: _10_): bitrate increase in percent when estimating timing in low latency mode  
 <a id="noreg">__noreg__</a> (bool, default: _false_): disable rate regulation for media segments, pushing them as fast as received  
 <a id="runfor">__runfor__</a> (uint, default: _0_): run for the given time in ms  
   

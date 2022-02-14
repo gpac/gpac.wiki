@@ -8,7 +8,5 @@ This filter may be automatically loaded during graph resolution.
   
 This filter parses JPG/J2K/PNG/BMP files/data and outputs corresponding visual PID and frames.  
   
-
-# Options    
-  
+No options  
   

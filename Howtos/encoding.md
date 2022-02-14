@@ -64,7 +64,7 @@ The above command will encode the video track in  `source.mp4`  into AVC|H264 at
 
 ```gpac -i source.mp4 c=avc:fintra=2:b=500k -o test.avc```
 
-The above command will encode the video track in  `source.mp4`  into AVC|H264 at 500 kbps and enforce intra frames using [fintra](ffenc) every 2 seconds. This doesn't prevent the encoder to produce intra frames within this period (eg scene cut), but ensures you always have IDRs at the right period. This is obviously designed for HTTP Adaptive Streaming.
+The above command will encode the video track in  `source.mp4`  into AVC|H264 at 500 kbps and enforce intra frames using [fintra](ffenc) every 2 seconds. This doesn't prevent the encoder to produce intra frames within this period (e.g. scene cut), but ensures you always have IDRs at the right period. This is obviously designed for HTTP Adaptive Streaming.
 
 
 ```gpac -i source.mp4 c=avc::x264-params=no-mbtree:sync-lookahead=0::profile=baseline -o test.avc```

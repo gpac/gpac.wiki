@@ -85,7 +85,7 @@ The media stream composition (renderer) is performed by the [Compositor](composi
 - Alpha-blending (z-sorting), fast texturing when available (support for rectangular textures and non-power-of-2 textures), gradients, X3D RGBA colored meshes
 - Frustum culling, ray-based node picking, decent collision detection through AABB tree, gravity
 - Navigation in main screen and in 3D layers, viewpoint selection
-- Text drawing in vectorial mode or textured mode (eg, supports NICE text under OpenGL!)
+- Text drawing in vectorial mode or textured mode (supports NICE text under OpenGL!)
 
 
 # Media Decoders

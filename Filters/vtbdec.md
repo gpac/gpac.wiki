@@ -12,7 +12,7 @@ This filter decodes video streams through OSX/iOS VideoToolBox (MPEG-2, H263, AV
 # Options    
   
 <a id="reorder">__reorder__</a> (uint, default: _6_): number of frames to wait for temporal re-ordering  
-<a id="no_copy">__no_copy__</a> (bool, default: _true_): dispatch VTB frames into filter chain (no copy)  
-<a id="ofmt">__ofmt__</a> (pfmt, default: _nv12_): set default pixel format for decoded video. If not matched default to nv12  
+<a id="no_copy">__no_copy__</a> (bool, default: _true_): dispatch decoded frames as OpenGL textures (true) or as copied packets (false)   
+<a id="ofmt">__ofmt__</a> (pfmt, default: _nv12_): set default pixel format for decoded video. If not found, fall back to `nv12`  
 <a id="disable_hw">__disable_hw__</a> (bool, default: _false_): disable hardware decoding  
   

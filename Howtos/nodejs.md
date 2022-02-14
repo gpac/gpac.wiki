@@ -257,12 +257,12 @@ You can define your own filter(s) to interact with the media pipeline. As usual 
 Custom filters are created through the `new_filter` function of the filter session object. The custom filter can then assign its callbacks functions:
 - `GF_Err process()` method called whenever the filter has some data to process.
 - `GF_Err configure_pid(pid, is_remove)` method called whenever a new PID must be configured, re-configured or removed in the custom filter
-- `Bool process_event(evt)` method called whenever an event is passing through the filter or one of its pids
+- `Bool process_event(evt)` method called whenever an event is passing through the filter or one of its PIDs
 - `GF_Err reconfigure_output(pid)` method called whenever an output PID should be reconfigured
 
 These callbacks are all optional, but `process` should be set if you want your filter to perform any action.
 
-Filters accepting input pids and/or producing output pids must configure their capabilities using `push_cap` function.
+Filters accepting input PIDs and/or producing output PIDs must configure their capabilities using `push_cap` function.
 
 _NOTE When running the session in multi-thread mode, custom filter callbacks are always executed by the main thread (NodeJS main)._
 
@@ -278,13 +278,13 @@ cust.ipids=[];
 //here we only accept video streams as input, and do not produce any output
 cust.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT);
 
-//we accept one or more input video pid, we must configure them
+//we accept one or more input video PID, we must configure them
 cust.configure_pid = (pid, is_remove) => {
 	if (is_remove) {
 		console.log('PID removed !');
 		return gpac.GF_OK;
 	}
-	//pid is already registered with our filter, this is a reconfiguration
+	//PID is already registered with our filter, this is a reconfiguration
 	if (this.ipids.indexOf(pid) < 0) {
 		this.ipids.push(pid);
 		console.log('PID initial configure !');
@@ -330,7 +330,7 @@ The following defines a custom filter doing packet forwarding for input AV strea
 
 
 let cust_f = fs.new_filter("NodeJS_Test");
-//we accept any number of input pids
+//we accept any number of input PIDs
 cust_f.set_max_pids(-1);
 cust_f.pids = [];
 cust_f.push_cap('StreamType', 'Visual', gpac.GF_CAPS_INPUT_OUTPUT);
@@ -341,7 +341,7 @@ cust_f.configure_pid = function(pid, is_remove)
 	if (this.pids.indexOf(pid) < 0) {
 		this.pids.push(pid);
 
-		//create output pid
+		//create output PID
 		pid.opid = this.new_pid();
 		pid.opid.copy_props(pid);
 	} else if (is_remove) {

@@ -18,7 +18,7 @@ Typical device name can be the webcam name:
 - `FaceTime HD Camera` on OSX, device name on windows, `/dev/video0` on linux  
 - `screen-capture-recorder`, see http://screencapturer.sf.net/ on windows  
 - `Capture screen 0` on OSX (0=first screen), or `screenN` for short  
-- X display name (eg `:0.0`) on linux  
+- X display name (e.g. `:0.0`) on linux  
   
 The general mapping from ffmpeg command line is:  
 - ffmpeg `-f` maps to [fmt](#fmt) option  
@@ -34,8 +34,8 @@ gpac -i av://:fmt=libndi_newtek:dev=MY_NDI_TEST ...
 # Options    
   
 <a id="src">__src__</a> (str): url of device, `video://`, `audio://` or `av://`  
-<a id="fmt">__fmt__</a> (str): name of device class - see filter help. If not set, defaults to first device class  
-<a id="dev">__dev__</a> (str, default: _0_): name of device or index of device - see filter help  
+<a id="fmt">__fmt__</a> (str): name of device class. If not set, defaults to first device class  
+<a id="dev">__dev__</a> (str, default: _0_): name of device or index of device  
 <a id="copy">__copy__</a> (enum, default: _A_): set copy mode of raw frames  
 * N: frames are only forwarded (shared memory, no copy)  
 * A: audio frames are copied, video frames are forwarded  
@@ -43,7 +43,7 @@ gpac -i av://:fmt=libndi_newtek:dev=MY_NDI_TEST ...
 * AV: all frames are copied  
   
 <a id="sclock">__sclock__</a> (bool, default: _false_): use system clock (us) instead of device timestamp (for buggy devices)  
-<a id="probes">__probes__</a> (uint, default: _10_, minmax: 0-100): probe a given number of video frames before emitting - this usually helps with bad timing of the first frames  
+<a id="probes">__probes__</a> (uint, default: _10_, minmax: 0-100): probe a given number of video frames before emitting (this usually helps with bad timing of the first frames)  
 <a id="block_size">__block_size__</a> (uint, default: _4096_): block size used to read file when using avio context  
-<a id="*">__*__</a> (str):     any possible options defined for AVInputFormat and AVFormatContext. See `gpac -hx ffavin` and `gpac -hx ffavin:*`  
+<a id="*">__*__</a> (str):     any possible options defined for AVInputFormat and AVFormatContext (see `gpac -hx ffavin` and `gpac -hx ffavin:*`)  
   

@@ -720,7 +720,7 @@ Specifies whether the proxy should be used or not when downloading files.
 
 **Name** \[value: _string_\]
 
-Specifies the proxy name (IP address or resolved name) without protocol identifier (eg, no "http://"). If not present, the proxy is disabled.
+Specifies the proxy name (IP address or resolved name) without protocol identifier (no "http://"). If not present, the proxy is disabled.
 
 **Port** \[value: _positive integer_\]
 
@@ -742,7 +742,7 @@ Size of the RTP reordering buffer - 0 means no reordering. Ignored when transpor
 
 **RTPoverRTSP** \[value: _"yes" "no" "OnlyCritical"_\]
 
-Specifies whether RTP packets should be carried on the RTSP connection (TCP or UDP), or carried on UDP. If the connection port is an HTTP port, this value is assumed to be true. If set to _OnlyCritical_, transport will take place on TCP only if a critical media (eg, neither audio nor video) is found in the session.
+Specifies whether RTP packets should be carried on the RTSP connection (TCP or UDP), or carried on UDP. If the connection port is an HTTP port, this value is assumed to be true. If set to _OnlyCritical_, transport will take place on TCP only if a critical media (i.e. neither audio nor video) is found in the session.
 
 **RTSPTimeout** \[value: _positive integer_\]
 
@@ -779,7 +779,7 @@ Specifies the frequency at which SL packets are droped. If value is 20, one pack
 This section is used to keep MIME types and file associations for GPAC modules.
 The format of the key is:
 _mimeType_\=**"**fileExt1 filexExt2 .. filexExtN**"** **"**MimeType description**"** ModuleName
-The description is used for GUI purposes (open file dialogs). You may modify the file extension list to support your own extensions. MIME Type is always checked when processing a remote ressource (eg http file) in order to load the appropriated modules. If MIME type is not available, provided extensions are first checked, then all input modules are queried.
+The description is used for GUI purposes (open file dialogs). You may modify the file extension list to support your own extensions. MIME Type is always checked when processing a remote ressource (e.g. http file) in order to load the appropriated modules. If MIME type is not available, provided extensions are first checked, then all input modules are queried.
 
 
 
@@ -959,7 +959,7 @@ Sets how many segments the client shall wait before switching up bandwidth. If 0
 
 **AgressiveSwitching** \[value: _yes no_\]
 
-If yes, switching targets to the closest bandwidth fitting the available download rate. If no, switching targets the lowest bitrate representation that is above the currently played (eg does not try to switch to max bandwidth). Default value is no.
+If yes, switching targets to the closest bandwidth fitting the available download rate. If no, switching targets the lowest bitrate representation that is above the currently played (e.g. does not try to switch to max bandwidth). Default value is no.
 
 **TileAdaptation** \[value: _none, rows, reverseRows, middleRows, columns, reverseColumns, middleColumns, center_\]
 

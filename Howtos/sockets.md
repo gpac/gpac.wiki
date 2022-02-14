@@ -68,7 +68,7 @@ This will grab the source, resize it, encode it and write it to the socket.
 __Discussion__  
 The  `ext` option is used to indicate the output format of the data carried on the socket. If SHALL be set. Any mux format used by GPAC can be used on output [sockets](sockout). 
 
-You should however be very careful using containers (eg ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a socket.
+You should however be very careful using containers (e.g. ISOBMFF) as a format, since some containers format will require the entire file to be produced to make it valid. For example, using ISOBMFF (`mp4`) as a data format will fail, since we need to patch either the `moov` or `mdat` box at the end muxing. However, if using fragmented ISOBMFF, it will be possible to push the mux result to a socket.
 This problematic of patching previous blocks of data in a file is signaled by the property `DisableProgressive` on the `file` PID. At the current time, only the [file output](fout) filter can support PIDs with this property set.
 
 Contrary to [output pipes](pout), output socket can work in server mode and use a keep-alive mode to keep the connection open until new clients come in - see the [socket output](sockout) filter help.

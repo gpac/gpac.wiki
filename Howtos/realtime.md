@@ -10,7 +10,7 @@ We discuss here how to simulate real-time sources in GPAC.
 
 Assume you have one or several sources dispatching data in a non real-time fashion, such as a local file, an HTTP download or a pipe input. You may want to produce data in real-time, for DASH, HLS, MPEG-2 TS or HTTP delivery. 
 GPAC comes with the [reframer](reframer) filter, in charge of forcing a de-multiplexing of input data. This filter supports several features including:
-- discarding frames based on their SAP type (eg, build a stream containing only I-frames of the input stream)
+- discarding frames based on their SAP type (e.g. build a stream containing only I-frames of the input stream)
 - force decoding of media data
 - and real-time regulation
 

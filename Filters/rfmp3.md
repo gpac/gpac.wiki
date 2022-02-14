@@ -12,6 +12,6 @@ This filter parses MPEG-1/2 audio files/data and outputs corresponding audio PID
 # Options    
   
 <a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
-<a id="expart">__expart__</a> (bool, default: _false_): expose pictures as a dedicated video pid  
+<a id="expart">__expart__</a> (bool, default: _false_): expose pictures as a dedicated video PID  
 <a id="forcemp3">__forcemp3__</a> (bool, default: _true_): force mp3 signaling for MPEG-2 Audio layer 3  
   

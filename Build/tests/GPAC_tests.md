@@ -26,7 +26,7 @@ or only a subset of the test suite for faster tests:
 ./make_tests.sh -quick
 ```
 
-If you wish to run a particular test (eg; hls generation) and check the output files:
+If you wish to run a particular test (e.g. hls generation) and check the output files:
 ```
 ./make_tests.sh -tmp scripts/hls-gen.sh
 ```

@@ -6,10 +6,10 @@
 Register name used to load filter: __inspect__  
 This filter is not checked during graph resolution and needs explicit loading.  
   
-The inspect filter can be used to dump pid and packets. It may also be used to check parts of payload of the packets.  
+The inspect filter can be used to dump PID and packets. It may also be used to check parts of payload of the packets.  
   
-The default options inspect only pid changes.  
-If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID properties are formated in human-readable form, one pid per line.  
+The default options inspect only PID changes.  
+If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID properties are formated in human-readable form, one PID per line.  
 Otherwise, all properties are dumped.  
 _Note: specifying [xml](#xml), [analyze](#analyze), [fmt](#fmt) or using `-for-test` will force [full](#full) to true._  
   
@@ -75,18 +75,18 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * frame: force reframer  
 * raw: dump source packets without demuxing  
   
-<a id="interleave">__interleave__</a> (bool, default: _true_): dump packets as they are received on each pid. If false, report per pid is generated  
+<a id="interleave">__interleave__</a> (bool, default: _true_): dump packets as they are received on each PID. If false, logs are reported for each PID at end of session  
 <a id="deep">__deep__</a> (bool, default: _false_, updatable): dump packets along with PID state change, implied when [fmt](#fmt) is set  
-<a id="props">__props__</a> (bool, default: _true_, updatable): dump packet properties, ignored when [fmt](#fmt) is set (see filter help)  
-<a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_heavy!_), ignored when [fmt](#fmt) is set (see filter help)  
-<a id="fmt">__fmt__</a> (str, updatable): set packet dump format (see filter help)  
+<a id="props">__props__</a> (bool, default: _true_, updatable): dump packet properties, ignored when [fmt](#fmt) is set  
+<a id="dump_data">__dump_data__</a> (bool, default: _false_, updatable): enable full data dump (_very large output_), ignored when [fmt](#fmt) is set  
+<a id="fmt">__fmt__</a> (str, updatable): set packet dump format  
 <a id="hdr">__hdr__</a> (bool, default: _true_): print a header corresponding to fmt string without '$' or "pid"  
-<a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stopping when all pids are found  
+<a id="allp">__allp__</a> (bool, default: _false_): analyse for the entire duration, rather than stopping when all PIDs are found  
 <a id="info">__info__</a> (bool, default: _false_, updatable): monitor PID info changes  
 <a id="full">__full__</a> (bool, default: _false_, updatable): full dump of PID properties (always on if XML)  
 <a id="pcr">__pcr__</a> (bool, default: _false_, updatable): dump M2TS PCR info  
-<a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If speed is negative and start is 0, start is set to -1  
-<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. Negative value means percent of media duration with -1 equal to duration  
+<a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If negative and start is 0, start is set to -1  
+<a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. A negative value means percent of media duration with -1 equal to duration  
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
 <a id="analyze">__analyze__</a> (enum, default: _off_, updatable): analyze sample content (NALU, OBU)  
 * off: no analyzing  
@@ -95,13 +95,13 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * full: log bitstream syntax and bit sizes signaled as `(N)` after field value, except 1-bit fields (omitted)  
   
 <a id="xml">__xml__</a> (bool, default: _false_, updatable): use xml formatting (implied if (-analyze]() is set) and disable [fmt](#fmt)  
-<a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of NALU/OBU/... when analyzing  
+<a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of samples of subsamples (NALU or OBU) when analyzing  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
 <a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
 <a id="buffer">__buffer__</a> (uint, default: _0_): set buffer in ms (mostly used for testing DASH algo)  
 <a id="test">__test__</a> (enum, default: _no_, updatable): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
-* noprop: all properties/info changes on pid are skipped, only packets are dumped  
+* noprop: all properties/info changes on PID are skipped, only packets are dumped  
 * network: URL/path dump, cache state, file size properties skipped (used for hashing network results)  
 * netx: same as network but skip track duration and templates (used for hashing progressive load of fmp4)  
 * encode: same as network plus skip decoder config (used for hashing encoding results)  

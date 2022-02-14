@@ -221,7 +221,7 @@ The above code will print the DTS of each packet in the input PID.
 The following shows a simple packet inspector script
 
 ```
-//prepare our input pid array
+//prepare our input PID array
 filter.pids=[];
 //accept any stream types except files, forcing a demux
 filter.set_cap({id: "StreamType", value: "File", excluded: true} );
@@ -235,11 +235,11 @@ filter.configure_pid=function(pid)
 {
 	if (this.pids.indexOf(pid)<0) {
 		print('New pid ' + pid.get_prop('ID'));
-		//send a PLAY event on the pid (we are a sink filter)
+		//send a PLAY event on the PID (we are a sink filter)
 		let evt = new FilterEvent(GF_FEVT_PLAY);
 		evt.start_range = 0.0;
 		pid.send_event(evt);
-		//remember our pid
+		//remember our PID
 		this.pids.push(pid);
 		//only fetch full coded frames (Access Units)
 		pid.framing_mode=true;
@@ -265,7 +265,7 @@ filter.configure_pid=function(pid)
 filter.process=function()
 {
 	this.pids.forEach(function(pid) {
-		//dump any packet ready on the pid
+		//dump any packet ready on the PID
 		while (1) {
 			//get packet
 			let pck = pid.get_packet();
@@ -306,7 +306,7 @@ gpac -i source_file script.js
 
 # Declaring output PIDs
 
-In GPAC, output PIDs can be declared pretty much at any time in the life cycle of the filter, except upon destruction. You must however declare your output pids capabilities:
+In GPAC, output PIDs can be declared pretty much at any time in the life cycle of the filter, except upon destruction. You must however declare your output PIDs capabilities:
 
 ```
 filter.set_cap({id: "StreamType", value: "Video", output: true});
@@ -322,7 +322,7 @@ filter.opid.set_prop("StreamType", "Video");
 filter.opid.set_prop("CodecID", "raw");
 filter.opid.set_prop("PixelFormat", "rgb");
 ```
-You can also assign user-defined properties to the pid as follows:
+You can also assign user-defined properties to the PID as follows:
 ```
 filter.opid.set_prop("MyTestProperty", "My Current State", true);
 ```
@@ -333,7 +333,7 @@ PID properties are automatically attached to packets sent on the PID. Any modifi
  filter.opid.set_info("MyTestInfo", "My Current Info", true);
  ```
  
-When a PID is used to forward (potentially after processing) packets from an input PID, it is recommended to copy properties of the source pid to the destination pid as follows:
+When a PID is used to forward (potentially after processing) packets from an input PID, it is recommended to copy properties of the source PID to the destination PID as follows:
 
 ```
 filter.configure_pid = function(pid)
@@ -591,7 +591,7 @@ myfilters/
 myfilters/foo.js
 ```
 
-The filter can be loaded using `foo`, eg `gpac -js-dirs=myfilters -i src foo`.
+The filter can be loaded using `foo`, e.g. `gpac -js-dirs=myfilters -i src foo`.
 
 The JS sources for a given filter can also be gathered in a single folder; in that case, the main JS file shall be called `init.js`. For example:
 ```
@@ -600,6 +600,6 @@ myfilters/foojs/
 myfilters/foojs/init.js
 ```
 
-The filter can be loaded using `foojs`, eg `gpac -js-dirs=myfilters -i src foojs`.
+The filter can be loaded using `foojs`, e.g. `gpac -js-dirs=myfilters -i src foojs`.
 
 

@@ -35,7 +35,7 @@ For simple filter graphs with only one input and one output, the input PID is as
 When a graph has several inputs, input PID names shall be assigned by the user using the `ffid` property, and mapping must be done in the filter.  
 Example
 ```
-src=video:#ffid=a src=logo:#ffid=b ffavf::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10
+gpac -i video:#ffid=a -i logo:#ffid=b ffavf::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout
 ```  
 In this example:  
 - the video source is identified as `a`  
@@ -45,7 +45,7 @@ In this example:
 When a graph has several outputs, output PIDs will be identified using the `ffid` property set to the output avfilter name.  
 Example
 ```
-src=source ffavf::f=split inspect:SID=#ffid=out0 vout#SID=out1
+gpac -i source ffavf::f=split inspect:SID=#ffid=out0 vout#SID=out1
 ```  
 In this example:  
 - the splitter produces 2 video streams `out0` and `out1`  
@@ -63,11 +63,11 @@ The filter handles option updates as commands passed to the AV filter graph. The
 
 # Options    
   
-<a id="f">__f__</a> (str):     filter or filter chain description - see filter help  
+<a id="f">__f__</a> (str):     filter or filter chain description  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format of output. If not set, let AVFilter decide  
 <a id="afmt">__afmt__</a> (afmt, default: _none_): audio format of output. If not set, let AVFilter decide  
 <a id="sr">__sr__</a> (uint, default: _0_): sample rate of output. If not set, let AVFilter decide  
 <a id="ch">__ch__</a> (uint, default: _0_): number of channels of output. If not set, let AVFilter decide  
 <a id="dump">__dump__</a> (bool, default: _false_, updatable): dump graph as log media@info or stderr if not set  
-<a id="*">__*__</a> (str):     any possible options defined for AVFilter and sub-classes. See `gpac -hx ffavf` and `gpac -hx ffavf:*`  
+<a id="*">__*__</a> (str):     any possible options defined for AVFilter and sub-classes (see `gpac -hx ffavf` and `gpac -hx ffavf:*`)  
   

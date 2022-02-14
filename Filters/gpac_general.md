@@ -4,8 +4,8 @@
 Usage: gpac [options] FILTER [LINK] FILTER [...]   
 gpac is GPAC's command line tool for setting up and running filter chains.  
   
-_FILTER_: a single filter declaration (eg, `-i file`, `-o dump`, `inspect`, ...), see [gpac -h doc](filters_general#filter-declaration-filter).  
-_[LINK]_: a link instruction (eg, `@`, `@2`, `@2#StreamType=Visual`, ...), see [gpac -h doc](filters_general#explicit-links-between-filters-link).  
+_FILTER_: a single filter declaration (e.g., `-i file`, `-o dump`, `inspect`, ...), see [gpac -h doc](filters_general#filter-declaration-filter).  
+_[LINK]_: a link instruction (e.g., `@`, `@2`, `@2#StreamType=Visual`, ...), see [gpac -h doc](filters_general#explicit-links-between-filters-link).  
 _[options]_: one or more option strings, each starting with a `-` character.  
   - an option using a single `-` indicates an option of gpac (see [gpac -hx](gpac_general#h)) or of libgpac (see [gpac -hx core](core_options))  
   - an option using `--` indicates a global filter or meta-filter (e.g. FFMPEG) option, e.g. `--block_size=1000` or `--profile=Baseline` (see [gpac -h doc](core_config#global-filter-options))  
@@ -65,6 +65,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs  
 * props: print the supported builtin PID and packet properties  
+* props PNAME: print the supported builtin PID and packet properties mentionning `PNAME`  
 * colors: print the builtin color names and their values  
 * layouts: print the builtin CICP audio channel layout names and their values  
 * links: print possible connections between each supported filters (use -hx to view src->dst cap bundle detail)  
@@ -93,14 +94,14 @@ _Note: The `@` character can be used in place of the `*` character. String param
 The following libgpac core options allow customizing the filter session:  
     
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
-<a id="full-link">__-full-link__</a>: throw error if any pid in the filter graph cannot be linked  
+<a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
 * fanout: disable blocking on fanout, unblocking the PID as soon as one of its destinations requires a packet  
 * all: disable blocking  
   
 <a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
-<a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in pid graph resolution  
+<a id="no-reassign">__-no-reassign__</a>: disable source filter reassignment in PID graph resolution  
 <a id="sched">__-sched__</a> (Enum, default: __free__): set scheduler mode  
 * free: lock-free queues except for task list (default)  
 * lock: mutexes for queues when several threads  
@@ -108,7 +109,7 @@ The following libgpac core options allow customizing the filter session:
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (eg pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  

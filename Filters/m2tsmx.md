@@ -6,8 +6,12 @@
 Register name used to load filter: __m2tsmx__  
 This filter may be automatically loaded during graph resolution.  
   
-GPAC TS multiplexer selects M2TS PID for media streams using the PID of the PMT plus the stream index.  
-For example, default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
+This filter multiplexes one or more input PIDs into a MPEG-2 Transport Stream multiplex.  
+  
+# PID selection  
+  
+The MPEG-2 TS multiplexer assigns M2TS PID for media streams using the PID of the PMT plus the stream index.  
+For example, the default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
 Streams are grouped in programs based on input PID property ServiceID if present. If absent, stream will go in the program with service ID as indicated by [sid](#sid) option.  
 - [name](#name) option is overridden by input PID property `ServiceName`.  
 - [provider](#provider) option is overridden by input PID property `ServiceProvider`.  
@@ -21,7 +25,7 @@ The [temi](#temi) option allows specifying a list of URLs or timeline IDs to ins
 One or more TEMI timeline can be specified per PID.  
 The syntax is a comma-separated list of one or more TEMI description.  
 Each TEMI description is formatted as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Options are:  
-* S`N`: gives number N indicating the target serviceID  
+* S`N`: indicate the target service with ID `N`  
 * T`N`: set timescale to use (default: PID timescale)  
 * D`N`: set delay in ms between two TEMI url descriptors (default 1000)  
 * O`N`: set offset (max 64 bits) to add to TEMI timecodes (default 0). If timescale is not specified, offset value is in ms, otherwise in timescale units.  
@@ -30,13 +34,13 @@ Each TEMI description is formatted as ID_OR_URL or #OPT1[#OPT2]#ID_OR_URL. Optio
   * `V`: only insert for video streams.  
   * `A`: only insert for audio streams.  
   * `T`: only insert for text streams.  
-  * N: only insert for stream with index N (0-based) in the program.  
-* L`N`: set 64bit timecode signaling. Possible values are:  
+  * N: only insert for stream with index `N` (0-based) in the program.  
+* L`C`: set 64bit timecode signaling. Possible values for `C` are:  
   * `A`: automatic switch between 32 and 64 bit depending on timecode value (default if not specified).  
   * `Y`: use 64 bit signaling only.  
   * `N`: use 32 bit signaling only and wrap around timecode value.  
 * N: insert NTP timestamp in TEMI timeline descriptor  
-* ID_OR_URL: If number, indicates the TEMI ID to use for external timeline. Otherwise, gives the URL to insert  
+* ID_OR_URL: If number, indicate the TEMI ID to use for external timeline. Otherwise, give the URL to insert  
     
 Example
 ```
@@ -66,7 +70,7 @@ Inserts an external TEMI with ID 4 and timescale 30000, NTP injection and carous
   
 __Warning: multipliers (k,m,g) are not supported in TEMI options.__  
   
-# Notes  
+# Adaptive Streaming  
   
 In DASH and HLS mode:  
 - the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
@@ -78,13 +82,13 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 
 # Options    
   
-<a id="breq">__breq__</a> (uint, default: _100_): buffer requirements in ms for input pids  
+<a id="breq">__breq__</a> (uint, default: _100_): buffer requirements in ms for input PIDs  
 <a id="pmt_id">__pmt_id__</a> (uint, default: _100_): define the ID of the first PMT to use in the mux  
 <a id="rate">__rate__</a> (uint, default: _0_): target rate in bps of the multiplex. If not set, variable rate is used  
 <a id="pmt_rate">__pmt_rate__</a> (uint, default: _200_): interval between PMT in ms  
 <a id="pat_rate">__pat_rate__</a> (uint, default: _200_): interval between PAT in ms  
 <a id="first_pts">__first_pts__</a> (luint, default: _0_): force PTS value of first packet, in 90kHz  
-<a id="pcr_offset">__pcr_offset__</a> (luint, default: _-1_): offset all timestamps from PCR by V, in 90kHz. Default value is computed based on input media  
+<a id="pcr_offset">__pcr_offset__</a> (luint, default: _-1_): offset all timestamps from PCR by V, in 90kHz (default value is computed based on input media)  
 <a id="mpeg4">__mpeg4__</a> (enum, default: _none_): force usage of MPEG-4 signaling (IOD and SL Config)  
 * none: disables 4on2  
 * full: sends AUs as SL packets over section for OD, section/pes for scene (cf bifs_pes)  
@@ -92,8 +96,8 @@ The filter watches the property `FileNumber` on incoming packets to create new f
   
 <a id="pmt_version">__pmt_version__</a> (uint, default: _200_): set version number of the PMT  
 <a id="disc">__disc__</a> (bool, default: _false_): set the discontinuity marker for the first packet of each stream  
-<a id="repeat_rate">__repeat_rate__</a> (uint, default: _0_): interval in ms between two carousel send for MPEG-4 systems. Is overridden by carousel duration PID property if defined  
-<a id="repeat_img">__repeat_img__</a> (uint, default: _0_): interval in ms between re-sending (as PES) of single-image streams. If 0, image data is sent once only  
+<a id="repeat_rate">__repeat_rate__</a> (uint, default: _0_): interval in ms between two carousel send for MPEG-4 systems (overridden by `CarouselRate` PID property if defined)  
+<a id="repeat_img">__repeat_img__</a> (uint, default: _0_): interval in ms between re-sending (as PES) of single-image streams (if 0, image data is sent once only)  
 <a id="max_pcr">__max_pcr__</a> (uint, default: _100_): set max interval in ms between 2 PCR  
 <a id="nb_pack">__nb_pack__</a> (uint, default: _4_): pack N TS packets in output packets  
 <a id="pes_pack">__pes_pack__</a> (enum, default: _audio_): set AU to PES packing mode  
@@ -109,13 +113,13 @@ The filter watches the property `FileNumber` on incoming packets to create new f
   
 <a id="flush_rap">__flush_rap__</a> (bool, default: _false_): force flushing mux program when RAP is found on video, and injects PAT and PMT before the next video PES begin  
 <a id="pcr_only">__pcr_only__</a> (bool, default: _false_): enable PCR-only TS packets  
-<a id="pcr_init">__pcr_init__</a> (lsint, default: _-1_): set initial PCR value for the programs. Negative value implies random value is picked  
-<a id="sid">__sid__</a> (uint, default: _0_): set service ID for the program - see filter help  
-<a id="name">__name__</a> (str): set service name for the program - see filter help  
-<a id="provider">__provider__</a> (str): set service provider name for the program - see filter help  
-<a id="sdt_rate">__sdt_rate__</a> (uint, default: _0_): interval in ms between two DVB SDT tables. If 0, SDT is disabled  
-<a id="temi">__temi__</a> (str): insert TEMI time codes in adaptation field - see filter help  
+<a id="pcr_init">__pcr_init__</a> (lsint, default: _-1_): set initial PCR value for the programs. A negative value means random value is picked  
+<a id="sid">__sid__</a> (uint, default: _0_): set service ID for the program  
+<a id="name">__name__</a> (str): set service name for the program  
+<a id="provider">__provider__</a> (str): set service provider name for the program  
+<a id="sdt_rate">__sdt_rate__</a> (uint, default: _0_): interval in ms between two DVB SDT tables (if 0, SDT is disabled)  
+<a id="temi">__temi__</a> (str): insert TEMI time codes in adaptation field  
 <a id="log_freq">__log_freq__</a> (uint, default: _500_): delay between logs for realtime mux  
 <a id="latm">__latm__</a> (bool, default: _false_): use LATM AAC encapsulation instead of regular ADTS  
-<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx  
+<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx (negative value disables sidx)  
   

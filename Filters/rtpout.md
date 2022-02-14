@@ -10,11 +10,11 @@ The RTP streamer handles SDP/RTP output streaming.
 
 # SDP mode  
   
-When the destination url is an SDP, the filter outputs an SDP on a file pid and streams RTP packets over UDP, starting from the indicated [port](#port).  
+When the destination URL is an SDP, the filter outputs an SDP on a file PID and streams RTP packets over UDP, starting from the indicated [port](#port).  
 
 # Direct RTP mode  
   
-When the destination url uses the protocol scheme `rtp://IP:PORT`, the filter does not output any SDP and streams a single input over RTP, using PORT indicated in the destination URL, or the first [port](#port) configured.  
+When the destination URL uses the protocol scheme `rtp://IP:PORT`, the filter does not output any SDP and streams a single input over RTP, using PORT indicated in the destination URL, or the first [port](#port) configured.  
 In this mode, it is usually needed to specify the desired format using [ext](#ext) or [mime](#mime).  
 Example
 ```
@@ -27,9 +27,9 @@ This will indicate that the RTP streamer expects a MPEG-2 TS mux as an input.
 The RTP packets produced have a maximum payload set by the [mtu](#mtu) option (IP packet will be MTU + 40 bytes of IP+UDP+RTP headers).  
 The real-time scheduling algorithm works as follows:  
 - first initialize the clock by:  
- - computing the smallest timestamp for all input pids  
- - mapping this media time to the system clock  
-- determine the earliest packet to send next on each input pid, adding [delay](#delay) if any  
+  - computing the smallest timestamp for all input PIDs  
+  - mapping this media time to the system clock  
+- determine the earliest packet to send next on each input PID, adding [delay](#delay) if any  
 - finally compare the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent  
   
 
@@ -49,7 +49,7 @@ The real-time scheduling algorithm works as follows:
 <a id="tso">__tso__</a> (sint, default: _-1_): set timestamp offset in microseconds. Negative value means random initial timestamp  
 <a id="xps">__xps__</a> (bool, default: _false_): force parameter set injection at each SAP. If not set, only inject if different from SDP ones  
 <a id="latm">__latm__</a> (bool, default: _false_): use latm for AAC payload format  
-<a id="dst">__dst__</a> (cstr): URL for direct RTP mode - see filter help  
-<a id="ext">__ext__</a> (str): file extension for direct RTP mode - see filter help  
-<a id="mime">__mime__</a> (cstr): set mime type for direct RTP mode - see filter help  
+<a id="dst">__dst__</a> (cstr): URL for direct RTP mode  
+<a id="ext">__ext__</a> (str): file extension for direct RTP mode  
+<a id="mime">__mime__</a> (cstr): set mime type for direct RTP mode  
   

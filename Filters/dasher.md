@@ -7,8 +7,6 @@ Register name used to load filter: __dasher__
 This filter may be automatically loaded during graph resolution.  
 This filter requires the graph resolver to be activated.  
   
-# GPAC DASH and HLS segmenter  
-  
 This filter provides segmentation and manifest generation for MPEG-DASH and HLS formats.  
 The segmenter currently supports:  
 - MPD and m3u8 generation (potentially in parallel)  
@@ -22,7 +20,7 @@ The filter does perform per-segment real-time regulation using [sreg](#sreg).
 If you need per-frame real-time regulation on non-real-time inputs, insert a [reframer](reframer) before to perform real-time regulation.  
 Example
 ```
-src=file.mp4 reframer:rt=on -o live.mpd:dmode=dynamic
+gpac -i file.mp4 reframer:rt=on -o live.mpd:dmode=dynamic
 ```  
 
 ## Template strings  
@@ -31,12 +29,12 @@ Example
 ```
 template=Great_$File$_$Width$_$Number$
 ```  
-If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640_$Number$ for the DASH template.  
+If input is `foo.mp4` with `640x360` video resolution, this will resolve in `Great_foo_640_$Number$` for the DASH template.  
 Example
 ```
 template=Great_$File$_$Width$
 ```  
-If input is foo.mp4 with 640x360 video, this will resolve in Great_foo_640.mp4 for onDemand case.  
+If input is `foo.mp4` with `640x360` video resulution, this will resolve in `Great_foo_640.mp4` for onDemand case.  
   
 Standard DASH replacement strings:   
 * $Number[%%0Nd]$: replaced by the segment number, possibly prefixed with 0  
@@ -55,95 +53,95 @@ Additional replacement strings (not DASH, not generic GPAC replacements but may 
 _Note: these strings are replaced in the manifest templates elements._  
   
 ## PID assignment and configuration  
-To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input pid:  
-* Representation: assigns representation ID to input pid. If not set, the default behavior is to have each media component in different adaptation sets. Setting the RepresentationID allows explicit multiplexing of the source(s)  
-* Period: assigns period ID to input pid. If not set, the default behavior is to have all media in the same period with the same start time  
-* PStart: assigns period start. If not set, 0 is assumed, and periods appear in the Period ID declaration order. If negative, this gives the period order (-1 first, then -2 ...). If positive, this gives the true start time and will abort DASHing at period end  
+To assign PIDs into periods and adaptation sets and configure the session, the segmenter looks for the following properties on each input PID:  
+* `Representation`: assigns representation ID to input PID. If not set, the default behavior is to have each media component in different adaptation sets. Setting the `Representation` allows explicit multiplexing of the source(s)  
+* `Period`: assigns period ID to input PID. If not set, the default behavior is to have all media in the same period with the same start time  
+* `PStart`: assigns period start. If not set, 0 is assumed, and periods appear in the Period ID declaration order. If negative, this gives the period order (-1 first, then -2 ...). If positive, this gives the true start time and will abort DASHing at period end  
 _Note: When both positive and negative values are found, the by-order periods (negative) will be inserted AFTER the timed period (positive)_  
-* ASID: assigns parent adaptation set ID. If not 0, only sources with same AS ID will be in the same adaptation set  
+* `ASID`: assigns parent adaptation set ID. If not 0, only sources with same AS ID will be in the same adaptation set  
 _Note: If multiple streams in source, only the first stream will have an AS ID assigned_  
-* xlink: for remote periods, only checked for null pid  
-* Role, PDesc, ASDesc, ASCDesc, RDesc: various descriptors to set for period, AS or representation  
-* BUrl: overrides segmenter [-base] with a set of BaseURLs to use for the pid (per representation)  
-* Template: overrides segmenter [template](#template) for this PID  
-* DashDur: overrides segmenter segment duration for this PID  
-* StartNumber: sets the start number for the first segment in the PID, default is 1  
-* IntraOnly: indicates input pid follows HLS EXT-X-I-FRAMES-ONLY guidelines  
-* CropOrigin: indicates x and y coordinates of video for SRD (size is video size)  
-* SRD: indicates SRD position and size of video for SRD, ignored if `CropOrigin` is set  
-* SRDRef: indicates global width and height of SRD, ignored if `CropOrigin` is set  
-* HLSMExt: list of extensions to add to master playlist entries, ['foo','bar=val'] added as `,foo,bar=val`  
-* HLSVExt: list of extensions to add to variant playlist, ['#foo','#bar=val'] added as `#foo \n #bar=val`  
-* Non-dash properties: Bitrate, SAR, Language, Width, Height, SampleRate, NumChannels, Language, ID, DependencyID, FPS, Interlaced, Codec. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
+* `xlink`: for remote periods, only checked for null PID  
+* `Role`, `PDesc`, `ASDesc`, `ASCDesc`, `RDesc`: various descriptors to set for period, AS or representation  
+* `BUrl`: overrides segmenter [-base] with a set of BaseURLs to use for the PID (per representation)  
+* `Template`: overrides segmenter [template](#template) for this PID  
+* `DashDur`: overrides segmenter segment duration for this PID  
+* `StartNumber`: sets the start number for the first segment in the PID, default is 1  
+* `IntraOnly`: indicates input PID follows HLS EXT-X-I-FRAMES-ONLY guidelines  
+* `CropOrigin`: indicates x and y coordinates of video for SRD (size is video size)  
+* `SRD`: indicates SRD position and size of video for SRD, ignored if `CropOrigin` is set  
+* `SRDRef`: indicates global width and height of SRD, ignored if `CropOrigin` is set  
+* `HLSMExt`: list of extensions to add to master playlist entries, ['foo','bar=val'] added as `,foo,bar=val`  
+* `HLSVExt`: list of extensions to add to variant playlist, ['#foo','#bar=val'] added as `#foo \n #bar=val`  
+* Non-dash properties: `Bitrate`, `SAR`, `Language`, `Width`, `Height`, `SampleRate`, `NumChannels`, `Language`, `ID`, `DependencyID`, `FPS`, `Interlaced`, `Codec`. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
     
 Example
 ```
-src=test.mp4:#Bitrate=1M dst=test.mpd
+gpac -i test.mp4:#Bitrate=1M -o test.mpd
 ```  
 This will force declaring a bitrate of 1M for the representation, regardless of actual input bitrate.  
 Example
 ```
-src=muxav.mp4 dst=test.mpd
+gpac -i muxav.mp4 -o test.mpd
 ```  
-This will create unmuxed DASH segments.  
+This will create un-multiplexed DASH segments.  
 Example
 ```
-src=muxav.mp4:#Representation=1 dst=test.mpd
+gpac -i muxav.mp4:#Representation=1 -o test.mpd
 ```  
-This will create muxed DASH segments.  
+This will create multiplexed DASH segments.  
 Example
 ```
-src=m1.mp4 src=m2.mp4:#Period=Yep dst=test.mpd
+gpac -i m1.mp4 -i m2.mp4:#Period=Yep -o test.mpd
 ```  
-This will put src m1.mp4 in first period, m2.mp4 in second period.  
+This will put src `m1.mp4` in first period, `m2.mp4` in second period.  
 Example
 ```
-src=m1.mp4:#BUrl=http://foo/bar dst=test.mpd
+gpac -i m1.mp4:#BUrl=http://foo/bar -o test.mpd
 ```  
-This will assign a baseURL to src m1.mp4.  
+This will assign a baseURL to src `m1.mp4`.  
 Example
 ```
-src=m1.mp4:#ASCDesc=&lt;ElemName val="attval"&gt;text&lt;/ElemName&gt; dst=test.mpd
+gpac -i m1.mp4:#ASCDesc=&lt;ElemName val="attval"&gt;text&lt;/ElemName&gt; -o test.mpd
 ```  
 This will assign the specified XML descriptor to the adaptation set.  
 _Note:  this can be used to inject most DASH descriptors not natively handled by the segmenter._  
 The segmenter handles the XML descriptor as a string and does not attempt to validate it. Descriptors, as well as some segmenter filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:  
 Example
 ```
-src=m1.mp4:#RDesc=&lt;Elem attribute="1"/&gt;,&lt;Elem2&gt;text&lt;/Elem2&gt; dst=test.mpd
+gpac -i m1.mp4:#RDesc=&lt;Elem attribute="1"/&gt;,&lt;Elem2&gt;text&lt;/Elem2&gt; -o test.mpd
 ```  
-This will insert two descriptors in the representation(s) of m1.mp4.  
+This will insert two descriptors in the representation(s) of `m1.mp4`.  
 Example
 ```
-src=video.mp4:#Template=foo$Number$ src=audio.mp4:#Template=bar$Number$ dst=test.mpd
+gpac -i video.mp4:#Template=foo$Number$ -i audio.mp4:#Template=bar$Number$ -o test.mpd
 ```  
 This will assign different templates to the audio and video sources.  
 Example
 ```
-src=null:#xlink=http://foo/bar.xml:#PDur=4 src=m.mp4:#PStart=-1
+gpac -i null:#xlink=http://foo/bar.xml:#PDur=4 -i m.mp4:#PStart=-1 -o test.mpd
 ```  
 This will insert an create an MPD with first a remote period then a regular one.  
 Example
 ```
-src=null:#xlink=http://foo/bar.xml:#PStart=6 src=m.mp4
+gpac -i null:#xlink=http://foo/bar.xml:#PStart=6 -i m.mp4 -o test.mpd
 ```  
 This will create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
 Example
 ```
-src=v1:#SRD=0x0x1280x360:#SRDRef=1280x720 src=vid2:#SRD=0x360x1280x360
+gpac -i v1:#SRD=0x0x1280x360:#SRDRef=1280x720 -i v2:#SRD=0x360x1280x360 -o test.mpd
 ```  
-This will layout the v2 below v1 using a global SRD size of 1280x720.  
+This will layout the `v2` below `v1` using a global SRD size of 1280x720.  
   
 The segmenter will create muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
-For HLS, the output pid will deliver the master playlist __and__ the variant playlists.  
+For HLS, the output PID will deliver the master playlist __and__ the variant playlists.  
 The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
   
 ## Segmentation  
 The default behavior of the segmenter is to estimate the theoretical start time of each segment based on target segment duration, and start a new segment when a packet with SAP type 1,2,3 or 4 with time greater than the theoretical time is found.  
 This behavior can be changed to find the best SAP packet around a segment theoretical boundary using [sbound](#sbound):  
-* closest mode: the segment will start at the closest SAP of the theoretical boundary  
-* in mode: the segment will start at or before the theoretical boundary  
+* `closest` mode: the segment will start at the closest SAP of the theoretical boundary  
+* `in` mode: the segment will start at or before the theoretical boundary  
 
 __Warning: These modes will introduce delay in the segmenter (typically buffering of one GOP) and should not be used for low-latency modes.__  
   
@@ -205,7 +203,7 @@ The segmenter can take a list of instructions, or Cues, to use for the segmentat
   
 Cue files can be specified for the entire segmenter, or per PID using `DashCue` property.  
 Cues are given in an XML file with a root element called &lt;DASHCues&gt;, with currently no attribute specified. The children are one or more &lt;Stream&gt; elements, with attributes:  
-* id: integer for stream/track/pid ID  
+* id: integer for stream/track/PID ID  
 * timescale: integer giving the units of following timestamps  
 * mode: if present and value is `edit`, the timestamp are in presentation time (edit list applied) otherwise they are in media time  
 * ts_offset: integer giving a value (in timescale) to subtract to the DTS/CTS values listed  
@@ -221,7 +219,7 @@ If the `DashCue` property of a PID equals `inband`, the PID will be segmented ac
 This feature is typically combined with a list of files as input:  
 Example
 ```
--i list.m3u:sigcues -o res/live.mpdThis will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.
+gpac -i list.m3u:sigcues -o res/live.mpdThis will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.
 ```  
   
 If the [cues](#cues) option equals `none`, the `DashCue` property of input PIDs will be ignored.  
@@ -243,22 +241,22 @@ The manifest generation-only mode supports both MPD and HLS generation.
   
 Example
 ```
--i ondemand_src.mp4 -o dash.mpd:sigfrag:profile=onDemand
+gpac -i ondemand_src.mp4 -o dash.mpd:sigfrag:profile=onDemand
 ```  
 This will generate a DASH manifest for onDemand Profile based on the input file.  
 Example
 ```
--i ondemand_src.mp4 -o dash.m3u8:sigfrag
+gpac -i ondemand_src.mp4 -o dash.m3u8:sigfrag
 ```  
 This will generate a HLS manifest based on the input file.  
 Example
 ```
--i seglist.txt -o dash.mpd:sigfrag
+gpac -i seglist.txt -o dash.mpd:sigfrag
 ```  
 This will generate a DASH manifest in Main Profile based on the input files.  
 Example
 ```
--i seglist.txt:Template=$XInit=init$$q1/$Number$ -o dash.mpd:sigfrag:profile=live
+gpac -i seglist.txt:Template=$XInit=init$$q1/$Number$ -o dash.mpd:sigfrag:profile=live
 ```  
 This will generate a DASH manifest in live Profile based on the input files. The input file will contain `init.mp4`, `q1/1.m4s`, `q1/2.m4s`...  
   
@@ -277,12 +275,12 @@ The first packet in a segment has:
 This mode can be used to pre-segment the streams for later processing that must take place before final dashing.  
 Example
 ```
--i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
+gpac -i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
 ```  
 This will allow the encrypter to locate dash boundaries and roll keys at segment boundaries.  
 Example
 ```
--i s1.mp4 -i s2.mp4:#CryptInfo=clear:#Period=3 -i s3.mp4:#Period=3 dasher:gencues cecrypt:cfile=roll_period.xml -o live.mpd
+gpac -i s1.mp4 -i s2.mp4:#CryptInfo=clear:#Period=3 -i s3.mp4:#Period=3 dasher:gencues cecrypt:cfile=roll_period.xml -o live.mpd
 ```  
 If the DRM file uses `keyRoll=period`, this will generate:  
 - first period crypted with one key  
@@ -294,7 +292,7 @@ Output muxers allowing segmented output must obey the following:
 - inspect packet properties  
  * FileNumber: if set, indicate the start of a new DASH segment  
  * FileName: if set, indicate the file name. If not present, output shall be a single file. This is only set for packet carrying the `FileNumber` property, and only on one PID (usually the first) for multiplexed outputs  
- * IDXName: gives the optional index name (if not present, index shall be in the same file as dash segment). Only used for MPEG-2 TS for now  
+ * IDXName: gives the optional index name. If not present, index shall be in the same file as dash segment. Only used for MPEG-2 TS for now  
  * EODS: property is set on packets with no payload and no timestamp to signal the end of a DASH segment. This is only used when stopping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  
 - for muxers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
@@ -305,9 +303,10 @@ Output muxers allowing segmented output must obey the following:
  * xps_inband=all|no: indicates AVC/HEVC/... parameter sets shall be sent inband or out of band  
  * nofragdef: indicates fragment defaults should be set in each segment rather than in init segment  
   
-The segmenter will add the following properties to the output PIDs:  
+The segmenter adds the following properties to the output PIDs:  
 * DashMode: identifies VoD (single file with global index) or regular DASH mode used by segmenter  
 * DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
+* LLHLS: identifies LLHLS is used; the muxer must send fragment size events back to the dasher, and set `LLHLSFragNum` on the first packet of each fragment  
   
 
 # Options    
@@ -340,7 +339,7 @@ The segmenter will add the following properties to the output PIDs:
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  
   
-<a id="template">__template__</a> (str): template string to use to generate segment name - see filter help  
+<a id="template">__template__</a> (str): template string to use to generate segment name  
 <a id="segext">__segext__</a> (str): file extension to use for segments  
 <a id="initext">__initext__</a> (str): file extension to use for the init segment  
 <a id="muxtype">__muxtype__</a> (enum, default: _auto_): muxtype to use for the segments  
@@ -349,7 +348,7 @@ The segmenter will add the following properties to the output PIDs:
 * mkv: uses Matroska format  
 * webm: uses WebM format  
 * ogg: uses OGG format  
-* raw: uses raw media format (disables muxed representations)  
+* raw: uses raw media format (disables multiplexed representations)  
 * auto: guess format based on extension, default to mp4 if no extension  
   
 <a id="rawsub">__rawsub__</a> (bool, default: _no_): use raw subtitle format instead of encapsulating in container  
@@ -379,7 +378,7 @@ The segmenter will add the following properties to the output PIDs:
 * mv: stores in mpd and movie  
 * n: discard pssh from mpd and segments  
   
-<a id="buf">__buf__</a> (sint, default: _-100_): min buffer duration in ms. negative value means percent of segment duration (eg -150 = 1.5*seg_dur)  
+<a id="buf">__buf__</a> (sint, default: _-100_): min buffer duration in ms. negative value means percent of segment duration (e.g. -150 = 1.5*seg_dur)  
 <a id="spd">__spd__</a> (sint, default: _0_): suggested presentation delay in ms  
 <a id="timescale">__timescale__</a> (sint, default: _0_): set timescale for timeline and segment list/template. A value of 0 picks up the first timescale of the first stream in an adaptation set. A negative value forces using stream timescales for each timed element (multiplication of segment list/template/timelines). A positive value enforces the MPD timescale  
 <a id="check_dur">__check_dur__</a> (bool, default: _true_): check duration of sources in period, trying to have roughly equal duration. Enforced whenever period start times are used  
@@ -391,15 +390,15 @@ The segmenter will add the following properties to the output PIDs:
 <a id="lang">__lang__</a> (str): language of MPD Info  
 <a id="location">__location__</a> (strl): set MPD locations to given URL  
 <a id="base">__base__</a> (strl): set base URLs of MPD  
-<a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds. A negative value sets the MPD duration. If 0, uses dash duration  
-<a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds. A negative value means infinity  
+<a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds (a negative value sets the MPD duration, value 0 uses dash duration)  
+<a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds (a negative value means infinity)  
 <a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration  
-<a id="ast">__ast__</a> (str): set start date (as xs:date, eg YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
+<a id="ast">__ast__</a> (str): set start date (as xs:date, e.g. YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
 <a id="state">__state__</a> (str): path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
 <a id="loop">__loop__</a> (bool, default: _false_): loop sources when dashing with subdur and state. If not set, a new period is created once the sources are over  
 <a id="split">__split__</a> (bool, default: _true_): enable cloning samples for text/metadata/scene description streams, marking further clones as redundant  
 <a id="hlsc">__hlsc__</a> (bool, default: _false_): insert clock reference in variant playlist in live HLS  
-<a id="cues">__cues__</a> (str): set cue file - see filter help  
+<a id="cues">__cues__</a> (str): set cue file  
 <a id="strict_cues">__strict_cues__</a> (bool, default: _false_): strict mode for cues, complains if splitting is not on SAP type 1/2/3 or if unused cue is found  
 <a id="strict_sap">__strict_sap__</a> (enum, default: _off_): strict mode for sap  
 * off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
@@ -410,7 +409,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for compactness  
 <a id="styp">__styp__</a> (str): indicate the 4CC to use for styp boxes when using ISOBMFF output  
 <a id="dual">__dual__</a> (bool): indicate to produce both MPD and M3U files  
-<a id="sigfrag">__sigfrag__</a> (bool): use manifest generation only mode - see filter help  
+<a id="sigfrag">__sigfrag__</a> (bool): use manifest generation only mode  
 <a id="sbound">__sbound__</a> (enum, default: _out_): indicate how the theoretical segment start `TSS (= segment_number * duration)` should be handled  
 * out: segment split as soon as `TSS` is exceeded (`TSS` <= segment_start)  
 * closest: segment split at closest SAP to theoretical bound  
@@ -420,6 +419,7 @@ The segmenter will add the following properties to the output PIDs:
 <a id="sreg">__sreg__</a> (bool, default: _false_): regulate the session  
 - when using subdur and context, only generate segments from the past up to live edge  
 - otherwise in dynamic mode without context, do not generate segments ahead of time  
+  
 <a id="scope_deps">__scope_deps__</a> (bool, default: _true_): scope PID dependencies to be within source. If disabled, PID dependencies will be checked across all input PIDs regardless of their sources  
 <a id="utcs">__utcs__</a> (str): URL to use as time server / UTCTiming source. Special value `inband` enables inband UTC (same as publishTime), special prefix `xsd@` uses xsDateTime schemeURI rather than ISO  
 <a id="force_flush">__force_flush__</a> (bool, default: _false_): force generating a single segment for each input. This can be useful in batch mode when average source duration is known and used as segment duration but actual duration may sometimes be greater  

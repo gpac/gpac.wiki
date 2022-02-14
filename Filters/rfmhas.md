@@ -16,5 +16,5 @@ The default behavior is to dispatch a framed MHAS bitstream. To demultiplex into
 <a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
 <a id="mpha">__mpha__</a> (bool, default: _false_): demux MHAS and only forward audio frames  
 <a id="pcksync">__pcksync__</a> (uint, default: _4_): number of unknwon packets to tolerate before considering sync is lost  
-<a id="nosync">__nosync__</a> (bool, default: _true_): initial sync state - see filter help  
+<a id="nosync">__nosync__</a> (bool, default: _true_): initial sync state  
   
