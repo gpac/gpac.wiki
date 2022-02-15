@@ -76,7 +76,6 @@ You can now playback your MPD using GPAC, and have fun with the different adapta
 
 
 ## Live setup
-__Warning__ This part is still in development in GPAC, please use the latest git version.
 
 If you want to produce a live feed of tiled video, you can either:
 - produce short segments, package them and dash them using `-dash-live`, `dash-ctx` and `-subdur`, see discussion [here](https://github.com/gpac/gpac/issues/1648)

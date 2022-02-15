@@ -16,6 +16,19 @@ The output file name can use gpac templating mechanism, see `gpac -h doc`.The fi
 When the destination is `null`, the filter is a sink dropping all input packets.  
 In this case it accepts ANY type of input PID, not just file ones.  
   
+# HTTP streaming recording  
+  
+When recording a DASH or HLS session, the number of segments to keep per quality can be set using [max_cache_segs](#max_cache_segs).  
+- value `0`  keeps everything (default behaviour)  
+- a negative value `N` will keep `-N` files regardless of the time-shift buffer value  
+- a positive value `N` will keep `MAX(N, time-shift buffer)` files  
+  
+Example
+```
+gpac -i LIVE_MPD dashin:forward=file -o rec/$File$:max_cache_segs=3
+```  
+This will force keeping a maximum of 3 media segments while recording the DASH session.  
+  
 
 # Options    
   
@@ -34,4 +47,5 @@ In this case it accepts ANY type of input PID, not just file ones.
 <a id="ow">__ow__</a> (bool, default: _true_): overwrite output if existing  
 <a id="mvbk">__mvbk__</a> (uint, default: _8192_): block size used when moving parts of the file around in patch mode  
 <a id="redund">__redund__</a> (bool, default: _false_): keep redundant packet in output file  
+<a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _0_): maximum number of segments cached per HAS quality when recording live sessions (0 means no limit)  
   

@@ -97,7 +97,12 @@ gpac -i SOURCE reframer:rt=on -o http://localhost:8080/live.mpd --rdirs=temp --d
 In this example, a real-time dynamic DASH session with chunks of 100ms is created, writing files to `temp`. A client connecting to the live edge will receive segments as they are produced using HTTP chunk transfer.  
     
 The server can store incoming files to memory mode by setting the read directory to `gmem`.  
-In this mode, each incoming PID will store at most [max_mem_segs](#max_mem_segs) files in memory, trashing older files.  
+In this mode, [max_cache_segs](#max_cache_segs) is always at least 1.  
+    
+If [max_cache_segs](#max_cache_segs) valeu `N` is not 0, each incoming PID will store at most:  
+- `MIN(N, time-shift depth)` files if stored in memory  
+- `MAX(N, time-shift depth)` files if stored locally and `N` is positive  
+- `-N` files if stored locally and `N` is negative  
     
 
 # HTTP client sink  
@@ -182,5 +187,5 @@ This will:
 <a id="reqlog">__reqlog__</a> (str): provide short log of the requests indicated in this option (comma separated list, `*` for all) regardless of HTTP log settings. Value `REC` logs file writing start/end  
 <a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode  
 <a id="max_client_errors">__max_client_errors__</a> (uint, default: _20_): force disconnection after specified number of consecutive errors from HTTTP 1.1 client (ignored in H/2 or when `close` is set)  
-<a id="max_mem_segs">__max_mem_segs__</a> (uint, default: _3_): set maximum mem segment per HAS quality in memory mode  
+<a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _5_): maximum number of segments cached per HAS quality (see filter help)  
   

@@ -15,7 +15,7 @@ Options:
 <a id="mpeg4">__-mpeg4__</a>:  force MPEG-4 generic payload whenever possible  
 <a id="latm">__-latm__</a>:    force MPG4-LATM transport for AAC streams  
 <a id="static">__-static__</a>: enable static RTP payload IDs whenever possible (by default, dynamic payloads are always used)  
-<a id="add-sdp">__-add-sdp__</a> (string): add given SDP string to hint track (`tkID:string`) or movie (`string`)  
+<a id="add-sdp">__-add-sdp__</a> (string): add given SDP string to movie (`string`) or track (`tkID:string`), `tkID` being the track ID or the hint track ID  
 <a id="no-offset">__-no-offset__</a>: signal no random offset for sequence number and timestamp (support will depend on server)  
 <a id="unhint">__-unhint__</a>: remove all hinting information from file  
 <a id="group-single">__-group-single__</a>: put all tracks in a single hint group  

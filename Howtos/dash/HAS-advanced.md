@@ -68,7 +68,8 @@ Acting as an HTTP proxy:
 ```
 gpac -i $HAS_URL dashin:forward=file -o http://localhost:8080/:gpac:rdirs=output_dir
 ```
-__WARNING__ In this mode, files grabbed are be not deleted (Work in progress) !
+
+In this mode, files grabbed are deleted according to the [-max_cache_segs](httpout#max_cache_segs) option.
 
 
 [ROUTE](route) forwarding:
@@ -112,8 +113,6 @@ this creates a DASH/HLS encryption gateway. And, as usual, the output can be a R
 
 In this mode, the dasher will however recreate its own manifest. If the source manifest had extensions or features not handled by GPAC, they will get lost in the process.
 To avoid this, the `mani` mode can then be used to tell the dasher to use the source manifest, patch it and republish it.
-
-__WARNING This work under development, is likely not stable and mostly tested for MPD (no HLS rewrite yet).__ 
  
 ```
 gpac -i $DASH_URL --forward:mani cecrypt:cfile=DRM.xml -o encrypted_dash.mpd

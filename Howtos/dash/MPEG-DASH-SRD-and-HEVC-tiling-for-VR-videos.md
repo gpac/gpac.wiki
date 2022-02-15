@@ -29,4 +29,3 @@ You can use GPAC player with gui to watch the different tiles quality and stats:
 
 A complete tutorial for HEVC and tiling is available [[here|HEVC Tile-based adaptation guide]].
 
-_**WARNING:** the file format for the HEVC tile track or the MPD format are not standardized yet, there will be some changes in GPAC regarding this demo any time soon. The MP4Box documentation will be updated once the standard is finalized.`_
