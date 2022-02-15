@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » NHML
+[**HOME**](Home) » [**XML Formats**](xmlformats) » NHML
 
 The `NHML`  (Network Hint Markup Language) format has been developed at Telecom ParisTech in order to provide import support on media formats not natively supported by GPAC, typically for ISOBMFF file constructions. It is an XML translation and extension of a binary format called [[NHNT Format]] used during the development of MPEG-4 Systems.
 

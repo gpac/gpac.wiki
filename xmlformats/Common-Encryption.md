@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Encryption**](Encryption-Introduction) » Common Encryption
+[**HOME**](Home) » [**XML Formats**](xmlformats) » [**Encryption**](Encryption-Introduction) » Common Encryption
 
 MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specification (ISO/IEC 23001-7:2016), including latest pattern encryption tools introduced in the standard. 
 

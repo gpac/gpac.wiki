@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » XML Binary
+[**HOME**](Home) » [**XML Formats**](xmlformats) » XML Binary
 
 It is possible to describe bit sequences when importing XML data. This applies to:
 - [NHML](NHML-Format): both NHNTStream and NHNTSample may have child bitstream constructors

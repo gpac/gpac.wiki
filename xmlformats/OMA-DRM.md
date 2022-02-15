@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Encryption**](Encryption-Introduction) » OMA DRM
+[**HOME**](Home) » [**XML Formats**](xmlformats) » [**Encryption**](Encryption-Introduction) » OMA DRM
 
 # OMA DRM authoring
 

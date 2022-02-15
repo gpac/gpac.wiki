@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Subtitles**](Subtitling-with-GPAC) » TTXT
+[**HOME**](Home) » [**XML Formats**](xmlformats) » TTXT
 
 # Foreword
 
