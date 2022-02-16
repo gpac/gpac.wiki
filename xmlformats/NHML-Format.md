@@ -10,6 +10,9 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 
 The root element of an NHML file is the `NHNTStream` element, containing zero or one `DecoderSpecificInfo` element and zero or more `NHNTSample` elements.
 
+The `NHNTStream`, `NHNTSample` and `SAI` elements may use child [bitstream constructors](XML-Binary), allow assembling bytes and files as needed to construct the desired data.
+
+
 ## Syntax Overview
 
 The following shows the different elements defined in NHML.
@@ -55,8 +58,23 @@ The following shows the different elements defined in NHML.
 
  <!-- sample with sample group description using XML binary -->
  <NHNTSample ...>
-  <SAI group="true" type="GPAC">
+  <SAI id="g2" group="true" type="GPAC">
    <BS value="0" bits="8"/>
+  </SAI>
+ </NHNTSample>
+
+ <!-- sample with sample group description reference -->
+ <NHNTSample ...>
+  <SAI ref="g2"/>
+ </NHNTSample>
+
+ <!-- sample with sample group description and using XML binary construction -->
+ <NHNTSample ...>
+  <Media>
+   <BS value="24" bits="32"/>
+  </Media>  
+  <SAI group="true" type="GPAC">
+   <BS value="3" bits="8"/>
   </SAI>
  </NHNTSample>
 
@@ -122,6 +140,11 @@ The following attributes are used when creating 3GPP DIMS sample descriptions:
 * `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
 
 
+The decoder config of an `NHNTStream` can be specified using [XML bitstream constructors](XML-Binary). To do this, the BS elements shall be encapsulated in a `DecoderSpecificInfo` element present in the children of the `NHNTStream` element. The content of the `DecoderSpecificInfo` element is then inserted:
+- in the ESD (MPEG-4 Systems)
+- or after the base sampleDescription (ISOBMFF generic), in which case the data should likely be formated as a box (4 byte size, 4 byte type then payload).
+
+
 ## NHNTSample
 
 ### Overview
@@ -135,23 +158,30 @@ Each element may contain zero or more `SAI` elements.
   
 ### Defined Attributes
 
-*   `DTS` : decoding time stamp of the sample. If not set, the previous sample DTS (or 0) plus the specified `DTS_increment` or the previous sample `duration` is used. Value type: unsigned integer. Default Value: 0.
+*   `DTS` or `time` : decoding time stamp of the sample. If not set, the previous sample DTS (or 0) plus the specified `DTS_increment` or the previous sample `duration` is used. Value type: unsigned integer or `HH:MM:SS.ms`. Default Value: 0.
 *   `duration` : sets the duration of the sample. The duration set on the last sample will change the track duration. Default Value: 0.
 *   `CTSOffset` : offset between the decoding and the composition time stamp of the sample. Value type: unsigned integer. Default Value: 0.
-*   `isRAP` : indicates if the sample is a random access point or not. Value type: "yes", "no". Default Value: "no".
+*   `isRAP` : indicates if the sample is a random access point or not. Value type: "yes", "no" or SAP type value (0 to 5). Default Value: "no".
 *   `isSyncShadow` : indicates if the sample is a sync shadow sample (IsoMedia storage only). Value type: "yes", "no". Default Value: "no".
 *   `mediaOffset` : indicates the position of the first byte of this sample in the media source file. Value type: unsigned integer. Default Value: 0.
 *   `dataLength` : indicates the size of this sample. Value type: unsigned integer. Default Value: 0.
-*   `mediaFile` : indicates the media source file to use. If not set, the `baseMediaFile` is used.
+*   `mediaFile` : indicates the media source file to use. If not set, the `baseMediaFile` is used. If  `base64,` prefix is present in the name, data is loaded from the attribute value. Value type: string. Default Value: null.
 *   `xmlFrom` : if the source file is XML data, indicates the location of the first element to copy fom the XML document. The location can be "doc.start", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
 *   `xmlTo` : if the source file is XML data, indicates the location of the last element to copy fom the XML document. The location can be "doc.end", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
+*   `is-Scene` : DIMS is-scene flag. Value type: boolean. Default Value: `no`.
+*   `is-RAP` : DIMS is-rap flag. Value type: boolean. Default Value: `no`.
+*   `is-redundant` : DIMS is-redundant flag. Value type: boolean. Default Value: `no`.
+*   `redundant-exit` : DIMS redundant-exit flag. Value type: boolean. Default Value: `no`.
+*   `priority` : DIMS priority flag. Value type: boolean. Default Value: `no`.
+*   `compress` : DIMS compress flag. Value type: boolean. Default Value: `no`.
 
-
+A `NHNTSample` can use [XML bitstream constructors](XML-Binary) in its children. If so, the sample data is the result of the binarized XML of the children if no `Media` child is present, or  the result of the binarized XML of the `Media` child.
+The `Media` wrapping is required when combining both  XML construction for sample data and `SAI` children.
 
 ## NHNTSubSample
 ### Overview
 
-The `NHNTSubSample` element extends the payload of the parent sample.
+The `NHNTSubSample` element extends the payload of the parent sample, adding subsample info for each new subsample added.
 
 ### Defined Attributes
 *   `mediaFile` : indicates the media source file to use. It MUST be set
@@ -159,6 +189,7 @@ The `NHNTSubSample` element extends the payload of the parent sample.
 *   `priority` : indicates the subsample data priority , default is 0
 *   `codec_info` : indicates the subsample codec spcific info (default is 0), as unsigned int or as hexadecimal data (prefixed with `0x`)
 
+_Note: The `NHNTSubSample` is a quick shorcut for a `NHNTSample` element using XML binary construction and `SubSamples` information._
 
 ## SubSamples and SubSample
 ### Overview
@@ -217,13 +248,4 @@ This defines a sample auxiliary data with type `GPAC` and a value of '1' on 8 bi
 
 ### Overview
 The `NHNTReconfig` element reconfigures the media stream properties between samples. It may happen as often as desired, and has exactly the same syntax as the `NHNTStream` element. 
-
-
-## XML bitstream constructor in NHML
-
-The `NHNTStream`, `NHNTSample` and `SAI` elements may use child [bitstream constructors](XML-Binary).
-
-These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription.
-
-For an `NHNTStream` element, the BS elements shall be encapsulated in an `DecoderSpecificInfo` element present in the children of the `NHNTStream` element. The content of the `DecoderSpecificInfo` element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
 
