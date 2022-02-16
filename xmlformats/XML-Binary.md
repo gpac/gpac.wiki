@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**XML Formats**](xmlformats) » XML Binary
 
 It is possible to describe bit sequences when importing XML data. This applies to:
-- [NHML](NHML-Format): both NHNTStream and NHNTSample may have child bitstream constructors
+- [NHML](NHML-Format): some elements in the format may or must have child bitstream constructors
 
 - [Encryption](Common-Encryption): a `DRMInfo` element may have child bitstream constructors
 
