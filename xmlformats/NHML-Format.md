@@ -1,11 +1,10 @@
 [**HOME**](Home) » [**XML Formats**](xmlformats) » NHML
 
-The `NHML`  (Network Hint Markup Language) format has been developed at Telecom ParisTech in order to provide import support on media formats not natively supported by GPAC, typically for ISOBMFF file constructions. It is an XML translation and extension of a binary format called [[NHNT Format]] used during the development of MPEG-4 Systems.
+The `NHML`  (Network Hint Markup Language) format has been developed at Telecom Paris in order to provide import support on media formats not natively supported by GPAC, typically for ISOBMFF file constructions. It is an XML translation and extension of a binary format called [[NHNT Format]] used during the development of MPEG-4 Systems.
 
-The NHML format is an XML-based description of a single media stream, allowing to specify media stream properties and media samples in GPAC. This format is supported since GPAC 0.4.2.
+The NHML format is an XML-based description of a single media stream, allowing to specify media stream properties and media samples in GPAC.
 
 To obtain some sample NHML files, simply use `MP4Box -nhml trackID srcFile`
-
 
 Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8.
 
@@ -70,11 +69,11 @@ The following shows the different elements defined in NHML.
 The `NHNTStream` element describes stream properties applying throughout the stream.
 
 ### Defined Attributes
-*   `streamType` : identifies the media streamType as specified in MPEG-4 (0x04: Visual, 0x05: audio, ...). Officially supported stream types are listed [here](http://www.mp4ra.org/object.html).
+*   `streamType` : identifies the media streamType as specified in MPEG-4, either the integer value or [GPAC name](filters_properties#stream-types).
 *   `mediaType` : indicates the 4CC media type (handler) as used in IsoMedia. Not needed if streamType is specified. Value Type: 4 byte string. Officially supported handler types are listed [here](http://www.mp4ra.org/handler.html).
 *   `mediaSubType` : indicates the 4CC media subtype (codec) to use in IsoMedia. This subtype will identify the sample description used (stsd table). Not needed if streamType is specified. Value Type: 4 byte string. Officially supported codec types are listed [here](http://www.mp4ra.org/codecs.html).
 *   `objectTypeIndication` : identifies the media type as specified in MPEG-4. For example, 0x40 for MPEG-4 AAC. Officially supported object types are listed [here](http://www.mp4ra.org/object.html).
-*   `codecID` : 4CC indicating codec ID
+*   `codecID` : codec identifier (needed if neither `mediaSubType` nor `objectTypeIndication` is set). Can be the GPAC 4CC or full [codec name](filters_properties#codecs).
 *   `timeScale` : indicates the time scale in which the time stamps are given. Value type: unsigned integer. Default Value: 1000 or sample rate if specified.
 *   `width`, `height` : indicates the dimension of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
 *   `parNum`, `parDen` : indicates the pixel aspect ratio of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
@@ -87,31 +86,41 @@ The `NHNTStream` element describes stream properties applying throughout the str
 *   `DTS_increment` : indicates a default time increment between two consecutive samples. Value type: unsigned integer. Default Value: 0.
 *   `headerEnd` : Number of bytes to copy from specificInfoFile (if not set, use the entire file). Value type: unsigned integer. Default Value: 0.
 *   `gzipSamples` : compress samples using `gzip`, `deflate` or `none`. Default Value: `none`.
-*   `auxiliaryMimeTypes` : auxiliary data mime types (for TTML images). Value type: string. Default Value: null.
 *   `gzipDictionary` : gzip dictionary to use, either `self` or path to dict file. Value type: string. Default Value: null.
+
+The following parameters are used when creating custum sample description in IsoMedia (i.e. not natively supported by GPAC). Their semantics are given in the QT (and IsoMedia) file format specification.
+
 *   `compressorName` : compressor name. Value type: string. Default Value: null.
 *   `codecVersion` : codec version. Value type: unsigned integer. Default Value: 0.
 *   `codecRevision` : codec revision. Value type: unsigned integer. Default Value: 0.
-*   `codecVendor` : 4CC of codec vendor. Value type: string. Default Value: null.
+*   `codecVendor` : 4CC of codec vendor. Value type: 4 byte string. Default Value: null.
 *   `temporalQuality` : temporal quality. Value type: unsigned integer. Default Value: 0.
 *   `spatialQuality` : spatial quality. Value type: unsigned integer. Default Value: 0.
 *   `horizontalResolution` : horizontal resolution. Value type: unsigned integer. Default Value: 0.
 *   `verticalResolution` : vertical resolution. Value type: unsigned integer. Default Value: 0.
 *   `bitDepth` : vertical resolution. Value type: unsigned integer. Default Value: 0.
 *   `bitsPerSample` : indicates the number of bits per audio sample for an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
+
+The following parameters are used when creating custom XML-base sample descriptions:
+
 * `xml_namespace`: XML namespace to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
 * `xml_schema_location`: XML schema locatio to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
 * `xmlHeaderEnd`:  Name of element at the end of the header. The XML source will be copued from first byte to end of this element to create the decoder specific info. Type: string. Default Value: unspecified.
+* `text_encoding`, `encoding`: text encoding. Type: string. Default Value: null.
+* `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
+*   `auxiliaryMimeTypes` : auxiliary data mime types (for TTML images). Value type: string. Default Value: null.
+
+The following parameters are used when creating 3GPP DIMS sample descriptions:
+
 *   `profile` : DIMS profile. Type: unsigned integer. Default Value: 0.
 *   `level` : DIMS level. Type: unsigned integer. Default Value: 0.
 *   `pathComponents` : DIMS/LASeR path components. Type: unsigned integer. Default Value: 0.
 * `useFullRequestHost`: DIMS full request host flag. Type: boolean. Default Value: no.
 * `contains_redundant`: DIMS redundant, either `main` , `redundant`  or `main+redundant`. Default Value: unspecified.
+* `content_script_types`: DIMS mime type for scripts. Type: string. Default Value: unspecified.
 * `text_encoding`, `encoding`: text encoding. Type: string. Default Value: null.
 * `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
-* `content_script_types`: DIMS mime type for scripts. Type: string. Default Value: unspecified.
 
-All other parameters are used when creating custum sample description in IsoMedia (i.e. not using MPEG-4 streamType and ObjectTypeIndication). Their semantics are given in the QT (and IsoMedia) file format specification.
 
 ## NHNTSample
 
@@ -180,7 +189,7 @@ An `SAI` element can be a reference to another `SAI` element, in which case the 
 *   `id` : string assigning ID to this SAI for later reuse
 *   `ref` : string indicating a defined SAI to use. The first SAI found (starting from first defined sample) with matching ID will be used
 *   `group` : boolean. If set to `yes`, `true` or `1`, indicates that this auxiliary info must be signaled as sample grouping in ISOBMFF, otherwise auxiliary sample info is used
-*   `type` : 4CC of the auxiliary data or of the sample gorup
+*   `type` : 4CC of the auxiliary data or of the sample group
 *   `aux_info` : 32bit integer for the auxiliary data (`aux_info_type_parameter`in ISOBMFF) or for the sample grouping (`grouping_type_parameter` in ISOBMFF)
 
 ### Example
