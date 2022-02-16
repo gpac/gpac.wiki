@@ -73,7 +73,7 @@ The `NHNTStream` element describes stream properties applying throughout the str
 *   `mediaType` : indicates the 4CC media type (handler) as used in IsoMedia. Not needed if streamType is specified. Value Type: 4 byte string. Officially supported handler types are listed [here](http://www.mp4ra.org/handler.html).
 *   `mediaSubType` : indicates the 4CC media subtype (codec) to use in IsoMedia. This subtype will identify the sample description used (stsd table). Not needed if streamType is specified. Value Type: 4 byte string. Officially supported codec types are listed [here](http://www.mp4ra.org/codecs.html).
 *   `objectTypeIndication` : identifies the media type as specified in MPEG-4. For example, 0x40 for MPEG-4 AAC. Officially supported object types are listed [here](http://www.mp4ra.org/object.html).
-*   `codecID` : codec identifier (needed if neither `mediaSubType` nor `objectTypeIndication` is set). Can be the GPAC 4CC or full [codec name](filters_properties#codecs).
+*   `codecID` : codec identifier (needed if neither `mediaSubType` nor `objectTypeIndication` is set). Can be the GPAC [4CC or name](filters_properties#codecs).
 *   `timeScale` : indicates the time scale in which the time stamps are given. Value type: unsigned integer. Default Value: 1000 or sample rate if specified.
 *   `width`, `height` : indicates the dimension of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
 *   `parNum`, `parDen` : indicates the pixel aspect ratio of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
@@ -88,7 +88,7 @@ The `NHNTStream` element describes stream properties applying throughout the str
 *   `gzipSamples` : compress samples using `gzip`, `deflate` or `none`. Default Value: `none`.
 *   `gzipDictionary` : gzip dictionary to use, either `self` or path to dict file. Value type: string. Default Value: null.
 
-The following parameters are used when creating custum sample description in IsoMedia (i.e. not natively supported by GPAC). Their semantics are given in the QT (and IsoMedia) file format specification.
+The following attributes are used when creating custum sample description in IsoMedia (i.e. not natively supported by GPAC). Their semantics are given in the QT (and IsoMedia) file format specification.
 
 *   `compressorName` : compressor name. Value type: string. Default Value: null.
 *   `codecVersion` : codec version. Value type: unsigned integer. Default Value: 0.
@@ -101,7 +101,7 @@ The following parameters are used when creating custum sample description in Iso
 *   `bitDepth` : vertical resolution. Value type: unsigned integer. Default Value: 0.
 *   `bitsPerSample` : indicates the number of bits per audio sample for an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
 
-The following parameters are used when creating custom XML-base sample descriptions:
+The following attributes are used when creating custom XML-base sample descriptions:
 
 * `xml_namespace`: XML namespace to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
 * `xml_schema_location`: XML schema locatio to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
@@ -110,7 +110,7 @@ The following parameters are used when creating custom XML-base sample descripti
 * `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
 *   `auxiliaryMimeTypes` : auxiliary data mime types (for TTML images). Value type: string. Default Value: null.
 
-The following parameters are used when creating 3GPP DIMS sample descriptions:
+The following attributes are used when creating 3GPP DIMS sample descriptions:
 
 *   `profile` : DIMS profile. Type: unsigned integer. Default Value: 0.
 *   `level` : DIMS level. Type: unsigned integer. Default Value: 0.
