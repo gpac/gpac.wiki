@@ -6,53 +6,125 @@ The NHML format is an XML-based description of a single media stream, allowing t
 
 To obtain some sample NHML files, simply use `MP4Box -nhml trackID srcFile`
 
-## The NHML file format
 
 Just like any XML file, the file must begin with the usual xml header. The file encoding SHALL BE UTF-8.
 
-The root element of an NHML file is the `NHNTStream` element.
+The root element of an NHML file is the `NHNTStream` element, containing zero or one `DecoderSpecificInfo` element and zero or more `NHNTSample` elements.
 
-### Syntax
+## Syntax Overview
 
-```xml
-<NHNTStream baseMediaFile="..." specificInfoFile="..." trackID="..." inRootOD="..." DTS_increment="..." timeScale="..." streamType="..." objectTypeIndication="..." mediaType="..." mediaSubType="..." width="..." height="..." parNum="..." parDen="..." sampleRate="..." numChannels="..." bitsPerSample="..." compressorName="..." codecVersion="..." codecRevision="..." codecVendor="..." temporalQuality="..." spatialQuality="..." horizontalResolution="..." verticalResolution="..." bitDepth="..." >
+The following shows the different elements defined in NHML.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<NHNTStream  ... >
+ <!-- decoder config from XML binary -->
+ <DecoderSpecificInfo>
+	<BS/>
+ </DecoderSpecificInfo>
 
-    <NHNTSample />    
-        ...    
-    <NHNTSample />
-    
+ <!-- regular sample -->
+ <NHNTSample ... />    
+
+ <!-- sample building its data from XML binary -->
+ <NHNTSample ... >
+  <BS  ... />
+ </NHNTSample>
+ 
+ <!-- sample with subsample data append -->
+ <NHNTSample ... > 
+  <NHNTSubSample ... />
+  <NHNTSubSample ... />
+ </NHNTSample>    
+
+ <!-- sample with subsample definitions -->
+ <NHNTSample ...>
+ 	<SubSamples>
+		<SubSample ... />
+		<SubSample ... />
+	</SubSamples>
+ </NHNTSample>
+
+ <!-- sample with auxiliary info definitions using XML binary -->
+ <NHNTSample ...>
+  <SAI type="GPAC">
+   <BS value="0" bits="8"/>
+  </SAI>
+ </NHNTSample>
+
+ <!-- stream reconfiguration -->
+ <NHNTReconfig />
+
+ <!-- sample with sample group description using XML binary -->
+ <NHNTSample ...>
+  <SAI group="true" type="GPAC">
+   <BS value="0" bits="8"/>
+  </SAI>
+ </NHNTSample>
+
 </NHNTStream>
 ```
+## NHNTStream
 
-### Semantics
+### Overview
 
+The `NHNTStream` element describes stream properties applying throughout the stream.
+
+### Defined Attributes
+*   `streamType` : identifies the media streamType as specified in MPEG-4 (0x04: Visual, 0x05: audio, ...). Officially supported stream types are listed [here](http://www.mp4ra.org/object.html).
+*   `mediaType` : indicates the 4CC media type (handler) as used in IsoMedia. Not needed if streamType is specified. Value Type: 4 byte string. Officially supported handler types are listed [here](http://www.mp4ra.org/handler.html).
+*   `mediaSubType` : indicates the 4CC media subtype (codec) to use in IsoMedia. This subtype will identify the sample description used (stsd table). Not needed if streamType is specified. Value Type: 4 byte string. Officially supported codec types are listed [here](http://www.mp4ra.org/codecs.html).
+*   `objectTypeIndication` : identifies the media type as specified in MPEG-4. For example, 0x40 for MPEG-4 AAC. Officially supported object types are listed [here](http://www.mp4ra.org/object.html).
+*   `codecID` : 4CC indicating codec ID
+*   `timeScale` : indicates the time scale in which the time stamps are given. Value type: unsigned integer. Default Value: 1000 or sample rate if specified.
+*   `width`, `height` : indicates the dimension of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
+*   `parNum`, `parDen` : indicates the pixel aspect ratio of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
+*   `sampleRate` : indicates the sample rate of an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
+*   `numChannels` : indicates the number of channels of an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
 *   `baseMediaFile` : indicates the default location of the stream data. If not set, the file with the same name and extension `.media` is assumed to be the source.
 *   `specificInfoFile` : indicates the location of the decoder configuration data if any.
 *   `trackID` : indicates a desired trackID for this media when importing to IsoMedia. Value type: unsigned integer. Default Value: 0.
 *   `inRootOD` : indicates if the imported stream is present in the InitialObjectDescriptor. Value type: "yes", "no". Default Value: "no".
 *   `DTS_increment` : indicates a default time increment between two consecutive samples. Value type: unsigned integer. Default Value: 0.
-*   `timeScale` : indicates the time scale in which the time stamps are given. Value type: unsigned integer. Default Value: 1000 or sample rate if specified.
-*   `streamType` : identifies the media streamType as specified in MPEG-4 (0x04: Visual, 0x05: audio, ...). Officially supported stream types are listed [here](http://www.mp4ra.org/object.html).
-*   `objectTypeIndication` : identifies the media type as specified in MPEG-4. For example, 0x40 for MPEG-4 AAC. Officially supported object types are listed [here](http://www.mp4ra.org/object.html).
-*   `mediaType` : indicates the 4CC media type (handler) as used in IsoMedia. Not needed if streamType is specified. Value Type: 4 byte string. Officially supported handler types are listed [here](http://www.mp4ra.org/handler.html).
-*   `mediaSubType` : indicates the 4CC media subtype (codec) to use in IsoMedia. This subtype will identify the sample description used (stsd table). Not needed if streamType is specified. Value Type: 4 byte string. Officially supported codec types are listed [here](http://www.mp4ra.org/codecs.html).
-*   `width`, `height` : indicates the dimension of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
-*   `parNum`, `parDen` : indicates the pixel aspect ratio of a visual media. Ignored if the media is not video (streamType 0x04 or mediaType "vide"). Value Type: unsigned integer.
-*   `sampleRate` : indicates the sample rate of an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
-*   `numChannels` : indicates the number of channels of an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
+*   `headerEnd` : Number of bytes to copy from specificInfoFile (if not set, use the entire file). Value type: unsigned integer. Default Value: 0.
+*   `gzipSamples` : compress samples using `gzip`, `deflate` or `none`. Default Value: `none`.
+*   `auxiliaryMimeTypes` : auxiliary data mime types (for TTML images). Value type: string. Default Value: null.
+*   `gzipDictionary` : gzip dictionary to use, either `self` or path to dict file. Value type: string. Default Value: null.
+*   `compressorName` : compressor name. Value type: string. Default Value: null.
+*   `codecVersion` : codec version. Value type: unsigned integer. Default Value: 0.
+*   `codecRevision` : codec revision. Value type: unsigned integer. Default Value: 0.
+*   `codecVendor` : 4CC of codec vendor. Value type: string. Default Value: null.
+*   `temporalQuality` : temporal quality. Value type: unsigned integer. Default Value: 0.
+*   `spatialQuality` : spatial quality. Value type: unsigned integer. Default Value: 0.
+*   `horizontalResolution` : horizontal resolution. Value type: unsigned integer. Default Value: 0.
+*   `verticalResolution` : vertical resolution. Value type: unsigned integer. Default Value: 0.
+*   `bitDepth` : vertical resolution. Value type: unsigned integer. Default Value: 0.
 *   `bitsPerSample` : indicates the number of bits per audio sample for an audio media. Ignored if the media is not audio (streamType 0x05 or mediaType "soun"). Value Type: unsigned integer.
+* `xml_namespace`: XML namespace to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
+* `xml_schema_location`: XML schema locatio to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
+* `xmlHeaderEnd`:  Name of element at the end of the header. The XML source will be copued from first byte to end of this element to create the decoder specific info. Type: string. Default Value: unspecified.
+*   `profile` : DIMS profile. Type: unsigned integer. Default Value: 0.
+*   `level` : DIMS level. Type: unsigned integer. Default Value: 0.
+*   `pathComponents` : DIMS/LASeR path components. Type: unsigned integer. Default Value: 0.
+* `useFullRequestHost`: DIMS full request host flag. Type: boolean. Default Value: no.
+* `contains_redundant`: DIMS redundant, either `main` , `redundant`  or `main+redundant`. Default Value: unspecified.
+* `text_encoding`, `encoding`: text encoding. Type: string. Default Value: null.
+* `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
+* `content_script_types`: DIMS mime type for scripts. Type: string. Default Value: unspecified.
 
 All other parameters are used when creating custum sample description in IsoMedia (i.e. not using MPEG-4 streamType and ObjectTypeIndication). Their semantics are given in the QT (and IsoMedia) file format specification.
 
-Each access unit is then described with a `NHNTSample` element.
+## NHNTSample
 
-### Syntax
+### Overview
 
-```xml
-<NHNTSample DTS="..." CTSOffset="..." isRAP="..." isSyncShadow="..." mediaOffset="..." dataLength="..." mediaFile="..." xmlFrom="..." xmlTo="..." />
-```
+The `NHNTSample` element describes a single access unit.
 
-### Semantics
+Each element may be extended by one or more `NHNTSubSample` extending the payload of the parent sample.
+Each element may contain zero or one `SubSamples` element if not using `NHNTSubSample`.
+Each element may contain zero or more `SAI` elements.
+
+  
+### Defined Attributes
 
 *   `DTS` : decoding time stamp of the sample. If not set, the previous sample DTS (or 0) plus the specified `DTS_increment` or the previous sample `duration` is used. Value type: unsigned integer. Default Value: 0.
 *   `duration` : sets the duration of the sample. The duration set on the last sample will change the track duration. Default Value: 0.
@@ -66,9 +138,83 @@ Each access unit is then described with a `NHNTSample` element.
 *   `xmlTo` : if the source file is XML data, indicates the location of the last element to copy fom the XML document. The location can be "doc.end", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
 
 
+
+## NHNTSubSample
+### Overview
+
+The `NHNTSubSample` element extends the payload of the parent sample.
+
+### Defined Attributes
+*   `mediaFile` : indicates the media source file to use. It MUST be set
+*   `discardable` : indicates if the subsample data is discardable (value `yes`, `true` or `1`)
+*   `priority` : indicates the subsample data priority , default is 0
+*   `codec_info` : indicates the subsample codec spcific info (default is 0), as unsigned int or as hexadecimal data (prefixed with `0x`)
+
+
+## SubSamples and SubSample
+### Overview
+
+The `SubSamples` element is used to give subsample information for the parent sample. It is ignored if  `NHNTSubSample` elements are present.
+A `SubSamples` element contains one or more `SubSample` element.
+
+__WARNING Only the first `SubSamples` element in an `NHNTSample` is parsed at the current time.__
+
+### Defined Attributes
+*   `flags` : flags for the subsample box, default is 0
+*   `size` : size in bytes of the subsample
+*   `discardable` : indicates if the subsample data is discardable (value `yes`, `true` or `1`)
+*   `priority` : indicates the subsample data priority , default is 0
+*   `codec_info` : indicates the subsample codec spcific info (default is 0), as unsigned int or as hexadecimal data (prefixed with `0x`)
+
+
+## Sample Auxiliary Information
+### Definition
+
+The `SAI` element is used to associate auxiliary info to the parent sample. The children of this element must use [bitstream constructors](XML-Binary) to describe the data.
+Several `SAI` can be specified for different auxiliary types.
+
+An `SAI` element can be a reference to another `SAI` element, in which case the data is genrated from the reference element. This avoids repeating the structure when reused (sample groups).
+
+### Defined Attributes
+
+*   `id` : string assigning ID to this SAI for later reuse
+*   `ref` : string indicating a defined SAI to use. The first SAI found (starting from first defined sample) with matching ID will be used
+*   `group` : boolean. If set to `yes`, `true` or `1`, indicates that this auxiliary info must be signaled as sample grouping in ISOBMFF, otherwise auxiliary sample info is used
+*   `type` : 4CC of the auxiliary data or of the sample gorup
+*   `aux_info` : 32bit integer for the auxiliary data (`aux_info_type_parameter`in ISOBMFF) or for the sample grouping (`grouping_type_parameter` in ISOBMFF)
+
+### Example
+
+```
+<NHNTSample>
+	<SAI type="GPAC" aux_info="0" group="1">
+		<BS value="0" bits="8"/>
+	</SAI>
+</NHNTSample>
+```
+This defines a sample grouping with type `GPAC` and a value of '0' on 8 bits.
+
+```
+<NHNTSample>
+	<SAI type="GPAC" aux_info="0">
+		<BS value="1" bits="8"/>
+	</SAI>
+</NHNTSample>
+```
+This defines a sample auxiliary data with type `GPAC` and a value of '1' on 8 bits.
+
+
+## NHNTReconfig
+
+### Overview
+The `NHNTReconfig` element reconfigures the media stream properties between samples. It may happen as often as desired, and has exactly the same syntax as the `NHNTStream` element. 
+
+
 ## XML bitstream constructor in NHML
 
-Both NHNTStream and NHNTSample may use child [bitstream constructors](XML-Binary).
+The `NHNTStream`, `NHNTSample` and `SAI` elements may use child [bitstream constructors](XML-Binary).
 
-These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription. For an NHNTStream element, the BS elements shall be encapsulated in an DecoderSpecificInfo element. The content of the DecoderSpecificInfo element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
+These elements allow assembling bytes and files as needed to construct the sample or the sampleDescription.
+
+For an `NHNTStream` element, the BS elements shall be encapsulated in an `DecoderSpecificInfo` element present in the children of the `NHNTStream` element. The content of the `DecoderSpecificInfo` element is then inserted in the ESD (MPEG-4 Systems), or after the base sampleDescription (ISOBMFF generic).
 

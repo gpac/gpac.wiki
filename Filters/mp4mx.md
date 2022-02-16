@@ -80,9 +80,18 @@ gpac -i src.mp4:#mudtab=data@box.bin -o tag.mp4
 ```  
     
 
+# Custom sample group descriptions and sample auxiliary info  
+  
+The filter watches the following custom data properties on incoming packets:  
+* `grp_A4CC`: maps packet to sample group description of type `A4CC` and entry set to property payload  
+* `grp_A4CC_param`: same as above and sets sample to group `grouping_type_parameter` to `param`  
+* `sai_A4CC`: adds property payload as sample auxiliary information of type `A4CC`  
+* `sai_A4CC_param`: same as above and sets `aux_info_type_parameter`to `param`  
+    
+
 # Notes  
   
-The filter watches the property `FileNumber` on incoming packets to create new files or new segments in DASH mode.  
+The filter watches the property `FileNumber` on incoming packets to create new files (regular mode) or new segments (DASH mode).  
   
 
 # Options    
