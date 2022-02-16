@@ -22,25 +22,25 @@ If a non `BS` element is found, its content is recursively parsed for `BS` eleme
 
 ### Semantics
 
-*   `bits` : number of bits used to write the value
-*   `value` : integer value to write
-*   `float` : float value to write, (32 bits)
-*   `double` : double value to write (64 bits)
-*   `mediaFile` or `dataFile`: file to get data from
-*   `mediaOffset` or `dataOffset`: offset in the file
-*   `dataLength`: number of bytes to copy from the file
-*   `text` or `string`: writes text without trailing 0. If `bits` is set, first writes the size of the text string using `bits` bits
-*   `textmode`: if set to **yes**, opens the indicate file in text mode
-*   `fcc`: writes a four character code on 32 bits
-*   `ID128`: writes a 128 bit value given in hexadecimal
-*   `data64`: writes data given encoded in base64. If `bits` is set, first writes the size of the data using `bits` bits.
-*   `data`: writes data given in hexadecimal. If `bits` is set, first writes the size of the data using `bits` bits.
-*   `endian`: if set to **little**, writes integers in little endian formats (for 16 and 32 bits only), otherwise in big endian format.
-*   `base64`: writes tag as base64 encoded date. Possible values are:
-  -  `true`, `yes`: the given tag is writtent as base64, except if base64 context is active (see below)
-  -  `start`: starts base64 context or ignored if base64 context is already started : all following elements are written in a secondary bitstream
-  -  `end`: closes base64 context or ignored if no base64 context is started: the separate bitstream content is written as base 64 encoded data
-*   `base64Prefix`: when closing base64 context, prepend base64 string length on given number of bits. If 16, 32 or 64 bits are used, use `endian` to indicate endianness. Default value is 0 (no prefix).
+-  `bits` : number of bits used to write the value
+- `value` : integer value to write
+- `float` : float value to write, (32 bits)
+- `double` : double value to write (64 bits)
+- `mediaFile` or `dataFile`: file to get data from
+- `mediaOffset` or `dataOffset`: offset in the file
+- `dataLength`: number of bytes to copy from the file
+- `text` or `string`: writes text without trailing 0. If `bits` is set, first writes the size of the text string using `bits` bits
+- `textmode`: if set to **yes**, opens the indicate file in text mode
+- `fcc`: writes a four character code on 32 bits
+- `ID128`: writes a 128 bit value given in hexadecimal
+- `data64`: writes data given encoded in base64. If `bits` is set, first writes the size of the data using `bits` bits.
+- `data`: writes data given in hexadecimal. If `bits` is set, first writes the size of the data using `bits` bits.
+- `endian`: if set to **little**, writes integers in little endian formats (for 16 and 32 bits only), otherwise in big endian format.
+- `base64`: writes tag as base64 encoded date. Possible values are:
+  - `true`, `yes`: the given tag is writtent as base64, except if base64 context is active (see below)
+  - `start`: starts base64 context or ignored if base64 context is already started : all following elements are written in a secondary bitstream
+  - `end`: closes base64 context or ignored if no base64 context is started: the separate bitstream content is written as base 64 encoded data
+- `base64Prefix`: when closing base64 context, prepend base64 string length on given number of bits. If 16, 32 or 64 bits are used, use `endian` to indicate endianness. Default value is 0 (no prefix).
 
 _Note_: When recursive parsing is used, a new base64 encoding context is created for each child parsed.
 
