@@ -258,6 +258,10 @@ This defines a sample auxiliary data with type `GPAC` and a value of '1' on 8 bi
 The `Properties` element can be used to set packet or PID properties as used in GPAC filters.
 The element is a list of `P` elements. Each `P` element can be a regular property (built-in or user defined), or can use  [bitstream constructors](XML-Binary) to construct the property data.
 
+For `NHNTStream` element, the first `Properties` child element declared before the first `NHNTSample` element is used, if any.
+For `NHNTSample` element, the first `Properties` child element  is used, if any.
+
+
 ### Defined Attributes for Properties
 
 * `id`: assigns an ID ot the element 
