@@ -32,12 +32,6 @@ The following shows the different elements defined in NHML.
   <BS  ... />
  </NHNTSample>
  
- <!-- sample with subsample data append -->
- <NHNTSample ... > 
-  <NHNTSubSample ... />
-  <NHNTSubSample ... />
- </NHNTSample>    
-
  <!-- sample with subsample definitions -->
  <NHNTSample ...>
  	<SubSamples>
@@ -46,9 +40,20 @@ The following shows the different elements defined in NHML.
 	</SubSamples>
  </NHNTSample>
 
+ <!-- sample using XML binary with subsample definitions-->
+ <NHNTSample ...>
+   <BS dataFile="file1"/>
+   <BS dataFile="file2"/>
+   <BS value="30" bits="16"/>
+   <SubSamples>
+	<SubSample sfile="file1" />
+	<SubSample size="2" sfile="file2" />
+   </SubSamples>
+ </NHNTSample>
+
  <!-- sample with auxiliary info definitions using XML binary -->
  <NHNTSample ...>
-  <SAI type="GPAC">
+  <SAI type="fooX">
    <BS value="0" bits="8"/>
   </SAI>
  </NHNTSample>
@@ -58,7 +63,7 @@ The following shows the different elements defined in NHML.
 
  <!-- sample with sample group description using XML binary -->
  <NHNTSample ...>
-  <SAI id="g2" group="true" type="GPAC">
+  <SAI id="g2" group="true" type="barZ">
    <BS value="0" bits="8"/>
   </SAI>
  </NHNTSample>
@@ -68,12 +73,18 @@ The following shows the different elements defined in NHML.
   <SAI ref="g2"/>
  </NHNTSample>
 
+ <!-- sample using XML binary -->
+ <NHNTSample ...>
+   <BS value="0" bits="8"/>
+   <BS value="2" bits="32"/>
+ </NHNTSample>
+
  <!-- sample with sample group description and using XML binary construction -->
  <NHNTSample ...>
   <Media>
    <BS value="24" bits="32"/>
   </Media>  
-  <SAI group="true" type="GPAC">
+  <SAI group="true" type="barZ">
    <BS value="3" bits="8"/>
   </SAI>
  </NHNTSample>
@@ -149,11 +160,12 @@ The decoder config of an `NHNTStream` can be specified using [XML bitstream cons
 
 ### Overview
 
-The `NHNTSample` element describes a single access unit.
+The `NHNTSample` element describes an access unit, or a fragment of an access unit.
 
-Each element may be extended by one or more `NHNTSubSample` extending the payload of the parent sample.
-Each element may contain zero or one `SubSamples` element if not using `NHNTSubSample`.
+Each element may contain zero or one `SubSamples` element.
 Each element may contain zero or more `SAI` elements.
+
+If an `NHNTSample` has the same decode time than the previous `NHNTSample`, it is a continuation fragment of the frame started at that time. In this case, the fragment packet has no timing info, no SAP info and no dependency info. Subsamples and side data should not be used in this case.
 
   
 ### Defined Attributes
@@ -175,45 +187,42 @@ Each element may contain zero or more `SAI` elements.
 *   `priority` : DIMS priority flag. Value type: boolean. Default Value: `no`.
 *   `compress` : DIMS compress flag. Value type: boolean. Default Value: `no`.
 
-A `NHNTSample` can use [XML bitstream constructors](XML-Binary) in its children. If so, the sample data is the result of the binarized XML of the children if no `Media` child is present, or  the result of the binarized XML of the `Media` child.
+A `NHNTSample` can use [XML bitstream constructors](XML-Binary) in its children. If it does, the sample data (if any) is extended with the result of the binarized XML of the children if no `Media` child is present, or with the result of the binarized XML of the `Media` child.
 The `Media` wrapping is required when combining both  XML construction for sample data and `SAI` children.
 
-## NHNTSubSample
+## SubSamples
 ### Overview
 
-The `NHNTSubSample` element extends the payload of the parent sample, adding subsample info for each new subsample added.
+The `SubSamples` element is used to give subsample information for the parent sample.
 
-### Defined Attributes
-*   `mediaFile` : indicates the media source file to use. It MUST be set
-*   `discardable` : indicates if the subsample data is discardable (value `yes`, `true` or `1`)
-*   `priority` : indicates the subsample data priority , default is 0
-*   `codec_info` : indicates the subsample codec spcific info (default is 0), as unsigned int or as hexadecimal data (prefixed with `0x`)
-
-_Note: The `NHNTSubSample` is a quick shorcut for a `NHNTSample` element using XML binary construction and `SubSamples` information._
-
-## SubSamples and SubSample
-### Overview
-
-The `SubSamples` element is used to give subsample information for the parent sample. It is ignored if  `NHNTSubSample` elements are present.
 A `SubSamples` element contains one or more `SubSample` element.
 
 __WARNING Only the first `SubSamples` element in an `NHNTSample` is parsed at the current time.__
 
-### Defined Attributes
+### Defined Attributes for `SubSamples` element
 *   `flags` : flags for the subsample box, default is 0
-*   `size` : size in bytes of the subsample
-*   `discardable` : indicates if the subsample data is discardable (value `yes`, `true` or `1`)
+
+### Defined Attributes for `SubSample` element
+*   `size` : size in bytes of the subsample, 0 by default
+*   `fsize` : add to `size` the size of the file indicated by this attribute, default is NULL
+*   `textmode` : if `fsize` is set, open the file in text mode if this attribute is set to `yes`, `true` or `1` , default is `no`
+*   `discardable` : indicates if the subsample data is discardable (value `yes`, `true` or `1`), default is `no`
 *   `priority` : indicates the subsample data priority , default is 0
-*   `codec_info` : indicates the subsample codec spcific info (default is 0), as unsigned int or as hexadecimal data (prefixed with `0x`)
+*   `codec_info` : indicates the codec specific parameters (default is 0) for the subsample, as unsigned int or as hexadecimal data (prefixed with `0x`)
 
 
 ## Sample Auxiliary Information
 ### Definition
 
-The `SAI` element is used to associate auxiliary info to the parent sample. The children of this element must use [bitstream constructors](XML-Binary) to describe the data.
-Several `SAI` can be specified for different auxiliary types.
+The `SAI` element is used to associate auxiliary information to the parent sample. The children of this element must use [bitstream constructors](XML-Binary) to describe the data.
+
+Auxiliary information will be tanslated by the ISOBMFF muxer as:
+- sample group description with `grouping_type` value of `type` if `group` is set
+- sample auxiliary information with  `aux_info_type` value of `type` if `group` is not set
 
 An `SAI` element can be a reference to another `SAI` element, in which case the data is genrated from the reference element. This avoids repeating the structure when reused (sample groups).
+
+Several `SAI` can be specified for different auxiliary types.
 
 ### Defined Attributes
 
@@ -227,7 +236,7 @@ An `SAI` element can be a reference to another `SAI` element, in which case the 
 
 ```
 <NHNTSample>
-	<SAI type="GPAC" aux_info="0" group="1">
+	<SAI type="fooZ" aux_info="0" group="1">
 		<BS value="0" bits="8"/>
 	</SAI>
 </NHNTSample>
@@ -236,7 +245,7 @@ This defines a sample grouping with type `GPAC` and a value of '0' on 8 bits.
 
 ```
 <NHNTSample>
-	<SAI type="GPAC" aux_info="0">
+	<SAI type="barZ" aux_info="0">
 		<BS value="1" bits="8"/>
 	</SAI>
 </NHNTSample>
@@ -244,8 +253,56 @@ This defines a sample grouping with type `GPAC` and a value of '0' on 8 bits.
 This defines a sample auxiliary data with type `GPAC` and a value of '1' on 8 bits.
 
 
+## Properties
+
+The `Properties` element can be used to set packet or PID properties as used in GPAC filters.
+The element is a list of `P` elements. Each `P` element can be a regular property (built-in or user defined), or can use  [bitstream constructors](XML-Binary) to construct the property data.
+
+### Defined Attributes for Properties
+
+* `id`: assigns an ID ot the element 
+* `ref`: uses the first `Properties` element with given ID found in the document.
+
+### Defined Attributes for P
+* `type`: property type. For non built-in properties, defaults to string or to data if bitstream constructors are used. Ignored for built-in properties.
+* `name`: property name
+* `value`: property value
+
+If `name` attribute is not set, the first non-recognized attribute name is the property name and its value the property value.
+
+### Examples
+```
+<Properties>
+	<P name="foo" value="32" type="uint"/>
+	<P myProp="Toto">
+		<BS value="3" bits="8"/>
+	</P>
+</Properties>
+```
+ 
+
 ## NHNTReconfig
 
 ### Overview
 The `NHNTReconfig` element reconfigures the media stream properties between samples. It may happen as often as desired, and has exactly the same syntax as the `NHNTStream` element. 
+
+If a `DecoderSpecificInfo` element is needed, it must be set as a child of the  `NHNTReconfig` element.
+
+```
+<NHNTReconfig ...>
+	<DecoderSpecificInfo>
+		<BS .../>
+	</DecoderSpecificInfo>
+</NHNTReconfig>
+```
+
+If  `Properties`element is needed, it must be set as a child of the  `NHNTReconfig` element.
+
+```
+<NHNTReconfig ...>
+	<Properties>
+		<P .../>
+	</Properties>
+</NHNTReconfig>
+```
 
