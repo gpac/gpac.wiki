@@ -10,7 +10,7 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 
 The root element of an NHML file is the `NHNTStream` element, containing zero or one `DecoderSpecificInfo` element and zero or more `NHNTSample` elements.
 
-The `NHNTStream`, `NHNTSample` and `SAI` elements may use child [bitstream constructors](XML-Binary), allow assembling bytes and files as needed to construct the desired data.
+The `NHNTStream`, `NHNTSample`,`SAI` and `P` elements may use child [bitstream constructors](XML-Binary), allow assembling bytes and files as needed to construct the desired data.
 
 
 ## Syntax Overview
