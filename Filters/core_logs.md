@@ -22,32 +22,31 @@ log_args is formatted as a colon (':') separated list of `toolX[:toolZ]@levelX`
   
 `toolX` can be one of:  
 * core: libgpac core  
-* coding: bitstream formats (audio, video, scene)  
-* container: container formats (ISO File, MPEG-2 TS, AVI, ...)  
-* network: network data except RTP traffic  
-* http: HTTP traffic  
-* rtp: RTP traffic  
-* author: authoring tools (hint, import, export)  
-* sync: terminal sync layer  
-* codec: terminal codec messages  
-* parser: scene parsers (svg, xmt, bt) and other  
-* media: terminal media object management  
-* scene: scene graph and scene manager  
-* script: scripting engine messages  
-* interact: interaction engine (events, scripts, etc)  
-* smil: SMIL timing engine  
-* compose: composition engine (2D, 3D, etc)  
-* mmio: Audio/Video HW I/O management  
-* rti: various run-time stats  
-* cache: HTTP cache subsystem  
-* audio: Audio renderer and mixers  
-* mem: GPAC memory tracker  
-* dash: HTTP streaming logs  
-* module: GPAC modules (av out, font engine, 2D rasterizer)  
-* filter: filters debugging  
-* sched: filter session scheduler debugging  
 * mutex: log all mutex calls  
+* mem: GPAC memory tracker  
+* module: GPAC modules (av out, font engine, 2D rasterizer)  
+* filter: filter session debugging  
+* sched: filter session scheduler debugging  
+* codec: codec messages (used by encoder and decoder filters)  
+* coding: bitstream formats (audio, video, scene)  
+* container: container formats (ISO File, MPEG-2 TS, AVI, ...) and multiplexer/demultiplexer filters  
+* network: TCP/UDP sockets and TLS  
+* http: HTTP traffic  
+* cache: HTTP cache subsystem  
+* rtp: RTP traffic  
+* dash: HTTP streaming logs  
 * route: ROUTE (ATSC3) debugging  
+* media: messages from generic filters and reframer/rewriter filters  
+* parser: textual parsers (svg, xmt, bt, ...)  
+* mmio: I/O management (AV devices, file, pipes, OpenGL)  
+* audio: audio renderer/mixer/output  
+* script: script engine except console log  
+* console: script console log  
+* scene: scene graph and scene manager  
+* compose: composition engine (2D, 3D, etc)  
+* ctime: media and SMIL timing info from composition engine  
+* interact: interaction messages (UI events and triggered DOM events and VRML route)  
+* rti: run-time stats of compositor  
 * all: all tools logged - other tools can be specified afterwards.    
 The special keyword `ncl` can be set to disable color logs.    
 The special keyword `strict` can be set to exit at first error.    

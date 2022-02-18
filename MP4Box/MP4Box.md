@@ -15,7 +15,7 @@ In short, MP4Box can be used for:
 * packaging of content for [[HTTP Adaptive Streaming|DASH-intro]]  (MPEG-DASH, HLS), [RTP/RTSP](mp4box-other-opts#hinting-options) streaming or HTTP download
 * editing/packaging of [HEIF image](mp4box-meta-opts) files
 * [encryption and decryption](mp4box-gen-opts#encryptiondecryption-options) of streams
-* [exporting and spliting](mp4box-dump-opts) ISOBMFF files
+* [exporting and splitting](mp4box-dump-opts) ISOBMFF files
 * [transcoding](mp4box-filters) audio and video
 * [encoding/decoding](mp4box-scene-opts) presentation languages like MPEG-4 XMT or W3C SVG into/from binary formats like MPEG-4 BIFS or LASeR
 

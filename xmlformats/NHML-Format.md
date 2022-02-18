@@ -117,7 +117,7 @@ The `NHNTStream` element describes stream properties applying throughout the str
 *   `gzipSamples` : compress samples using `gzip`, `deflate` or `none`. Default Value: `none`.
 *   `gzipDictionary` : gzip dictionary to use, either `self` or path to dict file. Value type: string. Default Value: null.
 
-The following attributes are used when creating custum sample description in IsoMedia (i.e. not natively supported by GPAC). Their semantics are given in the QT (and IsoMedia) file format specification.
+The following attributes are used when creating custom sample description in IsoMedia (i.e. not natively supported by GPAC). Their semantics are given in the QT (and IsoMedia) file format specification.
 
 *   `compressorName` : compressor name. Value type: string. Default Value: null.
 *   `codecVersion` : codec version. Value type: unsigned integer. Default Value: 0.
@@ -133,8 +133,8 @@ The following attributes are used when creating custum sample description in Iso
 The following attributes are used when creating custom XML-base sample descriptions:
 
 * `xml_namespace`: XML namespace to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
-* `xml_schema_location`: XML schema locatio to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
-* `xmlHeaderEnd`:  Name of element at the end of the header. The XML source will be copued from first byte to end of this element to create the decoder specific info. Type: string. Default Value: unspecified.
+* `xml_schema_location`: XML schema location to advertise for XML-base sample entries. Type: string. Default Value: unspecified.
+* `xmlHeaderEnd`:  Name of element at the end of the header. The XML source will be copied from first byte to end of this element to create the decoder specific info. Type: string. Default Value: unspecified.
 * `text_encoding`, `encoding`: text encoding. Type: string. Default Value: null.
 * `content_encoding`: content encoding (`gzip`, `deflate` or `none` accepted). This indicates the compression of the source (no compression is done by importer). Type: string. Default Value: null.
 *   `auxiliaryMimeTypes` : auxiliary data mime types (for TTML images). Value type: string. Default Value: null.
@@ -153,7 +153,7 @@ The following attributes are used when creating 3GPP DIMS sample descriptions:
 
 The decoder config of an `NHNTStream` can be specified using [XML bitstream constructors](XML-Binary). To do this, the BS elements shall be encapsulated in a `DecoderSpecificInfo` element present in the children of the `NHNTStream` element. The content of the `DecoderSpecificInfo` element is then inserted:
 - in the ESD (MPEG-4 Systems)
-- or after the base sampleDescription (ISOBMFF generic), in which case the data should likely be formated as a box (4 byte size, 4 byte type then payload).
+- or after the base sampleDescription (ISOBMFF generic), in which case the data should likely be formatted as a box (4 byte size, 4 byte type then payload).
 
 
 ## NHNTSample
@@ -178,8 +178,8 @@ If an `NHNTSample` has the same decode time than the previous `NHNTSample`, it i
 *   `mediaOffset` : indicates the position of the first byte of this sample in the media source file. Value type: unsigned integer. Default Value: 0.
 *   `dataLength` : indicates the size of this sample. Value type: unsigned integer. Default Value: 0.
 *   `mediaFile` : indicates the media source file to use. If not set, the `baseMediaFile` is used. If  `base64,` prefix is present in the name, data is loaded from the attribute value. Value type: string. Default Value: null.
-*   `xmlFrom` : if the source file is XML data, indicates the location of the first element to copy fom the XML document. The location can be "doc.start", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
-*   `xmlTo` : if the source file is XML data, indicates the location of the last element to copy fom the XML document. The location can be "doc.end", "elt\_id.start" or "elt\_id.end". Elements are idendified through their "id", "xml:id" or "DEF" attributes.
+*   `xmlFrom` : if the source file is XML data, indicates the location of the first element to copy fom the XML document. The location can be "doc.start", "elt\_id.start" or "elt\_id.end". Elements are identified through their "id", "xml:id" or "DEF" attributes.
+*   `xmlTo` : if the source file is XML data, indicates the location of the last element to copy fom the XML document. The location can be "doc.end", "elt\_id.start" or "elt\_id.end". Elements are identified through their "id", "xml:id" or "DEF" attributes.
 *   `is-Scene` : DIMS is-scene flag. Value type: boolean. Default Value: `no`.
 *   `is-RAP` : DIMS is-rap flag. Value type: boolean. Default Value: `no`.
 *   `is-redundant` : DIMS is-redundant flag. Value type: boolean. Default Value: `no`.
@@ -216,11 +216,11 @@ __WARNING Only the first `SubSamples` element in an `NHNTSample` is parsed at th
 
 The `SAI` element is used to associate auxiliary information to the parent sample. The children of this element must use [bitstream constructors](XML-Binary) to describe the data.
 
-Auxiliary information will be tanslated by the ISOBMFF muxer as:
+Auxiliary information will be tanslated by the ISOBMFF multiplexer as:
 - sample group description with `grouping_type` value of `type` if `group` is set
 - sample auxiliary information with  `aux_info_type` value of `type` if `group` is not set
 
-An `SAI` element can be a reference to another `SAI` element, in which case the data is genrated from the reference element. This avoids repeating the structure when reused (sample groups).
+An `SAI` element can be a reference to another `SAI` element, in which case the data is generated from the reference element. This avoids repeating the structure when reused (sample groups).
 
 Several `SAI` can be specified for different auxiliary types.
 
@@ -264,7 +264,7 @@ For `NHNTSample` element, the first `Properties` child element  is used, if any.
 
 ### Defined Attributes for Properties
 
-* `id`: assigns an ID ot the element 
+* `id`: assigns an ID of the element 
 * `ref`: uses the first `Properties` element with given ID found in the document.
 
 ### Defined Attributes for P

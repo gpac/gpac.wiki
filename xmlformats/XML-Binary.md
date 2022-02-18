@@ -72,7 +72,7 @@ This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It 
 
 ### MP4Box XML binary generation
 
-As of revision 5601, it is posible to convert an XML file with BS syntax element to a binary file directly using `MP4Box -bin source.xml` . The source file can be any XML file. BS element can furthermore be located in children nodes if needed.
+As of revision 5601, it is possible to convert an XML file with BS syntax element to a binary file directly using `MP4Box -bin source.xml` . The source file can be any XML file. BS element can furthermore be located in children nodes if needed.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -115,7 +115,7 @@ xml
 </GPACBOXES>
 ```
 
-This box patch inserts at the begining of the `moov` box a new box of type `GPAC` with a payload of 8 bytes `0x0000000100000002`.
+This box patch inserts at the beginning of the `moov` box a new box of type `GPAC` with a payload of 8 bytes `0x0000000100000002`.
 
 
 ### Base64 binary XML

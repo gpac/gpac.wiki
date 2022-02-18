@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » Compressed layered bitstream spliter
+[**HOME**](Home) » [**Filters**](Filters) » Compressed layered bitstream splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# Compressed layered bitstream spliter  
+# Compressed layered bitstream splitter  
   
 Register name used to load filter: __bssplit__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -9,9 +9,9 @@ Filters of this class can connect to each-other.
   
 This filter splits input stream by layers and sublayers  
   
-The filter supports AVC|H264, HEVC and VVC stream spliting, and is passthrough for other codec types.  
+The filter supports AVC|H264, HEVC and VVC stream splitting and is pass-through for other codec types.  
   
-Spliting is based on temporalID value (start from 1) and layerID value (start from 0).  
+Splitting is based on temporalID value (start from 1) and layerID value (start from 0).  
 For AVC|H264, layerID is the dependency value, or quality value if `svcqid` is set.  
   
 Each input stream is filtered according to the `ltid` option as follows:  

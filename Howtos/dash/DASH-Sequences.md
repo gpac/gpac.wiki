@@ -8,7 +8,7 @@ These sequences are distributed under the terms of the [Creative Common by-nc-nd
 
 # Sequences Links
 
-DASH Conformance ([browsable directory](http://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/), including the encoded source sequences and the bash script to regenerate the sequences)
+DASH Conformance ([browse directory](http://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/), including the encoded source sequences and the bash script to regenerate the sequences)
 
 ## ISOBMF Sequences
 
@@ -422,6 +422,6 @@ To generate these DASH sequences, several open-source software tools have been u
 *   faac \[as included in ffmpeg build\] for AAC encoding,
 *   LAME \[as included in ffmpeg build\] for MP3 encoding,
 *   GPAC/MP42TS \[REV3926\] for Transport Stream packaging,
-*   GPAC/MP4Box \[REV3926\] for ISOBMF packaging, MPD generation and DASH segmentation (TS and ISOFF).
+*   GPAC/MP4Box \[REV3926\] for ISOBMF packaging, MPD generation and DASH segmentation (TS and ISOBMFF).
 
 For more info on DASH generation, see [[DASH Support in MP4Box]].

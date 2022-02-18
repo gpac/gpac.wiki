@@ -458,7 +458,7 @@ class MyFilter(gpac.FilterCustom):
                 opck.copy_props(pck)
                 odata = opck.data
             else:
-                #no inplace processing (typically the output data size differs from input, i.e. resize/plane spliter/...)
+                #no inplace processing (typically the output data size differs from input, i.e. resize/plane splitter/...)
                 #we need to get read-only access to the frame data
                 #if packet is a frame interface (GPU texture, codec internal mem), direct access to the data from python is not possible (at the time being)
                 #we therefore clone the packet which will read back the private data into a read/write memory, and access the new packet data as NPArray
@@ -796,7 +796,7 @@ class MyFilter(gpac.FilterCustom):
 
     # process
     def process(self):
-		#only ony PID in this example
+		#only one PID in this example
         for pid in self.ipids:
 
             title = 'GPAC cv2'
@@ -880,7 +880,7 @@ class MyFilter(gpac.FilterCustom):
 
 
 if __name__ == '__main__':
-    #create a custum filter session
+    #create a custom filter session
     fs = MyFilterSession()
 
     # load a source filter

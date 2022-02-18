@@ -5,7 +5,7 @@ In this howto, we will study complex use cases for DASH and HLS (and sometimes S
 
 Please make sure you have read most if not all of the server-side and client-side DASH documentation of GPAC before going on.
 
-Some of these examples may work with MP4Box, however MP4Box does not support session interruption which can be quite usefull for these examples.
+Some of these examples may work with MP4Box, however MP4Box does not support session interruption which can be quite useful for these examples.
 
 We therefore illustrate these with [gpac](gpac_general), for which the session can be interrupted and flushed using `ctrl+c`.
 
@@ -17,8 +17,8 @@ Record the session in fragmented MP4
 gpac -i $HAS_URL -o grab/record.mp4:frag
 ```
 Note that we specify [frag](mp4mx#store) option for the generated MP4 so that:
-- we don't have a long muxing process at the end 
-- if anything goes wrong (crash / attery dead / ...), we still have a file containg all media until the last written fragment. 
+- we don't have a long multiplexing process at the end 
+- if anything goes wrong (crash / battery dead / ...), we still have a file containing all media until the last written fragment. 
 
 Record the session, max quality with no adaptation in fragmented MP4 and TS
 ```
@@ -32,8 +32,8 @@ gpac -i $HAS_URL --algo=none --start_with=max_q -o udp://224.0.0.1:1234/:ext=ts
 
 
 ## Quality splitting
-The [DASH demuxer](dashin) can be configured through [-split_as](dashin#split_as)  to consider each quality in a HAS  manifest to be an independent media rather than part of an adaptation bundle.
-This can be used for example to grab all qualities of a HAS session. For live cases, you will need to have enough bandwith or a quite large server timeshift buffer !
+The [DASH reader](dashin) can be configured through [-split_as](dashin#split_as)  to consider each quality in a HAS  manifest to be an independent media rather than part of an adaptation bundle.
+This can be used for example to grab all qualities of a HAS session. For live cases, you will need to have enough bandwidth or a quite large server timeshift buffer !
 
 For single file recording of all qualities:
 ```
@@ -44,7 +44,7 @@ For one file per source media recording of all qualities, using [filter chain te
 ```
 gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:frag:SID=#PID=
 ```
-We must use chain templating here since the MP4 muxer would accept any number of input PIDs.
+We must use chain templating here since the MP4 multiplexer would accept any number of input PIDs.
 
 If your sources were multiplexed AV and you want to store a multiplex, simply use the `Representation` property instead of the `PID` property, since AV streams were part of the same representation (mux):
 ```
@@ -54,7 +54,7 @@ gpac -i $HAS_URL:split_as -o grab/record_$PID$.mp4:SID=#Representation=
 
 
 ## File forward mode
-The [DASH demuxer](dashin) can be configured through [-forward=file](dashin#forward)  to deliver multiplexed files instead of demultiplexed media frames into the pipeline - see [here](dashin#file-mode) for more details. 
+The [DASH reader](dashin) can be configured through [-forward=file](dashin#forward)  to deliver multiplexed files instead of demultiplexed media frames into the pipeline - see [here](dashin#file-mode) for more details. 
 This can be combined with the `split_as`option to forward all files from the source.
 
 The important thing to remember about this mode is that it changes the link capabilities of the `dashin` filter and consequently the filter must be explicitly created.
@@ -80,7 +80,7 @@ gpac -i $HAS_URL dashin:forward=file -o route://225.1.1.0:6000
 
 ## Segment forward mode
 
-The [DASH demuxer](dashin) can be configured through [-forward](dashin#forward)  to insert segment boundaries in the media pipeline - see [here](dashin#segment-bound-modes) for more details.
+The [DASH reader](dashin) can be configured through [-forward](dashin#forward)  to insert segment boundaries in the media pipeline - see [here](dashin#segment-bound-modes) for more details.
  Two variants of this mode exist:
 - `segb`: this enables `split_as`, DASH cue insertion (segment start signal) and fragment bounds signalling
 - `mani`: same as `segb` and also forward manifests (MPD, M3U8) as packet properties.
@@ -92,7 +92,7 @@ Take for example:
 ```
 gpac -i $HAS_URL reframer -o re_has.mpd
 ```
-This will read the HAS session and invoke a dash muxer which will operate with the default settings, i.e. 1s dash duration, ignoring completely the segmentation properties of the source.
+This will read the HAS session and invoke a dash segmenter which will operate with the default settings, i.e. 1s dash duration, ignoring completely the segmentation properties of the source.
 
 
 When forcing segment boundaries signalling:
@@ -153,7 +153,7 @@ If using DASH but not an on-demand profile,  you will need to use segment timeli
 
 
 ## Implicit cue-driven segmentation 
-We have covered in the previous section usage of cues with the segment forward mode of the HAS demuxer. 
+We have covered in the previous section usage of cues with the segment forward mode of the HAS reader. 
 
 The `flist` filter also offers the same possibility, by inserting cues at each new file. You should however make sure your files have the same codecs !
 
@@ -181,4 +181,4 @@ gpac --sigcues -i pl_low.txt -i pl_mid.txt -i pl_high.txt -o dash.mpd:profile=on
 
 ## Manifest-only generation
 
-The dasher can operate in manifest-only generation, reading pre-fragmented input files and outputing DASH or HLS manifest. Look [here](dasher#manifest-generation-only-mode) for more details about this mode.
+The dasher can operate in manifest-only generation, read pre-fragmented input files and output DASH or HLS manifest. Look [here](dasher#manifest-generation-only-mode) for more details about this mode.

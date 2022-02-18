@@ -12,10 +12,10 @@ Options:
 <a id="webvtt-raw">__-webvtt-raw__</a> (string): extract given track as raw media in WebVTT as metadata. Use `tkID:embedded` to include media data in the WebVTT file  
 <a id="single">__-single__</a> (int): extract given track to a new mp4 file  
 <a id="six">__-six__</a> (int): extract given track as raw media in __experimental__ XML streaming instructions  
-<a id="mux">__-mux__</a> (string): mux input to given destination  
+<a id="mux">__-mux__</a> (string): multiplex input file to given destination  
 <a id="qcp">__-qcp__</a> (int): same as [-raw](#raw) but defaults to QCP file for EVRC/SMV  
-<a id="saf">__-saf__</a>:      remux file to SAF multiplex  
-<a id="dvbhdemux">__-dvbhdemux__</a>: demux DVB-H file into IP Datagrams sent on the network  
+<a id="saf">__-saf__</a>:      multiplex input file to SAF multiplex  
+<a id="dvbhdemux">__-dvbhdemux__</a>: demultiplex DVB-H file into IP Datagrams sent on the network  
 <a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
 <a id="diod">__-diod__</a>:    extract file IOD in raw format  
 <a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD.    
@@ -127,11 +127,11 @@ The output file name(s) can be specified using `-out` and templates (e.g. `-out 
   
 <a id="splitz">__-splitz__</a> (string): extract the specified time range so that ranges `A:B` and `B:C` share exactly the same boundary `B`:  
 - the start time is moved to the RAP sample at or after the specified start time  
-- the end time is moved to the frame preceeding the RAP sample at or following the specified end time  
+- the end time is moved to the frame preceding the RAP sample at or following the specified end time  
   
 <a id="splitg">__-splitg__</a> (string): extract the specified time range as follows:  
 - the start time is moved to the RAP sample at or before the specified start time  
-- the end time is moved to the frame preceeding the RAP sample at or following the specified end time  
+- the end time is moved to the frame preceding the RAP sample at or following the specified end time  
   
 <a id="splitf">__-splitf__</a> (string): extract the specified time range and insert edits such that the extracted output is exactly the specified range  
   

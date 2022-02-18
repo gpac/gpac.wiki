@@ -44,7 +44,7 @@ Each item will be declared as a media PID. This implies that there will be one d
 
 # Transcoding as a sequence of images
 
-One way to optimize the previous drawback of high resource usage is by declaring all items as a single track using [-itt](mp4dmx#itt) option of the MP4 demuxer:
+One way to optimize the previous drawback of high resource usage is by declaring all items as a single track using [-itt](mp4dmx#itt) option of the MP4 demultiplexer:
 
 ```
 gpac -i source.heic:itt -o dump_$ItemID$.jpg

@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » AVI muxer
+[**HOME**](Home) » [**Filters**](Filters) » AVI multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# AVI muxer  
+# AVI multiplexer  
   
 Register name used to load filter: __avimx__  
 This filter may be automatically loaded during graph resolution.  

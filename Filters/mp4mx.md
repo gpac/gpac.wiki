@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT muxer
+[**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ISOBMFF/QT muxer  
+# ISOBMFF/QT multiplexer  
   
 Register name used to load filter: __mp4mx__  
 This filter may be automatically loaded during graph resolution.  
@@ -12,7 +12,7 @@ This filter multiplexes streams to ISOBMFF (14496-12 and derived specifications)
 # Tracks and Items  
   
 By default all input PIDs with ItemID property set are multiplexed as items, otherwise they are multiplexed as tracks.  
-To prevent source items to be multiplexed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMF demuxer.  
+To prevent source items to be multiplexed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMFF demultiplexer.  
 Example
 ```
 gpac -i source.mp4:itemid=false -o file.mp4
@@ -67,7 +67,7 @@ Other tag class may be specified using `tag_NAME` property names, and will be ad
 
 # User data  
   
-The muxer will look for the following PID properties to create user data entries:  
+The filter will look for the following PID properties to create user data entries:  
 * `udtab`: set the track user-data box to the property value which _must_ be a serialized box array blob  
 * `mudtab`: set the movie user-data box to the property value which _must_ be a serialized box array blob  
 * `udta_U4CC`: set track user-data box entry of type `U4CC` to property value  
@@ -75,7 +75,7 @@ The muxer will look for the following PID properties to create user data entries
     
 Example
 ```
-gpac -i src.mp4:#udta_tagc='My Awsome Tag' -o tag.mp4  
+gpac -i src.mp4:#udta_tagc='My Awesome Tag' -o tag.mp4  
 gpac -i src.mp4:#mudtab=data@box.bin -o tag.mp4
 ```  
     
@@ -87,6 +87,10 @@ The filter watches the following custom data properties on incoming packets:
 * `grp_A4CC_param`: same as above and sets sample to group `grouping_type_parameter` to `param`  
 * `sai_A4CC`: adds property payload as sample auxiliary information of type `A4CC`  
 * `sai_A4CC_param`: same as above and sets `aux_info_type_parameter`to `param`  
+    
+The property `grp_EMSG` consists in one or more `EventMessageBox` as defined in MPEG-DASH.  
+- in fragmented mode, presence of these boxes in a packet will start a new fragment, with the boxes written before the `moof`  
+- in regular mode, an internal sample group of type `EMSG` is currently used for `emsg` box storage  
     
 
 # Notes  
@@ -109,7 +113,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="pack_nal">__pack_nal__</a> (bool, default: _false_): repack NALU size length to minimum possible size for NALU-based video (AVC/HEVC/...)  
 <a id="xps_inband">__xps_inband__</a> (enum, default: _no_): use inband (in sample data) parameter set for NALU-based video (AVC/HEVC/...)  
 * no: parameter sets are not inband, several sample descriptions might be created  
-* pps: pciture parameter sets are inband, all other parameter sets are in sample description  
+* pps: picture parameter sets are inband, all other parameter sets are in sample description  
 * all: parameter sets are inband, no parameter sets in sample description  
 * both: parameter sets are inband, signaled as inband, and also first set is kept in sample description  
 * mix: creates non-standard files using single sample entry with first PSs found, and moves other PS inband  
@@ -121,7 +125,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 * fstart: write samples as they arrive and `moov` before `mdat`  
 * tight:  uses per-sample interleaving of all tracks (requires temporary storage of all media)  
 * frag: fragments the file using cdur duration  
-* sfrag: framents the file using cdur duration but adjusting to start with SAP1/3  
+* sfrag: fragments the file using cdur duration but adjusting to start with SAP1/3  
   
 <a id="cdur">__cdur__</a> (frac, default: _-1/1_): chunk duration for flat and interleaving modes or fragment duration for fragmentation modes  
 * 0: no specific interleaving but moov first  
@@ -203,7 +207,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
 <a id="mfra">__mfra__</a> (bool, default: _false_): enable movie fragment random access when fragmenting (ignored when dashing)  
-<a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-conformant files)  
+<a id="forcesync">__forcesync__</a> (bool, default: _false_): force all SAP types to be considered sync samples (might produce non-compliant files)  
 <a id="refrag">__refrag__</a> (bool, default: _false_): use track fragment defaults from initial file if any rather than computing them from PID properties (used when processing standalone segments/fragments)  
 <a id="itags">__itags__</a> (enum, default: _strict_): tag injection mode  
 * none: do not inject tags  

@@ -7,7 +7,7 @@ Register name used to load filter: __rfmpgvid__
 This filter may be automatically loaded during graph resolution.  
   
 This filter parses MPEG-1/2 and MPEG-4 part 2 video files/data and outputs corresponding video PID and frames.  
-_Note: The demux uses negative CTS offsets: CTS is corrrect, but some frames may have DTS greater than CTS._  
+_Note: The filter uses negative CTS offsets: CTS is correct, but some frames may have DTS greater than CTS._  
   
 
 # Options    

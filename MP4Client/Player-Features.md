@@ -40,8 +40,8 @@ The following hardcoded protos are available:
 - OffscreenGroup: draw all children (2D only) into offscreen memory 
 - DepthGroup: assign depth to 2D children
 - DepthViewPoint: configure depth position and scaling for 2D depth
-- IndexedCurve2D: Curve2D reusing subpaths through indexes 
-- Untransform: reset corrent transformation to identity
+- IndexedCurve2D: Curve2D reusing sub-paths through indexes 
+- Untransform: reset current transformation to identity
 - StyleGroup: force all children node to use the appearance given in the StyleGroup
 
 
@@ -97,7 +97,7 @@ Decoders included in default builds:
 - All codecs supported by FFMPEG
 - AV1 support (FFMPEG and aomdec)
 - Xiph Media codecs: Vorbis, Theora (FLAC and Opus supported through FFMPEG)
-- SRT / 3GPP timed text / MPEG-4 Streaming Text decoder /WebVTT (rendering done through GPAC renderers)
+- SRT / 3GPP timed text / MPEG-4 Streaming Text decoder /WebVTT (rendering done through GPAC)
 
 # Networking
 Any possible input from GPAC filter architecture is supported by the player. This includes:
@@ -128,8 +128,8 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
   - RFC 3984 for H264/AVC video (only STAP-A, FU-A and regular NAL units)
   - RFC 7798 for H265|HEVC video (AP, FU and regular NAL units)
 
- - Generic demuxer using FFMPEG avformat library, supports most AV containers known (MPEG, VOB, AVI, MOV ...)
- - Generic frame graber FFMPEG avdevice library, supports many capture devices
+ - Generic demultiplexer using FFMPEG avformat library, supports most AV containers known (MPEG, VOB, AVI, MOV ...)
+ - Generic frame grabber FFMPEG avdevice library, supports many capture devices
  
 # Available plugins
 ## Audio output

@@ -8,7 +8,7 @@ This player is much more than a traditional audiovisual player because, in addit
 The player can playback audiovisual content mixed with 2D or 3D content in the following formats: MPEG-4 BIFS and LASeR, W3C SVG, W3D VRML and X3D. The player also supports 360 video (EQR projection only for now), and QTVR images (Cube Maps).
 
 The core of the player uses:
-- all input, demuxing and decoding filters defined in GPAC
+- all input, demultiplexing and decoding filters defined in GPAC
 - the [Compositor](compositor) filter for media composition and interactivity, acting as a video sink
 - the [aout](aout) filter for audio output
 

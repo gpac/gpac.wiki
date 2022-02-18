@@ -9,7 +9,7 @@ This filter is not checked during graph resolution and needs explicit loading.
 The inspect filter can be used to dump PID and packets. It may also be used to check parts of payload of the packets.  
   
 The default options inspect only PID changes.  
-If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID properties are formated in human-readable form, one PID per line.  
+If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID properties are formatted in human-readable form, one PID per line.  
 Otherwise, all properties are dumped.  
 _Note: specifying [xml](#xml), [analyze](#analyze), [fmt](#fmt) or using `-for-test` will force [full](#full) to true._  
   
@@ -37,7 +37,7 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * crypt: crypt flag  
 * vers: carousel version number  
 * size: size of packet  
-* csize: cumulated size of packets  
+* csize: total size of packets received so far  
 * crc: 32 bit CRC of packet  
 * lf or n: insert new line  
 * t: insert tab  
@@ -73,7 +73,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 * pck: dump full packet  
 * blk: dump packets before reconstruction  
 * frame: force reframer  
-* raw: dump source packets without demuxing  
+* raw: dump source packets without demultiplexing  
   
 <a id="interleave">__interleave__</a> (bool, default: _true_): dump packets as they are received on each PID. If false, logs are reported for each PID at end of session  
 <a id="deep">__deep__</a> (bool, default: _false_, updatable): dump packets along with PID state change, implied when [fmt](#fmt) is set  

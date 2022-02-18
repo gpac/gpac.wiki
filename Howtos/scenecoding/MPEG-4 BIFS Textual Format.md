@@ -6,7 +6,7 @@ BT stands for BIFS Text and is an exact textual representation of the MPEG-4 BIF
 
 You will find plenty of example BT files in the tutorial and regression test suite, and we strongly recommend using these to get more familiar with the BT syntax.
 
-The BT language has been originally developped at ENST as the textual format of the late MP4Tool. The format is still enhanced at ENST for GPAC needs, but we try not to mess up too much with it to keep VRML compatibility.
+The BT language has been originally developed at ENST as the textual format of the late MP4Tool. The format is still enhanced at ENST for GPAC needs, but we try not to mess up too much with it to keep VRML compatibility.
 
 There are 3 major parts in a BT file:
 

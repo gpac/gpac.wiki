@@ -118,11 +118,11 @@ The following example shows a simple GPAC DRM system info:
 
 *   `multikey` : enables multi key per samples. When multi-key is enabled, `keyRoll` is ignored and all defined keys are used for multikey. Possible values are:
     *   **on**, **all** : encrypt using multi key per sample (one per subsample), rotating keys at each VCL NAL / video OBU. (Note: we use 1-based index)
-    *   **no** : do not use multi ley (default)
+    *   **no** : do not use multi key (default)
     *   **roll[=N]** : use multi-key and roll the key every N VCL NAL / video OBU (a value of 0 disable key roll, using a single key for each subsample)
     *   **subs=a,b,c** : use indicated key index per VCL NAL/OBU. Value 0 means leave VCL unencrypted. If more subsamples than keys, remaining subsamples are left unencrypted
 
-*   `random` : generates random number for IV, keys and KIDs, typically used together with `DRMInfoTemplate`. If set to `true` or `yes`, all key defintions are ignored.
+*   `random` : generates random number for IV, keys and KIDs, typically used together with `DRMInfoTemplate`. If set to `true` or `yes`, all key definitions are ignored.
 
 ## Key Element Semantics
 The `Key` element is used to specify key(s) applying to the parent track. This element must be a child of a `CrypTrack` Element.

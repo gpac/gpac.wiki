@@ -46,7 +46,7 @@ The macro must be defined on a single line as follows:
 #define MACRO_NAME REP LAC E MENT STR ING
 ```
 
-The BT parser will simply replace any occurence of the macro by its value.
+The BT parser will simply replace any occurrence of the macro by its value.
 
 Here is an example of a BT macro:
 

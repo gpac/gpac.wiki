@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT demuxer
+[**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# ISOBMFF/QT demuxer  
+# ISOBMFF/QT demultiplexer  
   
 Register name used to load filter: __mp4dmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -25,7 +25,7 @@ The filter can use fragment identifiers of source to select a single track for p
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using [smode](#smode) option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  
-In this mode, there is no enhancement decoder config, only a base one resulting from the merge of the configs  
+In this mode, there is no enhancement decoder config, only a base one resulting from the merge of the layers configurations  
 * smode=split: all extractors are removed and every track of the scalable set is declared. In this mode, each enhancement track has no base decoder config  
 and an enhancement decoder config.  
 * smode=splitx: extractors are kept in the bitstream, and every track of the scalable set is declared. In this mode, each enhancement track has a base decoder config  
@@ -36,7 +36,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 
 # Options    
   
-<a id="src">__src__</a> (cstr): local file name of source content (only used when explicitly loading the demuxer)  
+<a id="src">__src__</a> (cstr): local file name of source content (only used when explicitly loading the filter)  
 <a id="allt">__allt__</a> (bool, default: _false_): load all tracks even if unknown media type  
 <a id="noedit">__noedit__</a> (bool, default: _false_): do not use edit lists  
 <a id="itt">__itt__</a> (bool, default: _false_): convert all items of root meta into a single PID  

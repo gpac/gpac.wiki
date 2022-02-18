@@ -90,7 +90,7 @@ gpac -i source1 -i source2 -o DST_URL:segdur=10:cdur=1:profile=live:dmode=dynami
 This will generate a live session, dashing content into 10s (`segdur`) segments, each containing 10 fragments of 1s (`cdur`), performing real-time regulation after each segment generation (`sreg`). If your sources are live, you don't need to specify the `sreg`option since real-time regulation of source is not needed. 
 
 
-The above commands do not perform fragment regulation, which means that the content of each segment will be written at once by the file muxer (if your sources are live, this will not be the case and you can skip this next step) :   
+The above commands do not perform fragment regulation, which means that the content of each segment will be written at once by the file multiplexer (if your sources are live, this will not be the case and you can skip this next step) :   
 
 ```
 MP4Box -frag-rt -dash-live 10000 -frag 1000 -profile live -out res/live.mpd source1 source2

@@ -1,16 +1,16 @@
 [**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Support
 
-MP4Box can be used to generate content conformant to the MPEG-DASH specification, aka ISO/IEC 23009-1 available in [ISO Publicly Available Standards](http://standards.iso.org/ittf/PubliclyAvailableStandards/).
+MP4Box can be used to generate content compliant to the MPEG-DASH specification, aka ISO/IEC 23009-1 available in [ISO Publicly Available Standards](http://standards.iso.org/ittf/PubliclyAvailableStandards/).
 
 For more details on what is DASH and HTTP streaming, please refer to [[this post|Fragmentation, segmentation, splitting and interleaving]]. For more help, type [MP4Box -h dash](mp4box-dash-opts)
 
 **`-dash Duration`** : enables DASH segmentation of input files with the given segment duration. For onDemand profile, where each media presentation is a single segment, this option sets the duration of a subsegment.
 
-**`-dash-live[=File] DUR`** generates a live DASH session using dur segment duration, optionnally writing live context to F. MP4Box will run the live session until `q` is pressed or a fatal error occurs.
+**`-dash-live[=File] DUR`** generates a live DASH session using dur segment duration, optionally writing live context to F. MP4Box will run the live session until `q` is pressed or a fatal error occurs.
 
 **`-ddbg-live[=File] DUR`** same as -dash-live without time regulation for debug purposes.
 
-**`-frag dur_in_ms`** : specifies the duration of subsegments in ms. This duration is always less than the segment duration. By default (when not set), the subsegment duration is the DASH duration, i.e. there is only one subsegment per segment. For onDemand profile, where each media presentation is a single segment, this option sets the duration of a subsegment's subsegment.
+**`-frag dur_in_ms`** : specifies the duration of subsegments in ms. This duration is always less than the segment duration. By default (when not set), the subsegment duration is the DASH duration, i.e. there is only one subsegment per segment. For onDemand profile, where each media presentation is a single segment, this option sets the duration of a subsegment.
 
 **`-out filename`** specifies output file name for MPD. May use relative path. All segments will be produced in the same directory as the MPD.
 
@@ -46,7 +46,7 @@ For more details on what is DASH and HTTP streaming, please refer to [[this post
 
 **`-dash-ctx FILE`** stores and restore DASH timing from FILE (created if not found). This option stores the current timing of the DASHed presentation, and for all segments except the first (initial call), shifts the timing according to this stored value. By calling MP4Box on a regular basis with new segment to append to the MPD, one can generate a live compatible MPD. All options from the regular mode are allowed in this mode, except the options related to the ISO `onDemand` profile.
 
-**`-dyamic`** uses dynamic MPD type instead of static (always set for -dash-live)
+**`-dynamic`** uses dynamic MPD type instead of static (always set for -dash-live)
 
 **`-mpd-refresh`** specifies MPD update time in seconds
 
@@ -77,7 +77,7 @@ For more details on what is DASH and HTTP streaming, please refer to [[this post
 **`-bs-switching`** **`MODE`** sets the bitstream switching mode to one of the following:
 
 *   **`inband`** (default): generate initialization segments compatible with each representation in the adaptation set by using inband carriage of video parameter sets (avc3, hev1)
-*   **`merge`**: generate initialization segments compatible with each representation in the adaptation set by merging video parameter sets in a single cinfig, if possible. If not possible, defaults to **`no`**
+*   **`merge`**: generate initialization segments compatible with each representation in the adaptation set by merging video parameter sets in a single configuration, if possible. If not possible, defaults to **`no`**
 *   **`multi`**: generate a single init segment with multiple sample description entries for each track ([cf HbbTV specification](http://www.etsi.org/deliver/etsi_ts/102700_102799/102796/01.02.01_60/ts_102796v010201p.pdf "HbbTv Specification")).
 *   **`no:`** bitstream switching mode not used. Turned on by default if a single input is dashed
 *   **`single`** forces **`inband`** mode when a single input is used.
@@ -96,7 +96,7 @@ This option is only used for ISOBMF inputs. The segmenter always assumes that MP
 
 It is possible to feed MP4Box with a set of ISOBMF files containing different media: MP4Box will generate multiple adaptation sets at once for ISOBMF. The different input files are filtered based on their media type, PAR, language and codec, and gathered in different adaptation sets. Media streams of the same type but with different properties are tagged as belonging to the same group through the `@group` attribute.
 
-The files may be assigned periods, descriptors and other options using the `[:OPT]` suffix. Specific tracks may be adressed as a single representation using fragments.The following fragments and options are defined:
+The files may be assigned periods, descriptors and other options using the `[:OPT]` suffix. Specific tracks may be loaded as a single representation using fragments.The following fragments and options are defined:
 
 **`#trackID=N`** only uses the track ID N from the source file  
 **`#video`** only uses the first video track from the source file  

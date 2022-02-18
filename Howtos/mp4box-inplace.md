@@ -20,10 +20,10 @@ When in-place editing is used, MP4Box will display the following message:
 Saving FILE: In-place rewrite
 ```
 
-In-place editing is usefull when you need to modify very large media files without modifying the media data.
+In-place editing is useful when you need to modify very large media files without modifying the media data.
 In-place editing works by shifting media data in the file and updating file offsets in the structure info, therefore the speed of the edition depends on the original storage mode and file structure, as discussed below.   
 
-In-place editing is supported for both movies and image (HEIF) unfrgamented files. Fragmented files are always defragmented when doing edits on the file.
+In-place editing is supported for both movies and image (HEIF) non-fragmented files. Fragmented files are always de-fragmented when doing edits on the file.
 
 For example, adding a brand and itunes tags to your `movie.mp4` file:
 
@@ -43,7 +43,7 @@ We therefore recommend using interleaved storage (`moov`/ `meta`  first).
 
 # Interleaved files
 
-In files stored with interleaved storage (`-inter` in MP4Box), the media data is placed after the structured data (`moov` and `meta`  box) and may need shifting whenever the cumulated size of brands, moov and meta boxes changes. In order to avoid shifting when this size decreases, a `free` box is inserted before the media data.
+In files stored with interleaved storage (`-inter` in MP4Box), the media data is placed after the structured data (`moov` and `meta`  box) and may need shifting whenever the size of {ftyp, moov, meta} boxes changes. In order to avoid shifting when this size decreases, a `free` box is inserted before the media data.
 When this size increases, the media data is shifted if writing the structured data will overwrite the start of the media data. Otherwise, a `free` box is written between the `moov+meta` boxes and  the media data.
 
 You can control how much free space you want to reserve for future editions by using `-moovpad` option.

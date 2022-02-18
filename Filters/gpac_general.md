@@ -31,7 +31,7 @@ The possible options for gpac are:
 <a id="k">__-k__</a>:          enable keyboard interaction from command line  
 <a id="r">__-r__</a> (string): enable reporting  
 * r: runtime reporting  
-* r=FA[,FB]: runtime reporting but only print given filters, e.g. `r=mp4mx` for ISOBMFF muxer only  
+* r=FA[,FB]: runtime reporting but only print given filters, e.g. `r=mp4mx` for ISOBMFF multiplexer only  
 * r=: only print final report  
   
 <a id="seps">__-seps__</a> (string, default: __:=#,!@__): set the default character sets used to separate various arguments  
@@ -65,7 +65,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs  
 * props: print the supported builtin PID and packet properties  
-* props PNAME: print the supported builtin PID and packet properties mentionning `PNAME`  
+* props PNAME: print the supported builtin PID and packet properties mentioning `PNAME`  
 * colors: print the builtin color names and their values  
 * layouts: print the builtin CICP audio channel layout names and their values  
 * links: print possible connections between each supported filters (use -hx to view src->dst cap bundle detail)  
@@ -97,7 +97,7 @@ The following libgpac core options allow customizing the filter session:
 <a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
-* fanout: disable blocking on fanout, unblocking the PID as soon as one of its destinations requires a packet  
+* fanout: disable blocking on fan-out, unblocking the PID as soon as one of its destinations requires a packet  
 * all: disable blocking  
   
 <a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
@@ -109,7 +109,7 @@ The following libgpac core options allow customizing the filter session:
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] dmx -> reframe -> decode -> encode -> reframe -> mx [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  

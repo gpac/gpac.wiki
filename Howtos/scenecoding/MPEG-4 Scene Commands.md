@@ -57,7 +57,7 @@ REPLACE nodeName.fieldName[idx] BY newValue
 ```xml
 <Replace atNode="nodeName" atField="fieldName" position="idx" value="newValue" />
 ```
-For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'. Replacement of a node in an MFNode field is the combinaison of both syntax
+For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'. Replacement of a node in an MFNode field is the combination of both syntax
 
 ## Replacing a multiple field
 
@@ -78,7 +78,7 @@ REPLACE nodeName.fieldName BY [Node { ... } ... Node { ... }]
 <NodeXXX>...</NodeXXX>
 </Replace>
 ```
-Replacement of a node in an MFNode field is the combinaison of both syntax
+Replacement of a node in an MFNode field is the combination of both syntax
 
 ## Deleting a node
 

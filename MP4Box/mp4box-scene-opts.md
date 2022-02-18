@@ -32,7 +32,7 @@ Options:
 
 # Live Scene Encoder Options  
   
-The options shall be specified as òpt_name=opt_val.  
+The options shall be specified as `opt_name=opt_val.`  
 Options:  
   
 <a id="live">__-live__</a>:    enable live BIFS/LASeR encoder  

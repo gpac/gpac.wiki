@@ -51,7 +51,7 @@ The above command will try to playback the source in reverse order, starting fro
 
 __Discussion__  
 
-Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted frames, in which case reverse playback will not be possible. However for MP4 inputs (and only them at the time being), the input demuxer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter might help in this case:
+Reverse playback may not work with all input formats. Furthermore, even if supported by the input format, it is likely that the video uses a compression scheme with predicted frames, in which case reverse playback will not be possible. However for MP4 inputs (and only them at the time being), the input demultiplexer allows backwards playback of full GOPs by reversing each GOP but keeping frames in decode order within the GOP. Long story short, using a rewinding filter might help in this case:
 
 ```gpac -i source.mp4 rewind vout:speed=-1```
 
@@ -90,7 +90,7 @@ As usual with gpac, you can also monitor the various filters used during the ses
 ```gpac -r -i source.mp4 vout```
 
 # GUI output
-The default configuration includes the `-gui` alias, which is strictly equivalent to the filter chain used by MP4Client with GUI. The only difference is that gpac will by default use a single process and no additionnal threads, while MP4Client will use 2 extra threads by default. In other words:
+The default configuration includes the `-gui` alias, which is strictly equivalent to the filter chain used by MP4Client with GUI. The only difference is that gpac will by default use a single process and no additional threads, while MP4Client will use 2 extra threads by default. In other words:
 
 
 ```MP4Client -gui $SRC_URL```
@@ -101,7 +101,7 @@ is equivalent to
 gpac -threads=2 -gui $SRC_URL
 ```
 
-The default configuration also includes the `-mp4c` alias, which is strictly equivalent to the filter chain used by MP4Client without GUI. The only difference is that gpac will by default use a single process and no additionnal threads, while MP4Client will use 2 extra threads by default. In other words:
+The default configuration also includes the `-mp4c` alias, which is strictly equivalent to the filter chain used by MP4Client without GUI. The only difference is that gpac will by default use a single process and no additional threads, while MP4Client will use 2 extra threads by default. In other words:
 
 ```MP4Client $SRC_URL```
 

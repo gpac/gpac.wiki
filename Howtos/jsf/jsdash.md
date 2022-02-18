@@ -22,7 +22,7 @@ The JS script is loaded with a global object called `dashin` with 4 callback fun
 -  period_reset: indicates start or end of a period (optional)
 -  new_group: indicates setup of a new adaptation group (optional), i.e. DASH AdaptationSet or HLS Variant Stream. For HEVC tiling, each tile will be declared as a group, as well as the base tile track
 -  rate_adaptation: performs rate adaptation for a group (mandatory). Return value is the new quality index, or -1 to keep as current, -2 to discard (debug, segments won't be fetched/decoded)
--  download_monitor: performs download monitoring, potentally resulting in download abort request (optional)
+-  download_monitor: performs download monitoring, potentially resulting in download abort request (optional)
 
 The following is a basic JS example performing dummy adaptation (always play lowest quality) :
 
@@ -67,7 +67,7 @@ dashin.download_monitor = function (group_idx, stats)
 
 # Attaching algo from a JS session
 
-The first step in your JS is to create a DASH object implementing the callbacks previoulsy indicated:
+The first step in your JS is to create a DASH object implementing the callbacks previously indicated:
 
 
 ```
@@ -108,5 +108,5 @@ session.set_new_filter_fun( (f) => {
 
 ```
 
-And you're good to try new rate adaptation logics !
+And you're good to try new rate adaptation algorithm !
 

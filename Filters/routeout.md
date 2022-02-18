@@ -14,7 +14,7 @@ The filter is identified using the following URL schemes:
 * `route://IP:port`: session is a ROUTE session running on given multicast IP and port  
   
 The filter only accepts input PIDs of type `FILE`.  
-- HAS Manifests files are detected by file extension and/or MIME types, and sent as part of the signaling bundle or as LCT object files for HLS subplaylists.  
+- HAS Manifests files are detected by file extension and/or MIME types, and sent as part of the signaling bundle or as LCT object files for HLS child playlists.  
 - HAS Media segments are detected using the `OrigStreamType` property, and send as LCT object files using the DASH template string.  
 - A PID without `OrigStreamType` property set is delivered as a regular LCT object file (called `raw` hereafter).  
     
@@ -49,7 +49,7 @@ TSI are assigned as follows:
 - raw files are assigned TSI 1 and increasing number of TOI  
 - otherwise, the first PID found is assigned TSI 10, the second TSI 20 etc ...  
   
-Init segments and HLS subplaylists are sent before each new segment, independently of [carousel](#carousel).  
+Init segments and HLS child playlists are sent before each new segment, independently of [carousel](#carousel).  
 
 # ATSC 3.0 mode  
   
@@ -70,31 +70,31 @@ The ROUTE session will include a multi-part MIME unsigned package containing man
 When using low-latency mode, the input media segments are not re-assembled in a single packet but are instead sent as they are received.  
 In order for the real-time scheduling of data chunks to work, each fragment of the segment should have a CTS and timestamp describing its timing.  
 If this is not the case (typically when used with an existing DASH session in file mode), the scheduler will estimate CTS and duration based on the stream bitrate and segment duration. The indicated bitrate is increased by [brinc](#brinc) percent for safety.  
-If this fails, the muxer will trigger warnings and send as fast as possible.  
+If this fails, the filter will trigger warnings and send as fast as possible.  
 _Note: The LCT objects are sent with no length (TOL header) assigned until the final segment size is known, potentially leading to a final 0-size LCT fragment signaling only the final size._  
   
 # Examples  
   
 Since the ROUTE filter only consumes files, it is required to insert:  
-- the dash demuxer in file forwarding mode when loading a DASH session  
-- the dash muxer when creating a DASH session  
+- the dash demultiplexer in file forwarding mode when loading a DASH session  
+- the dash multiplexer when creating a DASH session  
   
-Muxing an existing DASH session in route:  
+Multiplexing an existing DASH session in route:  
 Example
 ```
 gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/
 ```  
-Muxing an existing DASH session in atsc:  
+Multiplexing an existing DASH session in atsc:  
 Example
 ```
 gpac -i source.mpd dashin:forward=file -o atsc://
 ```  
-Dashing and muxing in route:  
+Dashing and multiplexing in route:  
 Example
 ```
 gpac -i source.mp4 dasher:profile=live -o route://225.1.1.0:6000/manifest.mpd
 ```  
-Dashing and muxing in route Low Latency:  
+Dashing and multiplexing in route Low Latency:  
 Example
 ```
 gpac -i source.mp4 dasher -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
@@ -116,7 +116,7 @@ Example
 ```
 gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/manifest.mpd
 ```  
-This will force the ROUTE muxer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
+This will force the ROUTE multiplexer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
 Example
 ```
 gpac -i source.mpd dasher -o route://225.1.1.0:6000/  
@@ -133,7 +133,7 @@ These will demultiplex the input, re-dash it and send the output of the dasher t
 <a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  
 <a id="carousel">__carousel__</a> (uint, default: _1000_): carousel period in ms for repeating signaling and raw file data  
 <a id="first_port">__first_port__</a> (uint, default: _6000_): port number of first ROUTE session in ATSC mode  
-<a id="ip">__ip__</a> (str, default: _225.1.1.0_): mulicast IP address for ROUTE session in ATSC mode  
+<a id="ip">__ip__</a> (str, default: _225.1.1.0_): multicast IP address for ROUTE session in ATSC mode  
 <a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for multicast packets  
 <a id="bsid">__bsid__</a> (uint, default: _800_): ID for ATSC broadcast stream  
 <a id="mtu">__mtu__</a> (uint, default: _1472_): size of LCT MTU in bytes  

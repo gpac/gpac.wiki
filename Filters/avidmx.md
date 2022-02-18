@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » AVI demuxer
+[**HOME**](Home) » [**Filters**](Filters) » AVI demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# AVI demuxer  
+# AVI demultiplexer  
   
 Register name used to load filter: __avidmx__  
 This filter may be automatically loaded during graph resolution.  

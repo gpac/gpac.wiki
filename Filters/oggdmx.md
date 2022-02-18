@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » OGG demuxer
+[**HOME**](Home) » [**Filters**](Filters) » OGG demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# OGG demuxer  
+# OGG demultiplexer  
   
 Register name used to load filter: __oggdmx__  
 This filter may be automatically loaded during graph resolution.  

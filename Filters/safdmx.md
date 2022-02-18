@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » SAF demuxer
+[**HOME**](Home) » [**Filters**](Filters) » SAF demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# SAF demuxer  
+# SAF demultiplexer  
   
 Register name used to load filter: __safdmx__  
 This filter may be automatically loaded during graph resolution.  

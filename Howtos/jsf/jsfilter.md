@@ -127,7 +127,7 @@ The following will add an output capability indicating the property `StreamType`
 filter.set_cap({id: "StreamType", value: "Visual", output: true});
 ```
 
-The following will add an input and ouput capability indicating the property `CodecID` with a value  `raw` is required on input PIDs and present on output PIDs (typically, raw audio or video processing filter).
+The following will add an input and output capability indicating the property `CodecID` with a value  `raw` is required on input PIDs and present on output PIDs (typically, raw audio or video processing filter).
 ```
 filter.set_cap({id: "CodecID", value: "raw", inout: true} );
 ```
@@ -153,7 +153,7 @@ filter.set_cap({id: "CodecID", value: "raw", inout: true} );
 You can check your JS filter sources and sinks links by using `gpac -h links script.js`.
 
 # Accepting input connections
-Once your capabilities are setup, you can get notifications of new inputs through the `filter.configure_pid` callback. This allows you to keep track of PID reconfigurations, for later processing.
+Once your capabilities are setup, you can get notifications of new inputs through the `filter.configure_pid` callback. This allows you to keep track of PID re-configurations, for later processing.
 
 ```
 ...
@@ -223,7 +223,7 @@ The following shows a simple packet inspector script
 ```
 //prepare our input PID array
 filter.pids=[];
-//accept any stream types except files, forcing a demux
+//accept any stream types except files, forcing a demultiplexer
 filter.set_cap({id: "StreamType", value: "File", excluded: true} );
 //accept only framed inputs (no ADTS or TS packets or the like)
 filter.set_cap({id: "Unframed", value: "true", excluded: true} );
@@ -481,7 +481,7 @@ Once send, the packet cannot be resent: it is in a detached state and has no lon
 
 # A simple packet generator
 
-The following is a simple packet generator creating 100 packets of subtitiles
+The following is a simple packet generator creating 100 packets of subtitles
 
 ```
 //we produce one text stream, using codec "simple text" ('subs')
@@ -494,7 +494,7 @@ filter.initialize = function() {
 	this.opid.set_prop("StreamType", "Text");
 	this.opid.set_prop("CodecID", "subs");
 	this.opid.set_prop("Timescale", "1000");
-	//you can set a decoder config for text streams, usually a file header - not that this is optionnal
+	//you can set a decoder config for text streams, usually a file header - not that this is optional
 	this.opid.set_prop("DecoderConfig", "My Super Config");
 }
 

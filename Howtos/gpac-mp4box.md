@@ -6,9 +6,9 @@ Following the introduction of the filter architecture and the gpac application, 
  
 Before going any further, we assume:
 -  you are familiar with [MP4Box](MP4Box)
--  you undertsand the principles of GPAC [filters](filters_general) and are somehow familiar with using the [gpac](gpac_general) application
+-  you understand the principles of GPAC [filters](filters_general) and are somehow familiar with using the [gpac](gpac_general) application
 
-We recommand that you quickly read the article on GPAC [re-architecture](Rearchitecture).
+We recommend that you quickly read the article on GPAC [re-architecture](Rearchitecture).
 
 ## MP4Box, not gpac
 
@@ -19,7 +19,7 @@ The things you can do with both MP4Box and gpac are:
 - extracting media track to raw formats
 - fragmenting and DASHing a set of sources (ISOBMFF or not)
 - encrypting or decrypting an ISOBMFF file
-- spliting an ISOBMF file
+- splitting an ISOBMF file
 - some XML dump operations (-dnal option of MP4Box)
 
 File concatenation can also be done using MP4Box as well as with gpac, but they do not use the same code base:
@@ -28,7 +28,7 @@ File concatenation can also be done using MP4Box as well as with gpac, but they 
 
 
 All the rest is MP4Box-specific and unaware of the filter architecture.
-Many operations in MP4Box, such as tagging, track info and timing modifications, are moreover optimized to reduce rewrite time, whereas gpac always completly rewrites the output.
+Many operations in MP4Box, such as tagging, track info and timing modifications, are moreover optimized to reduce rewrite time, whereas gpac always completely rewrites the output.
 
 ## MP4Box general processing
 
@@ -45,7 +45,7 @@ If `-add` / `-cat`, then:
 The input file is now either the source file (read-only or edit operations) or the edited file, potentially with new tracks
 
 If `-split`, then:
-- run a filter session on the input file for file spliting using the [reframer](reframer) filter
+- run a filter session on the input file for file splitting using the [reframer](reframer) filter
 
 If `-raw`, then:
 - run a filter session on the input file for each track to dump (usually involving the [writegen](writegen) filter)
@@ -92,11 +92,11 @@ We got rid of the temporary storage due do file interleaving, but we still need 
 ```
 gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options cecrypt:cfile=DRM.xml -o result.mp4:frag:cdur=100
 ```
-We use no longer use temprary storage.
+We use no longer use temporary storage.
 
 
 
-Note that these two are stricly equivalent in terms of processing:
+Note that these two are strictly equivalent in terms of processing:
 ```
 MP4Box -add video.264:options -add audio_en.264:options -add audio_fr.264:options -newfs result.mp4
 gpac -i video.264:options -i audio_en.264:options -i audio_fr.264:options -o result.mp4
@@ -163,7 +163,7 @@ You should use gpac rather than MP4Box in the following cases:
 
 Another good reason to use gpac to test a pipeline is when you plan on using GPAC bindings in [Python](python) or [NodeJS](nodejs) scripts.
 - these bindings are indeed very close to gpac logic, and moving from a gpac command line to the bindings is trivial
-- remaping an MP4Box pipeline to the bindings will first require rewriting the MP4Box command line as a gpac one.
+- rewriting an MP4Box pipeline to the bindings will first require rewriting the MP4Box command line as a gpac one.
 
 
 Check the [gpac one-liner](filters-oneliners) page for more examples !

@@ -5,14 +5,14 @@
 
 We discuss here how to use encryption in a filter chain in GPAC.  
 
-We assume that you are familiar with encryptiong ISOBMFF files with MP4Box. If not, please read the [Encryption](Encryption-Introduction) wiki first. 
+We assume that you are familiar with encrypting ISOBMFF files with MP4Box. If not, please read the [Encryption](Encryption-Introduction) wiki first. 
 
 MP4Box encryption is a direct wrapper around a filter chain using the source ISOBMFF file as input and the destination (new file or temp file) ISOBMFF as output. MP4Box is limited to ISOBMFF input, but this process can also be applied to any filter chain.
 
 # Encryption filter 
 ## Loading the filter
 
-The encryption filter in GPAC is described [here](cecrypt). It takes a single parameter locating the [DRM config file](Common-Encryption) used by the filter. This filter must be explicetely loaded in your graph, it is ignored during the graph link resolution.
+The encryption filter in GPAC is described [here](cecrypt). It takes a single parameter locating the [DRM config file](Common-Encryption) used by the filter. This filter must be explicitly loaded in your graph, it is ignored during the graph link resolution.
 
  ```
  gpac -i source.mp4 cecrypt:cfile=drm.xml -o dest.mp4
@@ -58,7 +58,7 @@ gpac -i udp://localhost:1234 cecrypt:cfile=drm.xml -o dest.mpd:profile=live:dmod
 
 You will however need to setup the track IDs in your DRM config file to the right value, or to 0 to use a single DRM config for each PID.
 
-If you do not know the stream IDs of your source mux and want to use different configurations for each PID, you will need to specify several encryption filters. In the following example, we apply differetn encryption to audio and video, using DRM config files with no assigned track IDs.
+If you do not know the stream IDs of your source mux and want to use different configurations for each PID, you will need to specify several encryption filters. In the following example, we apply different encryption to audio and video, using DRM config files with no assigned track IDs.
 
 ```
 gpac -i udp://localhost:1234/:FID=in cecrypt:cfile=drm_audio.xml:SID=in#audio:FID=ae cecrypt:cfile=drm_video.xml:SID=in#video:FID=ve -o dest.mpd:profile=live:dmode=dynamic:SID=ae,ve

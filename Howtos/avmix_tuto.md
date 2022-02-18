@@ -201,7 +201,7 @@ The following animates:
 
 ### Group opacity
 
-Grouping is also needed when you define an overaly composed of several shapes and want a global transparency on this overlay; in such cases, setting alpha on each scene will not achieve the same result, as objects will blend over the previously drawn canvas.
+Grouping is also needed when you define an overlay composed of several shapes and want a global transparency on this overlay; in such cases, setting alpha on each scene will not achieve the same result, as objects will blend over the previously drawn canvas.
 
 A group with `opacity` less than 1 will be rendered offscreen and drawn with the desired alpha value: 
 
@@ -416,7 +416,6 @@ Here we insert a text read from file "input.txt". The text file can be modified 
 ## Dynamic path
 
 Here we use a dynamic path construction in JS, creating an ellipse with size varying from {0,0} to {2*width,2*height} based on the source timing, reloaded at each frame (assuming 25 fps).
-The texture mapping is not modified in this example, so the result looks like an ellipse ouverture effect over the video.
 ```
 [
 { "id": "seq1", "seq": [ { "id": "s1", "src": [{"in": "media.mp4"}] } ] },
@@ -666,7 +665,7 @@ Groups can be defined to be offscreen and reused later on.
 Offscreen groups are only redrawn whenever a change in the child scene happens.
 
 There are two common places where an offscreen group can be used, as detailed below.
-In both cases, the offscreen group is handled as a regular sequence for texturing and will follows parent coordinate systemes transformations.
+In both cases, the offscreen group is handled as a regular sequence for texturing and will follows parent coordinate system transformations.
 
 ### As input source to a scene
 By listing the offscreen group ID in the `sources` array of a scene, you instruct the scene to use the offscreen group as if it was a sequence.

@@ -28,7 +28,7 @@ ViewDistance=180
 CameraLayout=Circular
 ```
 
-`NumViews` specify the number of target views. It may be ignored depending on the stereo output type. `ReverseViews` instruct GPAC to inverse the views, e.g. `ViewX` becomes `NumViews-ViewX`. `StereoType` can be one of the follwing:
+`NumViews` specify the number of target views. It may be ignored depending on the stereo output type. `ReverseViews` instruct GPAC to inverse the views, e.g. `ViewX` becomes `NumViews-ViewX`. `StereoType` can be one of the following:
 
 *   None: regular single-view display
 *   SideBySide: views are rendered side-by-side, from left to right
@@ -58,9 +58,9 @@ void main(void) {
 }
 ```
 
-`CameraLayout` defines how the camera is positioned in the 3D world. It can take the value `OffAxis` (default), `Circular` or `Linear` - you can get pretty good overviews of this on the web. `ViewDistance` specifies the nominal viewing distance of the autostereo display. GPAC will use that to compute each view's camera position in the virtual world. 
+`CameraLayout` defines how the camera is positioned in the 3D world. It can take the value `OffAxis` (default), `Circular` or `Linear` - you can get pretty good overviews of this on the web. `ViewDistance` specifies the nominal viewing distance of the auto-stereoscopic display. GPAC will use that to compute each view's camera position in the virtual world. 
 
-I have started some experiments on automatic calibration of 3D models, but it is not yet fully tested and may results in too high disparity. Don't worry, this can be adjusted at run-time: in MP4Client, use Alt+shift+UP/Down to modify the inter-occular distance (by default 6.8 cm)  and Alt+shift+UP/Down to modify the view distance.   
+I have started some experiments on automatic calibration of 3D models, but it is not yet fully tested and may results in too high disparity. Don't worry, this can be adjusted at run-time: in MP4Client, use Alt+shift+UP/Down to modify the inter-ocular distance (by default 6.8 cm)  and Alt+shift+UP/Down to modify the view distance.   
 
 Here are some videos showing some of these modes. 
 
@@ -80,7 +80,7 @@ Side-by-Side version of the Triscope Demo.
 
 Custom interleaving version of the Triscope Demo for a 5 views display.
 
-The demo is written in BIFS, and uses a hardcoded proto (e.g. gpac-specific) node called DepthGroup for the 2D menu. This node allows to specify depth translation and scaling factors to a subtree, which are then cumulated when going down the subtree. We could also have used Transform3D nodes, but we didn't want to have too many 3D matrices to handle (the original prototype platform was not that powerfull). To declare such a node in a BT file, you need to insert the following code before your scene:
+The demo is written in BIFS, and uses a hardcoded proto (e.g. gpac-specific) node called DepthGroup for the 2D menu. This node allows to specify depth translation and scaling factors to a sub-tree, which are then accumulated when going down the sub-tree. We could also have used Transform3D nodes, but we didn't want to have too many 3D matrices to handle (the original prototype platform was not that powerful). To declare such a node in a BT file, you need to insert the following code before your scene:
 
 ```c
 EXTERNPROTO DepthGroup [

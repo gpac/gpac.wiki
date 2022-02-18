@@ -20,7 +20,7 @@ This filter decodes MPEG-2, MPEG-4 Part 2, AVC|H264 and HEVC streams through NVi
 <a id="vmode">__vmode__</a> (enum, default: _cuvid_): video decoder backend  
 * cuvid: use dedicated video engines directly  
 * cuda: use a CUDA-based decoder if faster than dedicated engines  
-* dxva: go through DXVA internally if possible (requires D3D9 interop)  
+* dxva: go through DXVA internally if possible (requires D3D9)  
   
 <a id="fmode">__fmode__</a> (enum, default: _gl_): frame output mode  
 * copy: each frame is copied and dispatched  

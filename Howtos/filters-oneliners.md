@@ -97,7 +97,7 @@ Extract all audio tracks - _see [doc](filters_general#complex-links)_
 Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_  
  `gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext:clone`
 
-# Muxing
+# Multiplexing
 
 Mux sources to MP4 - _see [filter](mp4mx)_  
  `gpac -i source -i source2 -o dst.mp4`
@@ -166,7 +166,7 @@ Encrypt and dash several sources using one drm configuration per source - _see [
 
 # Piping and sockets
 
-Grab a  stream (with AVC\H264) from stdin, removing all non I-frames and non-video PIDs and outputing as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
+Grab a  stream (with AVC\H264) from stdin, remove all non I-frames and non-video PIDs and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
  `gpac -i - @#video reframer:saps=1 -o stdout:ext=264`
 
 

@@ -16,7 +16,7 @@ From this observation, we decided to move to a filter-based architecture and giv
 
 This was a long process (almost 2 years) resulting in 
 - addition of a filter-based architecture, used by MP4Client and MP4Box.
-- moving all decoders and demuxer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
+- moving all decoders and demultiplexer plugins of MP4Client and most of MP4Box import/export code as filters for this new architecture, 
 - moving DASH/HLS segmenter to a filter
 - moving MP4Client compositor and most of the GF_Terminal internals to a filter
 - addition of a new application [gpac](gpac_general), whose only purpose is to create and run filter chains
@@ -24,7 +24,7 @@ This was a long process (almost 2 years) resulting in
   -  __encoders__ through [FFMPEG](https://ffmpeg.org/)
   - generic pipe and socket input and output
   - raw audio and video reframers
-  - HEVC tile spliting and merging filters
+  - HEVC tile splitting and merging filters
 - removal of MP42TS and DashCast applications since these functionalities are provided by [gpac](gpac_general)
 - deprecation of some features (widget management, MSE draft implementation for SVG media, UPnP). Some of these features might find their way back in one day. 
 - profile system allowing to override through a static file default options of all filters and libgpac core
@@ -43,10 +43,10 @@ A filter object obeys the following principles:
 - can be configured through options, some of which may be changed at runtime. Options are typed, using the same types as PID properties (see below) 
 - carries its documentation (general help and options)
 - describes possible input and output connections, using property values (see below)
-- can load input filters (e.g. DASH/HLS source or playlist filters) and can load output filters (e.g. dash muxer)
+- can load input filters (e.g. DASH/HLS source or playlist filters) and can load output filters (e.g. dash segmenter)
 - can send and receive events up/down the filter chain
 
-All filters in GPAC follow the same design, and there is no conceptual difference between a source, a sink, a raw audio/video filter, a demuxer or a muxer. What differs is the set of possible input(s) and/or output(s) a filter can handle.
+All filters in GPAC follow the same design, and there is no conceptual difference between a source, a sink, a raw audio/video filter, a demultiplexer or a multiplexer. What differs is the set of possible input(s) and/or output(s) a filter can handle.
 
 A filter may process anything, be it a media stream, a file, a binary blob, etc. For example, GPAC unit test filters have no notion of what is a file or what is a media stream.
 
@@ -65,7 +65,7 @@ The filter session main features are:
 
 The filter session operates in a semi-blocking mode:
 - it prevents filters in blocking mode (output PIDs buffers full) to operate
-- it will not prevent a running filter to dispatch a packet; this greatly simplifies demuxers writing
+- it will not prevent a running filter to dispatch a packet; this greatly simplifies demultiplexers writing
 
 # PID description
 
@@ -90,7 +90,7 @@ In order to be able to exchange media stream data between filters, a unified dat
 
 Consequently:
   - if `unframed` data has to be processed by a filter accepting only `framed` data (e.g. a decoder), this will require an intermediate filter to move from `unframed` to `framed`; such a filter is usually called a _reframer_ filter. Example of `unframed` data are AVC|H264 or HEVC in Annex B format (using start codes), AAC encapsulated in ADTS or LATM.  
-  - if `framed` data has to be processed by a filter accepting only `unframed` data (e.g. a muxer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a _rewriter_ filter.
+  - if `framed` data has to be processed by a filter accepting only `unframed` data (e.g. a multiplexer or a raw stream writer), this will require an intermediate filter to move from `framed` to `unframed`; such a filter is usually called a _rewriter_ filter.
 
 The default internal format used for frame payload usually follows the format defined for the storage of this media type in ISOBMFF, if any. Otherwise it is internally defined.  
 
@@ -99,7 +99,7 @@ The payload of a compressed frame __never__ contains any decoder configuration d
 Packets carrying frames come with a set of built-in variables to express timing, random access, frame fragmentation, but they can also have associated properties just like PIDs. For example, NTP sampling clock of a frame or CENC subsample information are carried as properties since in many applications they will never be present.
 
 # MP4Box
-Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISOBMFF muxer or export to a given file.  
+Media importers and exporters in MP4Box have been replaced by a filter session used to import to ISOBMFF multiplexer or export to a given file.  
 
 ```MP4Box -add source.avc -new test.mp4```
   
@@ -155,7 +155,7 @@ All other functionalities of MP4Box are not available through a filter session. 
 
 __Note__ For operations using a filter session in MP4Box, it is possible to view some information about the filter session:
 - -fstat: this will print the statistics per filter and per PID of the session
-- -fgraph: this will print the connections betwwen the filters in the session
+- -fgraph: this will print the connections between the filters in the session
 
 
 # MP4Client

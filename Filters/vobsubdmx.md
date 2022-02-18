@@ -1,12 +1,12 @@
-[**HOME**](Home) » [**Filters**](Filters) » VobSub demuxer
+[**HOME**](Home) » [**Filters**](Filters) » VobSub parser
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# VobSub demuxer  
+# VobSub parser  
   
 Register name used to load filter: __vobsubdmx__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter demultiplexes VobSub files/data to produce media PIDs and frames.  
+This filter parses VobSub files/data to produce media PIDs and frames.  
   
 
 # Options    

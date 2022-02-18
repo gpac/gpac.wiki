@@ -50,8 +50,8 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="mtu">__mtu__</a> (uint, default: _1460_): size of RTP MTU in bytes  
 <a id="ttl">__ttl__</a> (uint, default: _0_): time-to-live for multicast packets (a value of 0 uses client requested TTL, or 1)  
 <a id="ifce">__ifce__</a> (str): default network interface to use  
-<a id="payt">__payt__</a> (uint, default: _96_, minmax: 96-127): payload type to use for dynamic configs  
-<a id="mpeg4">__mpeg4__</a> (bool, default: _false_): send all streams using MPEG-4 generic payload format if posible  
+<a id="payt">__payt__</a> (uint, default: _96_, minmax: 96-127): payload type to use for dynamic decoder configurations  
+<a id="mpeg4">__mpeg4__</a> (bool, default: _false_): send all streams using MPEG-4 generic payload format if possible  
 <a id="delay">__delay__</a> (sint, default: _0_): send delay for packet (negative means send earlier)  
 <a id="tt">__tt__</a> (uint, default: _1000_): time tolerance in microsecond (whenever schedule time minus realtime is below this value, the packet is sent right away)  
 <a id="runfor">__runfor__</a> (sint, default: _-1_): run the session for the given time in ms. A negative value means run for ever if loop or source duration, value 0 only outputs the sdp  

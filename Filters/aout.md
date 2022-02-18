@@ -8,9 +8,9 @@ This filter may be automatically loaded during graph resolution.
   
 This filter writes a single uncompressed audio input PID to a sound card or other audio output device.  
   
-The longer the audio buffering [bdur](#bdur) is, the longer the audio latency will be (pause/resume). The quality of fast forward audio playback will also be degradated when using large audio buffers.  
+The longer the audio buffering [bdur](#bdur) is, the longer the audio latency will be (pause/resume). The quality of fast forward audio playback will also be degraded when using large audio buffers.  
   
-If [clock](#clock) is set, the filter will report system time (in us) and corresponding paclet CTS for other filters to use for AV sync.  
+If [clock](#clock) is set, the filter will report system time (in us) and corresponding packet CTS for other filters to use for AV sync.  
   
 
 # Options    

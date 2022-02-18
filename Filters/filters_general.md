@@ -329,12 +329,12 @@ fA @ reframer fB
 If `fB` accepts inputs provided by `fA` but `reframer` does not, this will link `fA` PID to `fB` filter since `fB` has no sourceID.  
 Since the PID is connected, the filter engine will not try to solve a link between `fA` and `reframer`.  
   
-An exception is made for local files: by default, a local file destination will force a remux of input PIDs from a local file.  
+An exception is made for local files: by default, a local file destination will force a remultiplex of input PIDs from a local file.  
 Example
 ```
 gpac -i file.mp4 -o dump.mp4
 ```  
-This will prevent direct connection of PID of type `file` to dst `file.mp4`, remuxing the file.  
+This will prevent direct connection of PID of type `file` to dst `file.mp4`, remultiplexing the file.  
   
 The special option `nomux` is used to allow direct connections (ignored for non-sink filters).  
 Example
@@ -345,7 +345,7 @@ This will result in a direct file copy.
   
 This only applies to local files destination. For pipes, sockets or other file outputs (HTTP, ROUTE):  
 - direct copy is enabled by default  
-- `nomux=0` can be used to force remux  
+- `nomux=0` can be used to force remultiplex  
   
 ## Sub-session tagging  
 Filters may be assigned to a sub-session using `:FS=N`, with `N` a positive integer.  
@@ -405,7 +405,7 @@ A filter may be assigned a tag (any string) using `:TAG=name` option. This tag d
 
 # URL templating  
   
-Destination URLs can be templated (dynamically constructed). Pattern `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with up to N zeros if needed.  
+Destination URLs can be dynamically constructed using templates. Pattern `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with up to N zeros if needed.  
 `KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD`:  
 * num: replaced by file number if defined, 0 otherwise  
 * PID: ID of the source PID  
@@ -461,7 +461,7 @@ The first audio will connect to the `resample` filter, the second to the `enc` f
   
 # Templating filter chains  
   
-There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone` option is not enough since the muxer will always accept the input PIDs.  
+There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone` option is not enough since the multiplexer will always accept the input PIDs.  
 To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned.  
 
 __Warning: This feature should only be called with a single property set to `*` (or empty) per source ID, results are undefined otherwise.__  
@@ -499,7 +499,7 @@ Example
 ```
 gpac -i v1.mp4:#ServiceID=4 -i v2.mp4:#ServiceID=2 -o dump.ts
 ```  
-This will mux the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
+This will multiplex the streams in `dump.ts`, using `ServiceID` 4 for PIDs from `v1.mp4` and `ServiceID` 2 for PIDs from `v2.mp4`.  
   
 PID properties may be conditionally assigned by checking other PID properties. The syntax uses parenthesis (not configurable) after the property assignment sign:  
 `#Prop=(CP=CV)VAL`  
@@ -568,11 +568,11 @@ As seen previously, the following options may be set on any filter, but are not 
 * FID: filter identifier  
 * SID: filter source(s)  
 * N: filter name  
-* FS: sub-session identfier  
+* FS: sub-session identifier  
 * TAG: filter tag  
 * clone: filter cloning flag  
 * nomux: enable/disable direct file copy  
-* gfreg: prefered filter registry names for link solving  
+* gfreg: preferred filter registry names for link solving  
 * gfloc: following options are local to filter declaration (not inherited)  
 * gfopt: following options are not tracked  
 * gpac: argument separator for URLs  

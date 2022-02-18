@@ -60,7 +60,7 @@ __Discussion__
 The compositor is quite flexible and provides many options. It can be instructed to enforce a given output pixel format or audio format. When using 3D scenes, the compositor will output OpenGL textures as data packets. When using 2D scenes, it will output (unless enforced otherwise) regular data packets, by default in the source video pixel format. If the filter chains allows it, the video processing is done in place on the video input frame; this requires no other filter use these frames obviously. If the output format is enforced, video data will be copied. Audio is send as PCM data using the compositor audio options.
 
 
-## Complexe scenes
+## Complex scenes
 This is very similar to overlaying, except you don't need to use any specific `gpid://` url. Just take your scene and dump it:
 
 ```gpac -i $SCENE compositor -o dump.pcm -o dump.rgb```

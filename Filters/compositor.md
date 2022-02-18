@@ -137,7 +137,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * none: disables navigation  
 * walk: 3D world walk  
 * fly: 3D world fly (no ground detection)  
-* pan: 2D/3D world zomm/pan  
+* pan: 2D/3D world zoom/pan  
 * game: 3D world game (mouse gives walk direction)  
 * slide: 2D/3D world slide  
 * exam: 2D/3D object examine  
@@ -198,7 +198,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * linear: camera is moved along a straight line with rotation  
 * circular: camera is moved along a circle with rotation  
   
-<a id="iod">__iod__</a> (flt, default: _6.4_, updatable): inter-occular distance (eye separation) in cm (distance between the cameras).   
+<a id="iod">__iod__</a> (flt, default: _6.4_, updatable): inter-ocular distance (eye separation) in cm (distance between the cameras).   
 <a id="rview">__rview__</a> (bool, default: _false_, updatable): reverse view order  
 <a id="dbgpack">__dbgpack__</a> (bool, default: _false_, updatable): view packed stereo video as single image (show all)  
 <a id="tvtn">__tvtn__</a> (uint, default: _30_, updatable): number of point sampling for tile visibility algorithm  

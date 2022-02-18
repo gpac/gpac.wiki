@@ -26,4 +26,4 @@
 **Developing (old)**
 
 [[Basic Player Application|Basic Player Application using GPAC]]    
-[[MP4 demuxer examples]]    
+[MP4 Demultiplexer Examples](mp4-dmx-examples)    

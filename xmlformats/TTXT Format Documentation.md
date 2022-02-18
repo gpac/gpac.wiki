@@ -4,7 +4,7 @@
 
 The 3GPP consortium has defined a standard for text streaming, independent of any scene description such as SMIL, SVG or BIFS: 3GPP Timed Text. MP4Box supports this standard and uses its own textual format to describe a streaming text session.
 
-As of version 0.2.3, GPAC supports 3GPP timed text, also known as MPEG-4 Streaming Text. These standards provide a way to stream text and styles applying to text such as font size, color, highlighting. This is a very convenient way to encode subtitles, tickers, etc,... independantly of the scene description language (MPEG-4, X3D, SVG/SMIL, ...), hence providing reusability of the text data.
+As of version 0.2.3, GPAC supports 3GPP timed text, also known as MPEG-4 Streaming Text. These standards provide a way to stream text and styles applying to text such as font size, color, highlighting. This is a very convenient way to encode subtitles, tickers, etc,... independently of the scene description language (MPEG-4, X3D, SVG/SMIL, ...).
 
 For regular MPEG-4/VRML static text, please refer to the MPEG-4 tutorial or any VRML tutorials available on the internet.
 
@@ -12,13 +12,13 @@ For regular MPEG-4/VRML static text, please refer to the MPEG-4 tutorial or any 
 
 The 3GPP timed text specification is called [3GPP TS 26.245](http://www.3gpp.org/ftp/Specs/archive/26_series/26.245/26245-600.zip) (3GPP web site) and will give you in-depth knowledge of this format. If you don't want to read and understand all the technical details, there are some important things to know about timed text streams, so let's review them.
 
-A text stream can be devided in two major sections, very much like most modern audio/video codecs: the configuration data for the decoder and the data samples. As you can guess, this is quite different from most subtitling formats, where subtitles configuration is left up to the player (color, font size, positioning, etc..). 
+A text stream can be divided in two major sections, very much like most modern audio/video codecs: the configuration data for the decoder and the data samples. As you can guess, this is quite different from most subtitling formats, where subtitles configuration is left up to the player (color, font size, positioning, etc..). 
 
-Authoring 3GPP text streams therefore requires carefull design as to which font size shall be picked, color used and similar. The terminal may not changed these settings as these have been chosen by the author, in other words the text stream becomes an element of the final content just like video or audio tracks (think of it as DVD subtitles whose styles and position are part of the DVD and cannot be changed by the DVD player).
+Authoring 3GPP text streams therefore requires careful design as to which font size shall be picked, color used and similar. The terminal may not changed these settings as these have been chosen by the author, in other words the text stream becomes an element of the final content just like video or audio tracks (think of it as DVD subtitles whose styles and position are part of the DVD and cannot be changed by the DVD player).
 
 ## Decoder Configuration
 
-The configuration data of a text stream provides information about postioning in the visual display, the list of ALL fonts used in the text stream and default styles (color, bold/italic, background color).
+The configuration data of a text stream provides information about positioning in the visual display, the list of ALL fonts used in the text stream and default styles (color, bold/italic, background color).
 
 ## Positioning
 
@@ -123,13 +123,13 @@ The TextSampleDescription element may be present as many times as desired in a T
 *   `backColor` : specifies the color to use for background fill. Expressed as space-separated, hexadecimal R, G, B and A values - for example, semi-transparent red is "ff 00 00 7f". Default value is "00 00 00 00" (no back color).
 *   `verticalText` : specifies whether the text shall be drawn vertically or not. Possible values are `"yes"` and `"no"`. Default value is `"no"`.
 *   `fillTextRegion` : specifies whether the entire text stream rectangle shall be filled with the backColor, or only the TextBox. Possible values are `"yes"` and `"no"`. Default value is `"no"`.
-*   `continuousKaraoke` : specifies whether karaoke is continous (all characters from begining of text samples are highlighted) or not. Possible values are `"yes"` and `"no"`. Default value is `"no"`.
+*   `continuousKaraoke` : specifies whether karaoke is continuous (all characters from beginning of text samples are highlighted) or not. Possible values are `"yes"` and `"no"`. Default value is `"no"`.
 *   `scroll` : specifies text scrolling mode. Possible values are `"In"` (text is scrolling in), `"Out"`(text is scrolling out), `"InOut"` (text is scrolling in then out) and `"None"` (text is not being scrolled). Default value is `"None"`.
 *   `scrollMode` : specifies text scrolling mode. Possible values are `"Credits"` (scroll from bottom to top), `"Marquee"` (scroll from right to left), `"Down"` (scroll from top to bottom) and`"Right"` (scroll from left to right). Default value is `"Credits"`.
 
 ## FontTable
 
-The FontTable element specifies all fonts used by samples refering to this stream description. There should be one and only one FontTable element in a TextSampleDescription. If not found, the default "Serif" font will be used with an ID of 1.
+The FontTable element specifies all fonts used by samples referring to this stream description. There should be one and only one FontTable element in a TextSampleDescription. If not found, the default "Serif" font will be used with an ID of 1.
 
 ### Syntax
 
@@ -199,7 +199,7 @@ The TextSample element describes a given text sample and all its associated styl
 ### Semantics
 
 *   `sampleTime` : specifies the time at which the text sample shall be displayed. Time can be expressed in the usual "hh:mm:ss.ms" in hours, minutes, seconds and milliseconds format, or as a double-precision number in second unit. Default value is "0" second.
-*   `sampleDescriptionIndex` : specifies the TextSampleDescription this sample refered to. This is a 1-based index, value 0 is forbidden. Default value is "1", which means you do not need to specify this field most of the time if the main sample description is the first one.
+*   `sampleDescriptionIndex` : specifies the TextSampleDescription this sample referred to. This is a 1-based index, value 0 is forbidden. Default value is "1", which means you do not need to specify this field most of the time if the main sample description is the first one.
 *   `text` : the text data itself. String shall be formatted as a series of lines, each line being enclosed by single-quote characters ('). This text MUST follow XML text encoding conventions. Currently only UTF-8 text is supported.
 *   `scrollDelay` : specifies the scrollDelay in seconds (type: double-precision number. This is the delay after a scroll In and/or before scroll Out. Default value "0".
 *   `highlightColor` : specifies the highlight color to be used by any enclosed highlighted strings (including karaoke). Expressed as other colors (see `Styles` above). Default value "0 0 0 0".
@@ -264,7 +264,7 @@ The Hyperlink modifier indicates that a given substring shall be treated as a hy
 
 ## Karaoke
 
-The Karaoke element indicates dynamic highlighting, or karaoke, applies to this sample. At most one Karaoke element shall be set per TextSample. The Karaoke is defined as a sequence of highlighting times, all sepcified as children element of the Karaoke through the `KaraokeRange`element.
+The Karaoke element indicates dynamic highlighting, or karaoke, applies to this sample. At most one Karaoke element shall be set per TextSample. The Karaoke is defined as a sequence of highlighting times, all specified as children element of the Karaoke through the `KaraokeRange`element.
 
 ### Syntax
 
@@ -276,10 +276,10 @@ The Karaoke element indicates dynamic highlighting, or karaoke, applies to this 
 
 ### Semantics
 
-*   `startTime` : specifies the highlighting start time offset in seconds from the begining of the sample (type: double-precision number, default value "0").
+*   `startTime` : specifies the highlighting start time offset in seconds from the beginning of the sample (type: double-precision number, default value "0").
 *   `fromChar` : specifies the first character (0-based index) in the string this style applies to (type: unsigned integer). Default value is 0.
 *   `toChar` : specifies the first character (0-based index) in the string this style stops applying to (type: unsigned integer). Default value is 0.
-*   `endTime` : specifies the highlighting end time offset in seconds from the begining of the sample (type: double-precision number, default value "0"). The start time of a karaoke segment is the end time of the previous one, or the start time of the `Karaoke` element.
+*   `endTime` : specifies the highlighting end time offset in seconds from the beginning of the sample (type: double-precision number, default value "0"). The start time of a karaoke segment is the end time of the previous one, or the start time of the `Karaoke` element.
 
 # Encoding of text streams
 

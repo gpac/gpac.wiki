@@ -403,7 +403,7 @@ filter.configure_pid = function(pid)
 }
 ```
 
-Now the input PID is associated to the EVG texture, we just need to update the texture in the filter `proces` function:
+Now the input PID is associated to the EVG texture, we just need to update the texture in the filter `process` function:
 
 ```
   //browse all sources, and update packets 

@@ -4,9 +4,9 @@
 
 GPAC supports both sending and receiving data using the ROUTE (Real-time Object delivery over Unidirectional Transport) protocol.
 
-In the media field ROUTE is typically used for multicast ABR. Technically ROUTE allows to broadcast local filesystems. This is useful to transport a [DASH](https://github.com/gpac/gpac/wiki/DASH-Introduction) session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
+In the media field ROUTE is typically used for multicast ABR. Technically ROUTE allows to broadcast local file systems. This is useful to transport a [DASH](https://github.com/gpac/gpac/wiki/DASH-Introduction) session over any physical layers (e.g. broadcast (ATSC, DVB, ...), broadband (IP), or hybrid broadcast-broadband). ROUTE technologically inherits from [FLUTE](https://tools.ietf.org/html/rfc6726).
 
-Receiving ROUTE implies to dump the local filesystem described in the ROUTE session. GPAC allows to process this input, including (but not limited to) dumping the files on disk or exposing them through the GPAC embedded HTTP server. This behaviour of re-exposing the data using another protocol is commonly named "Gateway".
+Receiving ROUTE implies to dump the local file system described in the ROUTE session. GPAC allows to process this input, including (but not limited to) dumping the files on disk or exposing them through the GPAC embedded HTTP server. This behaviour of re-exposing the data using another protocol is commonly named "Gateway".
 
 Sending ROUTE means starting a ROUTE server. This server listens for input data that it will broadcast. It then exposes the data using the ROUTE protocol via a ROUTE URL (in GPAC: ```route://``` or ```atsc://```).
 
@@ -79,14 +79,14 @@ __Discussion__
 
 
 
-You can also repush to any output format supported by GPAC, not only DASH/HTTP. For example sending it as an MPEG-2 Transport Stream:
+You can also re-push to any output format supported by GPAC, not only DASH/HTTP. For example sending it as an MPEG-2 Transport Stream:
 
 ```
 gpac -i route://225.1.1.0:6000/ -o udp://225.1.1.10:1234/:ext=ts
 ```
 
 
-#### Repushing to any HTTP ingest/origin
+#### Pushing to any HTTP ingest/origin
 
 ```
 gpac -i route://225.1.1.0:6000 dashin:forward=file -o http://127.0.0.1:8080/live.mpd --hmode=push

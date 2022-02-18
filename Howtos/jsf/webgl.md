@@ -59,7 +59,7 @@ gl.resize(640, 480);
 You now have a working WebGL context to draw your content. There is no such thing as `requestAnimationFrame` in GPAC, so you either need to draw your content upon `filter.process` callback or post a given for your filter (using `filter.post_task`).
 
  
-# Outputing the framebuffer
+# Sending the framebuffer
 
 Once your scene is drawn, you will likely want to use the results for later processing or display. 
 
@@ -201,9 +201,9 @@ gl.bindTexture(gl.TEXTURE_2D, imageTexture);
 gl.uniform1i(imageSamplerUniformLocation, 0);
 ```
 
-In the above code, note the usage of `tx.nb_textures` : this allows fetching the underlying number of texture units used by the named texture, and properly setting up multitexturing.
+In the above code, note the usage of `tx.nb_textures` : this allows fetching the underlying number of texture units used by the named texture, and properly setting up multi-texturing.
 
-The core concept for dealing with NamedTexture is that the fragment shader sources must be set AFTER the texture is being setup (upload / texImage2D). Doing it before will result in an unmodifed fragment shader and missing uniforms.
+The core concept for dealing with NamedTexture is that the fragment shader sources must be set AFTER the texture is being setup (upload / texImage2D). Doing it before will result in an unmodified fragment shader and missing uniforms.
 
 To summarize, NamedTexture allows you to use existing glsl fragment shaders sources with any pixel format for your source, provided that:
 - you tag the texture with the name of the sampler2D you want to replace

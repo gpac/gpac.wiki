@@ -140,7 +140,7 @@ Options:
 * dash: DASH segmenter help  
 * split: split options help  
 * import: import options help  
-* encode: scene descrription encoding options help  
+* encode: scene description encoding options help  
 * meta: meta (HEIF, MPEG-21) handling options help  
 * extract: extraction options help  
 * dump: dump options help  

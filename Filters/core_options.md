@@ -28,7 +28,7 @@
 <a id="old-arch">__-old-arch__</a>: enable compatibility with pre-filters versions of GPAC  
 <a id="ntp-shift">__-ntp-shift__</a> (int): shift NTP clock by given amount in seconds  
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
-<a id="no-check">__-no-check__</a>: disable compliancy tests for inputs (ISOBMFF for now). This will likely result in random crashes  
+<a id="no-check">__-no-check__</a>: disable compliance tests for inputs (ISOBMFF for now). This will likely result in random crashes  
 <a id="unhandled-rejection">__-unhandled-rejection__</a>: dump unhandled promise rejections  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
@@ -36,7 +36,7 @@
 <a id="proxy-port">__-proxy-port__</a> (int, default: __80__): set HTTP proxy port  
 <a id="maxrate">__-maxrate__</a> (int): set max HTTP download rate in bits per sec. 0 means unlimited  
 <a id="no-cache">__-no-cache__</a>: disable HTTP caching  
-<a id="offline-cache">__-offline-cache__</a>: enable offline HTTP caching (no revalidation of existing resource in cache)  
+<a id="offline-cache">__-offline-cache__</a>: enable offline HTTP caching (no re-validation of existing resource in cache)  
 <a id="clean-cache">__-clean-cache__</a>: indicate if HTTP cache should be clean upon launch/exit  
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
 <a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
@@ -56,7 +56,7 @@
 <a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
-* fanout: disable blocking on fanout, unblocking the PID as soon as one of its destinations requires a packet  
+* fanout: disable blocking on fan-out, unblocking the PID as soon as one of its destinations requires a packet  
 * all: disable blocking  
   
 <a id="no-reg">__-no-reg__</a>: disable regulation (no sleep) in session  
@@ -68,7 +68,7 @@
 * flock: mutexes for queues even when no thread (debug mode)  
 * direct: no threads and direct dispatch of tasks whenever possible (debug mode)  
   
-<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] demux -> reframe -> decode -> encode -> reframe -> mux [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
+<a id="max-chain">__-max-chain__</a> (int, default: __6__): set maximum chain length when resolving filter links. Default value covers for _[ in -> ] dmx -> reframe -> decode -> encode -> reframe -> mx [ -> out]_. Filter chains loaded for adaptation (e.g. pixel format change) are loaded after the link resolution. Setting the value to 0 disables dynamic link resolution. You will have to specify the entire chain manually  
 <a id="max-sleep">__-max-sleep__</a> (int, default: __50__): set maximum sleep time slot in milliseconds when regulation is enabled  
 <a id="threads">__-threads__</a> (int): set N extra thread for the session. -1 means use all available cores  
 <a id="no-probe">__-no-probe__</a>: disable data probing on sources and relies on extension (faster load but more error-prone)  

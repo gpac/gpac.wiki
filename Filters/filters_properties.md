@@ -41,7 +41,7 @@ cmxc | color matrix coefficients, string or int value from ISO/IEC 23091-2
 ## Built-in properties for PIDs and packets, pixel formats and audio formats  
     
 Flags can be:  
-* D: droppable property, see [GSF mux](gsfmx) filter help for more info  
+* D: droppable property, see [GSF multiplexer](gsfmx) filter help for more info  
 * P: property applying to packet  
     
 Name | type | Flags | Description | 4CC    
@@ -53,7 +53,7 @@ ItemNumber | uint |  | Number (1-based) of image item in HEIF, in order of decla
 TrackNumber | uint |  | Number (1-based) of track in order of declaration in file | PIDX    
 ServiceID | uint | D | ID of parent service | PSID    
 ClockID | uint | D | ID of clock reference PID | CKID    
-DependencyID | uint |  | ID of layer dependended on | DPID    
+DependencyID | uint |  | ID of layer depended on | DPID    
 SubLayer | bool |  | PID is a sublayer of the stream depended on rather than an enhancement layer | DPSL    
 PlaybackMode | uint | D | Playback mode supported:  <br/>* 0: no time control  <br/>* 1: play/pause/seek,speed=1  <br/>* 2: play/pause/seek,speed>=0  <br/>* 3: play/pause/seek, reverse playback | PBKM    
 Scalable | bool |  | Scalable stream | SCAL    
@@ -191,10 +191,10 @@ AvgFrameSize | uint | D | Average size of frame in stream (ISOBMFF only, static 
 MaxTSDelta | uint | D | Maximum DTS delta between frames (ISOBMFF only, static property) | MTSD    
 MaxCTSOffset | uint | D | Maximum absolute CTS offset (ISOBMFF only, static property) | MCTO    
 ConstantDuration | uint | D | Constant duration of samples, 0 means variable duration (ISOBMFF only, static property) | SCTD    
-TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ITKT    
-TrexTemplate | mem | D | ISOBMFF serialized trex box for this PID - used by isomuxer to remux empty init segments | ITXT    
-STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF track | ISTD    
-MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID - used by isomuxer to re-inject specific boxes of input ISOBMFF moov | IMUD    
+TrackTemplate | mem | D | ISOBMFF serialized track box for this PID, without any sample info (empty stbl and empty dref) | ITKT    
+TrexTemplate | mem | D | ISOBMFF serialized trex box for this PID | ITXT    
+STSDTemplate | mem | D | ISOBMFF serialized sample description box (stsd entry) for this PID | ISTD    
+MovieUserData | mem | D | ISOBMFF serialized moov UDTA and other moov-level boxes (list) for this PID | IMUD    
 HandlerName | str | D | ISOBMFF track handler name | IHDL    
 TrackFlags | uint | D | ISOBMFF track header flags | ITKF    
 TrackMatrix | sintl | D | ISOBMFF track header matrix | ITKM    
@@ -207,7 +207,7 @@ PDur | lfrac | D | DASH Period duration - cf dasher help | PEDU
 Representation | str | D | ID of DASH representation | DRID    
 ASID | uint | D | ID of parent DASH AS | DAID    
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
-DashMode | uint | D | DASH mode to be used by muxer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
+DashMode | uint | D | DASH mode to be used by multiplexer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
 DashDur | frac | D | DASH target segment duration in seconds | DDUR    
 Role | strl | D | List of roles for this PID, where each role string can be a DASH role, a `URN:role-value` or any other string (this will throw a warning and use a custom URI for the role) | ROLE    
 PDesc | strl | D | List of descriptors for the DASH period containing this PID | PDES    
@@ -225,7 +225,7 @@ HLSMExt | strl | D | List of extensions to add to the master playlist for this P
 HLSVExt | strl | D | List of extensions to add to the variant playlist for this PID | HLVX    
 DCue | str | D | Name of a cue list file for this PID - see dasher help | DCUE    
 DSegs | uint | D | Number of DASH segments defined by the DASH cue info | DCNS    
-Codec | str | D | codec parameter string to force. If starting with '.', appended to ISOBMF code point; otherwise replace the codec string | CODS    
+Codec | str | D | codec parameter string to force. If starting with '.', appended to ISOBMFF code point; otherwise replace the codec string | CODS    
 SingleScale | bool | D | Movie header should use the media timescale of the first track added | DSTS    
 RequireReorder | bool | D | PID packets come from source with losses and reordering happening (UDP) | PUDP    
 Primary | bool | D | Primary item in ISOBMFF | PITM    
@@ -245,8 +245,8 @@ ChromaLoc | uint | D | Chroma location (see ISO/IEC 23001-8 / 23091-2) | CLOC
 ContentLightLevel | mem | D | Content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
 MasterDisplayColour | mem | D | Master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
 SrcMagic | luint | D | Magic number to store in the track, only used by importers | PSMG    
-MuxIndex | luint | D | Target track index in destination file, stored by lowest value first (not set by demuxers) | TIDX    
-NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used by TS muxer output) | NTSL    
+MuxIndex | luint | D | Target track index in destination file, stored by lowest value first (not set by demultiplexers) | TIDX    
+NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used by TS multiplexer output) | NTSL    
 MHAProfiles | uintl | D | List of compatible profiles for this MPEG-H Audio object | MHCP    
 FragStart | uint | DP | Packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | lfrac | DP | Start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
@@ -260,7 +260,7 @@ BufferLength | uint | D | Playout buffer in ms | PBPL
 MaxBuffer | uint | D | Maximum buffer occupancy in ms | PBMX    
 ReBuffer | uint | D | Rebuffer threshold in ms, 0 disable rebuffering | PBRE    
 ViewIdx | uint | D | View index for multiview (1 being left) | VIDX    
-FragURL | str | D | Fragment URL (without '#') of original URL (used by dash demux to set the property on media PIDs) | OFRA    
+FragURL | str | D | Fragment URL (without '#') of original URL (used by some filters to set the property on media PIDs) | OFRA    
 ROUTEIP | str | D | ROUTE session IP address | RSIP    
 ROUTEPort | uint | D | ROUTE session port number | RSPN    
 ROUTEName | str | D | Name (location) of raw file to advertise in ROUTE session | RSFN    

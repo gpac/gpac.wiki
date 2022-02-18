@@ -3,7 +3,7 @@
 
 # ISMACryp authoring
 
-In order to encrypt an MP4 file, MP4Box will need a specific file containing all cryptographic information, usually refered to as `drm_file` in MP4Box documentation. The command line is as follows:
+In order to encrypt an MP4 file, MP4Box will need a specific file containing all cryptographic information, usually referred to as `drm_file` in MP4Box documentation. The command line is as follows:
 
 ```
 MP4Box -crypt drm_file.xml movie.mp4 -out movie_encrypted.mp4
@@ -55,7 +55,7 @@ The following example shows how to encrypt a file with one track, using random e
 </GPACDRM>
 ```
 
-The following example shows how to encrypt a file with one track, without slective encryption, a KMS URI and no IPMP signaling.
+The following example shows how to encrypt a file with one track, without selective encryption, a KMS URI and no IPMP signaling.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" >

@@ -11,7 +11,7 @@ This filter handles SDP/RTSP/RTP input reading. It supports:
 - RTP direct url through `rtp://` protocol scheme  
 - RTSP session processing through `rtsp://` and `satip://` protocol schemes  
    
-The filter produces either media PIDs with unmultiplexed media frames, or file PIDs with multiplexed data (e.g. MPEG-2 TS).  
+The filter produces either PIDs with media frames, or file PIDs with multiplexed data (e.g. MPEG-2 TS).  
   
 
 # Options    
@@ -21,7 +21,7 @@ The filter produces either media PIDs with unmultiplexed media frames, or file P
 <a id="ifce">__ifce__</a> (str): default interface IP to use for multicast. If NULL, the default system interface will be used  
 <a id="ttl">__ttl__</a> (uint, default: _127_, minmax: 0-127): multicast TTL  
 <a id="reorder_len">__reorder_len__</a> (uint, default: _1000_): reorder length in packets  
-<a id="reorder_delay">__reorder_delay__</a> (uint, default: _50_): max delay in RTP reorderer, packets will be dispatched after that  
+<a id="reorder_delay">__reorder_delay__</a> (uint, default: _50_): max delay in RTP re-orderer, packets will be dispatched after that  
 <a id="block_size">__block_size__</a> (uint, default: _0x200000_): buffer size for RTP/UDP or RTSP when interleaved  
 <a id="disable_rtcp">__disable_rtcp__</a> (bool, default: _false_): disable RTCP reporting  
 <a id="nat_keepalive">__nat_keepalive__</a> (uint, default: _0_): delay in ms of NAT keepalive, disabled by default (except for SatIP, set to 30s by default)  
@@ -33,7 +33,7 @@ The filter produces either media PIDs with unmultiplexed media frames, or file P
 <a id="interleave">__interleave__</a> (bool, default: _false_): set RTP over RTSP  
 <a id="udp_timeout">__udp_timeout__</a> (uint, default: _10000_): default timeout before considering UDP is down  
 <a id="rtsp_timeout">__rtsp_timeout__</a> (uint, default: _3000_): default timeout before considering RTSP is down  
-<a id="rtcp_timeout">__rtcp_timeout__</a> (uint, default: _5000_): default timeout for RTCP traffic in ms. After this timeout, playback will start unsync. If 0 always wait for RTCP  
+<a id="rtcp_timeout">__rtcp_timeout__</a> (uint, default: _5000_): default timeout for RTCP traffic in ms. After this timeout, playback will start out of sync. If 0 always wait for RTCP  
 <a id="autortsp">__autortsp__</a> (bool, default: _true_): automatically reconfig RTSP interleaving if UDP timeout  
 <a id="first_packet_drop">__first_packet_drop__</a> (uint, default: _0_): set number of first RTP packet to drop (0 if no drop)  
 <a id="frequency_drop">__frequency_drop__</a> (uint, default: _0_): drop 1 out of N packet (0 disable dropping)  

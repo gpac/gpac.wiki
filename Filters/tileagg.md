@@ -6,7 +6,7 @@
 Register name used to load filter: __tileagg__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter reaggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in ISOBMFF) into a single HEVC stream.  
+This filter aggregates a set of split tiled HEVC streams (`hvt1` or `hvt2` in ISOBMFF) into a single HEVC stream.  
   
 
 # Options    

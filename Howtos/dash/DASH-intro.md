@@ -4,7 +4,7 @@
 
 GPAC has extended support for MPEG-DASH and HLS content generation and playback. 
 
-Basics concets and terminology of MPEG-DASH are explained [here](DASH-basics) and, and the same terms are usually used in GPAC for both DASH and HLS.
+Basics concepts and terminology of MPEG-DASH are explained [here](DASH-basics) and, and the same terms are usually used in GPAC for both DASH and HLS.
 
 For more information on content generation:
 - read MP4Box [DASH options](mp4box-dash-opts)
@@ -31,7 +31,7 @@ We recommend reading the [HTTP server](httpout) filter help, and looking at the 
 ## Content Playback
 GPAC comes with a various set of adaptation algorithms:
 - BBA0, BOLA, basic throughput (called `conventional` in the literature)
-- Customizable throughput-based (`gbuf`) and buffer-based (`grate`) algorithms
+- Custom throughput-based (`gbuf`) and buffer-based (`grate`) algorithms
 
 The algorithm can be replaced by your own algo in [JS](/jsdash) or [Python](python#custom-gpac-callbacks).
  

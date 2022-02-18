@@ -172,7 +172,7 @@ let brush = new evg.RadialGradient();
 brush.set_points(0.0, 0.0, 10.0, 10.0, 15.0, 15.0);
 brush.set_stop(0.0, 'red');
 brush.set_stopf(1.0, 0.0, 0.0, 1.0, 0.5);
-brush.mode = GF_GRADIENT_MODE_STREAD;
+brush.mode = GF_GRADIENT_MODE_SPREAD;
 ```
 or a linear gradient:
 
@@ -238,7 +238,7 @@ let text = new evg.Text();
 text.font = 'Times';
 text.fontsize = 20;
 text.align=GF_TEXT_ALIGN_CENTER;
-text.set_text(['My awsome text', 'Powered by GPAC 1.0']);
+text.set_text(['My awesome text', 'Powered by GPAC 1.0']);
 
 canvas.path = text;	
 canvas.fill(brush);

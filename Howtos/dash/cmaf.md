@@ -39,7 +39,7 @@ gpac -i source.mp4 -o live/manifest.mpd:cmaf=cmfc @1 -o live2/manifest.mpd:cmaf=
 
 Note that usage of CMAF packaging is independent of the DASH profile chosen. 
 
-# CMAF Muxing Validation status
+# CMAF Multiplexing Validation status
 
 _Note: Currently GPAC only ensures conformance of the container, not the codec level._
 

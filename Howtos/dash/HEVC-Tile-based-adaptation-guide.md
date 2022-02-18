@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » HEVC Tiling
 
 
-GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walkthrough on how to build and play such sequences.
+GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walk-through on how to build and play such sequences.
 
 # Content Preparation
 
@@ -62,7 +62,7 @@ MP4Box -dash 1000 -profile live -out dash_tiled.mpd video_tiled.mp4
 or with gpac:
 ```
 gpac -i video_tiled.mp4 -o dash_tiled.mpd
-#alternative version spliting tiles and tiling from raw bitstream in one pass
+#alternative version splitting tiles and tiling from raw bitstream in one pass
 gpac -i video_tiled.hvc tilesplit -o dash_tiled.mpd
 ```
 
@@ -125,13 +125,13 @@ gpac
  #setup a video rescaler for pixel format conversion (see below)
  ffsws:FID=S
   
- #first encoding at 1 mbps with tile spliter, forcing intra every second (see below)
+ #first encoding at 1 mbps with tile splitter, forcing intra every second (see below)
  enc:SID=S:c=libkvazaar:b=1m:fintra=1:rc @ tilesplit:FID=1
  
- #second encoding at 200 kbps with tile spliter, forcing intra every second (see below)
+ #second encoding at 200 kbps with tile splitter, forcing intra every second (see below)
  enc:SID=S:c=libkvazaar:b=200k:fintra=1:rc @ tilesplit:FID=2
 
- #dasher in dynamic mode, consuming only PIDs from tile spliters
+ #dasher in dynamic mode, consuming only PIDs from tile splitters
  -o live.mpd:SID=1,2:dmode=dynamic
 ```
 
@@ -147,14 +147,14 @@ In the above command, the `ffsws` filter is injected to make sure a single video
 As usual, the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](dash_low_latency), or even to a [ROUTE](route) session !
 
 __Warning__
-- You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to mutualize global options.
+- You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to use global options.
 - You MUST specify `rc` option for GOPs to be properly enforced in time, Kvazaar cannot currently close a GOP at any other place than its specified `period` option, it requires encoder reset. If you are sure no source frame drop will happen, you can omit `:rc:fintra=` and add `period=N` to Kvazaar options.
 
 
 
 # Content Playback
 
-In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH demuxer are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future.
+In HEVC tile-based adaptation, the files corresponding to the different tiles after the DASH reader are automatically reassembled using the [tileagg](tileagg) filter into a single HEVC bitstream fed to the decoder. This means that a single video object is exposed to the player. The current DASH implementation for tiles creates a single download instance for the complete tile set, queuing segment requests one after the other (no parallel download of tiles, hence no low latency). This might change in the future.
 
 
 In regular DASH+SRD mode (i.e., each video is an independently decodable stream), each video is exposed at the player and can be inspected independently in the GUI.
@@ -162,7 +162,7 @@ In regular DASH+SRD mode (i.e., each video is an independently decodable stream)
 
 ## 360 Video with HEVC tiling
 
-If you want to experiment with DASH adaptation for 360 video in GPAC, you will need to follow the above guide using an equi-rectangular projection video, and play the resulting MPD as follows:
+If you want to experiment with DASH adaptation for 360 video in GPAC, you will need to follow the above guide using an equirectangular projection video, and play the resulting MPD as follows:
 
 ```
 MP4Client [-gui] DASH_URL#VR

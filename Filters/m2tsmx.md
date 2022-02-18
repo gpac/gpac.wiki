@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS muxer
+[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# MPEG-2 TS muxer  
+# MPEG-2 TS multiplexer  
   
 Register name used to load filter: __m2tsmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -75,7 +75,7 @@ __Warning: multipliers (k,m,g) are not supported in TEMI options.__
 In DASH and HLS mode:  
 - the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
 - unless `nb_pack` is specified, 200 TS packets will be used as pack output in DASH mode.  
-- `pes_pack=none` is forced since some demuxers have issues with non-aligned ADTS PES.  
+- `pes_pack=none` is forced since some demultiplexers have issues with non-aligned ADTS PES.  
   
 The filter watches the property `FileNumber` on incoming packets to create new files, or new segments in DASH mode.  
   

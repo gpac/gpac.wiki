@@ -20,7 +20,7 @@ At the time being, only media importing and DASHing operations can be extended t
 
 It is possible to provide additional parameters to both source and destination during an import operations. Most MP4Box parameters are mapped to the filter engine and they have roughly the same names, but the opposite is not true (i.e. most options of the various filters in GPAC are not mapped as MP4Box options). 
 - source options are declared using `:sopt:` separator
-- muxer options are declared using `:dopt:` separator
+- multiplexer options are declared using `:dopt:` separator
  
 All regular MP4Box options must be given before any `sopt` or `dopt`.
 
@@ -37,7 +37,7 @@ MP4Box -add source.264 --blocksize=20k --maxchunk=1M -new file.mp4
 
 
 __Discussion__   
-Any option for sources can be used, see the general [filter documentation](filters_general). The importer works by using the [mp4 muxer](mp4mx) filter in sink mode using the file specified as output for MP4Box.
+Any option for sources can be used, see the general [filter documentation](filters_general). The importer works by using the [mp4 multiplexer](mp4mx) filter in sink mode using the file specified as output for MP4Box.
 The filter graph can be seen by using the `fgraph` option:
 
 ```
@@ -67,12 +67,12 @@ MP4Box -infon i source.mp4
 #grep AVC / eng / ... and decide if you want this track
 ```
 
-Thanks to the filter design and [link syntax](filters_general#expliciting-links-between-filters-link), you have a much simpler way to do this:
+Thanks to the filter design and [link syntax](filters_general#complex-links), you have a much simpler way to do this:
  
 ```
 MP4Box -add source.mp4:dopt:SID=#CodecID=avc,#Language=eng -new dest.mp4
 ```
-This will assign option `SID=....` to the destination filter (the file muxer). The SID syntax in this example will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination muxer. 
+This will assign option `SID=....` to the destination filter (the file multiplexer). The SID syntax in this example will instruct the filter session to only connect PIDs with property `CodecID=avc` or with property `Language=eng` to the destination multiplexer. 
 
 You can use any [property](filters_properties) defined in GPAC, and even check for multiple properties:
 

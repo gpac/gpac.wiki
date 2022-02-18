@@ -20,7 +20,7 @@ When video is generated, beep is synchronized to video at each exact second.
   
 If NTP injection is used, each video packet (but not audio ones) has a `SenderNTP` property set; if video is not used, each audio packet has a `SenderNTP` property set.  
   
-# Multistream generation  
+# Multiple output stream generation  
   
 More than one output size can be specified. This will result in multiple sources being generated, one per size.  
 A size can be specified more than once, resulting in packet references when [copy](#copy) is not set, or full copies otherwise.  

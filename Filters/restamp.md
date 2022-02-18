@@ -20,7 +20,7 @@ The specified [fps](#fps) can be either 0, positive or negative.
   - if [rawv=force](#rawv=force), input video stream is decoded and video frames are dropped/copied to match the new rate.  
   - if [rawv=dyn](#rawv=dyn), input video stream is decoded if not all-intra and video frames are dropped/copied to match the new rate.  
   
-_Note: frames are simply copied or droped with no motion compensation._  
+_Note: frames are simply copied or dropped with no motion compensation._  
   
 
 # Options    

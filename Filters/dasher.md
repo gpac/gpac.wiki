@@ -34,7 +34,7 @@ Example
 ```
 template=Great_$File$_$Width$
 ```  
-If input is `foo.mp4` with `640x360` video resulution, this will resolve in `Great_foo_640.mp4` for onDemand case.  
+If input is `foo.mp4` with `640x360` video resolution, this will resolve in `Great_foo_640.mp4` for onDemand case.  
   
 Standard DASH replacement strings:   
 * $Number[%%0Nd]$: replaced by the segment number, possibly prefixed with 0  
@@ -125,14 +125,14 @@ Example
 ```
 gpac -i null:#xlink=http://foo/bar.xml:#PStart=6 -i m.mp4 -o test.mpd
 ```  
-This will create an MPD with first a regular period, dashing ony 6s of content, then a remote one.  
+This will create an MPD with first a regular period, dashing only 6s of content, then a remote one.  
 Example
 ```
 gpac -i v1:#SRD=0x0x1280x360:#SRDRef=1280x720 -i v2:#SRD=0x360x1280x360 -o test.mpd
 ```  
 This will layout the `v2` below `v1` using a global SRD size of 1280x720.  
   
-The segmenter will create muxing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
+The segmenter will create multiplexing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
 For HLS, the output PID will deliver the master playlist __and__ the variant playlists.  
 The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
@@ -219,8 +219,9 @@ If the `DashCue` property of a PID equals `inband`, the PID will be segmented ac
 This feature is typically combined with a list of files as input:  
 Example
 ```
-gpac -i list.m3u:sigcues -o res/live.mpdThis will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.
+gpac -i list.m3u:sigcues -o res/live.mpd
 ```  
+This will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.  
   
 If the [cues](#cues) option equals `none`, the `DashCue` property of input PIDs will be ignored.  
   
@@ -287,18 +288,18 @@ If the DRM file uses `keyRoll=period`, this will generate:
 - second period clear  
 - third period crypted with another key  
   
-## Muxer development considerations  
-Output muxers allowing segmented output must obey the following:  
+## Multiplexer development considerations  
+Output multiplexers allowing segmented output must obey the following:  
 - inspect packet properties  
  * FileNumber: if set, indicate the start of a new DASH segment  
  * FileName: if set, indicate the file name. If not present, output shall be a single file. This is only set for packet carrying the `FileNumber` property, and only on one PID (usually the first) for multiplexed outputs  
  * IDXName: gives the optional index name. If not present, index shall be in the same file as dash segment. Only used for MPEG-2 TS for now  
  * EODS: property is set on packets with no payload and no timestamp to signal the end of a DASH segment. This is only used when stopping/resuming the segmentation process, in order to flush segments without dispatching an EOS (see [subdur](#subdur) )  
 - for each segment done, send a downstream event on the first connected PID signaling the size of the segment and the size of its index if any  
-- for muxers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
-- the following filter options are passed to muxers, which should declare them as arguments:  
- * noinit: disables output of init segment for the muxer (used to handle bitstream switching with single init in DASH)  
- * frag: indicates muxer shall use fragmented format (used for ISOBMFF mostly)  
+- for multiplexers with init data, send a downstream event signaling the size of the init and the size of the global index if any  
+- the following filter options are passed to multiplexers, which should declare them as arguments:  
+ * noinit: disables output of init segment for the multiplexer (used to handle bitstream switching with single init in DASH)  
+ * frag: indicates multiplexer shall use fragmented format (used for ISOBMFF mostly)  
  * subs_sidx=0: indicates an SIDX shall be generated - only added if not already specified by user  
  * xps_inband=all|no: indicates AVC/HEVC/... parameter sets shall be sent inband or out of band  
  * nofragdef: indicates fragment defaults should be set in each segment rather than in init segment  
@@ -306,7 +307,7 @@ Output muxers allowing segmented output must obey the following:
 The segmenter adds the following properties to the output PIDs:  
 * DashMode: identifies VoD (single file with global index) or regular DASH mode used by segmenter  
 * DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
-* LLHLS: identifies LLHLS is used; the muxer must send fragment size events back to the dasher, and set `LLHLSFragNum` on the first packet of each fragment  
+* LLHLS: identifies LLHLS is used; the multiplexer must send fragment size events back to the dasher, and set `LLHLSFragNum` on the first packet of each fragment  
   
 
 # Options    
@@ -429,7 +430,7 @@ The segmenter adds the following properties to the output PIDs:
 * comp: only generate the adaptation sets for all compatible profiles  
 * all: generate the adaptation set for the main profile and all compatible profiles  
   
-<a id="mname">__mname__</a> (str): output manifest name for ATSC3 muxing  
+<a id="mname">__mname__</a> (str): output manifest name for ATSC3 multiplexing  
 <a id="llhls">__llhls__</a> (enum, default: _off_): HLS low latency type  
 * off: do not use LL-HLS  
 * br: use LL-HLS with byte-range for segment parts, pointing to full segment (DASH-LL compatible)  

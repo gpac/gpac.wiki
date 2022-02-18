@@ -36,7 +36,7 @@ __WARNING__
 The [filter object](https://doxygen.gpac.io/interface_j_s_f_s_filter.html) exposed by this API different from the [JavaScript Filter](https://doxygen.gpac.io/group__jsf__grp.html) one: it cannot be used to create packets, PIDs and so on on a given filter.
 
 
-Due to the dynamic nature of a filter session (multithreading, dynamic filter chain configuration), getting a listing of filters should be done in exclusive mode:
+Due to the dynamic nature of a filter session (multi-threading, dynamic filter chain configuration), getting a listing of filters should be done in exclusive mode:
 ```
 session.lock_filters(true);
 let nb_filters = session.nb_filters;
@@ -240,7 +240,7 @@ f_evt.caption = "forced caption";
 session.fire_event(f_evt);
 ```
 
-The filter session can also be used to fire non-UI related events on filters. You must be extra carefull when using this, as this might trigger unwanted behavior in the chain. Typically:
+The filter session can also be used to fire non-UI related events on filters. You must be extra careful when using this, as this might trigger unwanted behavior in the chain. Typically:
 - upstream events (towards sink) should only be fired on source filters (nb_ipid = 0)
 - downstream events (towards source) should only be fired on sink filters (nb_opid = 0)
 

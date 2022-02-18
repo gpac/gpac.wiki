@@ -20,9 +20,9 @@ To select a desired media track from a source, a fragment identifier '#' can be 
     
 By default all imports are performed sequentially, and final interleaving is done at the end; this however requires a temporary file holding original ISOBMF file (if any) and added files before creating the final output. Since this can become quite large, it is possible to add media to a new file without temporary storage, using [-flat](mp4box-gen-opts/#flat) option, but this disables media interleaving.  
     
-If you wish to create an interleaved new file with no temporary storage, use the [-newfs](mp4box-gen-opts/#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on muxer input scheduling (each execution might lead to a slightly different result). Additionally in this mode:   
- - Some muxing options (marked with `X` below) will be activated for all inputs (e.g. it is not possible to import one AVC track with `xps_inband` and another without).  
- - Some muxing options (marked as `D` below) cannot be used as they require temporary storage for file edition.  
+If you wish to create an interleaved new file with no temporary storage, use the [-newfs](mp4box-gen-opts/#newfs) option. The interleaving might not be as precise as when using [-new](#new) since it is dependent on multiplexer input scheduling (each execution might lead to a slightly different result). Additionally in this mode:   
+ - Some multiplexing options (marked with `X` below) will be activated for all inputs (e.g. it is not possible to import one AVC track with `xps_inband` and another without).  
+ - Some multiplexing options (marked as `D` below) cannot be used as they require temporary storage for file edition.  
  - Usage of [-cat](#cat) is possible, but concatenated sources will not be interleaved in the output. If you wish to perform more complex cat/add operations without temp file, use a [playlist](flist).  
     
 Source URL can be any URL supported by GPAC, not limited to local files.  
@@ -171,7 +171,7 @@ __hdr__ (string):              `S` set HDR info on track (see [-hdr](mp4box-gen-
 __dv-profile__ (string):       `S` set the Dolby Vision profile on imported track  
 - Profile is an integer, or `none` to remove DV signaling  
 - Profile can be suffixed with compatibility ID, e.g. `5.hdr10`  
-- Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`, or interger value as per DV spec  
+- Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`, or integer value as per DV spec  
 - Profile can be prefixed with 'f' to force DV codec type signaling, e.g. `f8.2`  
   
 __fullrange__ (string):        `S` force the video fullrange type in VUI for the AVC|H264 content (value `yes`, `on` or `no`, `off`)  
@@ -199,7 +199,7 @@ __stats__,__-fstat__:          `C` print filter session stats after import
 __graph__,__-fgraph__:         `C` print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
 __dopt:[OPTS]__:               `X` set `OPTS` as additional arguments to [destination filter](mp4mx). OPTS can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
-__@f1[:args][@fN:args]__:      set a filter chain to insert before the muxer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). A `@@` separator starts a new chain (see DASH help). The last filter in each chain shall not have any ID specified  
+__@f1[:args][@fN:args]__:      set a filter chain to insert before the multiplexer. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](Filters). A `@@` separator starts a new chain (see DASH help). The last filter in each chain shall not have any ID specified  
   
 _Note: `sopt`, `dopt` and `@f` must be placed after all other options._  
 

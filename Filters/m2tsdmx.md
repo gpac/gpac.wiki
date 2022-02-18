@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS demuxer
+[**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# MPEG-2 TS demuxer  
+# MPEG-2 TS demultiplexer  
   
 Register name used to load filter: __m2tsdmx__  
 This filter may be automatically loaded during graph resolution.  

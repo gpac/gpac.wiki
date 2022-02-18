@@ -19,12 +19,12 @@ keyname=keyval
 ```
 Key names shall not contain `=` characters and shall be on a single line.
 
-It is possible to store a `keyval`on multiple lines using `@`character at the begining of the key value.
+It is possible to store a `keyval`on multiple lines using `@`character at the beginning of the key value.
 
 Example:
 ```
 [mysection]
-keyname=@some noce string
+keyname=@some nice string
 on two
 and three lines !
 ```
@@ -34,7 +34,7 @@ The configuration file is created by default when using a GPAC application.
 
 Please look at the [general configuration](core_config) , the  [core options](core_options) and at the [general filters](filters_general) documentations.
 
-Other than the core section and filters sections, the following sections are still defined in the new achitecture:
+Other than the core section and filters sections, the following sections are still defined in the new architecture:
 
 
 ## Section "General"
@@ -170,8 +170,8 @@ Available tools are:
 *   _core_ : libgpac core
 *   _coding_ : bitstream formats (audio, video, scene)
 *   _container_ : container formats (ISO File, MPEG-2 TS, AVI, ...)
-*   _network_ : network data exept RTP trafic
-*   _rtp_ : rtp, rtcp and rtsp trafic
+*   _network_ : network data except RTP traffc
+*   _rtp_ : rtp, rtcp and rtsp traffic
 *   _author_ : authoring tools (hint, import, export)
 *   _sync_ : terminal sync layer
 *   _codec_ : terminal codec messages
@@ -249,7 +249,7 @@ Specifies the directory of the last local file opened. Smartphone Windows only
 
 **Browser** \[value: _string_\]
 
-Specifies prefered browser for WWW anchors and scene graph viewing - Only used by Osmo4/wxWidgets.
+Specifies preferred browser for WWW anchors and scene graph viewing - Only used by Osmo4/wxWidgets.
 
 ### Section "RecentFiles"
 
@@ -261,23 +261,23 @@ The "Systems" section of the config file holds all configuration options for the
 
 **LanguageName** \[value: _string_\]
 
-Specifies the user prefered language in readable english. This is used to select streams in case of alternate content in an audio object.
+Specifies the user preferred language in readable english. This is used to select streams in case of alternate content in an audio object.
 
 **Language3CC** \[value: _3-char code from ISO 639-2_\]
 
-Specifies the user prefered language as expressed in ISO 639-2. This is used to select streams in case of alternate content in an audio object.
+Specifies the user preferred language as expressed in ISO 639-2. This is used to select streams in case of alternate content in an audio object.
 
 **Language2CC** \[value: _2-char code from ISO 639-1_\]
 
-Specifies the user prefered language as expressed in ISO 639-1. This is used to select streams in case of alternate content in an audio object.
+Specifies the user preferred language as expressed in ISO 639-1. This is used to select streams in case of alternate content in an audio object.
 
 **DrawLateFrames** \[value: _"yes" "no"_\]
 
-If set, late frames will still be drawn. If not set, the late frames are droped (or executed for systems decoders) untill the decoder output is back in sync. This is by default on to keep better testing heavy content or slow renderers, but should be set to off when needing a better sync or monitoring skipped frames.
+If set, late frames will still be drawn. If not set, the late frames are dropped (or executed for systems decoders) until the decoder output is back in sync. This is by default on to keep better testing heavy content or slow renderers, but should be set to off when needing a better sync or monitoring skipped frames.
 
 **ForceSingleClock** \[value: _"yes" "no"_\]
 
-One big problem with MP4 files is that the notion of "duration" has been unclear for a long time, and most content available (audio-video files) specifiy a wrong BIFS duration. In such a case the movie cannot be controled/seeked into. Another problem with ISMA streaming is that BIFS/OD don't use the same clock as audio/video, thus seeking the main timeline does not seek AV media. Setting the ForceSingleClock will handle both cases by using a single timeline for all media streams and setting the duration to the one of the longest stream.
+One big problem with MP4 files is that the notion of "duration" has been unclear for a long time, and most content available (audio-video files) specify a wrong BIFS duration. In such a case the movie cannot be controlled nor seek into. Another problem with ISMA streaming is that BIFS/OD don't use the same clock as audio/video, thus seeking the main timeline does not seek AV media. Setting the ForceSingleClock will handle both cases by using a single timeline for all media streams and setting the duration to the one of the longest stream.
 
 **ThreadingPolicy** \[value: _"Free" "Single" "Multi"_\]
 
@@ -297,7 +297,7 @@ Specifies whether modules should be unloaded if not used or not. Default: "yes".
 
 **ResyncLateClock** \[value: _unsigned integer_\]
 
-Specifies the threshold after which late clocks are resynchronized to timestamps for OCR streams. By default, no threashold (0) is used and clocks are never resynchronized. This allows to resync clocks to the media owning the clock when the decoding is really too slow, and should only be used for debugging purposes.
+Specifies the threshold after which late clocks are re-synchronized to timestamps for OCR streams. By default, no threshold (0) is used and clocks are never re-synchronized. This allows to resync clocks to the media owning the clock when the decoding is really too slow, and should only be used for debugging purposes.
 
 **NoVisualThread** \[value: _"yes" "no"_\]
 
@@ -309,7 +309,7 @@ Specifies which module to use by default for audio/video/image decoding. The str
 
 **codec\__XX_\__XX_** \[value: _string_\]
 
-Allows to specify default media module (audio/video) per stream type and object type. This is usefull if you have more than one decoder for a given type (ex, XviD and FFMPEG for MPEG-4 visual SP). The syntax is:
+Allows to specify default media module (audio/video) per stream type and object type. This is useful if you have more than one decoder for a given type (ex, XviD and FFMPEG for MPEG-4 visual SP). The syntax is:
 codec\__AA_\__BB_\=_modulename_
 where _AA_ is the hexadecimal MPEG-4 streamType value for the codec (04=visual, 05=audio) and _BB_ is the hexadecimal MPEG-4 objectTypeIndication of the media (0x20 = MPEG-4 video, 0x40=MPEG-4 Audio, ...). The string is the name of the module to be used (same considerations as other modules, cf introduction).
 
@@ -343,19 +343,19 @@ Forces the scene to resize to the biggest bitmap available if no size info is gi
 
 **StressMode** \[value: _"yes" "no"_\]
 
-Specifies that the renderer runs in worst case scenario, recomputing display lists and reloading textures (sending them to graphics card) at each frame even when no change has occured.
+Specifies that the renderer runs in worst case scenario, recomputing display lists and reloading textures (sending them to graphics card) at each frame even when no change has occurred.
 
 **BoundingVolume** \[value: _"None" "Box" "AABB"_\]
 
 Specifies whether the bounding volume of an object shall be drawn or not. Note that the 2D renderer only uses rectangles as bounding volumes. The "AABB" value is used by the 3D renderer only, and specifies the object bounding-box tree shall be drawn.
 
-**ColorKey** \[value: _unsigned hexadecimal integer, formated as AARRGGBB_\]
+**ColorKey** \[value: _unsigned hexadecimal integer, formatted as AARRGGBB_\]
 
 Specifies the color key to use for windowless rendering. GPAC currently doesn't support true alpha blitting to desktop due to limitations in most windowing toolkit, it therefore uses color keying mechanism. The alpha part of the key is used for global transparency of GPAC's output, if supported.
 
-**BackColor** \[value: _unsigned hexadecimal integer, formated as AARRGGBB_\]
+**BackColor** \[value: _unsigned hexadecimal integer, formatted as AARRGGBB_\]
 
-Specifies the background color to use when displaying transparent images or video with no scene compoistion instructions.
+Specifies the background color to use when displaying transparent images or video with no scene composition instructions.
 
 **DrawMode** \[value: _"immediate" "defer" "defer-debug"_\]
 
@@ -375,7 +375,7 @@ Allows video textures to be build directly from video decoder internal buffers. 
 
 **ForceOpenGL** \[value: _"always", "disable", "hybrid", "raster"_\]
 
-Specifies that 2D rendering will be performed by OpenGL rather than raster 2D. This will involve polygon tesselation which may not be supported on all platforms, and 2D graphics will not loo as nice as 2D mode. The hybrid mode performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all textures. The raster mode only uses OpenGL for pixel IO but does not perform polygin fill (no tesselation) (slow, mainly for test purposes).
+Specifies that 2D rendering will be performed by OpenGL rather than raster 2D. This will involve polygon tesselation which may not be supported on all platforms, and 2D graphics will not loo as nice as 2D mode. The hybrid mode performs software drawing of 2D graphics with no textures (better quality) and uses OpenGL for all textures. The raster mode only uses OpenGL for pixel IO but does not perform polygon fill (no tesselation) (slow, mainly for test purposes).
 
 **EnablePBO** \[value: _"yes", "no"_\]
 
@@ -504,7 +504,7 @@ Specifies the driver to use for audio rendering. This driver cannot be reloaded 
 
 **ForceConfig** \[value: _"yes" "no"_\]
 
-Forces a given sound card configuration to be used. If not set the sound card will be setup to use 2 audio buffers of 1024 samples each. This may not work properly on some audio cards due to hardware latency, therefore forcing the config may be very usefull.
+Forces a given sound card configuration to be used. If not set the sound card will be setup to use 2 audio buffers of 1024 samples each. This may not work properly on some audio cards due to hardware latency, therefore forcing the config may be very useful.
 
 **NumBuffers** \[value: _positive integer, 0 forbidden_\]
 
@@ -520,7 +520,7 @@ Disables audio resynchronization: audio data is never dropped but may get out of
 
 **DisableMultiChannel** \[value: _"yes" "no"_\]
 
-Disables audio multichannel output and always downmix to stereo. This may be usefull if the multichannel output behaves weirdly.
+Disables audio multichannel output and always downmix to stereo. This may be useful if the multichannel output behaves weirdly.
 
 **DisableNotification** \[value: _"yes" "no"_\]
 
@@ -593,7 +593,7 @@ Specifies the number of bits for the depth buffer. Default is 16.
 Specifies the type of OpenGL offscreen rendering in X11. Default mode is "Pixmap".
 
 *   _"Window"_: A hidden window is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work.
-*   _"VisibleWindow"_: A visible window is used to perform offscreen rendering. This can be usefull while debugging.
+*   _"VisibleWindow"_: A visible window is used to perform offscreen rendering. This can be useful while debugging.
 *   _"Pixmap"_: An X11 Pixmap is used to perform offscreen rendering. Depending on your video driver and X11 configuration, this may not work and can even crash the player.
 
 
@@ -608,7 +608,7 @@ Specifies if network manager shall reconnect a scene if UDP is not present.
 
 **DataTimeout** \[value: _positive integer_\]
 
-Specifies timeout in ms befor initial media buffering aborts. Default terminal value is 20000 (20 seconds).
+Specifies timeout in ms before initial media buffering aborts. Default terminal value is 20000 (20 seconds).
 
 **UDPNotAvailable** \[value: _"yes" "no"_\]
 
@@ -616,7 +616,7 @@ Specifies if UDP traffic is not available. This is automatically set by GPAC if 
 
 **UDPTimeout** \[value: _positive integer_\]
 
-Specifies timeout in ms for initial UDP detection. Once a UDP packet is recieved the timeout is ignored.
+Specifies timeout in ms for initial UDP detection. Once a UDP packet is received the timeout is ignored.
 
 **BufferLength** \[value: _positive integer_\]
 
@@ -624,7 +624,7 @@ Specifies the length of the decoding buffer in milliseconds. The client will wai
 
 **RebufferLength** \[value: _positive integer_\]
 
-Specifies rebuffering length of the decoding buffer in milliseconds. Whenever the decoding buffer fullness is less than this value, the object clock is paused and the stream rebuffered till BufferLength. Therefore a value of 0 means no rebuffering. A module may decide to use a different value based on protocol and network jitters.
+Specifies rebuffering length of the decoding buffer in milliseconds. Whenever the decoding buffer fullness is less than this value, the object clock is paused and the stream re-buffered till BufferLength. Therefore a value of 0 means no rebuffering. A module may decide to use a different value based on protocol and network jitters.
 
 **BufferMaxOccupancy** \[value: _positive integer_\]
 
@@ -674,7 +674,7 @@ _Note:_ The freetype module will scan the entire sub-directories for fonts.
 **FontFixed** \[value: _string_\]}: specifies default fixed font.
 
 _Note:_
-The FreeType module uses this section to cache familly names to font file name associations.
+The FreeType module uses this section to cache family names to font file name associations.
 
 ### Section "Downloader"
 
@@ -712,7 +712,7 @@ If set to yes, ignores invalid certificates and process anyway. Default is no.
 
 ### Section "HTTPProxy"
 
-The "HTTPProxy" section of the config file holds configuration option for HTTP proxy adressing. Currently only one proxy can be enabled, and no URI selection is done.
+The "HTTPProxy" section of the config file holds configuration option for HTTP proxy addressing. Currently only one proxy can be enabled, and no URI selection is done.
 
 **Enabled** \[value: _"yes" "no"_\]
 
@@ -766,11 +766,11 @@ Indicates the TTL to use when the client initiates the multicast. Default value 
 
 **FirstPacketDrop** \[value: _positive integer_\]
 
-Specifies the sequence number of the first RTP packet to be droped - 0 means no packet drop. Used for packet drop simulation tests.
+Specifies the sequence number of the first RTP packet to be dropped - 0 means no packet drop. Used for packet drop simulation tests.
 
 **PacketDropFrequency** \[value: _positive integer_\]
 
-Specifies the frequency at which SL packets are droped. If value is 20, one packet every 20 recieved packets will be droped. Used for packet drop simulation tests.
+Specifies the frequency at which SL packets are dropped. If value is 20, one packet every 20 received packets will be dropped. Used for packet drop simulation tests.
 
 
 
@@ -779,7 +779,7 @@ Specifies the frequency at which SL packets are droped. If value is 20, one pack
 This section is used to keep MIME types and file associations for GPAC modules.
 The format of the key is:
 _mimeType_\=**"**fileExt1 filexExt2 .. filexExtN**"** **"**MimeType description**"** ModuleName
-The description is used for GUI purposes (open file dialogs). You may modify the file extension list to support your own extensions. MIME Type is always checked when processing a remote ressource (e.g. http file) in order to load the appropriated modules. If MIME type is not available, provided extensions are first checked, then all input modules are queried.
+The description is used for GUI purposes (open file dialog). You may modify the file extension list to support your own extensions. MIME Type is always checked when processing a remote resource (e.g. http file) in order to load the appropriated modules. If MIME type is not available, provided extensions are first checked, then all input modules are queried.
 
 
 
@@ -797,7 +797,7 @@ Specifies the base name for recorded files. If not present in configuration file
 
 **KeepExistingFiles** \[value: _"yes" "no"_\]
 
-Specifies if cached files with same name should be kept or not. If not, an integer number is added to the cached file name, the higest number for the latest file.
+Specifies if cached files with same name should be kept or not. If not, an integer number is added to the cached file name, the highest number for the latest file.
 
 
 
@@ -839,21 +839,21 @@ Specifies whether the decoder should run in its own thread or not.
 
 ### Section "FFMPEG"
 
-The "FFMPEG" section of the config file holds all configuration options for the FFMPEG demuxer and decoder.
+The "FFMPEG" section of the config file holds all configuration options for the FFMPEG demultiplexer and decoder.
 
 **DataBufferMS** \[value: _positive integer_\]
 
-Specifies the amount of video/audio data (in milliseconds) to be bufferer before starting decoding. For developpers only.
+Specifies the amount of video/audio data (in milliseconds) to be buffered before starting decoding. For developers only.
 
 **IOBufferSize** \[value: _positive integer_\]
 
-Specifies the size (in bytes) of the buffer used to fecth data from network (http playback only). Default size is 8192 bytes.
+Specifies the size (in bytes) of the buffer used to fetch data from network (http playback only). Default size is 8192 bytes.
 
 
 
 ### Section "ISOReader"
 
-The "ISOReader" section of the config file holds all configuration options for the ISO Media File demuxer.
+The "ISOReader" section of the config file holds all configuration options for the ISO Media File demultiplexer.
 
 **IgnoreMPEG-4ForBrands** \[value: _Full 4CC or 4CC pattern (abc\* ab\*)_\]
 
@@ -867,7 +867,7 @@ The "DVB" section of the config file holds all configuration options for DVB pla
 
 **ChannelsFile** \[value: _Absolute file path_\]
 
-Specifies the DVB channels configuration file as produced by dvbtools' scan util.
+Specifies the DVB channels configuration file as produced by dvbtools' scan tools.
 
 
 
@@ -939,15 +939,15 @@ Plays only the adaptation set indicated by its index in the MPD. If index is neg
 
 **TimeBetween404** \[value: _unsigned integer_\]
 
-Sets how many millisconds to wait between two 404 on the same segment. Default is 500.
+Sets how many milliseconds to wait between two 404 on the same segment. Default is 500.
 
 **SegmentExpirationThreshold** \[value: _unsigned integer_\]
 
-Sets how many millisconds to wait after the segment AvailabilityEndDate before considering the segment lost. Default is 100.
+Sets how many milliseconds to wait after the segment AvailabilityEndDate before considering the segment lost. Default is 100.
 
 **ThreadedDownload** \[value: _yes no_\]
 
-Enables threade download of media segments. When low latency mode is used, this option is forced to yes. Default is no.
+Enables threaded download of media segments. When low latency mode is used, this option is forced to yes. Default is no.
 
 **SpeedAdaptation** \[value: _yes no_\]
 
@@ -965,7 +965,7 @@ If yes, switching targets to the closest bandwidth fitting the available downloa
 
 Selects how bitrate is shared across tiles of a video:
 
-*   none: bitrate is shared equaly accross all tiles (default).
+*   none: bitrate is shared equally across all tiles (default).
 *   rows: bitrate decreases for each row of tiles starting from the top, same rate for each tile on the row.
 *   reverseRows: bitrate decreases for each row of tiles starting from the bottom, same rate for each tile on the row.
 *   middleRows: bitrate decreased for top and bottom rows only, same rate for each tile on the row.
@@ -1009,7 +1009,7 @@ Specifies whether the text shall be drawn with a black thin outline or not.
 
 ### Section "Shortcuts"
 
-The "Shortcuts" section of the config file holds all shortcuts in GPAC. You can define a shorcut for an action as:
+The "Shortcuts" section of the config file holds all shortcuts in GPAC. You can define a shortcut for an action as:
 'action'='keyname' or 'action'='ctrl+keyname' or 'action'='alt+keyname' or "='action'='ctrl+alt+keyname'
 Shift is not supported as a key modifier, and case is insensitive. Currently defined actions are as follows:
 
@@ -1140,7 +1140,7 @@ The "RAWVideo" section of the config file holds configuration options for Raw vi
 
 **RawOutput** \[value: _"null" or any string_\]
 
-If set to _null_ string, the raw output does nothing (no bliting calls, no backbuffer) - used for bench mode only.
+If set to _null_ string, the raw output does nothing (no blit calls, no backbuffer) - used for bench mode only.
 
 **PixelFormat** \[value: _555, 565, rgb, bgr, rgb32, bgr32, rgba, argb_\]
 
@@ -1160,8 +1160,8 @@ Disables hardware decoder to opengl transfer on GPU (and forces GPU->CPU->GPU me
 
 **UnloadInactive** \[value: _no, destroy, reuse_\]
 
-Enables unloading inactive decoders to free GPU resources (usefull for tiling VR). _no_ disables unloading, _destroy_ kills the decoder, _reuse_ reassigns the HW decoder to another object (still buggy). Default is no.
+Enables unloading inactive decoders to free GPU resources (useful for tiling VR). _no_ disables unloading, _destroy_ kills the decoder, _reuse_ reassigns the HW decoder to another object (still buggy). Default is no.
 
 **PreferMode** \[value: _cuvid, dxva, cuda_\]
 
-Sets prefered mode for harware decoder. cuda should only be used for MPEG-1 and MPEG-2 video. Default is cuvid.
+Sets preferred mode for hardware decoder. cuda should only be used for MPEG-1 and MPEG-2 video. Default is cuvid.
