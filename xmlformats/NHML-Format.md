@@ -12,7 +12,6 @@ The root element of an NHML file is the `NHNTStream` element, containing zero o
 
 The `NHNTStream`, `NHNTSample`,`SAI` and `P` elements may use child [bitstream constructors](XML-Binary), allow assembling bytes and files as needed to construct the desired data.
 
-
 ## Syntax Overview
 
 The following shows the different elements defined in NHML.
@@ -188,7 +187,10 @@ If an `NHNTSample` has the same decode time than the previous `NHNTSample`, it i
 *   `compress` : DIMS compress flag. Value type: boolean. Default Value: `no`.
 
 A `NHNTSample` can use [XML bitstream constructors](XML-Binary) in its children. If it does, the sample data (if any) is extended with the result of the binarized XML of the children if no `Media` child is present, or with the result of the binarized XML of the `Media` child.
+
 The `Media` wrapping is required when combining both  XML construction for sample data and `SAI` children.
+
+__WARNING Support for `Media` wrapping requires GPAC 2.0 or above.__
 
 ## SubSamples
 ### Overview
@@ -198,6 +200,8 @@ The `SubSamples` element is used to give subsample information for the parent sa
 A `SubSamples` element contains one or more `SubSample` element.
 
 __WARNING Only the first `SubSamples` element in an `NHNTSample` is parsed at the current time.__
+
+__WARNING Support for `SubSamples` requires GPAC 2.0 or above.__
 
 ### Defined Attributes for `SubSamples` element
 *   `flags` : flags for the subsample box, default is 0
@@ -223,6 +227,8 @@ Auxiliary information will be tanslated by the ISOBMFF multiplexer as:
 An `SAI` element can be a reference to another `SAI` element, in which case the data is generated from the reference element. This avoids repeating the structure when reused (sample groups).
 
 Several `SAI` can be specified for different auxiliary types.
+
+__WARNING Support for `SAI` requires GPAC 2.0 or above.__
 
 ### Defined Attributes
 
@@ -261,6 +267,7 @@ The element is a list of `P` elements. Each `P` element can be a regular propert
 For `NHNTStream` element, the first `Properties` child element declared before the first `NHNTSample` element is used, if any.
 For `NHNTSample` element, the first `Properties` child element  is used, if any.
 
+__WARNING Support for `Properties` requires GPAC 2.0 or above.__
 
 ### Defined Attributes for Properties
 
@@ -310,3 +317,4 @@ If  `Properties`element is needed, it must be set as a child of the  `NHNTReconf
 </NHNTReconfig>
 ```
 
+__WARNING Support for `NHNTReconfig` requires GPAC 2.0 or above.__
