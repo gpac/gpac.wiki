@@ -488,6 +488,7 @@ vvc,266,h266 | VVC Video
 vvs1 | VVC Subpicture Video    
 usac,xheaac | xHEAAC / USAC Audio    
 v210 | v210 YUV 422 10 bits    
+ffv1 | FFMPEG Video Codec 1    
 
 # CICP code points for audio channel layout  
   

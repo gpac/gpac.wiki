@@ -3,7 +3,7 @@
 
 # Overview
 
-As of GPAC 1.1, MP4Box supports in-place editing of MP4 files.
+As of GPAC 2.0, MP4Box supports in-place editing of MP4 files.
 
 In-place editing is used whenever the following conditions are true:
 - the media data has not been modified during the edit operations

@@ -12,6 +12,10 @@ Unlike other multiplexing filters in GPAC, this filter is a sink filter and does
 The filter can however use template names for its output, using the first input PID to resolve the final name.  
 The filter watches the property `FileNumber` on incoming packets to create new files.  
   
+The filter will look for property `AVIType` set on the input stream.  
+The value can either be a 4CC or a string, indicating the mux format for the PID.  
+If the string is prefixed with `+` and the decoder configuration is present and formatted as an ISOBMFF box, the box header will be removed.  
+  
 
 # Options    
   

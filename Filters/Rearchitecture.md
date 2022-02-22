@@ -204,7 +204,7 @@ For example, this will produce a dash session using a single source and two qual
 
 ```gpac -i source.avc:FID=1 ffsws:osize=512x512:SID=1 @ ffenc:c=avc:fintra=1:FID=EV1 ffsws:osize=256x256:SID=1 @ ffenc:c=avc:fintra=1:FID=EV2 -o file.mpd:profile=live:SID=EV1,EV2```
 
-or using GPAC 1.1-DEV implicit linking:
+or using GPAC 2.0 implicit linking:
 
 ```gpac -i source ffsws:osize=512x512 c=avc:fintra=1 @@ ffsws:osize=256x256 c=avc:fintra=1 -o dash/file.mpd -graph```
   

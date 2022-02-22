@@ -38,5 +38,5 @@ Additional resources
 
 
 ***The documentation in this wiki applies to latest GPAC master. 
-  The HowTos also assume GPAC 0.9.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.***
+  The HowTos also assume GPAC 2.0 or above, but some info (especially regarding MP4Box) might be valid for older versions of GPAC.***
 

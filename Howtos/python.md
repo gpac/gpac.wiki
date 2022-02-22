@@ -13,7 +13,7 @@ You can also have a look at the  [python scripts](https://github.com/gpac/testsu
 
 __Warning__
 
-GPAC Python bindings are only available starting from GPAC 1.1-DEV.
+GPAC Python bindings are only available starting from GPAC 2.0.
 
 # Before you begin
    

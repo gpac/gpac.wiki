@@ -12,7 +12,7 @@ The GPAC Node API is [documented here](https://doxygen.gpac.io/group__nodejs__gr
 You can also have a look at the  [test script](https://github.com/gpac/gpac/tree/master/share/nodejs/) in the GPAC repository.
 
 
-__Warning GPAC NodeJS bindings are only available starting from GPAC 1.1-DEV.__
+__Warning GPAC NodeJS bindings are only available starting from GPAC 2.0.__
 
 # Before you begin
    

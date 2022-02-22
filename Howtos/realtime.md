@@ -17,7 +17,7 @@ GPAC comes with the [reframer](reframer) filter, in charge of forcing a de-multi
 ## Foreword
 
 The reframer usually produces output PIDs with the same configuration as input PIDs. This means that you must take care of graph connection when setting up your filter chain.
-This is true for GPAC prior to 1.1-DEV or when using complete mode linking [-cl](gpac_general#cl), see [linking documentation](filters_general#filter-linking-link).
+This is true for GPAC prior to 2.0 or when using complete mode linking [-cl](gpac_general#cl), see [linking documentation](filters_general#filter-linking-link).
 ```
 gpac [-cl] -i source.mp4 reframer -o dest.mp4 -graph
 ```
@@ -37,7 +37,9 @@ You need to specify a link between reframer and output, so that the output does 
 gpac [-cl] -i source.mp4 reframer @ -o dest.mp4 -graph
 gpac [-cl] -i source.mp4 reframer:FID=1 -o dest.mp4:SID=1 -graph
 ```
-Or use implicit linking mode of GPAC-1.1-DEV:
+
+
+This is no longer needed for implicit linking mode (default one) of GPAC-2.0:
 ```
 gpac -i source.mp4 reframer -o dest.mp4 -graph
 ```

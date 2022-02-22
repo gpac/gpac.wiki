@@ -6,7 +6,7 @@ The multimedia packager available in GPAC is called MP4Box. It is mostly designe
 
 For detailed information on MP4Box options, check this wiki and `MP4Box -h`.
 
-The command-line documentation available in this subsection is based on GPAC 1.1-DEV, and is automatically generated from the source tree on a daily basis.
+The command-line documentation available in this subsection is based on GPAC 2.0, and is automatically generated from the source tree on a daily basis.
 
 In short, MP4Box can be used for:
 

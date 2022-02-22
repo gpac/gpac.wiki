@@ -96,6 +96,13 @@ The property `grp_EMSG` consists in one or more `EventMessageBox` as defined in 
 # Notes  
   
 The filter watches the property `FileNumber` on incoming packets to create new files (regular mode) or new segments (DASH mode).  
+    
+The filter watches the property `DSIWrap` (4CC as int or string) on incoming PID to wrap decoder configuration in a box of given type (unknonw wraping)  
+Example
+```
+-i unkn.mkv:#ISOMSubtype=VIUK:#DSIWrap=cfgv -o t.mp4
+```  
+This will wrap the uknown stream using `VIUK` code point in `stsd` and wrap any decoder configuration data in a `cfgv` box.  
   
 
 # Options    

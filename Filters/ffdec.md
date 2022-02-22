@@ -13,8 +13,23 @@ To list all supported decoders for your GPAC build, use `gpac -h ffdec:*`.
 Options can be passed from prompt using `--OPT=VAL`  
 The default threading mode is to let libavcodec decide how many threads to use. To enforce single thread, use `--threads=1`  
   
+# Codec Map  
+  
+The [ffcmap](#ffcmap) option allows specifying FFMPEG codecs for codecs not supported by GPAC.  
+Each entry in the list is formated as `GID@name` or `GID@+name`, with:  
+* GID: 4CC or 32 bit identifier of codec ID, as indicated by `gpac -i source inspect:full`  
+* name: FFMPEG codec name  
+* `+': is set and extra data is set and formatted as an ISOBMFF box, removes box header  
+  
+Example
+```
+gpac -i source --ffcmap=BKV1@binkvideo vout
+```  
+This will map an ISOBMFF track declared with coding type `BKV1` to binkvideo.  
+  
 
 # Options    
   
+<a id="ffcmap">__ffcmap__</a> (strl): codec map  
 <a id="*">__*__</a> (str):     any possible options defined for AVCodecContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`  
   

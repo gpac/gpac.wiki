@@ -78,6 +78,8 @@ In DASH and HLS mode:
 - `pes_pack=none` is forced since some demultiplexers have issues with non-aligned ADTS PES.  
   
 The filter watches the property `FileNumber` on incoming packets to create new files, or new segments in DASH mode.  
+The filter will look for property `M2TSRA` set on the input stream.  
+The value can either be a 4CC or a string, indicating the MP2G-2 TS Registration tag for unknwon media types.  
   
 
 # Options    

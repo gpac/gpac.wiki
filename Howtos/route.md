@@ -31,8 +31,6 @@ gpac -i https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource
 _Note_
 If your session is ATSC-compliant, replace ```route://``` by ```atsc://```.  Additional options are available in this mode, in particular multiple services and US versus Korean flavour, as [described here](routeout#atsc-30-mode).
 
-_Note_
-Older version of the [dashin](dashin) filter used `:filemode` instead of the [forward](dashin#forward) option; this is still supported in the current code, but we strongly encourage to update your scripts as it might get deprecated when releasing GPAC 1.1.
 
 
 ### Enabling low latency

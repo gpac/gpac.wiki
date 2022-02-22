@@ -35,7 +35,7 @@ GPAC comes with a various set of adaptation algorithms:
 
 The algorithm can be replaced by your own algo in [JS](/jsdash) or [Python](python#custom-gpac-callbacks).
  
-Low-Latency DASH, and HLS starting from GPAC 1.1,  streaming is supported. 
+Low-Latency DASH streaming is supported, and LL-HLS is supported starting from GPAC 2.0. 
 
 As usual in GPAC, accessing a DASH/HLS session is not reserved for playback, it can be used to feed a media pipeline for other tasks such as transcoding, encryption, recording, etc... See [this howto](HAS-advanced) for more information.
 

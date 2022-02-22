@@ -238,7 +238,7 @@ let text = new evg.Text();
 text.font = 'Times';
 text.fontsize = 20;
 text.align=GF_TEXT_ALIGN_CENTER;
-text.set_text(['My awesome text', 'Powered by GPAC 1.0']);
+text.set_text(['My awesome text', 'Powered by GPAC']);
 
 canvas.path = text;	
 canvas.fill(brush);
