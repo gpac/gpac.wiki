@@ -642,6 +642,16 @@ Picture in picture video with alpha (source2 can be an image) :
 ]
 ```
 
+Picture in picture video with shape and alpha (source2 can be an image) :
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5, "shape": "ellipse"}
+]
+```
+
 Moving picture in picture video with animated alpha:
 ```
 [
