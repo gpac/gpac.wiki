@@ -381,6 +381,11 @@ Generate trick mode from source1 and use both source1 A+V, source2 V and trick m
 gpac -i source1.mp4 @#video reframer:saps=1 -i source2.mp4 @#video @1 @@ -o dash/live.mpd
 ```
 
+Insert custom DASH tags in manifest:
+```
+gpac -i source:#RDesc=<rep_desc>bar</rep_desc>:#ASCDesc=<as_desc>bar</as_desc>:#PDesc=<p_desc>bar</p_desc> -o manifest.mpd
+```
+
 Insert custom HLS tags in manifest (global tags use `hlsx` option and per-PID tags use `HLSMExt` property) and variant playlists (`HLSVExt` PID property):
 ```
 gpac -i source::#HLSMExt=vfoo,vbar=video::#HLSVExt=#fooVideo,#bar1=optVideo -i source2::#HLSMExt=afoo,abar=audio-en::#HLSVExt=#fooAudio,#bar1=optAudio -o manifest.m3u8::hlsx=#SomeExt,#SomeOtherExt=true
