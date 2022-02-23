@@ -248,6 +248,24 @@ gpac -i source enc:c=avc:b=3m:pass2 -o dst.mp4
 ```
 
 
+# Rescaling
+
+rescale without respecting aspect ratio
+```
+gpac -i source1.mp4 ffsws:osize=512x512 vout
+```
+
+rescale respecting aspect ratio and pad color to red
+```
+gpac -i source1.mp4 ffsws:osize=512x512:keepar=full:padclr=red vout
+```
+
+rescale without respecting aspect ratio nut set output aspect ratio, output video will be 340x512 (`340=510*2/3` )
+```
+gpac -i source1.mp4 ffsws:osize=510x512:osr=3/2 vout
+```
+
+
 # Encryption
 
 Encrypt and dash several sources using a single drm configuration - _see [filter](cecrypt)_  
@@ -360,21 +378,14 @@ gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc
 
 Generate trick mode from source1 and use both source1 A+V, source2 V and trick mode in dash:
 ```
-gpac -i source1.mp4 @#video reframer:saps=1 -i source2.mp4#video @ @1 @@ -o dash/live.mpd
+gpac -i source1.mp4 @#video reframer:saps=1 -i source2.mp4 @#video @1 @@ -o dash/live.mpd
 ```
 
-
-# Playlists
-
-Loop file forever playback  - _see [filter](flist)_  
+Insert custom HLS tags in manifest (global tags use `hlsx` option and per-PID tags use `HLSMExt` property) and variant playlists (`HLSVExt` PID property):
 ```
-gpac flist:srcs=source.mp4:floop=-1 aout vout
+gpac -i source::#HLSMExt=vfoo,vbar=video::#HLSVExt=#fooVideo,#bar1=optVideo -i source2::#HLSMExt=afoo,abar=audio-en::#HLSVExt=#fooAudio,#bar1=optAudio -o manifest.m3u8::hlsx=#SomeExt,#SomeOtherExt=true
 ```
 
-Read all PNGs from a directory, sorting by creation date  - _see [filter](flist)_  
-```
-gpac flist:srcs=src/*.png:fsort=date vout
-```
 
 # Time modification
 
@@ -431,6 +442,32 @@ gpac -i source reframer:xs=T00:01:00,T00:05:20:xe=T00:02:30 -o dst
 ```
 
 
+# Playlists and source concatenation
+
+Loop file forever playback  - _see [filter](flist)_  
+```
+gpac flist:srcs=source.mp4:floop=-1 aout vout
+```
+
+Read all PNGs from a directory, sorting by creation date  - _see [filter](flist)_  
+```
+gpac flist:srcs=src/*.png:fsort=date vout
+```
+
+Resize a set of videos with aspect ratio respected  - _see [filter](ffsws)_  
+```
+gpac flist:srcs=1.mp4,2.mp4,3.mp4 ffsws:osize=1280x720:keepar=full c=avc -o dst.mp4
+```
+
+Concatenate all MP4 from directory `dir`:
+```
+gpac flist:srcs=*.mp4 vout
+
+#same as above but through a playlist
+ls *.mp4 > pl.m3u
+gpac -i pl.m3u vout
+```
+
 # Playback
 
 Basic playback  - _see [howto](filters-playback)_  
@@ -441,6 +478,11 @@ gpac -play source
 Video only playback  - _see [howto](filters-playback)_  
 ```
 gpac -i source vout
+```
+
+Video only playback, no sync  - _see [howto](filters-playback)_  
+```
+gpac -i source vout:sync=0
 ```
 
 Audio only playback  - _see [howto](filters-playback)_  
@@ -545,3 +587,103 @@ gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref \
 	@@ @@1 ffavf::'f=[dist][ref]psnr=f=psnr2.log' @ -o null \
 	@@ @@1 ffavf::f='[dist][ref]ssim=f=ssim2.log' @ -o null
 ```
+
+# Graphics
+
+All examples give the content of the JSON playlist (named `mix.json` here) - _see [filter](avmix), [howto](avmix_tuto)_  
+The result can be viewed using `gpac avmix:pl=mix.json vout`.
+
+Insert text over video:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"x": 0, "y": -45, "width": 100, "height": 10, "text": ["Some nice text !"], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
+]
+```
+
+Insert last two lines of `text.txt` over video:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"x": 0, "y": -40, "width": 100, "height": 10, "text": ["text.txt", 2], "size": 60, "fill": "black", "line_width": -2, "line_color": "white"}
+]
+```
+
+
+Mix two videos with blending:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1", "seq2"], "mix": { "type": "mix"}, "mix_ratio": 0.5 }
+]
+```
+
+Side by side videos:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1"], "x": -25, "y": 0, "width": 50, "height": 100, "volume":0},
+{"sources": ["seq2"], "x": 25, "y": 0, "width": 50, "height": 100, "volume":0}
+]
+```
+
+
+Picture in picture video with alpha (source2 can be an image) :
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5}
+]
+```
+
+Moving picture in picture video with animated alpha:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"id": "pip" "sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5},
+{"start": 0, "loop": true, "dur": 8, "keys": [0, 0.25, 0.5, 0.75, 1], "anims": [
+    {"values": [35, -35, -35, 35, 35], "targets": ["pip@x"]},
+    {"values": [35, 35, -35, -35, 35], "targets": ["pip@y"]},
+    {"values": [1, 0, 1, 0, 1], "targets": ["logo@alpha"]}
+ ]
+}
+]
+```
+
+Mix two videos with animated slide effect:
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{ "id": "scene", "sources": ["seq1", "seq2"], "mix": { "type": "swipe"}, "mix_ratio": 0.5 },
+{"start": 0, "loop": true, "dur": 4, "keys": [0, 0.5, 1], "anims": [
+    {"values": [1, 0, 1], "targets": ["scene@mix_ratio"]}
+ ]
+}
+]
+```
+
+Fractal-like animated video reuse
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source.mp4"}] } ] },
+{ "id": "gr1", "scenes": [
+	{"sources": ["seq1"]},
+    {"id":"use", "use": "gr1", "rotation": 10, "hscale": 0.9, "vscale": 0.9, "use_depth": 10}
+]
+},
+{ "start": 0, "loop": true, "dur": 2, "keys": [0, 0.5, 1], "anims": [
+    {"values": [0, 20, 0], "targets": ["use@use_depth"]}
+ ]
+}
+]
+```
+
