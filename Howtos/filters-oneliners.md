@@ -596,7 +596,7 @@ gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref \
 # Graphics
 
 All examples give the content of the JSON playlist (named `mix.json` here) - _see [filter](avmix), [howto](avmix_tuto)_  
-The result can be viewed using `gpac avmix:pl=mix.json vout`.
+The result can be viewed using `gpac avmix:pl=mix.json vout` (live mode) or `gpac avmix:live=0:pl=mix.json vout` (offline mode).
 
 Insert text over video:
 ```
