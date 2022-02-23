@@ -10,7 +10,7 @@ The [AVMix scripts](https://github.com/gpac/testsuite/tree/master/media/avmix) i
 
 Before reading any further, read the filter [documentation](avmix) !
 
-The filter is playlist based, using a JSON format. We assume the name of your playlist is `avmix.json`, which is the default name for the filter.
+The filter is playlist based, using a JSON format. We assume the name of your playlist is `avmix.json`, which is the default name expected by the filter.
 
 
 The filter outputs raw (uncompressed) audio and video, which can be later used in a filter chain. 
