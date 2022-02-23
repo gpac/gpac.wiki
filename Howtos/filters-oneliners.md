@@ -632,7 +632,7 @@ Side by side videos:
 ```
 
 
-Picture in picture video with alpha (source2 can be an image) :
+Picture in picture video with alpha (source2 can be a video or an image) :
 ```
 [
 { "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
@@ -642,13 +642,23 @@ Picture in picture video with alpha (source2 can be an image) :
 ]
 ```
 
-Picture in picture video with shape and alpha (source2 can be an image) :
+Picture in picture video with shape and alpha:
 ```
 [
 { "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
 { "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
 {"sources": ["seq1"]},
-{"sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5, "shape": "ellipse"}
+{"sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5, "shape": "ellipse", "line_width":2, "line_color":"cyan"}
+]
+```
+
+Picture in picture video with alpha and rotation along Y axis (perspective texture mapping):
+```
+[
+{ "id": "seq1", "seq": [ { "src": [{"in": "source1.mp4"}] } ] },
+{ "id": "seq2", "seq": [ { "src": [{"in": "source2.mp4"}] } ] },
+{"sources": ["seq1"]},
+{"sources": ["seq2"], "x": 35, "y": 35, "width": 20, "height": 20, "alpha":0.5, "rotation": "-30", "axis":[0,1,0]}
 ]
 ```
 
