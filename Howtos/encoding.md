@@ -25,7 +25,7 @@ The above command will encode the `source.yuv`  YUV420 8-bits into AVC|H264 usin
 __Discussion__  
 Prior to GPAC 2.0, the following command had to be used:
 ```gpac -i source.yuv:size=1280x720 enc:c=avc @ -o test.mp4```
-The link directive `@` is used here to prevent the raw YUV/RGB data PID to link against the `test.mp4` destination which would accept it. When a PID can directly connect to a filter without any adaptation chain, the graph resolver will not try to connect it to any other filters unless sourceIDs are explicitly set, as described in the [general documentation](filters_general#filter-linking-link). GPAC-2.0  and above simplified command line processing to avoid link directives in most cases.
+The link directive `@` is used here to prevent the raw YUV/RGB data PID to link against the `test.mp4` destination which would accept it. When a PID can directly connect to a filter without any adaptation chain, the graph resolver will not try to connect it to any other filters unless sourceIDs are explicitly set, as described in the [general documentation](filters_general#filter-linking-link). GPAC 2.0  and above simplified command line processing to avoid link directives in most cases.
 
 The `enc` filter is an [internal reserved filter class](filters_general#specifying-encoders-and-decoders) used by GPAC to load an encoder satisfying the format given by `c=`. This means that if several encoders provide this format, the first one with the highest priority will be used.
 

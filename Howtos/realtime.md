@@ -39,7 +39,7 @@ gpac [-cl] -i source.mp4 reframer:FID=1 -o dest.mp4:SID=1 -graph
 ```
 
 
-This is no longer needed for implicit linking mode (default one) of GPAC-2.0:
+This is no longer needed for implicit linking mode (default one) of GPAC 2.0:
 ```
 gpac -i source.mp4 reframer -o dest.mp4 -graph
 ```

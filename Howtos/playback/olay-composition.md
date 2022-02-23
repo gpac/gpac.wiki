@@ -20,17 +20,17 @@ gpac -i $SOURCE reframer:raw -o dump.pcm -o dump.yuv
 
 If you need to perform say resampling and resizing:
 
-Prior to GPAC-2.0
+Prior to GPAC 2.0
 ```gpac -i $SOURCE reframer:raw:FID=1 resample:sr=48k:ch=1:SID=1 @ -o dump.pcm ffsws:osize=256x256:SID=1 @ -o dump.yuv```
 
-With GPAC-2.0, syntax can be simplified (old syntax is still working)
+With GPAC 2.0, syntax can be simplified (old syntax is still working)
 ```gpac -i $SOURCE resample:sr=48k:ch=1 ffsws:osize=256x256 -o dump.pcm -o dump.yuv```
 
 
  You can obviously replace the output filters with any filters you like.
 ```gpac -i $SOURCE reframer:raw @ -o pipe://videopipe:ext=yuv @1 -o udp://127.0.0.1:1234/:ext=pcm```
 
-With GPAC-2.0:
+With GPAC 2.0:
 ```gpac -i $SOURCE reframer:raw -o pipe://videopipe:ext=yuv -o udp://127.0.0.1:1234/:ext=pcm```
 
 # Complex AV scene
