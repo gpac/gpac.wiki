@@ -46,31 +46,37 @@ _NOTE This page is under permanent construction, feel free to contribute !_
 
 # Source Inspection
 
-Check if a file is supported and get quick information on the file - _see [filter](inspect), [howto](inspecting)_  
+Check if a source is supported and get quick information on the media streams - _see [filter](inspect), [howto](inspecting)_  
 ```
 gpac -i source inspect
+gpac -info source
+```
+
+Check if a source is supported and get verbose information on the media streams - _see [filter](inspect), [howto](inspecting)_  
+```
+gpac -i source inspect:full
 ```
 
 
-Check if a file is supported and get all possible media stream states in the file (codec change & co)  - _see [filter](inspect), [howto](inspecting)_  
+Check if a source is supported and get all possible media stream states in the media streams (codec change & co)  - _see [filter](inspect), [howto](inspecting)_  
 ```
 gpac -i source inspect:allp
 ```
 
 
-Dump all packets info of a file from 60 to 80 seconds, listing one stream after the other  - _see  [filter](inspect)_  
+Dump all packets info of a source from 60 to 80 seconds, listing one stream after the other  - _see  [filter](inspect)_  
 ```
 gpac -i source inspect:deep:start=60:dur=20:interleave=false
 ```
 
 
-Dump CTS, DTS, random access and size of packets of a file to a log file - _see [filter](inspect), [howto](inspecting)_  
+Dump CTS, DTS, random access and size of packets of a source to a log file - _see [filter](inspect), [howto](inspecting)_  
 ```
 gpac -i source inspect:deep:fmt="%dts% %dts% %sap% %size%%lf":log=mylogs.txt
 ```
 
 
-Analyze packets of a file - _see [filter](inspect), [howto](inspecting)_  
+Analyze packets of a source - _see [filter](inspect), [howto](inspecting)_  
 ```
 gpac -i source.264 inspect:deep:analyze=on
 ```
@@ -78,21 +84,26 @@ gpac -i source.264 inspect:deep:analyze=on
 
 _Note_ This is similar to (but more complete than) MP4Box [-dnal](mp4box-dump-opts#dnal) option
 
-Count all streams - _see [filter](probe),  [doc](filters_general#complex-links)_  
+Count all streams in a source - _see [filter](probe),  [doc](filters_general#complex-links)_  
  ```
 res = `gpac -i source probe`
 ```
 
-Count all AC3 audio streams - _see [filter](probe),  [doc](filters_general#complex-links)_  
+Count all AC3 audio streams in a source - _see [filter](probe),  [doc](filters_general#complex-links)_  
  ```
 res = `gpac -i source @#CodecID=ac3 probe`
 ```
 
 # Dumping and decoding
 
-Extract AVC track - _see [filter](writegen)_  
+Extract AVC track, potentially transcoding - _see [filter](writegen)_  
 ```
 gpac -i source -o dst.264
+```
+
+Extract AVC track if any - _see [filter](writegen)_  
+```
+gpac -i source @#CodecID=avc -o dst.264
 ```
 
 Extract AAC track - _see [filter](writegen)_  
@@ -100,22 +111,22 @@ Extract AAC track - _see [filter](writegen)_
 gpac -i source -o dst.aac
 ```
 
-Decode AAC track to 16 bit pcm - _see [filter](writegen)_  
+Decode audio track to 16 bit pcm - _see [filter](writegen)_  
 ```
 gpac -i source -o dst.wav
 ```
 
-Decode AVC track to YUV 420 - _see [filter](writegen)_  
+Decode video track to YUV 420 - _see [filter](writegen)_  
 ```
 gpac -i source -o dst_$Width_$Height$.yuv
 ```
 
-Decode AVC track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)_  
+Decode video track starting from frame 2s for 1s to YUV 420 - _see [filter](writegen)_  
 ```
 gpac -i source -o dst_$Width_$Height$.yuv:start=2:dur=1
 ```
 
-Dump AVC track key frames to PNG _see [filter](reframer)_  
+Dump video track key frames to PNG _see [filter](reframer)_  
 ```
 gpac -i source reframer:saps=1 -o dump/$num$.png
 ```
@@ -152,7 +163,7 @@ Mux sources to fMP4 - _see [filter](mp4mx)_
 gpac -i source -i source2 -o dst.mp4:frag
 ```
 
-Force remux an MP4 (all syntaxes are equivalent) - _see [filter](mp4mx)_  
+Force remultiplexing an MP4 (all syntaxes are equivalent) - _see [filter](mp4mx)_  
 ```
 gpac -i source.mp4 reframer -o dst.mp4
 gpac -i source.mp4 -o dst.mp4:remux
@@ -197,14 +208,20 @@ Transcode to AAC at 100 kbps and AVC at 1m, intra every 2s - _see [filter](ffenc
 gpac -i source enc:c=aac:b=100k:FID=1 enc:c=avc:b=1m:fintra=2:FID=2 -o dst.mp4:SID=1,2
 ```
 
-Rescale to AVC at 1m - _see [filter](ffenc)_  
+Rescale video and encode to AVC at 1m, leaving other streams if any unmodified - _see [filter](ffenc)_  
 ```
 gpac -i source ffsws:osize=320x240 enc:c=avc:b=1m -o dst.mp4
 ```
 
-Rescale to 48khz - _see [filter](ffenc)_  
+Rescale YUV video and encode to AVC at 1m - _see [filter](ffenc)_  
+```
+gpac -i source.yuv:size=1280x720 ffsws:osize=320x240 enc:c=avc:b=1m -o dst.mp4
+```
+
+Resample audio to 48khz - _see [filter](ffenc)_  
 ```
 gpac -i source resample:sr=48k -o dump.pcm
+gpac -i source.pcm:sr=44100:ch=1 resample:sr=48k -o dump.pcm
 ```
 
 Setting FFmpeg and x264 options - _see [filter](ffenc)_  
@@ -212,14 +229,22 @@ Setting FFmpeg and x264 options - _see [filter](ffenc)_
 gpac -i vid.mp4 enc:c=avc:b=2m:fintra=2:vprofile=baseline:preset=ultrafast:tune=zerolatency::x264-params=no-mbtree:sliced-threads:sync-lookahead=0 -o dst.mp4
 ```
 
-Transcode to AVC 1mbps and aac 128k while monitoring video output - _see [filter](ffenc)_  
+Transcode to AVC 1mbps and aac 128k while monitoring video output and filter stats- _see [filter](ffenc)_  
 ```
-gpac -i source enc:c=avc:b=1m enc:c=aac:b=128k -o dst.mp4 vout:vsync=0
+gpac -i source enc:c=avc:b=1m enc:c=aac:b=128k -o dst.mp4 vout:vsync=0 -r
 ```
 
 Downscale and transcode to AVC 1mbps and aac 128k while monitoring video output - _see [filter](ffenc)_  
 ```
 gpac -i source ffsws:osize=256x144 enc:c=avc:b=1m enc:c=aac:b=128k -o dst.mp4 vout:vsync=0
+```
+
+Use two-pass encoding with FFMPEG (libx264 only for GPAC 2.0, all codecs for higher versions) - _see [filter](ffenc)_  
+```
+#first pass
+gpac -i source enc:c=avc:b=3m:pass1 -o null
+#second pass
+gpac -i source enc:c=avc:b=3m:pass2 -o dst.mp4
 ```
 
 
@@ -235,12 +260,22 @@ Encrypt and dash several sources using one drm configuration per source - _see [
 gpac -i source1.mp4:#CryptInfo=drm1.xml -i source2.aac:#CryptInfo=drm1.xml cecrypt -o live.mpd
 ```
 
+perform pre-dashing before encryption for key roll at segment boundaries - _see [filter](cecrypt)_  
+```
+gpac -i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
+```
+
 
 # Piping and sockets
 
-Grab a  stream (with AVC\H264) from stdin, remove all non I-frames and non-video PIDs and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
+Grab a  compresed stream (e.g. AVC|H264) from stdin, remove all non I-frames and non-video PIDs and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
 ```
 gpac -i - @#video reframer:saps=1 -o stdout:ext=264
+```
+
+Grab a raw stream (e.g. YUV420) from stdin  and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
+```
+gpac -i stdin:ext=yuv:size=1280x720 -o stdout:ext=264
 ```
 
 
@@ -341,6 +376,61 @@ Read all PNGs from a directory, sorting by creation date  - _see [filter](flist)
 gpac flist:srcs=src/*.png:fsort=date vout
 ```
 
+# Time modification
+
+_Note: If the source is an MP4 file, it is much simpler/faster to perform these operations using MP4Box_
+
+Add 200 ms delay to audio (audio later than other streams)  - _see [filter](restamp)_  
+```
+gpac -i source restamp:delay_a=2/10 -o dst
+```
+
+Add -1s delay to audio (audio earlier than other streams)  - _see [filter](restamp)_  
+```
+gpac -i source restamp:delay_a=-1 -o dst
+```
+
+Speedup all tracks except audio by 10% (speed 1.1) - _see [filter](restamp)_  
+```
+gpac -i source restamp:fps=-11/10 -o dst
+```
+
+Change video FPS to 29.97 with frame cloning - _see [filter](restamp)_  
+```
+gpac -i source restamp:fps=30000/1001:rawv=force -o dst
+```
+
+
+# Source splitting
+
+Extract from 1min to 2min30s - _see [filter](restamp)_  
+```
+gpac -i source reframer:xs=T00:01:00:xe=T00:02:30 -o dst
+```
+
+
+Extract from 1min to 2min30s after decoding (sample-accurate audio) - _see [filter](restamp)_  
+```
+gpac -i source reframer:raw=av::xs=T00:01:00:xe=T00:02:30 -o dst
+```
+
+
+Extract from 1min to 2min30s and 5min20s to 6min - _see [filter](restamp)_  
+```
+gpac -i source reframer:xs=T00:01:00,T00:05:20:xe=T00:02:30,T00:06:00 -o dst
+```
+
+Extract from 5min20s to end - _see [filter](restamp)_  
+```
+gpac -i source reframer:xs=T00:05:20 -o dst
+```
+
+Extract from 1min to 2min30s and 5min20s to end - _see [filter](restamp)_  
+```
+gpac -i source reframer:xs=T00:01:00,T00:05:20:xe=T00:02:30 -o dst
+```
+
+
 # Playback
 
 Basic playback  - _see [howto](filters-playback)_  
@@ -366,6 +456,19 @@ gpac -gui source
 Single-threaded compositor playback (available as alias `-mp4c` and equivalent to `MP4Client -threads=0 source`)  - _see [howto](filters-playback)_  
 ```
 gpac compositor:player=base:src=source
+```
+
+
+# Filter Blacklist
+
+Decode source disabling hardware decoders:
+```
+gpac -blacklist=vtbdec,nvdec source vout
+```
+
+Decode source MP4 enabling only the minimum filters:
+```
+gpac -blacklist=-fin,mp4dmx,ffdec,vout source.mp4 vout
 ```
 
 # FFMPEG support
