@@ -64,6 +64,7 @@ This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish
 
 If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
 
+_[Also tested on **archlinux-2022.02.01-x86_64** with the following: `pacman -S zlib freetype2 libjpeg-turbo libpng libmad faad2 libogg libvorbis libtheora a52dec ffmpeg libxv mesa glu xvidcore openssl jack2 alsa-lib libpulse sdl2`]_
 
 ## Building other dependencies
 
@@ -114,6 +115,8 @@ Now that all the set up is done, we can build gpac by simply doing:
 <GPAC_ROOT_DIR>/gpac_public$ make
 <GPAC_ROOT_DIR>/gpac_public$ sudo make install
 ```
+
+_[on Arch Linux, use `./configure --prefix=/usr` since Arch doesn't use /usr/local by default]_
 
 ### Upgrading from a previous version
 
