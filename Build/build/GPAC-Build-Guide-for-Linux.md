@@ -60,7 +60,7 @@ Next we install the development libraries we'll need to build gpac.
 $ sudo apt-get install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
 ```
 
-This list should work on Ubuntu from 14.04 (`trusty`) to at least 18.10 (`cosmic`). 
+This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish`). 
 
 If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
 
