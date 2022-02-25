@@ -2,9 +2,9 @@
 
 The following instructions will be based on Ubuntu and Debian. It should be easily applicable to other distros, the only changes should be name of the packages to be installed, and the package manager used. 
 
-# MP4Box only
+# MP4Box & gpac only
 
-To build only the MP4Box command line utility, you need to: 
+To build only the MP4Box and gpac command line utilities, you need to: 
 
 0. Install build tools
 
@@ -30,15 +30,15 @@ $ cd gpac_public
 _If you are upgrading from a previous version (especially going from below 1.0.0 to 1.0.0+) you should run `make uninstall ; make distclean` before running `./configure`._
 
 ```bash
-$ ./configure --static-mp4box
+$ ./configure --static-bin
 $ make
 ```
 
 4. Use
 
 You can either:
- -  `sudo make install` to install the binary,
- - or use the `MP4Box` binary in `gpac_public/bin/gcc/` directly, 
+ -  `sudo make install` to install the binaries,
+ - or use the `MP4Box` or `gpac` binary in `gpac_public/bin/gcc/` directly, 
  - or move/copy it somewhere manually.
 
 
