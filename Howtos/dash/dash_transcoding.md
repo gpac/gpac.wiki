@@ -22,7 +22,7 @@ As usual in GPAC, the concepts presented here can be reused with different filte
 
 # Single Quality Transcoding
 
-To tanscode a source to DASH using 2s segments to AVC|H264 single quality 1 Mbps and not modyfing the audio:
+To tanscode a source to DASH using 2s segments to AVC|H264 single quality 1 Mbps and not modifying the audio:
 
 ```
 gpac -i source_av.mp4 c=avc:b=1m -o dash/live.mpd:segdur=2
@@ -34,7 +34,7 @@ The segment duration will be passed to the encoder to force key frame insertion.
 gpac -i source_av.mp4 c=avc:b=1m:rc -o dash/live.mpd:segdur=2
 ```
 
-You can force a intra refresh frequency lower than the segment duration, for example 2s Iframes for 4s segments:
+You can force an intra refresh frequency lower than the segment duration, for example 2s I-frames for 4s segments:
 
 ```
 gpac -i source_av.mp4 c=avc:b=1m:fintra=2 -o dash/live.mpd:segdur=4
@@ -145,12 +145,12 @@ The concepts are the same, except that you may need to add a real-time reframer 
 
 
 ```
-gpac -i source_1080p.mp4 reframer:rt=on ffsws:osize=1280x720 @ c=avc:b=1m @2 c=avc:b=2m @ @1 -o dash/live.mpd:segdur=2
+gpac -i source_1080p.mp4 reframer:rt=on ffsws:osize=1280x720 @ c=avc:b=1m @2 c=avc:b=2m @ @1 -o dash/live.mpd:segdur=2:dmode=dynamic
 ```
 
 Using explicit IDs
 
 ```
-gpac -i source_1080p.mp4:FID=S reframer:rt=on:SID=S:FID=RT ffsws:osize=1280x720:SID=RT:FID=RZ c=avc:b=1m:SID=RZ:FID=V1 c=avc:b=2m:SID=RT:FID=V2 -o dash/live.mpd:segdur=2:SID=V1,V
+gpac -i source_1080p.mp4:FID=S reframer:rt=on:SID=S:FID=RT ffsws:osize=1280x720:SID=RT:FID=RZ c=avc:b=1m:SID=RZ:FID=V1 c=avc:b=2m:SID=RT:FID=V2 -o dash/live.mpd:segdur=2:SID=V1,V:dmode=dynamic
 ```
 
