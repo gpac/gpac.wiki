@@ -144,7 +144,7 @@ The specified index can be:
 * forward index: a strictly positive integer, 1 being the first argument after the alias  
 * backward index: the value 'n' (or 'N') to indicate the last argument on the command line. This can be followed by `-x` to rewind arguments (e.g. `@{n-1}` is the before last argument)  
   
-Before solving aliases, all option arguments are moved at the beginging of the command line. This implies that alias arguments cannot be options.  
+Before solving aliases, all option arguments are moved at the beginning of the command line. This implies that alias arguments cannot be options.  
 Arguments not used by any aliases are kept on the command line, other ones are removed  
   
 Example

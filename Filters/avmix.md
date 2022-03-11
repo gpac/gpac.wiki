@@ -148,8 +148,16 @@ This means that a `sequence` not used by any active scene will not be rendered (
 The syntax for `start` and  `stop` fields is:  
 * `now`: resolves to current UTC clock in `live` mode, and to 0 for non-live mode  
 * date: converted to UTC date in `live` mode, and to 0 for non-live mode  
-* N: converted to current utc clock plus N seconds UTC  
-* "N": converted to current utc clock plus N seconds UTC  
+* N: converted to current utc clock (or 0 for non-live mode) plus N seconds UTC  
+* "N": converted to current utc clock (or 0 for non-live mode) plus N seconds UTC  
+  
+In 'live' mode, if `start` is set using a UTC date, the sequence will have a start range equal to `MAX(current_UTC - start_in_UTC, 0)`. Some sources may be skipped to fullfil this condition.  
+This allows different instances of the filter using the same playlist to initialize media time in the same fashion.  
+  
+When reloading the playlist:  
+- if the sequence is active, `start` value is ignored   
+- if the sequence was not started, `start` value is updated   
+- if the sequence was over, `start` value is updated only of greater than previous resolved UTC start time.   
   
 ## Sources  
 ### Properties for `source` objects  
@@ -167,6 +175,7 @@ The syntax for `start` and  `stop` fields is:
 * keep_alive (false): if using a dedicated gpac process for one or more input, relaunch process(es) at source end if exit code is greater than 2 or if not responding after `rtimeout`  
 * seek (false): if true and `keep_alive` is active, adjust `start` according to the time elapsed since source start when relaunching process(es)  
 * prefetch (500): prefetch duration in ms (play before start time of source), 0 for no prefetch  
+* hold (false): if media duration is known and media stop time is greater than media duration, activate no signal mode until desired stop time is reached (disable transition), otherwise move to next source at end of stream  
   
 ## Source Locations  
 ### Properties for `sourceURL` objects  
@@ -336,6 +345,12 @@ When enforcing `width` and `height` on a group with `opacity<1`, the display may
   * out: audio fade-out when playing last frame at scene activation  
   * inout: both fade-in and fade-out are enabled  
   * other: no audio fade  
+* autoshow (true): automatically deactivate scene when sequences set in `sources` are not active  
+* nosignal ('lost'): enable no-signal message for scenes using sequences:  
+  * no: disable message  
+  * lost: display message when signal is lost  
+  * before: display message if source is not yet active  
+  * all: always display message if source is inactive  
 * styles ([]): list of style IDs to use  
 - any other property exposed by the underlying scene JS module.  
   
@@ -344,6 +359,8 @@ When enforcing `width` and `height` on a group with `opacity<1`, the display may
 Inputs to a scene, whether `sequence` or offscreen `group`, must be declared prior to the scene itself.  
   
 A default scene will be injected if none is found when initially loading the playlist. If you need to start with an empty output, use a scene with no sequence associated.  
+  
+If a scene uses one or more sequences and `autoshow` is not set, the scene will be drawn with no sequence attached if all sequences are inactive (not yet started or over).  
   
 ## Transitions and Mixing effects  
 ### JSON syntax  
@@ -743,7 +760,7 @@ Options:
 * rs (false): repeat texture horizontally  
 * rt (false): repeat texture vertically  
 * keep_ar (true): keep aspect ratio  
-* pad_color ('none'): color to use for texture padding if `rs` or `rt` are false. Use `none` to use texture edge, `0x00FFFFFF` for transparent (always enforced if source is transparent)  
+* pad_color ('0x00FFFFFF'): color to use for texture padding if `rs` or `rt` are false. Use `none` to use texture edge, `0x00FFFFFF` for transparent (always enforced if source is transparent)  
 * txmx ([]): texture matrix - all 6 coefficients must be set, i.e. [xx xy tx yx yy ty]  
 * cmx ([]): color transform - all 20 coefficients must be set in order, i.e. [Mrr, Mrg, Mrb, Mra, Tr, Mgr, Mgg ...]  
 * line_width (0): line width in percent of width if positive, or absolute value if negative  
@@ -883,7 +900,7 @@ Options:
 <a id="maxdur">__maxdur__</a> (dbl, default: _0_): run for given seconds and exit, will not abort if 0 (used for live mode tests)  
 <a id="updates">__updates__</a> (str): local JSON files for playlist updates  
 <a id="maxdepth">__maxdepth__</a> (uint, default: _100_): maximum depth of a branch in the scene graph  
-<a id="vsize">__vsize__</a> (v2d, default: _1920x1080_): output video size  
+<a id="vsize">__vsize__</a> (v2d, default: _1920x1080_): output video size, 0 disable video output  
 <a id="fps">__fps__</a> (frac, default: _25_): output video frame rate  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _yuv_): output pixel format. Use `rgba` in GPU mode to force alpha channel  
 <a id="dynpfmt">__dynpfmt__</a> (enum, default: _init_): allow dynamic change of output pixel format in software mode  
@@ -891,8 +908,8 @@ Options:
   * init: pixel format is forced to format of fullscreen input in first generated frame  
   * all: pixel format changes each time a full-screen input PID at same resolution is used  
   
-<a id="sr">__sr__</a> (uint, default: _44100_): output audio sample rate  
-<a id="ch">__ch__</a> (uint, default: _2_): number of output audio channels  
+<a id="sr">__sr__</a> (uint, default: _44100_): output audio sample rate, 0 disable audio output  
+<a id="ch">__ch__</a> (uint, default: _2_): number of output audio channels, 0 disable audio output  
 <a id="afmt">__afmt__</a> (afmt, default: _s16_): output audio format (only s16, s32, flt and dbl are supported)  
 <a id="alen">__alen__</a> (uint, default: _1024_): default number of samples per frame  
   

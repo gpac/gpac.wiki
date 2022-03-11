@@ -5,6 +5,7 @@
 
 [[Introduction|DASH-intro]]  
 [[MPEG-DASH basics|DASH-basics]]  
+[[DASH and HLS Transcoding|dash_transcoding]]  
 [[HLS Generation|hls]]  
 [[CMAF Generation|cmaf]]  
 

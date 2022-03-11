@@ -441,6 +441,7 @@ The segmenter adds the following properties to the output PIDs:
 <a id="hlsx">__hlsx__</a> (strl): list of string to append to master HLS header before variants with `['#foo','#bar=val']` added as `#foo \n #bar=val`  
 <a id="ll_preload_hint">__ll_preload_hint__</a> (bool, default: _true_): inject preload hint for LL-HLS  
 <a id="ll_rend_rep">__ll_rend_rep__</a> (bool, default: _true_): inject rendition reports for LL-HLS  
+<a id="ll_part_hb">__ll_part_hb__</a> (dbl, default: _-1_): user-defined part hold-back for LLHLS, negative value means 3 times max part duration in session  
 <a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  

@@ -520,7 +520,7 @@ gpac -blacklist=-fin,mp4dmx,ffdec,vout source.mp4 vout
 
 # FFMPEG support
 
-Set gpac as RTMP server  
+Set gpac as RTMP output server  
 ```
 gpac -i src.mp4 -o rtmp://127.0.0.1:8888/live:gpac:ffmt=flv:rtmp_listen=1
 ```
@@ -529,6 +529,13 @@ Read from RTMP server
 ```
 gpac -i rtmp://127.0.0.1:8888/live vout aout
 ```
+
+Set gpac as RTMP input server, and use another instance to push 
+```
+gpac -i rtmp://127.0.0.1:8888/live:gpac:rtmp_listen=1 vout aout
+gpac -i src.mp4 -o rtmp://127.0.0.1:8888/live:gpac:ffmt=flv
+```
+
 
 Read audio and video from device  
 ```
