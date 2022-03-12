@@ -47,7 +47,7 @@ For more info on GPAC configuration, use `gpac ` [-h](gpac_general/#h) `bin`
 <a id="nk">__-nk__</a>:        disable keyboard interaction  
 <a id="h">__-h__</a>,__-help__: show this help. Use `-hx` to show expert help  
 <a id="hc">__-hc__</a>:        show libgpac core options  
-<a id="hr">__-hr__</a>:        show runtime options when keybard interaction is enabled  
+<a id="hr">__-hr__</a>:        show runtime options when keyboard interaction is enabled  
 
 # MP4Client runtime commands  
   

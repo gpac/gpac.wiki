@@ -22,7 +22,7 @@ As usual in GPAC, the concepts presented here can be reused with different filte
 
 # Single Quality Transcoding
 
-To tanscode a source to DASH using 2s segments to AVC|H264 single quality 1 Mbps and not modifying the audio:
+To transcode a source to DASH using 2s segments to AVC|H264 single quality 1 Mbps and not modifying the audio:
 
 ```
 gpac -i source_av.mp4 c=avc:b=1m -o dash/live.mpd:segdur=2
@@ -151,6 +151,6 @@ gpac -i source_1080p.mp4 reframer:rt=on ffsws:osize=1280x720 @ c=avc:b=1m @2 c=a
 Using explicit IDs
 
 ```
-gpac -i source_1080p.mp4:FID=S reframer:rt=on:SID=S:FID=RT ffsws:osize=1280x720:SID=RT:FID=RZ c=avc:b=1m:SID=RZ:FID=V1 c=avc:b=2m:SID=RT:FID=V2 -o dash/live.mpd:segdur=2:SID=V1,V:dmode=dynamic
+gpac -i source_1080p.mp4:FID=S reframer:rt=on:SID=S:FID=RT ffsws:osize=1280x720:SID=RT:FID=RZ c=avc:b=1m:SID=RZ:FID=V1 c=avc:b=2m:SID=RT:FID=V2 -o dash/live.mpd:segdur=2:SID=V1,V2:dmode=dynamic
 ```
 

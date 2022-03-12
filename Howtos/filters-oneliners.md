@@ -286,7 +286,7 @@ gpac -i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
 
 # Piping and sockets
 
-Grab a  compresed stream (e.g. AVC|H264) from stdin, remove all non I-frames and non-video PIDs and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
+Grab a  compressed stream (e.g. AVC|H264) from stdin, remove all non I-frames and non-video PIDs and output as raw 264 over stdout - _see  [filter](fout)   [howto](pipes)_  
 ```
 gpac -i - @#video reframer:saps=1 -o stdout:ext=264
 ```

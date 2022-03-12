@@ -20,7 +20,7 @@ For the following, we'll call the working directory `<GPAC_ROOT_DIR>`.
 <GPAC_ROOT_DIR>/deps_ios$ git submodule update --init --recursive --force --checkout
 ```
 
-We need to keep the `gpac_public` for the main repo to have the scripts run smoothly.
+We need to keep the `gpac_public` for the main repository to have the scripts run smoothly.
 
 ## Build SDL
 
@@ -43,7 +43,7 @@ We need to keep the `gpac_public` for the main repo to have the scripts run smoo
 <GPAC_ROOT_DIR>/deps_ios$ ./CopyLibs2Public4iOS.sh
 ```
 
-If all went well, the extra_lib directory of the main repo should now look something like this: 
+If all went well, the extra_lib directory of the main repository should now look something like this: 
 
 ```bash
 mojave:deps_ios adavid$ ll ../gpac_public/extra_lib/lib/iOS/

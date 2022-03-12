@@ -64,7 +64,7 @@ sudo apt-get install subversion make pkg-config g++ zlib1g-dev libfreetype6-dev 
 apt-get install pkg-config g++ zlib1g-dev xulrunner-dev libfreetype6-dev libjpeg8-dev libpng12-dev libopenjpeg-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev linux-sound-base libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl1.2-dev dvb-apps libavcodec-extra-53 libavdevice-dev
 ```
 
-### Other Unix distros
+### Other Unix distributions
 
 **Note:** we provide [[specific build instructions to build on MacOS X|Compiling GPAC for MacOS X]]. 
 

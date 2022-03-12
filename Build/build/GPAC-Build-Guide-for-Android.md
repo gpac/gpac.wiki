@@ -77,7 +77,7 @@ lrwxrwxrwx  1 root root   24 avril  1 16:15 android-sdk -> /home/adavid/gpac-and
 <GPAC_ROOT_DIR>/deps_android$ git submodule update --init --recursive --force --checkout
 ```
 
-Note that keeping the name `gpac_public` for the main source repo is important for scripts to run smoothly. 
+Note that keeping the name `gpac_public` for the main source repository is important for scripts to run smoothly. 
 
 ## Build deps
 
@@ -92,7 +92,7 @@ Note that keeping the name `gpac_public` for the main source repo is important f
 <GPAC_ROOT_DIR>/deps_android$ ./CopyLibs2Public4Android.sh
 ```
 
-If all went well up to this point, you should see the extra_lib directory of the main repo looking like this: 
+If all went well up to this point, you should see the extra_lib directory of the main repository looking like this: 
 
 ```bash
 adavid@ubuntu1810:~/gpac-android/deps_android$ ll ../gpac_public/extra_lib/lib/android/*

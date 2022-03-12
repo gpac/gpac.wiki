@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**Build**](Build-Introduction) » Linux
 
-The following instructions will be based on Ubuntu and Debian. It should be easily applicable to other distros, the only changes should be name of the packages to be installed, and the package manager used. 
+The following instructions will be based on Ubuntu and Debian. It should be easily applicable to other distributions, the only changes should be name of the packages to be installed, and the package manager used. 
 
 # MP4Box & gpac only
 
@@ -80,7 +80,7 @@ From now on, we'll call the base working directory `<GPAC_ROOT_DIR>`.
 <GPAC_ROOT_DIR>/deps_unix$ git submodule update --init --recursive --force --checkout
 ```
 
-The convention of calling the main gpac repo `gpac_public` here is quite important for some scripts. If you don't you'll have to adapt the scripts in `deps_unix`. 
+The convention of calling the main gpac repository `gpac_public` here is quite important for some scripts. If you don't you'll have to adapt the scripts in `deps_unix`. 
 
 2. Build the dependencies
 
@@ -88,7 +88,7 @@ The convention of calling the main gpac repo `gpac_public` here is quite importa
 <GPAC_ROOT_DIR>/deps_unix$ ./build_all.sh linux
 ```
 
-If all went well, you should see some libs have been copied over to the gpac repo. It should look something like this: 
+If all went well, you should see some libs have been copied over to the gpac repository. It should look something like this: 
 
 ```bash
 <GPAC_ROOT_DIR>/deps_unix$ ls -l ../gpac_public/extra_lib/lib/gcc/
@@ -120,7 +120,7 @@ _[on Arch Linux, use `./configure --prefix=/usr` since Arch doesn't use /usr/loc
 
 ### Upgrading from a previous version
 
-If you already have a gpac version installed, or if you have already built gpac in the same directoy, **especially going from a version below 1.0.0 to 1.0.0 and after**, you should run
+If you already have a gpac version installed, or if you have already built gpac in the same directory, **especially going from a version below 1.0.0 to 1.0.0 and after**, you should run
 
 ```bash
 <GPAC_ROOT_DIR>/gpac_public$ make uninstall

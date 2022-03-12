@@ -49,7 +49,7 @@ git submodule update --init --recursive --force --checkout
 deps_unix$ ./build_all.sh osx
 ```
 
-If all went well, you should see something like this in the main repo: 
+If all went well, you should see something like this in the main repository: 
 
 ```bash
 mojave:deps_unix adavid$ ll ../gpac_public/extra_lib/lib/gcc/

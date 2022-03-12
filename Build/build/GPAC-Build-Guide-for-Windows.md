@@ -47,7 +47,7 @@ You can add this directory to your `PATH` environment variable. Or move the bina
 
  # Full GPAC build
 
-To get a full build of the whole GPAC project, you will first need to build some dependencies, copy them over to the main gpac repo, and build it. 
+To get a full build of the whole GPAC project, you will first need to build some dependencies, copy them over to the main gpac repository, and build it. 
 
 Let's take it step by step. To keep things clear, let's call your main working directory `<GPAC_ROOT_DIR>`
 
@@ -63,7 +63,7 @@ Let's take it step by step. To keep things clear, let's call your main working d
 <GPAC_ROOT_DIR>\deps_windows > git submodule update --init --recursive --force --checkout
 ```
 
-Naming the main gpac source repo `gpac_public` is important because some subsequent scripts will have this name hard-coded. (If you don't want to do that, you can find instances of "gpac_public" in the deps_windows repo and replace them with whatever your set up is.)
+Naming the main gpac source repository `gpac_public` is important because some subsequent scripts will have this name hard-coded. (If you don't want to do that, you can find instances of "gpac_public" in the deps_windows repository and replace them with whatever your set up is.)
 
 ## Building dependencies
 
@@ -151,7 +151,7 @@ You can then run:
 <GPAC_ROOT_DIR>\gpac_public > generate_installer.bat x64
 ```
 
-If you want to generate an installer from uncommitted/unpushed changes, you might have to edit the script to remove this check. 
+If you want to generate an installer from not committed/pushed changes, you might have to edit the script to remove this check. 
 
 
 # Issues 
