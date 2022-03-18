@@ -99,10 +99,11 @@ In this example, a real-time dynamic DASH session with chunks of 100ms is create
 The server can store incoming files to memory mode by setting the read directory to `gmem`.  
 In this mode, [max_cache_segs](#max_cache_segs) is always at least 1.  
     
-If [max_cache_segs](#max_cache_segs) valeu `N` is not 0, each incoming PID will store at most:  
+If [max_cache_segs](#max_cache_segs) value `N` is not 0, each incoming PID will store at most:  
 - `MIN(N, time-shift depth)` files if stored in memory  
-- `MAX(N, time-shift depth)` files if stored locally and `N` is positive  
 - `-N` files if stored locally and `N` is negative  
+- `MAX(N, time-shift depth)` files if stored locally and `N` is positive  
+- unlimited otherwise (files stored locally, `N` is positive and no time-shift info)  
     
 
 # HTTP client sink  

@@ -620,7 +620,6 @@ Example
 [  
  {"replace": "scene1@x", "with": 20},  
  {"replace": "seq1@start", "with": "now"}  
- }  
 ]
 ```  
   
