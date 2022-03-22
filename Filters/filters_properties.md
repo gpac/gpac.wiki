@@ -519,6 +519,8 @@ stereo | 2 | 0x0000000000000003
 
 # Extensions and mime types  
   
+Extension name can be used to force output formats using `ext=` option of sink filters.    
+By default, GPAC does not rely on file extension for source processing unless `-no-probe` option is set, in which case `ext=` option may be set on source filter.    
 _NOTE: This table does not include meta filters (ffmpeg, ...), use `gpac -hx exts` to list them._  
   
  Category | Extension | Mime | Filter    
