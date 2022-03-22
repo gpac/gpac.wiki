@@ -519,7 +519,7 @@ stereo | 2 | 0x0000000000000003
 
 # Extensions and mime types  
   
-_NOTE: This table does not include meta filters (ffmpeg & co), use `gpac -hx exts` to list them._  
+_NOTE: This table does not include meta filters (ffmpeg, ...), use `gpac -hx exts` to list them._  
   
  Category | Extension | Mime | Filter    
  --- | --- | --- | ---    
