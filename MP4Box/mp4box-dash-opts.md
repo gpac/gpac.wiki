@@ -101,6 +101,7 @@ __Warning: this does not  modify generated files location__
 * m: MPD  
 * mv, vm: in initial movie and MPD  
 * mf, fm: in movie fragments and MPD  
+* n: remove PSSH from MPD, initial movie and movie fragments  
   
 <a id="sample-groups-traf">__-sample-groups-traf__</a>: store sample group descriptions in traf (duplicated for each traf). If not set, sample group descriptions are stored in the initial movie  
 <a id="mvex-after-traks">__-mvex-after-traks__</a>: store `mvex` box after `trak` boxes within the moov box. If not set, `mvex` is before  
