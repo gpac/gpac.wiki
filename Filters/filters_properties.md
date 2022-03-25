@@ -290,7 +290,7 @@ RangeEnd | bool | P | Signal packet is the last in the desired play range | PCER
 Name | File extensions | QT 4CC | Description    
  --- | --- |  --- | ---    
 yuv420 | yuv | j420 | Planar YUV 420 8 bit    
-yvu420 | yvu | yv12 | Planar YVU 420 8 bit    
+yvu420 | yvu |  | Planar YVU 420 8 bit    
 yuv420_10 | yuvl |  | Planar YUV 420 10 bit    
 yuv422 | yuv2 |  | Planar YUV 422 8 bit    
 yuv422_10 | yp2l |  | Planar YUV 422 10 bit    
@@ -305,15 +305,18 @@ vyul | vyul |  | Packed VYUV 422 10->16 bit
 yuyl | yuyl |  | Packed YUYV 422 10->16 bit    
 yvyl | yvyl |  | Packed YVYU 422 10->16 bit    
 nv12 | nv12 |  | Semi-planar YUV 420 8 bit, Y plane and UV packed plane    
-nv21 | nv21 |  | Semi-planar YUV 420 8 bit, Y plane and VU packed plane    
+nv21 | nv21 |  | Semi-planar YVU 420 8 bit, Y plane and VU packed plane    
 nv1l | nv1l |  | Semi-planar YUV 420 10 bit, Y plane and UV plane    
-nv2l | nv2l |  | Semi-planar YUV 420 8 bit, Y plane and VU plane    
+nv2l | nv2l |  | Semi-planar YVU 420 8 bit, Y plane and VU plane    
 yuva | yuva |  | Planar YUV+alpha 420 8 bit    
 yuvd | yuvd |  | Planar YUV+depth  420 8 bit    
 yuv444a | yp4a |  | Planar YUV+alpha 444 8 bit    
-yuv444p | yv4p | v308 | Packed YUV 444 8 bit    
-yuv444ap | y4ap | v408 | Packed YUV+alpha 444 8 bit    
-yuv444p_10 | y4lp | v410 | Packed YUV 444 10 bit    
+yuv444p | yv4p |  | Packed YUV 444 8 bit    
+v308 | v308 | v308 | Packed VYU 444 8 bit    
+yuv444ap | y4ap |  | Packed YUV+alpha 444 8 bit    
+v408 | v408 | v408 | Packed UYV+alpha 444 8 bit    
+v410 | v410 | v410 | Packed UYV 444 10 bit LE    
+v210 | v210 | v210 | Packed UYVY 422 10 bit LE    
 grey | grey |  | Greyscale 8 bit    
 algr | algr |  | Alpha+Grey 8 bit    
 gral | gral |  | Grey+Alpha 8 bit    
@@ -489,7 +492,6 @@ tmcd | QT TimeCode
 vvc 266 h266 | VVC Video    
 vvs1 | VVC Subpicture Video    
 usac xheaac | xHEAAC / USAC Audio    
-v210 | v210 YUV 422 10 bits    
 ffv1 | FFMPEG Video Codec 1    
 
 # CICP code points for audio channel layout  
@@ -550,7 +552,7 @@ Input | avi | video/avi video/x-avi | [avidmx](avidmx)
 Input | srt ttxt sub vtt txml ttml swf | x-subtitle/srt subtitle/srt text/srt x-subtitle/sub subtitle/sub text/sub x-subtitle/ttxt subtitle/ttxt text/ttxt x-subtitle/vtt subtitle/vtt text/vtt x-quicktime/text quicktime/text subtitle/ttml text/ttml application/xml+ttml application/x-shockwave-flash | [txtin](txtin)    
 Input | sdp | application/sdp | [rtpin](rtpin)    
 Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg | [rtpin](rtpin)    
-Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p y4ap y4lp grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | n/a | [writegen](writegen)    
+Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | n/a | [writegen](writegen)    
 Output | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | n/a | [writegen](writegen)    
 Output | bmp | image/bmp | [writegen](writegen)    
 Output | wav | audio/wav audio/wave | [writegen](writegen)    
@@ -568,7 +570,6 @@ Output | usac xheaac latm | audio/xheaac+latm | [writegen](writegen)
 Output | png | image/png | [writegen](writegen)    
 Output | jpg jpeg | image/jpg | [writegen](writegen)    
 Output | jp2 j2k | image/jp2 | [writegen](writegen)    
-Output | v210 | video/x-raw-v210 | [writegen](writegen)    
 Output | mp3 | audio/mp3 audio/x-mp3 | [writegen](writegen)    
 Output | mp2 | audio/mpeg audio/x-mp2 | [writegen](writegen)    
 Output | mp1 | audio/mpeg audio/x-mp1 | [writegen](writegen)    
@@ -594,8 +595,7 @@ Output | vtt | subtitle/vtt text/vtt | [writevtt](writevtt)
 Output | nhnt | application/x-nhnt | [nhntw](nhntw)    
 Output | nhml dims dml | application/x-nhml application/dims | [nhmlw](nhmlw)    
 Input | idx sub | text/vobsub | [vobsubdmx](vobsubdmx)    
-Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p y4ap y4lp grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | video/x-raw | [rfrawvid](rfrawvid)    
-Input | v210 | video/x-raw-v210 | [rfrawvid](rfrawvid)    
+Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | video/x-raw | [rfrawvid](rfrawvid)    
 Input | y4m | video/x-yuv4mpeg | [rfrawvid](rfrawvid)    
 Input | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | audio/x-pcm | [rfpcm](rfpcm)    
 Input | txt m3u pl | application/x-gpac-playlist | [flist](flist)    
