@@ -118,7 +118,7 @@ The above command will encode the `source.mp4` audio tracks into AAC, even if th
 
 You can use the [audio resampler](resample) filter to change your input signal characteristics:
 
-```gpac -i source.aac:sr=48k:ch=2 -o test.aac:b=128k```
+```gpac -i source.mp4 resampler:usr=48k:och=2 -o test.aac:b=128k```
 
 This will resample the input signal to stereo 48000 Hz and encode to AAC at 128k.
 
