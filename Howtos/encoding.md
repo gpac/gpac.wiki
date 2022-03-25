@@ -91,7 +91,19 @@ Setting the pixel format using [pfmt](ffenc) will make sure you encode in YUV fo
 _Note: The `pfmt` option is a generic option of all present and future encoders in GPAC, while `ffc` option is specific to FFMPEG encoder._
    
 
+## Changing Resolution
+
+You can use the [ffsws](ffsws) filter to rescale videos in your pipeline:
+ 
+
+```gpac -i source.mp4 ffsws:osize=1280x720 c=avc:b=1m -o test.avc```
+
+This will resize (downscale or upscale) input to a resolution of 1280x720 without checking aspect ratio, and encode to AVC at 1 mbps. To keep aspect ratio, use `ffsws:osize=1280x720:keepar=full`.
+
+
 # Encoding Audio
+## Encoding from files
+
 This is basically the same as video
 
 ```gpac -i source.pcm:sr=48k:ch=2 -o test.aac```
@@ -101,6 +113,14 @@ The above command will encode the `source.pcm` 48000 Hz stereo signed 16 bit PCM
 ```gpac -i source.mp4 ffenc:ffc=aac -o test.mp4```
 
 The above command will encode the `source.mp4` audio tracks into AAC, even if the track is already in AAC format, and use FFMPEG `aac` encoder for the job. Note that the `ffc` option will only be used by the ffenc filter. If another filter provides AAC encoding and is used to encode the stream, the `ffc` option will likely be reported as not used by the filter session. 
+
+## Changing sample rate
+
+You can use the [audio resampler](resample) filter to change your input signal characteristics:
+
+```gpac -i source.aac:sr=48k:ch=2 -o test.aac:b=128k```
+
+This will resample the input signal to stereo 48000 Hz and encode to AAC at 128k.
 
 # Transcoding AV file
 
