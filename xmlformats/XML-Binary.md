@@ -44,7 +44,7 @@ If a non `BS` element is found, its content is recursively parsed for `BS` eleme
 
 _Note_: When recursive parsing is used, a new base64 encoding context is created for each child parsed.
 
-  
+
 ## NHML Example
 
 This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It shows how the bitstream constructor is used to create a custom font sample description fntC in the stsd entry called fnt1. The duration on the last sample is used to extend the duration of the track.
@@ -69,6 +69,12 @@ This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It 
    <NHNTSample DTS="8000" duration="4000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_symbols+numerals.ttf" />
 </NHNTStream>
 ```
+
+When used in an NHML sample, if a `BS` element describes file data (`dataLength` and/or `mediaOffset` are set) but no file is given, the source file is:
+- the `mediaFile` indicated at the sample level, if present
+- otherwise the `baseMediaFile` indicated at the NHML stream level, if present
+- otherwise the media file associated with the NHML, e.g. `track.media` for `track.nhml`
+
 
 ### MP4Box XML binary generation
 
