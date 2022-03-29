@@ -710,6 +710,7 @@ Predefined keywords can be used in input text, identified as `$KEYWORD$`. The fo
 * mem: replaced by current memory usage of process  
 * version: replaced by GPAC version  
 * fversion: replaced by GPAC full version  
+* P4CC, PropName: replaced by corresponding PID property  
   
 ## Custom paths  
   

@@ -133,5 +133,6 @@
 [[OGG multiplexer (oggmx)|oggmx]]  
 [[DekTec SDIOut (dtout)|dtout]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
+[[Thumbnail collection generator (thumbs)|thumbs]]  
 [[Audio Video Mixer (avmix)|avmix]]  
 [[AV Counter Generator (avgen)|avgen]]  
