@@ -505,6 +505,28 @@ Single-threaded compositor playback (available as alias `-mp4c` and equivalent t
 gpac compositor:player=base:src=source
 ```
 
+# Thumbnailing
+
+Create thumbnails based on keyframes in source, with at least 30 seconds between frames and dynamc thumbnail height
+```
+gpac -i src reframer:saps=1 thumbs:snap=30 -o dump_$num$.png
+```
+
+Create thumbnails based on keyframes in source, with at least 30 seconds between frames in a 6x6 layout with 5x downscale and json generation
+```
+gpac -i src reframer:saps=1 thumbs:snap=30:grid=6x6:list=thubs.json:scale=5 -o dump_$num$.png
+```
+
+Create thumbnails of scene cuts based on keyframes in source
+```
+gpac -i src reframer:saps=1 thumbs:snap=0:mae=15 -o dump_$num$.png
+```
+
+Use thumbnailer to overlay frame time over video
+```
+gpac -i src thumbs:grid=1x1:txt='$time$' vout
+```
+
 
 # Filter Blacklist
 
