@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » TX3G writer
+[**HOME**](Home) » [**Filters**](Filters) » TX3G to WebVTT
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# TX3G writer  
+# TX3G to WebVTT  
   
 Register name used to load filter: __tx3g2vtt__  
 This filter may be automatically loaded during graph resolution.  

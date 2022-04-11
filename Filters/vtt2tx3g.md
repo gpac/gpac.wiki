@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » Subtitle loader
+[**HOME**](Home) » [**Filters**](Filters) » WebVTT to TX3G
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# Subtitle loader  
+# WebVTT to TX3G  
   
 Register name used to load filter: __vtt2tx3g__  
 This filter may be automatically loaded during graph resolution.  

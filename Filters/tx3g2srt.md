@@ -1,7 +1,7 @@
-[**HOME**](Home) » [**Filters**](Filters) » TX3G writer
+[**HOME**](Home) » [**Filters**](Filters) » TX3G to SRT
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
 
-# TX3G writer  
+# TX3G to SRT  
   
 Register name used to load filter: __tx3g2srt__  
 This filter may be automatically loaded during graph resolution.  
