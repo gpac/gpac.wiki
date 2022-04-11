@@ -542,7 +542,7 @@ You can however enable or disable Remotery profiler using `gpac.rmt_enable(True)
 
 ## DASH Client
 
-You can override the default algorithm used by the DASH client with your own algorithm. See [the documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html#a05de5bc6b3cb9a3573e00d9f4ccfc056) for further details.
+You can override the default algorithm used by the DASH client with your own algorithm. See [the documentation](https://doxygen.gpac.io/group__pydash__grp.html) for further details.
 
 The principle is as follows:
 - the script can get notification when a period start/end to reset your stats and setup live vs on demand cases

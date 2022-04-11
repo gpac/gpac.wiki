@@ -104,3 +104,4 @@ __credits__ (A9src) string
 __thanks__ (A9thx) string  
 __online_info__ (A9url) string  
 __exec_producer__ (A9xpd) string  
+__genre__ (A9gnr) string (ID3 genre tag)  

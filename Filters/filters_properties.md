@@ -108,8 +108,10 @@ PAR | frac | D | Picture aspect ratio | VPAR
 MaxWidth | uint |  | Maximum width (video / text / graphics) of all enhancement layers | MWID    
 MaxHeight | uint |  | Maximum height (video / text / graphics) of all enhancement layers | MHEI    
 ZOrder | sint |  | Z-order of the video, from 0 (first) to max int (last) | VZIX    
-TransX | sint |  | Horizontal translation of the video | VTRX    
-TransY | sint |  | Vertical translation of the video | VTRY    
+TransX | sint |  | Horizontal translation of the video (positive towards right) | VTRX    
+TransY | sint |  | Vertical translation of the video (positive towards up) | VTRY    
+TransXRight | sint |  | Horizontal offset of the video from right (positive towards right), for cases where reference width is unknown | VTRx    
+TransYTop | sint |  | Vertical translation of the video (0 is top, positive towards down), for cases where reference height is unknown | VTRy    
 Hidden | bool |  | PID is hidden in visual/audio rendering | HIDE    
 CropOrigin | v2di |  | Position in source window, X,Y indicates coord in source | VCXY    
 OriginalSize | v2di |  | Original resolution of video | VOWH    
@@ -275,6 +277,7 @@ SceneNode | bool |  | PID is a scene node decoder (AFX BitWrapper in BIFS) | PSN
 OrigCryptoScheme | uint |  | Original crypto scheme on a decrypted PID | POCS    
 TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 IsManifest | bool | D | PID is a HAS manifest | PHSM    
+Sparse | bool | D | PID has potentially empty times between packets | PSPA    
 SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
 SkipPres | bool | P | Packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    
@@ -453,6 +456,7 @@ mxml | Metadata XML Stream
 subs | Subtitle text Stream    
 subx | Subtitle XML Stream    
 tx3g | Subtitle/text 3GPP/Apple Stream    
+ssa | SSA /ASS Subtitles    
 theo theora | Theora Video    
 vorb vorbis | Vorbis Audio    
 opus | Opus Audio    
@@ -493,6 +497,8 @@ vvc 266 h266 | VVC Video
 vvs1 | VVC Subpicture Video    
 usac xheaac | xHEAAC / USAC Audio    
 ffv1 | FFMPEG Video Codec 1    
+dvbs | DVB Subtitles    
+dvbs | DVB-TeleText    
 
 # CICP code points for audio channel layout  
   
@@ -549,7 +555,7 @@ Input | nhml dims dml | application/x-nhml application/dims | [nhmlr](nhmlr)
 Input | 264 h264 26L h26L h26l avc svc mvc hevc hvc 265 h265 shvc lvhc mhvc 266 vvc lvvc | video/avc video/h264 video/svc video/mvc video/hevc video/lhvc video/shvc video/mhvc video/vvc | [rfnalu](rfnalu)    
 Input | mpg mpeg vob | video/mpeg audio/mpeg | [m2psdmx](m2psdmx)    
 Input | avi | video/avi video/x-avi | [avidmx](avidmx)    
-Input | srt ttxt sub vtt txml ttml swf | x-subtitle/srt subtitle/srt text/srt x-subtitle/sub subtitle/sub text/sub x-subtitle/ttxt subtitle/ttxt text/ttxt x-subtitle/vtt subtitle/vtt text/vtt x-quicktime/text quicktime/text subtitle/ttml text/ttml application/xml+ttml application/x-shockwave-flash | [txtin](txtin)    
+Input | srt ttxt sub vtt txml ttml swf ssa ass | x-subtitle/srt subtitle/srt text/srt x-subtitle/sub subtitle/sub text/sub x-subtitle/ttxt subtitle/ttxt text/ttxt x-subtitle/vtt subtitle/vtt text/vtt x-quicktime/text quicktime/text subtitle/ttml text/ttml application/xml+ttml application/x-shockwave-flash subtitle/ssa text/ssa | [txtin](txtin)    
 Input | sdp | application/sdp | [rtpin](rtpin)    
 Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg | [rtpin](rtpin)    
 Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | n/a | [writegen](writegen)    
@@ -580,6 +586,9 @@ Output | ac3 | audio/x-ac3 audio/ac3 | [writegen](writegen)
 Output | eac3 | audio/x-eac3 audio/eac3 | [writegen](writegen)    
 Output | txt | x-subtitle/srt subtitle/srt text/srt | [writegen](writegen)    
 Output | xml txml ttml | subtitle/ttml text/ttml application/xml+ttml | [writegen](writegen)    
+Output | vtt | subtitle/vtt text/vtt | [writegen](writegen)    
+Output | srt | subtitle/srt text/srt | [writegen](writegen)    
+Output | ttxt | x-subtitle/ttxt subtitle/ttxt text/ttxt | [writegen](writegen)    
 Output | qcelp | audio/qcelp | [writegen](writegen)    
 Output | theo | video/x-theora | [writegen](writegen)    
 Output | vorb | audio/x-vorbis | [writegen](writegen)    
@@ -591,7 +600,6 @@ Output | mlp | audio/truehd | [writegen](writegen)
 Output | ffv1 | video/x-ffv1 | [writegen](writegen)    
 Output | y4m | video/x-yuv4mpeg | [writegen](writegen)    
 Output | qcp | audio/qcp | [writeqcp](writeqcp)    
-Output | vtt | subtitle/vtt text/vtt | [writevtt](writevtt)    
 Output | nhnt | application/x-nhnt | [nhntw](nhntw)    
 Output | nhml dims dml | application/x-nhml application/dims | [nhmlw](nhmlw)    
 Input | idx sub | text/vobsub | [vobsubdmx](vobsubdmx)    

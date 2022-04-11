@@ -6,7 +6,7 @@
 Register name used to load filter: __txtin__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter reads subtitle data from input file PID to produce subtitle frames on a single PID.  
+This filter reads subtitle data from input PID to produce subtitle frames on a single PID.  
 The filter supports the following formats:  
 * SRT: https://en.wikipedia.org/wiki/SubRip  
 * WebVTT: https://www.w3.org/TR/webvtt1/  
@@ -14,6 +14,7 @@ The filter supports the following formats:
 * QT 3GPP Text XML (TexML): Apple QT6, likely deprecated  
 * TTML: https://www.w3.org/TR/ttml2/  
 * SUB: one subtitle per line formatted as `{start_frame}{end_frame}text`  
+* SSA (Substation Alpha): basic parsing support for common files  
   
 Input files must be in UTF-8 or UTF-16 format, with or without BOM. The internal frame format is:   
 * WebVTT (and srt if desired): ISO/IEC 14496-30 VTT cues  

@@ -235,4 +235,9 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="gaze_x">__gaze_x__</a> (sint, default: _0_, updatable): horizontal gaze coordinate (0=left, width=right)  
 <a id="gaze_y">__gaze_y__</a> (sint, default: _0_, updatable): vertical gaze coordinate (0=top, height=bottom)  
 <a id="gazer_enabled">__gazer_enabled__</a> (bool, default: _false_, updatable): enable gaze event dispatch  
+<a id="subtx">__subtx__</a> (sint, default: _0_, updatable): horizontal translation in pixels towards right for subtitles renderers  
+<a id="subty">__subty__</a> (sint, default: _0_, updatable): vertical translation in pixels towards right for subtitles renderers  
+<a id="subfs">__subfs__</a> (uint, default: _0_, updatable): font size for subtitles renderers (0 means automatic)  
+<a id="subd">__subd__</a> (sint, default: _0_, updatable): subtitle delay in milliseconds for subtitles renderers  
+<a id="audd">__audd__</a> (sint, default: _0_, updatable): audio delay in milliseconds  
   

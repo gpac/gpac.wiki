@@ -65,7 +65,7 @@ This mode will force [noseek](#noseek)=`true` to ensure the first segment fetche
 Each first packet of a segment will have the following properties attached:  
 * `CueStart`: indicate this is a segment start  
 * `FileNumber`: current segment number  
-* `FileName`: current segment file name without manifest base url  
+* `FileName`: current segment file name without manifest (MPD or master HLS) base url  
 * `DFPStart`: set with value `0` if this is the first packet in the period, absent otherwise  
   
 If [forward](#forward) is set to `mani`, the first packet of a segment dispatched after a manifest update will also carry the manifest payload as a property:  
@@ -82,8 +82,9 @@ Each output PID will have the following properties assigned:
 * `DashDur`: set to the average segment duration as indicated in the manifest  
 * `source_template`: set to true to indicate the source template is known  
 * `stl_timescale`: timescale used by SegmentTimeline, or 0 if no SegmentTimeline  
-* `init_url`: unresolved intialization URL (as it appears in the manifest)  
+* `init_url`: unresolved intialization URL (as it appears in the MPD or in the variant playlist)  
 * `manifest_url`: manifest URL  
+* `hls_variant_name`: HLS variant playlist name (as it appears in the HLS master playlist)  
   
 When the [dasher](dasher) is used together with this mode, this will force all generated segments to have the same name, duration and fragmentation properties as the input ones. It is therefore not recommended for sessions stored/generated on local storage to generate the output in the same directory.  
   

@@ -23,8 +23,6 @@ The filter options are used to override the JS global variables of the TTML rend
 * top: align text at top of text area  
   
 <a id="lineSpacing">__lineSpacing__</a> (flt, default: _1.0_, updatable): line spacing as scaling factor to font size  
-<a id="txtx">__txtx__</a> (flt, default: _5_, updatable): horizontal offset  
-<a id="txty">__txty__</a> (flt, default: _5_, updatable): vertical offset  
 <a id="txtw">__txtw__</a> (uint, default: _400_): default width in standalone rendering  
 <a id="txth">__txth__</a> (uint, default: _200_): default height in standalone rendering  
   

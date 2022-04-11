@@ -104,6 +104,12 @@ Example
 ```  
 This will wrap the unknown stream using `VIUK` code point in `stsd` and wrap any decoder configuration data in a `cfgv` box.  
   
+If [pad_sparse](#pad_sparse) is set, the filter watches the property `Sparse` on incoming PID to decide whether empty packets should be injected to keep packet duration info.  
+Such packets are only injected when a whole in the timeline is detected.  
+- if `Sparse` is absent, empty packet is inserted for unknown text and metadata streams  
+- if `Sparse` is true, empty packet is inserted for all stream types  
+- if `Sparse` is false, empty packet is never injected  
+  
 
 # Options    
   
@@ -229,4 +235,5 @@ This will wrap the unknown stream using `VIUK` code point in `stsd` and wrap any
 * cmfc: use CMAF `cmfc` guidelines  
 * cmf2: use CMAF `cmf2` guidelines (turns on `nofragdef`)  
   
+<a id="pad_sparse">__pad_sparse__</a> (bool, default: _true_): inject sample with no data (size 0) to keep durations in unknown sparse text and metadata tracks  
   

@@ -451,4 +451,5 @@ The segmenter adds the following properties to the output PIDs:
 <a id="chain_fbk">__chain_fbk__</a> (str): URL of fallback MPD  
 <a id="gencues">__gencues__</a> (bool, default: _false_): only insert segment boundaries and do not generate manifests  
 <a id="force_init">__force_init__</a> (bool, default: _false_): force init segment creation in bitstream switching mode  
+<a id="keep_src">__keep_src__</a> (bool, default: _false_): keep source URLs in manifest generation mode  
   

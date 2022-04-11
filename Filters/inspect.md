@@ -41,11 +41,15 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 * crc: 32 bit CRC of packet  
 * lf or n: insert new line  
 * t: insert tab  
-* data: hex dump of packet (_big output!_)  
+* data: hex dump of packet (_big output!_) or as string if legal UTF-8  
 * lp: leading picture flag  
 * depo: depends on other packet flag  
 * depf: is depended on other packet flag  
 * red: redundant coding flag  
+* start: packet composition time as HH:MM:SS.ms  
+* startc: packet composition time as HH:MM:SS,ms  
+* end: packet end time as HH:MM:SS.ms  
+* endc: packet end time as HH:MM:SS,ms  
 * ck: clock type used for PCR discontinuities  
 * pcr: MPEG-2 TS last PCR, n/a if not available  
 * pcrd: difference between last PCR and decoding time, n/a if no PCR available  
