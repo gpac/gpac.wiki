@@ -47,6 +47,9 @@ print("Welcome to GPAC Python !\nVersion: " + gpac.version)
 ```
 
 Running this should print your current GPAC version.
+
+See also [this post](https://github.com/gpac/gpac/issues/2161#issuecomment-1087281505) for PIP install.
+
  
 # Tuning up GPAC
 
