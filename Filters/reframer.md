@@ -57,6 +57,7 @@ The formats allowed for times specifiers are:
 * INT, FLOAT: specify time in seconds  
 * NUM/DEN: specify time in seconds as fraction  
 * 'F'NUM: specify time as frame number  
+* XML DateTime: specify absolute UTC time  
     
 In this mode, the timestamps are rewritten to form a continuous timeline.  
 When multiple ranges are given, the filter will try to seek if needed and supported by source.  
@@ -120,6 +121,17 @@ When [xround](#xround) is not set to `seek`, compressed audio streams will still
 Consequently, these streams will have modified edit lists in ISOBMFF which might not be properly handled by players.  
 This can be avoided using [no_audio_seek](#no_audio_seek), but this will introduce audio delay.  
   
+# UTC-based range extraction  
+  
+The filter can perform range extraction based on UTC time rather than media time. In this mode, the end time must be:  
+* a UTC date: range extraction will stop after this date  
+* a time in second: range extraction will stop after the specified duration  
+  
+The UTC reference is specified using [utc_ref](#utc_ref).  
+If UTC signal from media source is used, the filter will probe for [utc_probe](#utc_probe) before considering the source has no UTC signal.  
+  
+The properties `SenderNTP` and, if absent, `UTC` of source packets are checked for establishing the UTC reference.  
+
 # Other split actions  
   
 The filter can perform splitting of the source using [xs](#xs) option.  
@@ -167,4 +179,10 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="props">__props__</a> (strl): extra output PID properties per extraction range  
 <a id="no_audio_seek">__no_audio_seek__</a> (bool, default: _false_): disable seek mode on audio streams (no change of priming duration)  
 <a id="probe_ref">__probe_ref__</a> (bool, default: _false_): allow extracted range to be longer in case of B-frames with reference frames presented outside of range  
+<a id="utc_ref">__utc_ref__</a> (enum, default: _any_): set reference mode for UTC range extraction  
+* local: use UTC of local host  
+* any: use UTC of media, or UTC of local host if not found in media after probing time  
+* media: use UTC of media (abort if none found)  
+  
+<a id="utc_probe">__utc_probe__</a> (uint, default: _5000_): timeout in millisenconds to try to acquire UTC reference from media  
   

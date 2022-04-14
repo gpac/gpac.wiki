@@ -151,8 +151,6 @@ HasSync | bool | D | PID has sync points | PSYN
 ServiceWidth | uint | D | Display width of service | DWDT    
 ServiceHeight | uint | D | Display height of service | DHGT    
 CarouselRate | uint | D | Repeat rate in ms for systems carousel data | CARA    
-UTC | luint | D | UTC date and time of PID | UTCD    
-UTCTimestamp | luint | D | Timestamp corresponding to UTC date and time | UTCT    
 AudioVolume | uint | D | Volume of audio | AVOL    
 AudioPan | uint | D | Balance/Pan of audio | APAN    
 AudioPriority | uint | D | Audio thread priority | APRI    
@@ -169,8 +167,9 @@ TextualHeaders | str |  | OMA textual headers | OMTH
 PlaintextLen | luint |  | OMA size of plaintext data | OMPT    
 CryptInfo | str | D | URL (local file only) of crypt info file for this PID, use `clear` to force passthrough | ECRI    
 DecryptInfo | str | D | URL (local file only) of crypt info file for this PID - see decrypter help | EDRI    
-SenderNTP | luint | DP | NTP time at sender side or grabber side | NTPS    
-ReceiverNTP | luint | DP | Receiver NTP time (usually associated with the sender NTP property) | NTPR    
+SenderNTP | luint | DP | NTP 64 bits timestamp at sender side or grabber side | NTPS    
+ReceiverNTP | luint | DP | Receiver NTP (64 bits timestamp) usually associated with the sender NTP property | NTPR    
+UTC | luint | DP | UTC timestamp (in milliseconds) of parent packet | UTCD    
 Encrypted | bool |  | Packets for the stream are by default encrypted (however the encryption state is carried in packet crypt flags) - changes are signaled through PID info change (no reconfigure) | EPCK    
 OMAPreview | luint |  | OMA Preview range  | ODPR    
 CENC_PSSH | mem |  | PSSH blob for CENC, formatted as (u32)NbSystems [ (bin128)SystemID(u32)version(u32)KID_count[ (bin128)keyID ] (u32)priv_size(char*priv_size)priv_data] | PSSH    
@@ -188,6 +187,7 @@ IDXName | str | P | Name of index file when dashing MPEG-2 TS. Must be set on fi
 FileSuffix | str | P | File suffix name, replacement for $FS$ in tile templates | FSUF    
 EODS | bool | P | End of DASH segment | EODS    
 CueStart | bool | P | Set on packets marking the beginning of a DASH/HLS segment for cue-driven segmentation - see dasher help | PCUS    
+MediaTime | dbl | D | Corresponding media time of the parent packet (0 being the origin) | MTIM    
 MaxFrameSize | uint | D | Max size of frame in stream - changes are signaled through PID info change (no reconfigure) | MFRS    
 AvgFrameSize | uint | D | Average size of frame in stream (ISOBMFF only, static property) | AFRS    
 MaxTSDelta | uint | D | Maximum DTS delta between frames (ISOBMFF only, static property) | MTSD    
