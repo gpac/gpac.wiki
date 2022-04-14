@@ -48,9 +48,9 @@ The version here is important.
 ```bash
 <GPAC_ROOT_DIR>$ mkdir ndk
 <GPAC_ROOT_DIR>$ cd ndk
-<GPAC_ROOT_DIR>/ndk$ wget https://dl.google.com/android/repository/android-ndk-r13b-linux-x86_64.zip
-<GPAC_ROOT_DIR>/ndk$ unzip android-ndk-r13b-linux-x86_64.zip
-<GPAC_ROOT_DIR>/ndk$ sudo ln -sf $(readlink -f ./android-ndk-r13b) /opt/android-ndk
+<GPAC_ROOT_DIR>/ndk$ wget https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip
+<GPAC_ROOT_DIR>/ndk$ unzip android-ndk-r22b-linux-x86_64.zip
+<GPAC_ROOT_DIR>/ndk$ sudo ln -sf $(readlink -f ./android-ndk-r22b) /opt/android-ndk
 ```
 
 We should now have something like this in `/opt`:
