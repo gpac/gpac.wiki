@@ -189,7 +189,7 @@ gpac
 	ffsws:osize=1280x720:SID=1 @ enc:c=avc:fintra=1:FID=EV2:b=3m
 
 	#specify AAC encoding	
-	enc:ffc=aac:SID=1:FID=EA:b=128k
+	enc:c=aac:SID=1:FID=EA:b=128k
 
 	#specify http push output in DASH, using only sources from video and audio encoders 
 	-o http://ORIG_SERVER_IP_PORT/live.mpd:gpac:SID=EV1,EV2,EA

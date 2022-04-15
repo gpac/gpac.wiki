@@ -71,7 +71,7 @@ InitialObjectDescriptor | bool |  | PID is declared in the IOD for MPEG-4 | PIOD
 Unframed | bool |  | The media data is not framed, i.e. each packet is not a complete AU/frame or is not in internal format (e.g. annexB for avc/hevc, adts for aac) | PFRM    
 UnframedAU | bool |  | The unframed media still has correct AU boundaries: one packet is one full AU, but the packet format might not be the internal one (e.g. annexB for avc/hevc, adts for aac) | PFRF    
 LATM | bool |  | Media is unframed AAC in LATM format | LATM    
-Duration | lfrac |  | Media duration | PDUR    
+Duration | lfrac |  | Media duration (a negative value means an estimated duration based on rate) | PDUR    
 NumFrames | uint | D | Number of frames in the stream | NFRM    
 FrameOffset | uint | D | Index of first frame in the stream (used for reporting) | FRMO    
 ConstantFrameSize | uint |  | Size of the frames for constant frame size streams | CFRS    

@@ -35,11 +35,11 @@ You can directly call your preferred encoder rather than letting the link resolv
 
 This will explicitly load the FFMPEG encoder to do the job.
 
-Note that for `ffenc`, since the filter provides all encoders supported by your FFMPEG build, you may have several choices within FFMPEG itself. To specify the true desired codec rather than the format, use the [ffc](ffenc) option:
+Note that for `ffenc`, since the filter provides all encoders supported by your FFMPEG build, you may have several choices within FFMPEG itself. To specify the true desired codec rather than the format, use the codec name directly:
 
 ```
-gpac -i source.yuv:size=1280x720 ffenc:ffc=libx264 -o test.mp4
-gpac -i source.yuv:size=1280x720 ffenc:ffc=libx264RGB -o test.mp4
+gpac -i source.yuv:size=1280x720 enc:c=libx264 -o test.mp4
+gpac -i source.yuv:size=1280x720 enc:c=libx264rgb -o test.mp4
 ```
 __Warning: Hardware encoders of FFMPEG have not been tested yet!__
  
@@ -110,7 +110,7 @@ This is basically the same as video
 
 The above command will encode the `source.pcm` 48000 Hz stereo signed 16 bit PCM into AAC using default encoding parameters of the encoder used. This may load a filter chain to adapt the PCM data to another format (floating point, etc ...).
  
-```gpac -i source.mp4 ffenc:ffc=aac -o test.mp4```
+```gpac -i source.mp4 enc:c=aac -o test.mp4```
 
 The above command will encode the `source.mp4` audio tracks into AAC, even if the track is already in AAC format, and use FFMPEG `aac` encoder for the job. Note that the `ffc` option will only be used by the ffenc filter. If another filter provides AAC encoding and is used to encode the stream, the `ffc` option will likely be reported as not used by the filter session. 
 
