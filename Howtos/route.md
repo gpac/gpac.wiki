@@ -68,7 +68,7 @@ You may want to re-expose a ROUTE session as HTTP (typically to be played back b
 Let's consider a HTTP local server address and port at 127.0.0.1:8080:
 
 ```
-gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file httpout:port=10000 --rdirs=temp --reqlog=* --cors=auto
+gpac -i route://225.1.1.0:6000/:max_segs=4 dashin:forward=file httpout:port=8080 --rdirs=temp --reqlog=* --cors=auto
 ```
 
 __Discussion__
