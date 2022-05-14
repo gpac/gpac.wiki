@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Playback
+[**HOME**](Home) » [**Player**](player) » Playback
 
 
 

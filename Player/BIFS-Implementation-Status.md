@@ -1,4 +1,4 @@
-[**HOME**](Home) » BIFS Implementation Status
+[**HOME**](Home) » [**Player**](player) » BIFS Implementation Status
 
 
 The following table is a detailed listing of supported MPEG-4 nodes in GPAC.

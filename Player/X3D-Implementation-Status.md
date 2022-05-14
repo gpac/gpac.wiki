@@ -1,4 +1,4 @@
-[**HOME**](Home) » SVG Implementation Status
+[**HOME**](Home) » [**Player**](player) » SVG Implementation Status
 
 
 The following table is a detailed listing of supported X3D nodes in GPAC. 

@@ -1,4 +1,4 @@
-[**HOME**](Home) » Playback Features
+[**HOME**](Home) » [**Player**](player) » Playback Features
 
 
 # Foreword
