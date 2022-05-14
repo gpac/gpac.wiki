@@ -2,7 +2,7 @@
 
 [Build](Build-Introduction)  
 [MP4Box](MP4Box)  
-[Playback](Player)  
 [Filters](Filters)  
+[Playback](Player)  
 [XML Formats](xmlformats)  
 [HOWTOs](Howtos)  
