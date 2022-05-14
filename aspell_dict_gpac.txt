@@ -615,7 +615,6 @@ wc
 wf
 cfg
 usr
-Osmo
 rtp
 OPTNAME
 gfreg
@@ -2974,7 +2973,6 @@ libfaad
 libft
 libjpegdroid
 libjs
-osmo
 libopenjpeg
 libstlport
 libswresample

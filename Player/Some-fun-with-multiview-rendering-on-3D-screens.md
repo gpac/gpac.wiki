@@ -15,7 +15,8 @@ mvshader=/path/to/fragmentshader_sourcecode.glsl
 dispdist=180
 camlay=circular
 ```
-See `gpac -hh compositor` for documentation of these options (identical meaning as in old arch).
+
+See `gpac -hh compositor` for documentation of these options.
 
 
 When shaders are used, each view X in \[`1, nbviews`\] is exposed to the shader as:
@@ -92,7 +93,6 @@ The playback of video+depth or image+depth is in its early stage in GPAC, you wi
 
 The way depth video is rendered is defined by the following option:
 
-## New Arch
 ```ini
 [filter@compositor]
 depth_gl_type=none
