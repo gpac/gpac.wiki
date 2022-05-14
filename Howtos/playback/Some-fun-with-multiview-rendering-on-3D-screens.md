@@ -5,8 +5,8 @@ GPAC can now support various output type and view number, but requires OpenGL to
 Warning, multi-view rendering is a costly operation. The scene gets rendered multiple times, and you will need a decent graphic card to try that, especially support for [VBO](http://en.wikipedia.org/wiki/Vertex_Buffer_Object)s to avoid sending the geometry data repeatedly, and OpenGL shaders for most screen configurations. 
 
 The output type is selected in GPAC configuration file by the following keys
-## New Arch
-```ini
+
+```
 [filter@compositor]
 nbviews=2
 rview=no
@@ -17,36 +17,16 @@ camlay=circular
 ```
 See `gpac -hh compositor` for documentation of these options (identical meaning as in old arch).
 
-## Old Arch
-```ini
-[Compositor]
-NumViews=2
-ReverseViews=no
-StereoType=None
-InterleaverShader=/path/to/fragmentshader_sourcecode.glsl
-ViewDistance=180
-CameraLayout=Circular
+
+When shaders are used, each view X in \[`1, nbviews`\] is exposed to the shader as:
+
 ```
-
-`NumViews` specify the number of target views. It may be ignored depending on the stereo output type. `ReverseViews` instruct GPAC to inverse the views, e.g. `ViewX` becomes `NumViews-ViewX`. `StereoType` can be one of the following:
-
-*   None: regular single-view display
-*   SideBySide: views are rendered side-by-side, from left to right
-*   TopToBottom: views are rendered top-to-bottom, starting with the left
-*   Anaglyph (\*): views are rendered as anaglyph. Number of views in this mode is forced to 2.
-*   Columns (\*): views are rendered interleaved columns by columns. Number of views in this mode is forced to 2. Left view is mapped to even pixel X coordinate on the display window/screen.
-*   Rows (\*): views are rendered interleaved rows by rows by. Number of views in this mode is forced to 2. Left view is mapped to even pixel Y coordinate on the display window/screen.
-*   Custom (\*): views are rendered by the GLSL fragment shader source code specified by the `InterleaverShader` option.
-
-**(\*):** **Requires OpenGL GLSL shader support.**   When shaders are used, each view X in \[`1, NumViews`\] is exposed to the shader as:
-
-```c
  uniform sampler2D gfViewX
 ```
 
 For example, the column interleaving in GPAC is done with a built-in shader whose code is:
 
-```c
+```
 uniform sampler2D gfView1;
 uniform sampler2D gfView2;
 
@@ -58,9 +38,9 @@ void main(void) {
 }
 ```
 
-`CameraLayout` defines how the camera is positioned in the 3D world. It can take the value `OffAxis` (default), `Circular` or `Linear` - you can get pretty good overviews of this on the web. `ViewDistance` specifies the nominal viewing distance of the auto-stereoscopic display. GPAC will use that to compute each view's camera position in the virtual world. 
+`camlay` defines how the camera is positioned in the 3D world. It can take the value `offaxis` (default), `circular` or `linear` - you can get pretty good overviews of this on the web. `dispdist` specifies the nominal viewing distance of the auto-stereoscopic display. GPAC will use that to compute each view's camera position in the virtual world. 
 
-I have started some experiments on automatic calibration of 3D models, but it is not yet fully tested and may results in too high disparity. Don't worry, this can be adjusted at run-time: in MP4Client, use Alt+shift+UP/Down to modify the inter-ocular distance (by default 6.8 cm)  and Alt+shift+UP/Down to modify the view distance.   
+We started some experiments on automatic calibration of 3D models, but it is not yet fully tested and may results in too high disparity. Don't worry, this can be adjusted at run-time: use `Alt+shift+UP/Down` to modify the inter-ocular distance (by default 6.8 cm) and `Alt+shift+UP/Down` to modify the view distance.   
 
 Here are some videos showing some of these modes. 
 
@@ -118,20 +98,12 @@ The way depth video is rendered is defined by the following option:
 depth_gl_type=none
 ```
 
-## Old Arch
+`depth_gl_type` take the following value:
 
-```ini
-[Compositor]
-DepthType=None
-```
-
-`DepthType` take the following value:
-
-*   `None`: video is rendered as a flat rectangle
-*   `Points`: video is rendered as a point sprite if **GL\_ARB\_point\_parameters** extension is supported
-*   `Strips`: video is rendered as a triangle strip. You may specify "Strips=V" as an option; this will perform two-pass rendering and V the cut-off value for the depth (expressed between 0 and 255)
-*   `VertexArray`: video is rendered as a full vertex array, potentially cached if VBOs are supported.
+*   `none`: video is rendered as a flat rectangle
+*   `point`: video is rendered as a point sprite if **GL\_ARB\_point\_parameters** extension is supported
+*   `strip`: video is rendered as a triangle strip. You may specify "Strips=V" as an option; this will perform two-pass rendering and V the cut-off value for the depth (expressed between 0 and 255)
 
 The height of each vertex is taken from the depth map and multiplied by the `DepthScale` value. Note that you don't need stereo-rendering to play with this: http://www.youtube.com/watch?v=-AuaU1Eq5Xg 
 
-When playing depth+video or depth+image, GPAC will automatically switch to OpenGL rendering if the `DepthType` option is not `None`. 
+When playing depth+video or depth+image, GPAC will automatically switch to OpenGL rendering if the `depth_gl_type` option is not `none`. 

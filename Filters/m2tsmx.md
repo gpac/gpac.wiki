@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS multiplexer
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # MPEG-2 TS multiplexer  
   

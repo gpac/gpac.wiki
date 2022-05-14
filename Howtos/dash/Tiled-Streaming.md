@@ -32,12 +32,14 @@ For more information, please refer [this article](https://gpac.wp.imt.fr/2017/02
 
 # How to stream 360 video content
 
-Once the content is generated and stored on the server side, you can stream it using MP4Client from the client side. The only required argument is the URL of the MPD file. In the case of 360/VR videos, it is possible to render only the viewport using `#VR` right after the URL. For example:
+Once the content is generated and stored on the server side, you can play it from the client side. The only required argument is the URL of the MPD file. In the case of 360/VR videos, it is possible to render only the viewport using `#VR` right after the URL. For example:
 
 ```
-m4pclient http://server:port/test.mpd
-m4pclient http://server:port/test.mpd#VR
+gpac -gui http://server:port/test.mpd
+gpac -gui http://server:port/test.mpd#VR
 ```
+
+Note that 360 rendering requires usage of the compositor filter (so use `gpac -gui` or `gpac -mp4c`).
 
 # Coding Aspects
 

@@ -35,7 +35,7 @@ With GPAC 2.0:
 
 # Complex AV scene
 
-The [compositor](compositor) filter is a quite large piece of software in charge of 2D+3D rasterization of natural and synthetic content and audio mixing, in a timed fashion. It is the core of [MP4Client](MP4Client) interactive rendering, but it can also be used in non-interactive mode to compose scenes in a filter chain. The compositor currently uses BIFS/BT/XMT, SVG/LASeR or VRML/X3D to describe multimedia scenes, scriptable through JavaScript.
+The [compositor](compositor) filter is a in charge of 2D+3D rasterization of natural and synthetic content and audio mixing, in a timed fashion. It is the core of [interactive rendering](Player) of gpac, but it can also be used in non-interactive mode to compose scenes in a filter chain. The compositor currently uses BIFS/BT/XMT, SVG/LASeR or VRML/X3D to describe multimedia scenes, scriptable through JavaScript.
 
 ## Overlaying 
 
@@ -46,7 +46,7 @@ Assume you want to insert some text and logo over a video. To do this with GPAC,
 
 In this HowTo, we will only talk about using the compositor filter.
 
-Design your scene, play it in MP4Client to see the result. You can get a lot of inspiration from the gpac [BIFS tests](https://github.com/gpac/gpac/tree/master/tests/media/bifs).
+Design your scene, play it (`gpac -mp4c $BTSCENE`) to see the result. You can get a lot of inspiration from the gpac [BIFS tests](https://github.com/gpac/gpac/tree/master/tests/media/bifs).
 In order to perform overlays, you need to use a Background2D node with a url `gpid://` cf [this example](http://download.tsi.telecom-paristech.fr/gpac/gpac_test_suite/resources/media/raw/overlay.bt). This will instruct the video to take the first visual PID connecting to the compositor and use it as source for this background node.
 
 You can then compose the scene as follows:

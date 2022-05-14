@@ -3,7 +3,7 @@
 
 # Overview
 
-We discuss here how to work with audio and video outputs in GPAC in filter chains, we do not discuss media playback through [GPAC player](MP4Client-Intro).
+We discuss here how to work with audio and video outputs in GPAC in filter chains, we do not discuss media playback through [GPAC player](player).
 
 
 # Video Output
@@ -89,24 +89,4 @@ As usual with gpac, you can also monitor the various filters used during the ses
 
 ```gpac -r -i source.mp4 vout```
 
-# GUI output
-The default configuration includes the `-gui` alias, which is strictly equivalent to the filter chain used by MP4Client with GUI. The only difference is that gpac will by default use a single process and no additional threads, while MP4Client will use 2 extra threads by default. In other words:
 
-
-```MP4Client -gui $SRC_URL```
-
-is equivalent to 
-
-```
-gpac -threads=2 -gui $SRC_URL
-```
-
-The default configuration also includes the `-mp4c` alias, which is strictly equivalent to the filter chain used by MP4Client without GUI. The only difference is that gpac will by default use a single process and no additional threads, while MP4Client will use 2 extra threads by default. In other words:
-
-```MP4Client $SRC_URL```
-
-is equivalent to 
-
-```
-gpac -threads=2 -mp4c $SRC_URL
-```

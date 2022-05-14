@@ -19,12 +19,10 @@ From now, I'll assume it is in your path and therefore refer it as MSBuild.exe
 *   SDL install needs to unzip a file. Therefore put `unzip.exe` within your PATH to have SDL support.
 *   OpenHEVC support requires that you have `git.exe` in your PATH.
 
-*   Visual C++ Express Edition lacks support for MFC/AFX which are frameworks to build native Windows applications. Consequently you won't be able to build the player with a Windows GUI (Osmo4) or the Internet Explorer plug-in (GPAX). The DirectX audio/video output also needs it (see below).
-
-*   If you have MFC/AFX support (i.e. Visual C++ with a non-free edition, see previous bullet) and wish to have native audio/video outputs using DirectX on your player, you shall install the DirectX SDK from the Microsoft website.
+*   If you have MFC/AFX support (i.e. Visual C++ with a non-free edition) and wish to have native audio/video outputs using DirectX on your player, you shall install the DirectX SDK from the Microsoft website.
 Rem: some users told us June 2010 DirectX SDK got rid of some needed components. February 2010 SDK should work.
 
-Note: if you don't have the MFC/AFX headers, GPAC still provides you with SDL as an audio/video output. The GUI is also not necessary as GPAC provides a command-line player (`MP4Client`).
+Note: if you don't have the MFC/AFX headers, GPAC still provides you with SDL as an audio/video output.
 
 ## Getting the source code (or organizing it)
 

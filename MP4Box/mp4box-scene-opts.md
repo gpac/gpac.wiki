@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » Scene Description<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
+[**HOME**](Home) » [**MP4Box**](MP4Box) » Scene Description<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
 # MPEG-4 Scene Encoding Options  
   

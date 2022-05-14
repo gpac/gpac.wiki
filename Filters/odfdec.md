@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-4 OD decoder
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # MPEG-4 OD decoder  
   

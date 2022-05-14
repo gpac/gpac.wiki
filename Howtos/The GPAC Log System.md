@@ -3,7 +3,7 @@
 
 # Introduction
 
-A log is a way of keeping record of what's happening when executing a software. The GPAC framework has log capabilities in order for you to see what's going on when using MP4Box, gpac or MP4Client.
+A log is a way of keeping record of what's happening when executing a software. The GPAC framework has log capabilities to analyze what is going on when running MP4Box, gpac or other libgpac based applications.
 
 This article explains the features of the log system and how to use it. For more information on latest syntax and options, [check here](core_logs).
 
@@ -67,7 +67,7 @@ This section explains to the GPAC users the features of the default log implemen
 
 ## Setting tools and levels in GPAC
 
-Here is a screenshot of MP4Client executing with default logs:
+Here is a screenshot of gpac playback executed with default logs:
 
 ![](https://gpac.wp.imt.fr/files/2011/08/capture_log1.png)
 
@@ -98,7 +98,7 @@ By default GPAC outputs its logs to stdout. However as you can see in the latest
 
 * `-log-file=file`: sets output log file. Also works with `-lf`
 
-This behavior is implemented by default in all applications in GPAC (MP4Box, gpac and MP4Client) and by any application forwarding their arguments to libgpac.
+This behavior is implemented by default in all applications in GPAC (MP4Box, gpac) and by any application forwarding their arguments to libgpac.
 
 ## Disabling color logs
 By default logs are colorized when output on stdout. You can disable this by using the `ncl` log keyword, e.g. `-logs=ncl` or `-logs=ncl:container:sync@error`.

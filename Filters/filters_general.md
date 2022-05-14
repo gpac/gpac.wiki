@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » General Concepts
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # General  
   
@@ -553,6 +553,10 @@ __Warning: These keywords do not apply to PID properties. Multiple keywords cann
 Defined keywords:  
 * $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share/gpac)  
 * $GJS: replaced by the first path from global share directory and paths set through [-js-dirs](core_options/#js-dirs) that contains the file name following the macro, e.g. $GJS/source.js  
+* $GDOCS: replaced by system path to:  
+  - application document directory for iOS  
+  - `EXTERNAL_STORAGE` environment variable if present or `/sdcard` otherwise for Android  
+  - user home directory for other platforms  
 * $GLANG: replaced by the global config language option [-lang](core_options/#lang)  
 * $GUA: replaced by the global config user agent option [-user-agent](core_options/#user-agent)  
 * $GINC(init_val[,inc]): replaced by `init_val` and increment `init_val` by `inc` (positive or negative number, 1 if not specified) each time a new filter using this string is created.  

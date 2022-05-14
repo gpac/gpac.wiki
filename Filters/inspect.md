@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Inspect packets
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Inspect packets  
   
@@ -72,7 +72,7 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 
 # Options    
   
-<a id="log">__log__</a> (str, default: _stdout_, minmax: fileName, stderr, stdout or null): set inspect log filename  
+<a id="log">__log__</a> (str, default: _stdout_, minmax: fileName, stderr, stdout, GLOG or null): set probe log filename to print number of streams, GLOG uses GPAC logs `app@info`(default for android)  
 <a id="mode">__mode__</a> (enum, default: _pck_): dump mode  
 * pck: dump full packet  
 * blk: dump packets before reconstruction  

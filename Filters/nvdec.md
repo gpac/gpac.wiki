@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » NVidia decoder
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # NVidia decoder  
   
@@ -7,6 +7,7 @@ Register name used to load filter: __nvdec__
 This filter may be automatically loaded during graph resolution.  
   
 This filter decodes MPEG-2, MPEG-4 Part 2, AVC|H264 and HEVC streams through NVidia decoder. It allows GPU frame dispatch or direct frame copy.  
+If the SDK is not available, the configuration key `nvdec@disabled` will be written in configuration file to avoid future load attempts.  
   
 
 # Options    

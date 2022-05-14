@@ -6,7 +6,7 @@ The support requires a graphics card capable of driving a 10 bit display; this s
 
 By default, GPAC always uses 8 bits per component in OpenGL setup. You will have to manually configure the player to use 10 bits per component in OpenGL. 
 
-## Filters (>=0.9.0) 
+
 Edit the GPAC configuration file and set the following keys:
 
 ```ini
@@ -16,23 +16,3 @@ gl-bits-comp=10
 
 You can also enable it from the command line using `-gl-bits-comp=10` option (core option, works for any application in GPAC).
 
-
-## Old ARCH (pre 0.9.0) 
-Edit the GPAC configuration file and set the following keys:
-
-```ini
-[Compositor]
-OpenGLMode=always
-
-[Video]
-GLNbBitsPerComponent=10
-
-[Systems]
-Output8bit=no
-```
-
-You can also enable it from the command line:
-
-```
-MP4Client -opt Compositor:OpenGLMode=always -opt Video:GLNbBitsPerComponent=10 -opt Systems:Output8bit=no
-```

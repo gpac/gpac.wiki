@@ -497,13 +497,17 @@ gpac -i source aout
 
 Single-threaded GUI playback  - _see [howto](filters-playback)_  
 ```
-gpac -gui source
+gpac compositor:player=gui:src=source
+gpac -threads=0 -gui source
 ```
 
-Single-threaded compositor playback (available as alias `-mp4c` and equivalent to `MP4Client -threads=0 source`)  - _see [howto](filters-playback)_  
+Single-threaded compositor playback (available as alias `-mp4c`)  - _see [howto](filters-playback)_  
 ```
 gpac compositor:player=base:src=source
+gpac -threads=0 -mp4c source
 ```
+
+__NOTE__ The `-mp4c` and `-gui` aliases will by default set `-threads=2`.
 
 # Thumbnailing
 

@@ -78,7 +78,7 @@ Alternately to Ports, you may want to use Brew:
 brew install jpeg libpng faad2 sdl pkgconfig freetype libvorbis theora openjpeg libmad xvid libogg spidermonkey ffmpeg
 ```
 
-## Setting up UPnP (Optional)
+## _Deprecated_ Setting up UPnP (Optional)
 
 Install [Java developer package](http://developer.apple.com/java/download/) if your OSX version is > 10.6.3.
 
@@ -118,19 +118,6 @@ scons
 cp Build/Targets/universal-apple-macosx/Debug/*.a gpac/extra_lib/lib/gcc
 ```
 
-The Platinum version used in GPAC is 0-4-5 patched for compilation under various platforms, and is unstable on Mac OS X. It may cause GPAC to crash from time to time, and will likely hang out the player upon exit. 
- 
-default, UPnP module will be disabled on OS X when starting the client for the first time. You can enable it by setting the following key:
-
-```ini
-[UPnP]
-Enabled=yes
-``` 
-
-or at prompt with MP4Client:
-```
-MP4Client -opt UPnP:Enabled=yes
-```
 
 ## Setting up OpenSVCDecoder (Optional)
 

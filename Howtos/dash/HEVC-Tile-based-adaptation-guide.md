@@ -165,11 +165,8 @@ In regular DASH+SRD mode (i.e., each video is an independently decodable stream)
 If you want to experiment with DASH adaptation for 360 video in GPAC, you will need to follow the above guide using an equirectangular projection video, and play the resulting MPD as follows:
 
 ```
-MP4Client [-gui] DASH_URL#VR
-```
-or
-```
 gpac -gui DASH_URL#VR
+gpac -mp4c DASH_URL#VR
 ```
 
 If you open a URL through the GUI, add `#VR` at the end of the URL. If you open a file through the GUI, long-click on the file and then select "View as 360".

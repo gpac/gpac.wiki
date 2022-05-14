@@ -12,6 +12,6 @@ GPAC supports a variety of scene description languages:
 
 MP4Box supports encoding of BIFS and LASeR, as well as various conversions operations. A detailed list of supported operations is provided [here](mp4box-scene-opts).
 
-Rendering is supported in GPAC through the [Compositor](compositor) filter, used for playback of such scenes in Osmo4/MP4Client.
+Rendering is supported in GPAC through the [Compositor](compositor) filter.
 
 For MPEG-4 Systems scene coding and media packaging, GPAC relies on standard MPEG-4 descriptions but defines its own extensions for media multiplexing, as well as for some [BIFS commands](MPEG-4-Scene-Commands). You may also have a look at the [tips and tricks](MP4Box-tips-and-tricks-with-BT-and-XMT) page.

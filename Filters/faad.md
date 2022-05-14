@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » FAAD decoder
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # FAAD decoder  
   

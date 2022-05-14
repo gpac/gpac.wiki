@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC to AnnexB writer
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # AVC/HEVC to AnnexB writer  
   

@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG Transport Stream splitter
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # MPEG Transport Stream splitter  
   

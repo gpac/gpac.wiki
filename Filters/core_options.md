@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Core Options
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 # GPAC Core Options
 
 # libgpac core options:  
@@ -30,6 +30,9 @@
 <a id="bs-cache-size">__-bs-cache-size__</a> (int, default: __512__): cache size for bitstream read and write from file (0 disable cache, slower IOs)  
 <a id="no-check">__-no-check__</a>: disable compliance tests for inputs (ISOBMFF for now). This will likely result in random crashes  
 <a id="unhandled-rejection">__-unhandled-rejection__</a>: dump unhandled promise rejections  
+<a id="startup-file">__-startup-file__</a> (string): startup file of compositor in GUI mode  
+<a id="docs-dir">__-docs-dir__</a> (string): default documents directoty (for GUI on iOS and Android)  
+<a id="last-dir">__-last-dir__</a> (string): last working directory (for GUI)  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
@@ -91,7 +94,9 @@
 <a id="sdl-defer">__-sdl-defer__</a>: use defer rendering for SDL  
 <a id="no-colorkey">__-no-colorkey__</a>: disable color keying at the video output level  
 <a id="glfbo-txid">__-glfbo-txid__</a> (int): set output texture ID when using `glfbo` output. The OpenGL context shall be initialized and gf_term_process shall be called with the OpenGL context active  
-<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the OpenGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the terminal  
+<a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the OpenGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the compositor  
+<a id="dfb-sys">__-dfb-sys__</a> (string, default: __x11__): system DirectFB (x11, sdl, vnc, fbdev, osx ordevmem)  
+<a id="dfb-flip">__-dfb-flip__</a> (string, default: __waitsync__): vsync mode for DirectFB (waitsync, wait, sync or swap)  
 <a id="audio-output">__-audio-output__</a> (string): indicate the name of the audio output module to use  
 <a id="alsa-devname">__-alsa-devname__</a> (string): set ALSA dev name  
 <a id="force-alsarate">__-force-alsarate__</a> (int): force ALSA and OSS output sample rate  

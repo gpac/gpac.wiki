@@ -83,5 +83,5 @@ make
 sudo make install
 ```
 
-Now you should be able to run `MP4Box`, `MP4Client` and all other apps.
+Now you should be able to run `MP4Box` and `gpac`.
 

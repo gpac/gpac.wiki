@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » JavaScript filter
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # JavaScript filter  
   

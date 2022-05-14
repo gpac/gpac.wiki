@@ -4,35 +4,72 @@
 
 # Introduction
 GPAC can playback content in two main ways:
-- through a dedicated [player](MP4Client-Intro), providing a hardcoded media pipeline for decoding and rendering interactive content.
-- through filter chains
+- through its interactive renderer using the [Compositor](compositor) filter
+- through simple audio and video output filters.
 
 This section of the wiki discusses various use cases for content playback with GPAC.
 
-# Media player
-The [GPAC player](MP4Client-Intro) being a simple wrapper around a filter session using the  [Compositor](compositor) filter as a sink, most of the operations done by the client can also be integrated in a filter chain.
- 
-The player can also be invoked using [gpac](gpac_general) application:
+# Simple Playback
 
-```gpac compositor:player=gui```
+In most cases your content consists of one audio stream and one video stream and composing them together is not needed.
+You can play such content using:
+````gpac -play source```
 
-This is also provided as the default [alias](gpac_general#using-aliases) `-gui`:
+The `-play` alias resolves to `-i @{1} aout vout`, so the above is equivalent to:
+````gpac -i source aout vout```
+
+If you only want to play the audio, use
+````gpac -i source aout```
+
+If you only want to play the video, use
+````gpac -i source vout```
+
+If you only want to play the video as fast as possible without droping, use
+````gpac -i source vout:vsync=0```
+
+
+See [this howto](filters-playback) for more details.
+
+# GUI Media player
+
+The media player mode runs the compositor filter with an interactive GUI. It can be used to play interactive BIFS, VRML or SVG files, 360 videos, select streams in a session, view statistics, etc.
+
+The player is invoked using [gpac](gpac_general) application:
 
 ```
-#help on GUI options
-gpac -gui -h
-
 #launching the GUI
 gpac -gui
 
 #launching the GUI with a target URL
 gpac -gui source_url
+
 ```
 
-The main difference with launching the media player is that the above command line uses a single process with no extra thread to run the entire session, instead of two extra threads used by default by the player.
+The GUI accepts command-line options described in 
+```
+#help on GUI options
+gpac -h gui
+```
 
-The default [alias](gpac_general#using-aliases) `-mp4c`  is equivalent to MP4Client with no GUI and a single thread:
+Using this command, the player will use 2 extra threads (i.e. `-threads=2` set by default). 
+
+# Simple Media player
+
+The simple media player mode runs the compositor filter without any GUI. It can be used to play interactive BIFS, VRML or SVG files, 360 videos, etc.
+
+The simple player mode is invoked using [gpac](gpac_general) application:
+
+```gpac -mp4c source_url```
+
+Using this command, the player will use 2 extra threads (i.e. `-threads=2` set by default). 
+
+The available options for this mode can be checked using:
+
 ```
-#Playing the target URL through the compositor:
-gpac -mp4c source_url
+#help on GUI options
+gpac -h mp4c
 ```
+
+_NOTE This mode is mostly used to debug scenes or when GUI is not needed._
+
+ 

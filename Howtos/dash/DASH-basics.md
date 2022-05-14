@@ -85,7 +85,7 @@ MP4Box -dash 10000 -segment-name mysegs_%s -url-template
 
 ## Playback
 
-You can test DASH playback in GPAC using MP4Client or `gpac`. The [DASH/HLS reader](dashin) supports a good part of the technology:
+You can test DASH playback using [gpac player](player). The [DASH/HLS reader](dashin) supports a good part of the technology:
 
 *   playback from an HTTP server or from local storage for test purposes.
 *   Media segments based on TS and ISOBMF

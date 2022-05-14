@@ -182,7 +182,7 @@ gpac -i sub.mp4 -o sub.vtt
 # Rendering support
 GPAC support rendering of text:tx3g, text:wvtt and subt:stpp. The former is natively supported while the latter are supported through JavaScript by converting WebVTT or TTML samples to SVG.
 
-Rendering is automatically activated when using the compositor filter (e.g. in MP4Client or through `gpac -gui`).
+Rendering is automatically activated when using the compositor filter (e.g. `gpac -gui` or `gpac -mp4c`).
 It is also possible to render subtitles to image or video sequences:
 ```
 gpac -i source.vtt -o dump_$num$.png

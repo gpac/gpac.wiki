@@ -31,7 +31,7 @@ MP4Box -grab-ts udp://239.0.0.1:8000 dump.ts
 
 ### Dump from a specific network interface
 
-MP4Box (and also other GPAC tools such as the MP4Client player) provides a '-ifce' option:
+MP4Box provides a '-ifce' option:
 
 ```
 MP4Box -grab-ts udp://ip_adress:port -ifce ip_address dump.ts

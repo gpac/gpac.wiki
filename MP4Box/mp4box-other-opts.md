@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » Other Features<!-- automatically generated - do not edit, patch gpac/applications/mp4box/main.c -->
+[**HOME**](Home) » [**MP4Box**](MP4Box) » Other Features<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
 # Hinting Options  
   
@@ -104,4 +104,4 @@ __credits__ (A9src) string
 __thanks__ (A9thx) string  
 __online_info__ (A9url) string  
 __exec_producer__ (A9xpd) string  
-__genre__ (A9gnr) string (ID3 genre tag)  
+__genre__ (A9gen) string (ID3 genre tag)  

@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » Built-in Properties
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # GPAC Built-in properties  
   
@@ -119,7 +119,7 @@ SRD | v4di |  | Position and size of the video in the referential given by SRDRe
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
 SRDMap | uintl |  | Mapping of input videos in reconstructed video, expressed as {Ox,Oy,Ow,Oh,Dx,Dy,Dw,Dh} per input, with:  <br/>* Ox,Oy,Ow,Oh: position and size of the input video (usually matching its `SRD` property), expressed in the output referential given by `SRDRef`  <br/>* Dx,Dy,Dw,Dh: Position and Size of the input video in the reconstructed output, expressed in the output referential given by `SRDRef` | SRDM    
 Alpha | bool |  | Video in this PID is an alpha map | VALP    
-Mirror | uint |  | Mirror mode (0: no mirror, 1: along Y-axis, 2: along X-axis) | VMIR    
+Mirror | uint |  | Mirror mode (as bit mask with flags 0: no mirror, 1: along Y-axis, 2: along X-axis) | VMIR    
 Rotate | uint |  | Video rotation as value*90 degree anti-clockwise | VROT    
 ClapW | frac |  | Width of clean aperture in luma pixels | CLPW    
 ClapH | frac |  | Height of clean aperture in luma pixels | CLPH    
@@ -255,7 +255,7 @@ FragRange | lfrac | DP | Start and end position in bytes of fragment if packet i
 SIDXRange | lfrac | DP | Start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
 MoofTemplate | mem | DP | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
 InitSeg | bool | P | Set to true if packet is a complete DASH init segment file | PCKI    
-RawGrab | bool | D | PID is a raw media grabber (webcam, microphone, etc...) | PGRB    
+RawGrab | uint | D | PID is a raw media grabber (webcam, microphone, etc...). Value 2 is used for front camera | PGRB    
 KeepAfterEOS | bool | D | PID must be kept alive after EOS (LASeR and BIFS) | PKAE    
 CoverArt | mem | D | PID cover art image data. If associated data is NULL, the data is carried in the PID | PCOV    
 BufferLength | uint | D | Playout buffer in ms | PBPL    
@@ -606,7 +606,7 @@ Input | idx sub | text/vobsub | [vobsubdmx](vobsubdmx)
 Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | video/x-raw | [rfrawvid](rfrawvid)    
 Input | y4m | video/x-yuv4mpeg | [rfrawvid](rfrawvid)    
 Input | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | audio/x-pcm | [rfpcm](rfpcm)    
-Input | txt m3u pl | application/x-gpac-playlist | [flist](flist)    
+Input | m3u pl | application/x-gpac-playlist | [flist](flist)    
 Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg audio/mp2t | [m2tsmx](m2tsmx)    
 Output | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml | [dasher](dasher)    
 Output | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml | [dasher](dasher)    

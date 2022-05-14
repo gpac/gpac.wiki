@@ -1,5 +1,5 @@
 [**HOME**](Home) » [**Filters**](Filters) » HEVC tile bitstream splitter
-<!-- automatically generated - do not edit, patch gpac/applications/gpac/main.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # HEVC tile bitstream splitter  
   

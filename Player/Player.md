@@ -1,7 +1,7 @@
-[**HOME**](Home) » MP4Client Introduction
+[**HOME**](Home) » GPAC Player
 
 # Overview
-GPAC provides a highly configurable multimedia player called MP4Client or Osmo4 (name unification is pending ...).
+GPAC provides a highly configurable multimedia player through the [compositor](compositor) filter.
 
 This player is much more than a traditional audiovisual player because, in addition to its capabilities to play most video or audio formats and its support for most of the existing delivery protocols, it focuses on graphics, animations and interactivity technologies.
 
@@ -13,14 +13,6 @@ The core of the player uses:
 - the [aout](aout) filter for audio output
 
 The GPAC player is supported on all GPAC supported platforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
-
-The command-line documentation is available [here](mp4client).
-
-When no URL is given, the player will load the file indicated in the `StartupFile` key of the `General` section of the configuration.
-With a default install and configuration, this loads a GUI (written in JavaScript and BIFS !).
-
-When a URL is given, the player will directly load the URL without any GUI. If you want to enable the GUI, add `-gui` to your command line.
-
 
 # Checking playback capabilities
 
