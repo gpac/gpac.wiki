@@ -7,17 +7,11 @@ This player is much more than a traditional audiovisual player because, in addit
 
 The player can playback audiovisual content mixed with 2D or 3D content in the following formats: MPEG-4 BIFS and LASeR, W3C SVG, W3D VRML and X3D. The player also supports 360 video (EQR projection only for now), and QTVR images (Cube Maps).
 
-The core of the player uses:
-- all input, demultiplexing and decoding filters defined in GPAC
-- the [Compositor](compositor) filter for media composition and interactivity, acting as a video sink
-- the [aout](aout) filter for audio output
-
-The GPAC player is supported on all GPAC supported platforms (Windows, Linux OSX, iOS and Android), and can easily be ported on any platforms providing GCC toolchain and SDL (1.2 or 2.0).
-
 
 ## GUI Media player
 
-The media player mode runs the compositor filter with an interactive GUI. It can be used to play interactive BIFS, VRML or SVG files, 360 videos, select streams in a session, view statistics, etc.
+The GUI media player mode runs the compositor filter with an interactive GUI.
+It can be used to play interactive BIFS, VRML or SVG files, 360 videos, select streams in a session, view statistics, etc.
 
 The player is invoked using [gpac](gpac_general) application:
 
