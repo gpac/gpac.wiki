@@ -24,7 +24,6 @@
 - [[DASH & HLS|DASH-intro]]  
 - [[Encryption|Encryption Introduction]]  
 - [JavaScript Filters](jsfilter)  
-- [Playback](Playback)  
 - [[Scene Description|SceneCodingIntro]]  
 - [[Subtitles|Subtitling with GPAC]]  
 - [[HEIF|GPAC support for HEIF]]  

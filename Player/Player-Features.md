@@ -73,14 +73,14 @@ The media stream composition (renderer) is performed by the [Compositor](composi
 - Per-channel volume support
 - Lip-sync management
 
-## 2D Renderering
+## 2D Rendering
 - Complete and differential rendering
 - Full alpha support (including ColorTransform)
 - Text drawing in vectorial mode or textured mode
 - Texturing, gradients, user interaction (and user interaction on composite textures)
 - Hardware accelerated blit if available in output plugin
 
-## 3D Renderering
+## 3D Rendering
 - Graphics backend: OpenGL and OpenGL-ES
 - Alpha-blending (z-sorting), fast texturing when available (support for rectangular textures and non-power-of-2 textures), gradients, X3D RGBA colored meshes
 - Frustum culling, ray-based node picking, decent collision detection through AABB tree, gravity
@@ -95,7 +95,6 @@ Decoders included in default builds:
 - MPEG-1/2/4, H264|AVC, SVC, HEVC, L-HEVC
 - AMR speech codec using 3GPP fixed-point reference code
 - All codecs supported by FFMPEG
-- AV1 support (FFMPEG and aomdec)
 - Xiph Media codecs: Vorbis, Theora (FLAC and Opus supported through FFMPEG)
 - SRT / 3GPP timed text / MPEG-4 Streaming Text decoder /WebVTT (rendering done through GPAC)
 
@@ -128,8 +127,8 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
   - RFC 3984 for H264/AVC video (only STAP-A, FU-A and regular NAL units)
   - RFC 7798 for H265|HEVC video (AP, FU and regular NAL units)
 
- - Generic demultiplexer using FFMPEG avformat library, supports most AV containers known (MPEG, VOB, AVI, MOV ...)
- - Generic frame grabber FFMPEG avdevice library, supports many capture devices
+ - Generic input using FFMPEG libavformat, supports most AV containers known (MPEG, VOB, AVI, MOV ...) and many protocols
+ - Generic frame grabber FFMPEG libavdevice, supports many capture devices
  
 # Available plugins
 ## Audio output
@@ -146,7 +145,7 @@ Any possible input from GPAC filter architecture is supported by the player. Thi
 - Microsoft DirectDraw (supports hardware YUV and RGB stretch)
 - SDL (desktop and iOS)
 - X11 with OpenGL and shared memory support
-- Android video output
+- Android OpenGL video output
 
 ## Font reading
 - FreeType2 for TrueType font outline extraction
