@@ -54,8 +54,8 @@ The filter can perform time range extraction of the source using [xs](#xs) and [
 The formats allowed for times specifiers are:  
 * 'T'H:M:S, 'T'M:S: specify time in hours, minutes, seconds  
 * 'T'H:M:S.MS, 'T'M:S.MS, 'T'S.MS: specify time in hours, minutes, seconds and milliseconds  
-* INT, FLOAT: specify time in seconds  
-* NUM/DEN: specify time in seconds as fraction  
+* INT, FLOAT, NUM/DEN: specify time in seconds (number or fraction)  
+* 'D'INT, 'D'FLOAT, 'D'NUM/DEN: specify end time as offset to start time in seconds (number or fraction) - only valid for [xe](#xe)  
 * 'F'NUM: specify time as frame number  
 * XML DateTime: specify absolute UTC time  
     
@@ -74,9 +74,9 @@ If no end range is found for a given start range:
   
 Example
 ```
-gpac -i m.mp4 reframer:xs=0,10,25:xe=5 [dst]
+gpac -i m.mp4 reframer:xs=0,10,25:xe=5,20 [dst]
 ```  
-This will extract the time ranges [0s,5s], [10s,25s] and all media starting from 25s  
+This will extract the time ranges [0s,5s], [10s,20s] and all media starting from 25s  
 Example
 ```
 gpac -i m.mp4 reframer:xs=0,10,25 [dst]
@@ -137,7 +137,7 @@ The properties `SenderNTP` and, if absent, `UTC` of source packets are checked f
 The filter can perform splitting of the source using [xs](#xs) option.  
 The additional formats allowed for [xs](#xs) option are:  
 * `SAP`: split source at each SAP/RAP  
-* `D`VAL: split source by chunks of `VAL` ms  
+* `D`VAL: split source by chunks of `VAL` seconds  
 * `D`NUM/DEN: split source by chunks of `NUM/DEN` seconds  
 * `S`VAL: split source by chunks of estimated size `VAL` bytes (can use property multipliers, e.g. `m`)  
   

@@ -97,7 +97,7 @@ You can add media to a file and split it in the same pass. In this case, the des
     
 Time ranges are specified as follows:  
 * `S-E`: `S` start and `E` end times, formatted as `HH:MM:SS.ms`, `MM:SS.ms` or time in seconds (int, double, fraction)  
-* `S:E`: `S` start time and `E` end times in seconds (int, double, fraction)  
+* `S:E`: `S` start time and `E` end times in seconds (int, double, fraction). If `E` is prefixed with `D`, this sets `E = S + time`  
 * `S:end` or `S:end-N`: `S` start time in seconds (int, double), `N` number of seconds (int, double) before the end  
     
 MP4Box splitting runs a filter session using the `reframer` filter as follows:  
@@ -111,6 +111,7 @@ MP4Box splitting runs a filter session using the `reframer` filter as follows:
     
 The default output storage mode is to full interleave and will require a temp file for each output. This behavior can be modified using `-flat`, `-newfs`, `-inter` and `-frag`.  
 The output file name(s) can be specified using `-out` and templates (e.g. `-out split$num%04d$.mp4` produces split0001.mp4, split0002.mp4, ...).  
+Multiple time ranges can be specified as a comma-seperated list for `-splitx`, `-splitz` and `-splitg`.  
     
 <a id="split">__-split__</a> (string): split in files of given max duration (float number) in seconds. A trailing unit can be specified:  
 * `M`, `m`: duration is in minutes  

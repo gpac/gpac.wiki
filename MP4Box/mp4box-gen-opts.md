@@ -13,8 +13,15 @@ MP4Box stores by default the file with 0.5 second interleaving and meta-data (`m
     
 MP4Box usually generates a temporary file when creating a new IsoMedia file. The location of this temporary file is OS-dependent, and it may happen that the drive/partition the temporary file is created on has not enough space or no write access. In such a case, you can specify a temporary file location with [-tmp](#tmp).  
     
+Track identifier for track-based operations (usually referred to as `tkID` in the help) use the following syntax:  
+* INT: target is track with ID `INT`  
+* n`INT`: target is track number `INT`  
+* `audio`, `video`, `text`: target is first `audio`, `video` or `text` track  
+* `audioN`, `videoN`, `textN`: target is the `N`th `audio`, `video` or `text` track, with `N=1` being the first track of desired type  
+    
 Option values:  
-Unless specified otherwise, an option of type `integer` expects a trackID value following it.An option of type `boolean` expects no following value.Note: Track operations identify tracks through their ID (usually referred to as tkID in the help), not their order.  
+Unless specified otherwise, a track operation option of type `integer` expects a track identifer value following it.  
+An option of type `boolean` expects no following value.  
     
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
@@ -47,8 +54,8 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
   * Common syntax: `CHAPTERX=h:m:s[:ms or .ms]` on first line and `CHAPTERXNAME=name` on next line (reverse order accepted)  
   
 <a id="chapqt">__-chapqt__</a> (string): set chapter information from given file, using QT signaling for text tracks  
-<a id="set-track-id">__-set-track-id__</a> `id1:id2`: change id of track with id1 to id2  
-<a id="swap-track-id">__-swap-track-id__</a> `id1:id2`: swap the id between tracks with id1 to id2  
+<a id="set-track-id">__-set-track-id__</a> `tkID:id2`: change id of track to id2  
+<a id="swap-track-id">__-swap-track-id__</a> `tkID1:tkID1`: swap the id between tracks with id1 to id2  
 <a id="rem">__-rem__</a> (int): remove given track from file  
 <a id="rap">__-rap__</a> (int): remove all non-RAP samples from given track  
 <a id="refonly">__-refonly__</a> (int): remove all non-reference pictures from given track  
@@ -75,10 +82,10 @@ Unless specified otherwise, an option of type `integer` expects a trackID value 
 <a id="name">__-name__</a> `tkID=NAME`: set track handler name to NAME (UTF-8 string)  
 <a id="itags">__-itags__</a> (string): set iTunes tags to file, see `-h tags`  
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
-* refTrack=ID: ID of the track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
+* refTrack=ID: track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  
 * criteria=string: list of space-separated 4CCs  
-* trackID=ID: ID of the track to add to this group  
+* trackID=ID: track to add to this group  
     
 
 __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:trackID=2` is different from `criteria=lang:trackID=1:trackID=2`__  
@@ -88,7 +95,7 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 <a id="group-rem-track">__-group-rem-track__</a> (int): remove given track from its group  
 <a id="group-rem">__-group-rem__</a> (int): remove the track's group  
 <a id="group-clean">__-group-clean__</a>: remove all group information from all tracks  
-<a id="ref">__-ref__</a> `id:XXXX:refID`: add a reference of type 4CC from track ID to track refID  
+<a id="ref">__-ref__</a> `tkID:XXXX:refID`: add a reference of type 4CC from track ID to track refID  
 <a id="keep-utc">__-keep-utc__</a>: keep UTC timing in the file after edit  
 <a id="udta">__-udta__</a> `tkID:[OPTS]`: set udta for given track or movie if tkID is 0. OPTS is a colon separated list of:  
 * type=CODE: 4CC code of the UDTA (not needed for `box=` option)  
