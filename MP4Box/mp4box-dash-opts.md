@@ -24,7 +24,7 @@ __Warning: This does not modify generated files location (see segment template).
 * :pdur=VALUE: sets the duration of the associated period to VALUE seconds (fraction) (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), e.g. `:period=X:xlink=Z:pdur=Y`  
 * :ddur=VALUE: override target DASH segment duration to VALUE seconds (fraction) for this input (alias for duration:VALUE)  
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
-* :asID=VALUE: set the AdaptationSet ID to NAME  
+* :asID=VALUE: set the AdaptationSet ID to VALUE (unsigned int)  
 * :role=VALUE: set the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  
 * :desc_p=VALUE: add a descriptor at the Period level. Value must be a properly formatted XML element.  
 * :desc_as=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Two input files with different values will be in different AdaptationSet elements.  
