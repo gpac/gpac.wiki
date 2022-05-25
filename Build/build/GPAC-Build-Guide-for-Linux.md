@@ -1,8 +1,75 @@
 [**HOME**](Home) » [**Build**](Build-Introduction) » Linux
 
-The following instructions will be based on Ubuntu and Debian. It should be easily applicable to other distributions, the only changes should be name of the packages to be installed, and the package manager used. 
+_Preliminary notes: the following instructions will be based on Ubuntu and Debian. It should be easily applicable to other distributions, the only changes should be name of the packages to be installed, and the package manager used._
 
-# MP4Box & gpac only
+GPAC is a modular piece of software which depends on third-party libraries. During the build process it will try to detect and leverage the installed third-party libraries on your system. Here are the instructions to:
+ * build GPAC easily (recommended for most users) from what's available on your system,
+ * build a minimal 'MP4Box' and 'gpac' (only contains GPAC core features like muxing and streaming),
+ * build a complete GPAC by rebuilding all the dependencies manually.
+
+# Setting up the environement
+
+## Development tools
+
+We first need to install some building tools: 
+
+```bash
+$ sudo apt-get install build-essential pkg-config g++ git scons cmake yasm
+```
+
+## Get the code
+
+```bash
+$ git clone https://github.com/gpac/gpac.git
+$ cd gpac
+```
+
+## Build (general case)
+
+```bash
+$ ./configure
+$ make
+```
+
+_To parallelize the build you can use the ```-j``` option of Make._
+
+## Upgrade
+
+```bash
+$ git pull
+$ make
+```
+
+If this fails, do ```make clean```.
+
+If this fails again, reconfigure your GPAC with the same option as you previously did: ```./configure --xxx ...```. You can find these options at the top of your config.mak or config.h files (located in the folder where you call the ```configure``` script from).
+
+_If you are upgrading from a previous version (especially going from below 1.0.0 to 1.0.0+) you should run `make uninstall ; make distclean` before running `./configure`._
+
+## Use
+
+You can either:
+ -  `sudo make install` to install the binaries,
+ - or use the `MP4Box` or `gpac` binary in `gpac_public/bin/gcc/` directly, 
+ - or move/copy it somewhere manually.
+
+# GPAC easy build (recommended for most users)
+
+Install the development packages for the third-party libraries GPAC is able to leverage: 
+
+```bash
+$ sudo apt-get install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
+```
+
+This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish`). 
+
+If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
+
+_[Also tested on **archlinux-2022.02.01-x86_64** with the following: `pacman -S zlib freetype2 libjpeg-turbo libpng libmad faad2 libogg libvorbis libtheora a52dec ffmpeg libxv mesa glu xvidcore openssl jack2 alsa-lib libpulse sdl2`]_
+
+# MP4Box & gpac only (minimal static build)
+
+_This build is intended if you only need GPAC core features such as demuxing, muxing and streaming or if you need a static build._
 
 To build only the MP4Box and gpac command line utilities, you need to: 
 
@@ -42,29 +109,9 @@ You can either:
  - or move/copy it somewhere manually.
 
 
-# Full GPAC build
+# Full GPAC build (advanced users)
 
 In order to do a full build, we'll first have to handle the dependencies. On Linux, we try to rely on system dependencies (i.e. installable packages) as much as possible and only build the rest manually. 
-
-## Setting up
-
-We first need to install some building tools: 
-
-```bash
-$ sudo apt-get install build-essential pkg-config g++ git scons cmake yasm
-```
-
-Next we install the development libraries we'll need to build gpac. 
-
-```bash
-$ sudo apt-get install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
-```
-
-This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish`). 
-
-If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
-
-_[Also tested on **archlinux-2022.02.01-x86_64** with the following: `pacman -S zlib freetype2 libjpeg-turbo libpng libmad faad2 libogg libvorbis libtheora a52dec ffmpeg libxv mesa glu xvidcore openssl jack2 alsa-lib libpulse sdl2`]_
 
 ## Building other dependencies
 
