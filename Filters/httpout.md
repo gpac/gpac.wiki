@@ -78,6 +78,10 @@ Example
 gpac -i source.mp3:#ice-Genre=CoolRock -o http://IP/live.mp3 --ice
 ```  
 This will inject the header `ice-Genre: CoolRock` in the response.    
+Once one complete input file is sent, it is no longer available for download unless [reopen](#reopen) is set and input PID is not over.  
+    
+This mode should not be used with multiple files muxers such as DASH or HLS.  
+    
 
 # HTTP server file sink  
   
@@ -189,4 +193,5 @@ This will:
 <a id="ice">__ice__</a> (bool, default: _false_): insert ICE meta-data in response headers in sink mode  
 <a id="max_client_errors">__max_client_errors__</a> (uint, default: _20_): force disconnection after specified number of consecutive errors from HTTTP 1.1 client (ignored in H/2 or when `close` is set)  
 <a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _5_): maximum number of segments cached per HAS quality (see filter help)  
+<a id="reopen">__reopen__</a> (bool, default: _false_): in server mode with no read dir, accept requests on files already over but with input pid not in end of stream  
   

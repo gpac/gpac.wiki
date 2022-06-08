@@ -127,6 +127,7 @@ When the [dasher](dasher) is used together with this mode, this will force all g
 * mpd: use the indicated min buffer time of the MPD  
   
 <a id="shift_utc">__shift_utc__</a> (sint, default: _0_): shift DASH UTC clock in ms  
+<a id="spd">__spd__</a> (sint, default: _-I_): suggested presentation delay in ms  
 <a id="route_shift">__route_shift__</a> (sint, default: _0_): shift ROUTE requests time by given ms  
 <a id="server_utc">__server_utc__</a> (bool, default: _yes_): use `ServerUTC` or `Date` HTTP headers instead of local UTC  
 <a id="screen_res">__screen_res__</a> (bool, default: _yes_): use screen resolution in selection phase  

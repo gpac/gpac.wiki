@@ -341,6 +341,7 @@ rgbds | rgbds |  | RGB+depth+bit shape (8 bits / RGB component, 7 bit depth (low
 rgbs | rgbs |  | RGB 24 bits stereo (side-by-side) - to be removed  <br/>    
 rgbas | rgbas |  | RGBA 32 bits stereo (side-by-side) - to be removed  <br/>    
 extgl | extgl |  | External OpenGL texture of unknown format, to be used with samplerExternalOES  <br/>    
+uncv | uncv |  | Generic uncompressed format ISO/IEC 23001-17    
 
 # Audio formats  
   
@@ -558,7 +559,7 @@ Input | avi | video/avi video/x-avi | [avidmx](avidmx)
 Input | srt ttxt sub vtt txml ttml swf ssa ass | x-subtitle/srt subtitle/srt text/srt x-subtitle/sub subtitle/sub text/sub x-subtitle/ttxt subtitle/ttxt text/ttxt x-subtitle/vtt subtitle/vtt text/vtt x-quicktime/text quicktime/text subtitle/ttml text/ttml application/xml+ttml application/x-shockwave-flash subtitle/ssa text/ssa | [txtin](txtin)    
 Input | sdp | application/sdp | [rtpin](rtpin)    
 Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg | [rtpin](rtpin)    
-Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | n/a | [writegen](writegen)    
+Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas uncv | n/a | [writegen](writegen)    
 Output | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | n/a | [writegen](writegen)    
 Output | bmp | image/bmp | [writegen](writegen)    
 Output | wav | audio/wav audio/wave | [writegen](writegen)    
@@ -603,7 +604,7 @@ Output | qcp | audio/qcp | [writeqcp](writeqcp)
 Output | nhnt | application/x-nhnt | [nhntw](nhntw)    
 Output | nhml dims dml | application/x-nhml application/dims | [nhmlw](nhmlw)    
 Input | idx sub | text/vobsub | [vobsubdmx](vobsubdmx)    
-Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas | video/x-raw | [rfrawvid](rfrawvid)    
+Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas uncv | video/x-raw | [rfrawvid](rfrawvid)    
 Input | y4m | video/x-yuv4mpeg | [rfrawvid](rfrawvid)    
 Input | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | audio/x-pcm | [rfpcm](rfpcm)    
 Input | m3u pl | application/x-gpac-playlist | [flist](flist)    
