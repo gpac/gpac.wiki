@@ -23,7 +23,7 @@ The syntax for directory enumeration is:
   
 The resulting file list can be sorted using [fsort](#fsort).  
 If the sort mode is `datex` and source files are images or single frame files, the following applies:  
-- options [floop](#floop), [revert](#revert) and [dur](#dur) are ignored  
+- options [floop](#floop), [revert](#revert) and [fdur](#fdur) are ignored  
 - the files are sorted by modification time  
 - the first frame is assigned a timestamp of 0  
 - each frame (coming from each file) is assigned a duration equal to the difference of modification time between the file and the next file  

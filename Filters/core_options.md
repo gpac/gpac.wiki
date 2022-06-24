@@ -52,6 +52,7 @@
 <a id="query-string">__-query-string__</a> (string): insert query string (without `?`) to URL on requests  
 <a id="dm-threads">__-dm-threads__</a>: force using threads for async download requests rather than session scheduler  
 <a id="cte-rate-wnd">__-cte-rate-wnd__</a> (int, default: __20__): set window analysis length in milliseconds for chunk-transfer encoding rate estimation  
+<a id="cred">__-cred__</a> (string): path to 128 bits key for credential storage  
 <a id="no-h2">__-no-h2__</a>:  disable HTTP2  
 <a id="no-h2c">__-no-h2c__</a>: disable HTTP2 upgrade (i.e. over non-TLS)  
 <a id="h2-copy">__-h2-copy__</a>: enable intermediate copy of data in nghttp2 (default is disabled but may report as broken frames in wireshark)  

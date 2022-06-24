@@ -174,7 +174,7 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="xadjust">__xadjust__</a> (bool, default: _false_): adjust end time of extraction range to be before next I-frame  
 <a id="nosap">__nosap__</a> (bool, default: _false_): do not cut at SAP when extracting range (may result in broken streams)  
 <a id="splitrange">__splitrange__</a> (bool, default: _false_): signal file boundary at each extraction first packet for template-base file generation  
-<a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sur I-frame preceding start is catched)  
+<a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sure the I-frame preceding start is catched)  
 <a id="tcmdrw">__tcmdrw__</a> (bool, default: _true_): rewrite TCMD samples when splitting  
 <a id="props">__props__</a> (strl): extra output PID properties per extraction range  
 <a id="no_audio_seek">__no_audio_seek__</a> (bool, default: _false_): disable seek mode on audio streams (no change of priming duration)  
@@ -184,5 +184,5 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 * any: use UTC of media, or UTC of local host if not found in media after probing time  
 * media: use UTC of media (abort if none found)  
   
-<a id="utc_probe">__utc_probe__</a> (uint, default: _5000_): timeout in millisenconds to try to acquire UTC reference from media  
+<a id="utc_probe">__utc_probe__</a> (uint, default: _5000_): timeout in milliseconds to try to acquire UTC reference from media  
   
