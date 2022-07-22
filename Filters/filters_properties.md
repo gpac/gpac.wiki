@@ -278,6 +278,8 @@ OrigCryptoScheme | uint |  | Original crypto scheme on a decrypted PID | POCS
 TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 IsManifest | bool | D | PID is a HAS manifest | PHSM    
 Sparse | bool | D | PID has potentially empty times between packets | PSPA    
+ChapTimes | uintl | D | Chapter start times | CHPT    
+ChapNames | strl | D | Chapter names | CHPN    
 SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
 SkipPres | bool | P | Packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    

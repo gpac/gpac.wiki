@@ -301,7 +301,7 @@ Output multiplexers allowing segmented output must obey the following:
  * noinit: disables output of init segment for the multiplexer (used to handle bitstream switching with single init in DASH)  
  * frag: indicates multiplexer shall use fragmented format (used for ISOBMFF mostly)  
  * subs_sidx=0: indicates an SIDX shall be generated - only added if not already specified by user  
- * xps_inband=all|no: indicates AVC/HEVC/... parameter sets shall be sent inband or out of band  
+ * xps_inband=all|no|both: indicates AVC/HEVC/... parameter sets shall be sent inband, out of band, or both  
  * nofragdef: indicates fragment defaults should be set in each segment rather than in init segment  
   
 The segmenter adds the following properties to the output PIDs:  
@@ -336,6 +336,7 @@ The segmenter adds the following properties to the output PIDs:
 * off: disables BS switching  
 * on: enables it if same decoder configuration is possible  
 * inband: moves decoder config inband if possible  
+* both: inband and outband parameter sets  
 * pps: moves PPS and APS inband, keep VPS,SPS and DCI out of band (used for VVC RPR)  
 * force: enables it even if only one representation  
 * multi: uses multiple stsd entries in ISOBMFF  

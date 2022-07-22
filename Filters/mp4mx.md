@@ -136,7 +136,7 @@ Such packets are only injected when a whole in the timeline is detected.
 * inter: perform precise interleave of the file using [cdur](#cdur) (requires temporary storage of all media)  
 * flat: write samples as they arrive and `moov` at end (fastest mode)  
 * fstart: write samples as they arrive and `moov` before `mdat`  
-* tight:  uses per-sample interleaving of all tracks (requires temporary storage of all media)  
+* tight: uses per-sample interleaving of all tracks (requires temporary storage of all media)  
 * frag: fragments the file using cdur duration  
 * sfrag: fragments the file using cdur duration but adjusting to start with SAP1/3  
   
