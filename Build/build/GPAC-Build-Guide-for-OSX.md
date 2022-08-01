@@ -10,7 +10,7 @@ Same as Linux:
 ```bash
 git clone https://github.com/gpac/gpac.git gpac_public
 cd gpac_public
-./configure --static-mp4box
+./configure --static-bin
 make
 sudo make install
 ```
