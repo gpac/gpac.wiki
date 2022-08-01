@@ -33,6 +33,21 @@ $ brew install cmake scons coreutils gettext yasm git wget pkg-config
 $ brew install freetype jpeg libpng openjpeg mad faad2 libogg libvorbis theora a52dec ffmpeg x264 aom xvid openssl@1.1 sdl2
 ```
 
+
+<hr>
+
+***For older MacOS versions***: if Homebrew is unavailable, the same can be achieved with [MacPorts](https://www.macports.org/) with the following packages
+
+```bash
+# install build tools
+port install cmake scons coreutils gettext yasm git wget pkgconfig
+
+# install dependencies 
+port install freetype jpeg libpng openjpeg libmad faad2 libogg libvorbis libtheora a52dec ffmpeg x264 aom xvid openssl libsdl2
+```
+
+<hr>
+
 ## Get code
 
 ```bash
