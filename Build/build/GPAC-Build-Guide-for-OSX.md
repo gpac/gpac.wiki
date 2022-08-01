@@ -48,6 +48,8 @@ port install freetype jpeg libpng openjpeg libmad faad2 libogg libvorbis libtheo
 
 <hr>
 
+**Note:** you can remove packages from this list if you don't need a particular feature, the `configure` script should pick-up what's available on your system and build accordingly. 
+
 ## Get code
 
 ```bash
