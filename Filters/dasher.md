@@ -312,7 +312,7 @@ The segmenter adds the following properties to the output PIDs:
 
 # Options    
   
-<a id="segdur">__segdur__</a> (frac, default: _0/0_): target segment duration in seconds. A value less than or equal to 0 means to 1.0 second  
+<a id="segdur">__segdur__</a> (frac, default: _0/0_): target segment duration in seconds. A value less than or equal to 0 defaults to 1.0 second  
 <a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
 <a id="stl">__stl__</a> (bool, default: _false_): use segment timeline (ignored in on_demand mode)  
 <a id="dmode">__dmode__</a> (enum, default: _static_, updatable): dash content mode  
@@ -406,6 +406,7 @@ The segmenter adds the following properties to the output PIDs:
 * off: ignore SAP types for PID other than video, enforcing _startsWithSAP=1_  
 * sig: same as [off](#off) but keep _startsWithSAP_ to the true SAP value  
 * on: warn if any PID uses SAP 3 or 4 and switch to FULL profile  
+* intra: ignore SAP types greater than 3 on all media types  
   
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx. Only used to inherit sidx option of destination  
 <a id="cmpd">__cmpd__</a> (bool, default: _false_): skip line feed and spaces in MPD XML for compactness  

@@ -48,7 +48,7 @@ print("Welcome to GPAC Python !\nVersion: " + gpac.version)
 
 Running this should print your current GPAC version.
 
-See also [this post](https://github.com/gpac/gpac/issues/2161#issuecomment-1087281505) for PIP install.
+You can also install libgpac bindings using PIP, see [this post](https://github.com/gpac/gpac/issues/2161#issuecomment-1087281505).
 
  
 # Tuning up GPAC
@@ -518,6 +518,69 @@ dst.set_source(my_filter)
 # and run
 fs.run()
 ```
+
+## GPU Decoders and OpenGL
+
+You can get access to the GPU textures of a packet (when present) for later reuse in OpenGL+Python.
+When fetching a packet, usage of GPU textures is signaled by the `frame_ifce_gl` property of the packet.
+
+First you must delegate all GL context management to your python app (must be done before loading any filter), otherwise some filter may create an alternate context:
+```
+    fs = gpac.FilterSession(gpac.GF_FS_FLAG_NON_BLOCKING, "")
+    fs.external_opengl_provider()
+```
+
+If you run the session in multithreaded mode, you may need to override the filter session `on_gl_activate` to properly activate the GL context for the calling thread.
+
+A typical packet processing will then be:
+- if GPU texture
+	- use `get_gl_texture` for each video plane, typically 3 for YUV, 2 for Y+packed YV (nv12), 1 for RGB/RGBA
+	- set active texture units and uniforms using the textureID returned
+- otherwise
+	- if packet is a frame interface, clone packet to fetch data otherwise use source packet data
+	- push data to GPU according to the format
+
+The following illustrates how to get texture IDs
+```
+pck = pid.get_packet()
+if pck.frame_ifce_gl:
+	tx = pck.get_gl_texture(0)
+	texture1 = tx.id
+	#only needed at first frame fetch if same texture ID - there is no guarantee that the source (decoder) will always use the same texture IDs
+	glBindTexture(GL_TEXTURE_2D, texture1)
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
+
+	#YUV or NV12
+	if nb_textures>1:
+		tx = pck.get_gl_texture(1)
+		texture2 = tx.id
+		glBindTexture(GL_TEXTURE_2D, texture2)
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
+
+		#YUV or NV12
+		if nb_textures>2:
+			tx = pck.get_gl_texture(2)
+			texture3 = tx.id
+			if reset:
+				glBindTexture(GL_TEXTURE_2D, texture3)
+				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
+				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
+else:
+	data=pck.data
+	if pck.frame_ifce:
+		#cf above discussion
+		clone=pck.clone()
+		data = clone.data
+	#push data or parts of data to appropriate textures using glTexImage2D & co
+	
+```
+
+And let your OpenGL skills do the rest !
+
+A simple example illustrating this is available [here](examples/python/pygl_gpac.py), using input file "video.mp4" and PyGame + OpenGL.
+
 
 # Custom GPAC callbacks
 Some callbacks from libgpac are made available in Python

@@ -32,6 +32,7 @@ sintl | signed 32 bit integer list
 v2il | 2D 32-bit integer vector list    
 4cc | Four character code    
 4ccl | four-character codes list    
+Undefined | Undefined    
 pfmt | raw pixel format    
 afmt | raw audio format    
 cprm | color primaries, string or int value from ISO/IEC 23091-2    

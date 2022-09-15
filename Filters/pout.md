@@ -21,6 +21,9 @@ Any destination name starting with `\\` is used as is, with `\` translated in `/
   
 The pipe input can create the pipe if not found using [mkp](#mkp). On windows hosts, this will create a pipe server.  
 On non windows hosts, the created pipe will delete the pipe file upon filter destruction.  
+The pipe can be kept alive after a broken pipe is detected using [ka](#ka). This is typically used when clients crash/exits and resumes.  
+When a keep-alive pipe is broken, input data is discarded and the filter will keep trashing data as fast as possible.  
+It is therefore recommended to use this mode with real-time inputs (use a [reframer](reframer) if needed).  
   
 
 # Options    
@@ -33,4 +36,5 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If negative and start is 0, start is set to -1  
 <a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found  
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to write to pipe, windows only  
+<a id="ka">__ka__</a> (bool, default: _false_): keep pipe alive when broken pipe is detected  
   

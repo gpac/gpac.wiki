@@ -18,9 +18,12 @@ Options:
 <a id="dvbhdemux">__-dvbhdemux__</a>: demultiplex DVB-H file into IP Datagrams sent on the network  
 <a id="raw-layer">__-raw-layer__</a> (int): same as [-raw](#raw) but skips SVC/MVC/LHVC extractors when extracting  
 <a id="diod">__-diod__</a>:    extract file IOD in raw format  
-<a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD.    
+<a id="mpd">__-mpd__</a> (string): convert given HLS or smooth manifest (local or remote http) to MPD - options `-url-template` and `-segment-timeline`can be used in this mode.    
+_Note: This only provides basic conversion, for more advanced conversions, see `gpac -h dasher`_  
+    
 
 __Warning: This is not compatible with other DASH options and does not convert associated segments__  
+  
   
 
 # File Dumping  
