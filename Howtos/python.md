@@ -5,7 +5,7 @@
 
 We discuss here how to use [GPAC Filters](Filters) in Python. 
 
-This GPAC Python API provides Python bindings to GPAC filter session. The design is closely inspired from the [JS FilterSession](jssession) API used in GPAC.
+The GPAC Python API provides Python bindings to GPAC filter session. The design is closely inspired from the [JS FilterSession](jssession) API used in GPAC.
 The GPAC Python API is [documented here](https://doxygen.gpac.io/group__pyapi__grp.html).
 
 You can also have a look at the  [python scripts](https://github.com/gpac/testsuite/tree/filters/media/python) in the GPAC test suite.
@@ -17,10 +17,10 @@ GPAC Python bindings are only available starting from GPAC 2.0.
 
 # Before you begin
    
-The GPAC Python bindings are using [ctypes](https://docs.python.org/3/library/ctypes.html) for interfacing with libgpac filter session, while providing an object-oriented wrapper hiding all ctypes internals and GPAC C design.
+The GPAC Python bindings use [ctypes](https://docs.python.org/3/library/ctypes.html) for interfacing with libgpac filter session, while providing an object-oriented wrapper hiding all ctypes internals and GPAC C design.
 
 You __must__:
-- use the bindings that come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
+- use the bindings which come along with your GPAC installation, otherwise ABI/API might mismatch, resulting in crashes.
 - use a regular GPAC build, not a static library version (so python bindings are not compatible with mp4box-only build).
 - make sure the libgpac shared library is known to your dynamic library loader.
 
@@ -66,14 +66,15 @@ gpac.init(1, "customprofile")
 
 Before starting any filter session, you may also need to pass some global configuration options to GPAC:
 ```
-opts = [];
+#first argument is ignored by libgpac
+opts = ["myapp"];
 #for example, blacklist some filters
 opts.append("-blacklist=filters_you_do_not_want")
 opts.append("-no-block"")
 gpac.set_args(opts)
 ```
 
-You can also pass the command line arguments so that you can specify GPAC core options at prompt:
+You can also pass the command line arguments so that you can specify GPAC core and global filter options at prompt:
 ```
 gpac.set_args(sys.argv)
 ```
@@ -140,7 +141,7 @@ while True:
 
 ## Callbacks in blocking sessions
 
-Alternatively, you may run the session in blocking mode, but request for being called back once or on regular basis. This is achieved by posting tasks to the GPAC session scheduler. A task object shall provide an `execute` method to be called. The default `execute` method does nothing. You can either derive an object from the `FilterTask` class, or override the `execute` function of the created task:
+Alternatively, you may run the session in blocking mode, and ask for being called back once or on regular basis. This is achieved by posting tasks to the GPAC session scheduler. A task object shall provide an `execute` method to be called. The default `execute` method does nothing. You can either derive an object from the `FilterTask` class, or override the `execute` function of the created task:
 
 ```
 
@@ -167,6 +168,7 @@ fs.post(task)
   
 Tasks can be created at any time, either at the beginning or in a callback function (e.g., another task).
 
+Tasks can be created in non-blocking sessions; in this case their execution timing will depend on the frequency at which your application calls `fs.run()`.
 
 ## Linking filters
 
@@ -214,7 +216,7 @@ The following defines a custom filter doing simple inspection of the pipeline (s
 class MyFilter(gpac.FilterCustom):
 	def __init__(self, session):
 		gpac.FilterCustom.__init__(self, session, "PYnspect")
-		#indicate what we accept and produce - this can be done ether in the constructor or after, but before running the session
+		#indicate what we accept and produce - this can be done either in the constructor or after, but before running the session
 		#here we only accept video streams as input, and do not produce any output
 		self.push_cap("StreamType", "Visual", gpac.GF_CAPS_INPUT)
 
@@ -314,7 +316,7 @@ class MyFilter(gpac.FilterCustom):
 			size = pck.size
 			print('Got Packet DTS ' + str(pck.dts) + ' CTS ' + str(pck.cts) + ' SAP ' + str(pck.sap) + ' dur ' + str(pck.dur) + ' size ' + str(size))
 			if pck.frame_ifce:
-				print("packet data is in GPU memory")
+				print("packet data is in GPU/filter shared memory")
 			else:
 				data = pck.data
 				#if numpy support, you can access the packet data as NPArray 
@@ -432,7 +434,7 @@ class MyFilter(gpac.FilterCustom):
         pid.opid.copy_props(pid)
 
         #get width, height, stride and pixel format - get_prop may return None if property is not yet known
-        #but this should not happen for these properties with raw video, except StrideUV which is NULL for non (semi) planar YUV formats
+        #but this should not happen for these properties with raw video, except StrideUV which is None for non (semi) planar YUV formats
         self.width = pid.get_prop('Width');
         self.height = pid.get_prop('Height');
         self.pixfmt = pid.get_prop('PixelFormat');
@@ -463,7 +465,7 @@ class MyFilter(gpac.FilterCustom):
             else:
                 #no inplace processing (typically the output data size differs from input, i.e. resize/plane splitter/...)
                 #we need to get read-only access to the frame data
-                #if packet is a frame interface (GPU texture, codec internal mem), direct access to the data from python is not possible (at the time being)
+                #if packet is a frame interface (GPU texture, codec internal mem), direct access to the data from python is not possible (see next example for GPU texture access)
                 #we therefore clone the packet which will read back the private data into a read/write memory, and access the new packet data as NPArray
                 #we will then discard this temp packet
                 #another method for cloning is shown in the video sink example below
@@ -488,7 +490,7 @@ class MyFilter(gpac.FilterCustom):
                 numpy.copyto(odata, data)
 
 
-            #modify data as needed; here, we draw a line at 50% luma intensity in the middle of the luma pane of the frame
+            #modify data as needed; here, we draw a line at 50% luma intensity in the middle of the luma plane of the frame
             offset = int(self.height/2 * self.stride);
             for x in range(1, self.width):
                 odata[x-1 + offset] = 125;
@@ -521,7 +523,7 @@ fs.run()
 
 ## GPU Decoders and OpenGL
 
-You can get access to the GPU textures of a packet (when present) for later reuse in OpenGL+Python.
+You can get access to the GPU textures (when present) of a packet for later reuse in OpenGL+Python.
 When fetching a packet, usage of GPU textures is signaled by the `frame_ifce_gl` property of the packet.
 
 First you must delegate all GL context management to your python app (must be done before loading any filter), otherwise some filter may create an alternate context:
@@ -559,7 +561,7 @@ if pck.frame_ifce_gl:
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
 
-		#YUV or NV12
+		#YUV 
 		if nb_textures>2:
 			tx = pck.get_gl_texture(2)
 			texture3 = tx.id
@@ -570,7 +572,7 @@ if pck.frame_ifce_gl:
 else:
 	data=pck.data
 	if pck.frame_ifce:
-		#cf above discussion
+		#cf discussion in aprevious example
 		clone=pck.clone()
 		data = clone.data
 	#push data or parts of data to appropriate textures using glTexImage2D & co
@@ -603,7 +605,7 @@ gpac.set_rmt_fun(my_rmt)
 
 You will need to enable Remotery in GPAC by setting the option `-rmt`, as this cannot be enabled or disabled at run time.
 
-You can however enable or disable Remotery profiler using `gpac.rmt_enable(True)`.
+You can however enable or disable Remotery profiler using `gpac.rmt_enable(True/False)`.
 
 
 ## DASH Client
@@ -611,10 +613,10 @@ You can however enable or disable Remotery profiler using `gpac.rmt_enable(True)
 You can override the default algorithm used by the DASH client with your own algorithm. See [the documentation](https://doxygen.gpac.io/group__pydash__grp.html) for further details.
 
 The principle is as follows:
-- the script can get notification when a period start/end to reset your stats and setup live vs on demand cases
-- the script can get notified of each created group (AdaptationSet in DASH, Variant Stream in HLS) with its various qualities. For HEVC tiling, each tile will be declared as a group, as well as the base tile track
+- the script can get notification of period start/end to reset statistics, setup live vs on demand cases, etc.
+- the script can get notification of each created group (AdaptationSet in DASH, Variant Stream in HLS) with its various qualities. For HEVC tiling, each tile will be declared as a group, as well as the base tile track
 - the script is notified after each segment download on which quality to pickup next
-- the script can get notified while downloading a segment to decide if the download should be aborted
+- the script can be notified while downloading a segment to decide if the download should be aborted
  
 ```
 class MyCustomDASHAlgo:
@@ -623,7 +625,7 @@ class MyCustomDASHAlgo:
 		print('period reset type ' + str(type))
 
 	#get notification when a new group (i.e., set of adaptable qualities, `AdaptationSet` in DASH) is created. Some groups may be left unexposed by the DASH client 
-	#the qualities are sorted for min bandwidth/quality to max bandwidth/quality
+	#the qualities are sorted from min bandwidth/quality to max bandwidth/quality
 	def on_new_group(self, group):
 		print('new group ' + str(group.idx) + ' qualities ' + str(len(group.qualities)) + ' codec ' + group.qualities[0].codec);
 
@@ -641,8 +643,8 @@ class MyCustomDASHAlgo:
 
 	# this callback is optional, use it only if your algo may abort a running transfer (this can be very costly as it will require closing and reopening the HTTP connection for HTTP 1.1  )
 	#	-1 to continue download
-	#	or -2 to abort download but without retrying to downloading the same segment at lower quality
-	#	or the index of the new quality to download for the same segment index (same time)
+	#	or -2 to abort download but without retrying to download a segment at lower quality for the same media time
+	#	or the index of the new quality to download for the same media time
 	def on_download_monitor(self, group, stats):
 		print('download monitor group ' + str(group.idx) + ' stats ' + str(stats) );
 		return -1
@@ -685,13 +687,13 @@ fs.run()
 
 ## FileIO Wrapping
 
-GPAC allows usage of wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from Python.
+GPAC allows using wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from Python.
 
 A FileIO wrapper is constructed using:
 - the URL you want to wrap
 - a 'factory' object providing the callbacks for GPAC.
 
-Let's define a factory that simply calls python file system calls:
+Let's define a factory that simply wraps python file system calls:
 
 ```
 class MyFileIO:
