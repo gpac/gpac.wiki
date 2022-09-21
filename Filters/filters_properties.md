@@ -341,8 +341,6 @@ xbgr | xbgr |  | xBGR 32 bits (8 bits / component)
 bgrx | bgrx |  | BGRx 32 bits (8 bits / component)    
 rgbd | rgbd |  | RGB+depth 32 bits (8 bits / component)    
 rgbds | rgbds |  | RGB+depth+bit shape (8 bits / RGB component, 7 bit depth (low bits) + 1 bit shape)    
-rgbs | rgbs |  | RGB 24 bits stereo (side-by-side) - to be removed  <br/>    
-rgbas | rgbas |  | RGBA 32 bits stereo (side-by-side) - to be removed  <br/>    
 extgl | extgl |  | External OpenGL texture of unknown format, to be used with samplerExternalOES  <br/>    
 uncv | uncv |  | Generic uncompressed format ISO/IEC 23001-17    
 
@@ -533,96 +531,206 @@ stereo | 2 | 0x0000000000000003
   
 Extension name can be used to force output formats using `ext=` option of sink filters.    
 By default, GPAC does not rely on file extension for source processing unless `-no-probe` option is set, in which case `ext=` option may be set on source filter.    
-_NOTE: This table does not include meta filters (ffmpeg, ...), use `gpac -hx exts` to list them._  
+_NOTE: This table does not include meta filters (ffmpeg, ...), use `gpac -hx formats` to list them._  
   
- Category | Extension | Mime | Filter    
+ Extension | Input Filter(s) | Output Filter(s) | Mime(s)   
  --- | --- | --- | ---    
-Input | mp4 mpg4 m4a m4i 3gp 3gpp 3g2 3gp2 iso m4s heif heic avci mj2 mov qt | application/x-isomedia application/mp4 video/mp4 audio/mp4 video/3gpp audio/3gpp video/3gp2 audio/3gp2 video/iso.segment audio/iso.segment image/heif image/heic image/avci video/quicktime | [mp4dmx](mp4dmx)    
-Input | bt btz bt.gz xmt xmt.gz xmtz wrl wrl.gz x3dv x3dv.gz x3dvz x3d x3d.gz x3dz swf xsr | application/x-bt application/x-xmt model/vrml x-model/x-vrml model/x3d+vrml model/x3d+xml application/x-shockwave-flash application/x-LASeR+xml | [btplay](btplay)    
-Input | svg svgz svg.gz | image/svg+xml | [svgplay](svgplay)    
-Input | jpg jpeg jp2 bmp png pngd pngds pngs | image/jpg image/jp2 image/bmp image/png image/x-png+depth image/x-png+depth+mask image/x-png+stereo | [rfimg](rfimg)    
-Input | aac adts | audio/x-m4a audio/aac audio/aacp audio/x-aac | [rfadts](rfadts)    
-Input | latm | audio/aac+latm | [rflatm](rflatm)    
-Input | mp3 mp2 mp1 | audio/mp3 audio/x-mp3 | [rfmp3](rfmp3)    
-Input | ac3 eac3 | audio/x-ac3 audio/ac3 audio/x-eac3 audio/eac3 | [rfac3](rfac3)    
-Input | amr awb evc smv | audio/amr audio/evrc audio/smv | [rfamr](rfamr)    
-Input | oga spx ogg ogv oggm opus | audio/ogg audio/x-ogg audio/x-vorbis+ogg application/ogg application/x-ogg video/ogg video/x-ogg video/x-ogm+ogg | [oggdmx](oggdmx)    
-Input | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg audio/mpeg-2 audio/mp2t | [m2tsdmx](m2tsdmx)    
-Input | saf lsr | application/x-saf application/saf | [safdmx](safdmx)    
-Input | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml application/x-mpegURL application/vnd.apple.mpegURL | [dashin](dashin)    
-Output | mp4 mpg4 m4a m4i 3gp 3gpp 3g2 3gp2 iso ismv m4s heif heic iff avci avif mj2 mov qt | application/x-isomedia application/mp4 video/mp4 audio/mp4 video/3gpp audio/3gpp video/3gp2 audio/3gp2 video/iso.segment audio/iso.segment image/heif image/heic image/avci video/quicktime | [mp4mx](mp4mx)    
-Input | qcp | audio/qcp | [rfqcp](rfqcp)    
-Input | 263 h263 s263 | video/h263 | [rfh263](rfh263)    
-Input | cmp m1v m2v | video/mp4v-es video/mpgv-es | [rfmpgvid](rfmpgvid)    
-Input | nhnt | application/x-nhnt | [nhntr](nhntr)    
-Input | nhml dims dml | application/x-nhml application/dims | [nhmlr](nhmlr)    
-Input | 264 h264 26L h26L h26l avc svc mvc hevc hvc 265 h265 shvc lvhc mhvc 266 vvc lvvc | video/avc video/h264 video/svc video/mvc video/hevc video/lhvc video/shvc video/mhvc video/vvc | [rfnalu](rfnalu)    
-Input | mpg mpeg vob | video/mpeg audio/mpeg | [m2psdmx](m2psdmx)    
-Input | avi | video/avi video/x-avi | [avidmx](avidmx)    
-Input | srt ttxt sub vtt txml ttml swf ssa ass | x-subtitle/srt subtitle/srt text/srt x-subtitle/sub subtitle/sub text/sub x-subtitle/ttxt subtitle/ttxt text/ttxt x-subtitle/vtt subtitle/vtt text/vtt x-quicktime/text quicktime/text subtitle/ttml text/ttml application/xml+ttml application/x-shockwave-flash subtitle/ssa text/ssa | [txtin](txtin)    
-Input | sdp | application/sdp | [rtpin](rtpin)    
-Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg | [rtpin](rtpin)    
-Output | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas uncv | n/a | [writegen](writegen)    
-Output | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | n/a | [writegen](writegen)    
-Output | bmp | image/bmp | [writegen](writegen)    
-Output | wav | audio/wav audio/wave | [writegen](writegen)    
-Output | 264 h264 avc svc mvc | video/avc video/h264 video/svc video/mvc | [writegen](writegen)    
-Output | 265 h265 hvc hevc shvc lhvc | video/hevc video/lhvc video/shvc video/mhvc | [writegen](writegen)    
-Output | obu av1 av1b ivf | video/x-ivf video/av1 | [writegen](writegen)    
-Output | cmp m4ve m4v | video/mp4v-es | [writegen](writegen)    
-Output | h263 263 s263 | video/h263 | [writegen](writegen)    
-Output | m1v | video/mpgv-es | [writegen](writegen)    
-Output | m2v | video/mpgv-es | [writegen](writegen)    
-Output | prores | video/prores | [writegen](writegen)    
-Output | aac adts | audio/x-m4a audio/aac audio/aacp audio/x-aac | [writegen](writegen)    
-Output | latm | audio/aac+latm | [writegen](writegen)    
-Output | usac xheaac latm | audio/xheaac+latm | [writegen](writegen)    
-Output | png | image/png | [writegen](writegen)    
-Output | jpg jpeg | image/jpg | [writegen](writegen)    
-Output | jp2 j2k | image/jp2 | [writegen](writegen)    
-Output | mp3 | audio/mp3 audio/x-mp3 | [writegen](writegen)    
-Output | mp2 | audio/mpeg audio/x-mp2 | [writegen](writegen)    
-Output | mp1 | audio/mpeg audio/x-mp1 | [writegen](writegen)    
-Output | amr | audio/amr | [writegen](writegen)    
-Output | smv | audio/smv | [writegen](writegen)    
-Output | evc | audio/evrc | [writegen](writegen)    
-Output | ac3 | audio/x-ac3 audio/ac3 | [writegen](writegen)    
-Output | eac3 | audio/x-eac3 audio/eac3 | [writegen](writegen)    
-Output | txt | x-subtitle/srt subtitle/srt text/srt | [writegen](writegen)    
-Output | xml txml ttml | subtitle/ttml text/ttml application/xml+ttml | [writegen](writegen)    
-Output | vtt | subtitle/vtt text/vtt | [writegen](writegen)    
-Output | srt | subtitle/srt text/srt | [writegen](writegen)    
-Output | ttxt | x-subtitle/ttxt subtitle/ttxt text/ttxt | [writegen](writegen)    
-Output | qcelp | audio/qcelp | [writegen](writegen)    
-Output | theo | video/x-theora | [writegen](writegen)    
-Output | vorb | audio/x-vorbis | [writegen](writegen)    
-Output | spx | audio/x-speex | [writegen](writegen)    
-Output | flac | audio/flac | [writegen](writegen)    
-Output | mhas | audio/mpegh | [writegen](writegen)    
-Output | 266 h266 vvc lvvc | video/vvc video/lvvc | [writegen](writegen)    
-Output | mlp | audio/truehd | [writegen](writegen)    
-Output | ffv1 | video/x-ffv1 | [writegen](writegen)    
-Output | y4m | video/x-yuv4mpeg | [writegen](writegen)    
-Output | qcp | audio/qcp | [writeqcp](writeqcp)    
-Output | nhnt | application/x-nhnt | [nhntw](nhntw)    
-Output | nhml dims dml | application/x-nhml application/dims | [nhmlw](nhmlw)    
-Input | idx sub | text/vobsub | [vobsubdmx](vobsubdmx)    
-Input | yuv yvu yuvl yuv2 yp2l yuv4 yp4l uyvy vyuy yuyv yvyu uyvl vyul yuyl yvyl nv12 nv21 nv1l nv2l yuva yuvd yp4a yv4p v308 y4ap v408 v410 v210 grey algr gral rgb4 rgb5 rgb6 rgba argb bgra abgr rgb bgr xrgb rgbx xbgr bgrx rgbd rgbds rgbs rgbas uncv | video/x-raw | [rfrawvid](rfrawvid)    
-Input | y4m | video/x-yuv4mpeg | [rfrawvid](rfrawvid)    
-Input | pc8 pcm pcmb s24 s32 flt dbl pc8p pcmp s24p s32p fltp dblp | audio/x-pcm | [rfpcm](rfpcm)    
-Input | m3u pl | application/x-gpac-playlist | [flist](flist)    
-Output | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg audio/mp2t | [m2tsmx](m2tsmx)    
-Output | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml | [dasher](dasher)    
-Output | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml | [dasher](dasher)    
-Output | mpd m3u8 3gm ism | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml | [dasher](dasher)    
-Output | gsf | application/x-gpac-sf | [gsfmx](gsfmx)    
-Input | gsf | application/x-gpac-sf | [gsfdmx](gsfdmx)    
-Input | ivf obu av1b av1 | video/x-ivf video/av1 | [rfav1](rfav1)    
-Output | sdp | application/sdp | [rtpout](rtpout)    
-Input | ts m2t mts dmb trp | video/mpeg-2 video/mp2t video/mpeg | [rtpout](rtpout)    
-Output | sdp | application/sdp | [rtspout](rtspout)    
-Input | flac | audio/flac | [rfflac](rfflac)    
-Input | mhas | audio/mpegh | [rfmhas](rfmhas)    
-Input | prores | video/prores | [rfprores](rfprores)    
-Input | mlp thd truehd | audio/truehd audio/x-truehd | [rftruehd](rftruehd)    
-Output | oga spx ogg ogv oggm opus | audio/ogg audio/x-ogg audio/x-vorbis+ogg application/ogg application/x-ogg video/ogg video/x-ogg video/x-ogm+ogg audio/opus audio/x-opus | [oggmx](oggmx)    
+mp4 | mp4dmx | mp4mx | video/mp4 audio/mp4 application/mp4   
+mpg4 | mp4dmx | mp4mx | application/mp4   
+m4a | mp4dmx | mp4mx | audio/mp4   
+m4i | mp4dmx | mp4mx | application/mp4   
+3gp | mp4dmx | mp4mx | video/3gpp audio/3gpp   
+3gpp | mp4dmx | mp4mx | video/3gpp audio/3gpp   
+3g2 | mp4dmx | mp4mx | video/3gp2 audio/3gp2   
+3gp2 | mp4dmx | mp4mx | video/3gp2 audio/3gp2   
+iso | mp4dmx | mp4mx | video/mp4 audio/mp4 application/mp4   
+m4s | mp4dmx | mp4mx | video/iso.segment audio/iso.segment   
+iff | mp4dmx | mp4mx | image/heif   
+heif | mp4dmx | mp4mx | image/heif   
+heic | mp4dmx | mp4mx | image/heic   
+avif | mp4dmx | mp4mx | image/avci   
+avci | mp4dmx | mp4mx | image/avci   
+mj2 | mp4dmx | mp4mx | video/jp2   
+ismv | mp4dmx | mp4mx | video/mp4 audio/mp4 application/mp4   
+mov | mp4dmx | mp4mx | video/quicktime   
+qt | mp4dmx | mp4mx | video/quicktime   
+bt | btplay | n/a | application/x-bt   
+btz | btplay | n/a | application/x-bt   
+bt.gz | btplay | n/a | application/x-bt   
+xmt | btplay | n/a | application/x-xmt   
+xmt.gz | btplay | n/a | application/x-xmt   
+xmtz | btplay | n/a | application/x-xmt   
+wrl | btplay | n/a | model/vrml   
+wrl.gz | btplay | n/a | model/vrml   
+x3dv | btplay | n/a | model/x3d+vrml   
+x3dv.gz | btplay | n/a | model/x3d+vrml   
+x3dvz | btplay | n/a | model/x3d+vrml   
+x3d | btplay | n/a | model/x3d+xml   
+x3d.gz | btplay | n/a | model/x3d+xml   
+x3dz | btplay | n/a | model/x3d+xml   
+swf | btplay txtin | n/a | application/x-shockwave-flash   
+xsr | btplay | n/a | application/x-LASeR+xml   
+svg | svgplay | n/a | image/svg+xml   
+svgz | svgplay | n/a | image/svg+xml   
+svg.gz | svgplay | n/a | image/svg+xml   
+jpg | rfimg | writegen | image/jpg   
+jpeg | rfimg | writegen | image/jpg   
+jp2 | rfimg | writegen | image/jp2   
+j2k | rfimg | writegen | image/jp2   
+bmp | rfimg | writegen | image/bmp   
+png | rfimg | writegen | image/png   
+aac | rfadts | writegen | audio/aac   
+adts | rfadts | writegen | audio/aac   
+latm | rflatm | writegen | audio/aac+latm   
+usac | rflatm | writegen | audio/xheaac+latm   
+xheaac | rflatm | writegen | audio/xheaac+latm   
+mp3 | rfmp3 | writegen | audio/mp3 audio/x-mp3   
+mp2 | rfmp3 | writegen | audio/mp3 audio/x-mp3   
+mp1 | rfmp3 | writegen | audio/mp3 audio/x-mp3   
+ac3 | rfac3 | writegen | audio/ac3   
+eac3 | rfac3 | writegen | audio/eac3   
+amr | rfamr | writegen | audio/amr   
+awb | rfamr | writegen | audio/amr   
+evc | rfamr | writegen | audio/x-evc   
+smv | rfamr | writegen | audio/x-smv   
+oga | oggdmx | oggmx | audio/ogg   
+spx | oggdmx | writegen oggmx | audio/ogg   
+ogg | oggdmx | oggmx | video/ogg   
+ogv | oggdmx | oggmx | video/ogg   
+oggm | oggdmx | oggmx | application/ogg   
+opus | oggdmx | oggmx | audio/ogg   
+ts | m2tsdmx | m2tsmx | video/mp2t   
+m2t | m2tsdmx | m2tsmx | video/mp2t   
+mts | m2tsdmx | m2tsmx | video/mp2t   
+dmb | m2tsdmx | m2tsmx | video/mp2t   
+trp | m2tsdmx | m2tsmx | video/mp2t   
+saf | safdmx | n/a | application/x-saf application/saf   
+lsr | safdmx | n/a | application/x-saf application/saf   
+mpd | dashin | dasher | application/dash+xml   
+m3u8 | dashin | dasher | application/vnd.apple.mpegurl   
+3gm | dashin | dasher | application/vnd.3gpp.mpd   
+ism | dashin | dasher | application/vnd.ms-sstr+xml   
+qcp | rfqcp | writeqcp | audio/qcelp audio/evr-qcp audio/smv-qcp   
+263 | rfh263 | writegen | video/h263   
+h263 | rfh263 | writegen | video/h263   
+s263 | rfh263 | writegen | video/h263   
+cmp | rfmpgvid | writegen | video/mp4v-es video/mpgv-es   
+m1v | rfmpgvid | writegen | video/mp4v-es video/mpgv-es   
+m2v | rfmpgvid | writegen | video/mp4v-es video/mpgv-es   
+m4v | rfmpgvid | writegen | video/mp4v-es video/mpgv-es   
+nhnt | nhntr | nhntw | application/x-nhnt   
+nhml | nhmlr | nhmlw | application/x-nhml application/dims   
+dims | nhmlr | nhmlw | application/x-nhml application/dims   
+dml | nhmlr | nhmlw | application/x-nhml application/dims   
+264 | rfnalu | writegen | video/h264   
+h264 | rfnalu | writegen | video/h264   
+26l | rfnalu | writegen | video/h264   
+h26l | rfnalu | writegen | video/h264   
+avc | rfnalu | writegen | video/h264   
+svc | rfnalu | writegen | video/svc   
+mvc | rfnalu | writegen | video/mvc   
+hevc | rfnalu | writegen | video/hevc   
+hvc | rfnalu | writegen | video/hevc   
+265 | rfnalu | writegen | video/hevc   
+h265 | rfnalu | writegen | video/hevc   
+lhvc | rfnalu | writegen | video/lhvc   
+shvc | rfnalu | writegen | video/shvc   
+mhvc | rfnalu | writegen | video/mhvc   
+266 | rfnalu | writegen | video/vvc   
+h266 | rfnalu | writegen | video/vvc   
+vvc | rfnalu | writegen | video/vvc   
+lvvc | rfnalu | writegen | video/vvc   
+mpg | m2psdmx | n/a | video/mpeg audio/mpeg   
+mpeg | m2psdmx | n/a | video/mpeg audio/mpeg   
+vob | m2psdmx | n/a | video/mpeg audio/mpeg   
+avi | avidmx | n/a | video/avi video/x-avi   
+srt | txtin | writegen | subtitle/srt   
+ttxt | txtin | writegen | subtitle/x-ttxt   
+sub | txtin vobsubdmx | n/a | subtitle/sub   
+vtt | txtin | writegen | subtitle/vtt   
+txml | txtin | writegen | x-quicktime/text   
+ttml | txtin | writegen | subtitle/ttml   
+ssa | txtin | n/a | subtitle/ssa   
+ass | txtin | n/a | subtitle/ssa   
+sdp | rtpin | rtpout | application/sdp   
+yuv | rfrawvid | writegen | video/x-raw   
+yvu | rfrawvid | writegen | video/x-raw   
+yuvl | rfrawvid | writegen | video/x-raw   
+yuv2 | rfrawvid | writegen | video/x-raw   
+yp2l | rfrawvid | writegen | video/x-raw   
+yuv4 | rfrawvid | writegen | video/x-raw   
+yp4l | rfrawvid | writegen | video/x-raw   
+uyvy | rfrawvid | writegen | video/x-raw   
+vyuy | rfrawvid | writegen | video/x-raw   
+yuyv | rfrawvid | writegen | video/x-raw   
+yvyu | rfrawvid | writegen | video/x-raw   
+uyvl | rfrawvid | writegen | video/x-raw   
+vyul | rfrawvid | writegen | video/x-raw   
+yuyl | rfrawvid | writegen | video/x-raw   
+yvyl | rfrawvid | writegen | video/x-raw   
+nv12 | rfrawvid | writegen | video/x-raw   
+nv21 | rfrawvid | writegen | video/x-raw   
+nv1l | rfrawvid | writegen | video/x-raw   
+nv2l | rfrawvid | writegen | video/x-raw   
+yuva | rfrawvid | writegen | video/x-raw   
+yuvd | rfrawvid | writegen | video/x-raw   
+yp4a | rfrawvid | writegen | video/x-raw   
+yv4p | rfrawvid | writegen | video/x-raw   
+v308 | rfrawvid | writegen | video/x-raw   
+y4ap | rfrawvid | writegen | video/x-raw   
+v408 | rfrawvid | writegen | video/x-raw   
+v410 | rfrawvid | writegen | video/x-raw   
+v210 | rfrawvid | writegen | video/x-raw   
+grey | rfrawvid | writegen | video/x-raw   
+algr | rfrawvid | writegen | video/x-raw   
+gral | rfrawvid | writegen | video/x-raw   
+rgb4 | rfrawvid | writegen | video/x-raw   
+rgb5 | rfrawvid | writegen | video/x-raw   
+rgb6 | rfrawvid | writegen | video/x-raw   
+rgba | rfrawvid | writegen | video/x-raw   
+argb | rfrawvid | writegen | video/x-raw   
+bgra | rfrawvid | writegen | video/x-raw   
+abgr | rfrawvid | writegen | video/x-raw   
+rgb | rfrawvid | writegen | video/x-raw   
+bgr | rfrawvid | writegen | video/x-raw   
+xrgb | rfrawvid | writegen | video/x-raw   
+rgbx | rfrawvid | writegen | video/x-raw   
+xbgr | rfrawvid | writegen | video/x-raw   
+bgrx | rfrawvid | writegen | video/x-raw   
+rgbd | rfrawvid | writegen | video/x-raw   
+rgbds | rfrawvid | writegen | video/x-raw   
+uncv | rfrawvid | writegen | video/x-raw   
+pc8 | rfpcm | writegen | audio/x-pcm   
+pcm | rfpcm | writegen | audio/x-pcm   
+pcmb | rfpcm | writegen | audio/x-pcm   
+s24 | rfpcm | writegen | audio/x-pcm   
+s32 | rfpcm | writegen | audio/x-pcm   
+flt | rfpcm | writegen | audio/x-pcm   
+dbl | rfpcm | writegen | audio/x-pcm   
+pc8p | rfpcm | writegen | audio/x-pcm   
+pcmp | rfpcm | writegen | audio/x-pcm   
+s24p | rfpcm | writegen | audio/x-pcm   
+s32p | rfpcm | writegen | audio/x-pcm   
+fltp | rfpcm | writegen | audio/x-pcm   
+dblp | rfpcm | writegen | audio/x-pcm   
+wav | rfpcm | writegen | audio/wav audio/wave   
+obu | rfav1 | writegen | video/x-ivf video/av1   
+av1 | rfav1 | writegen | video/x-ivf video/av1   
+av1b | rfav1 | writegen | video/x-ivf video/av1   
+ivf | rfav1 | writegen | video/x-ivf video/av1   
+prores | rfprores | writegen | video/prores   
+xml | n/a | writegen | subtitle/ttml text/ttml application/xml+ttml   
+qcelp | n/a | writegen | audio/x-qcelp   
+theo | n/a | writegen | video/x-theora   
+vorb | n/a | writegen | audio/x-vorbis   
+flac | rfflac | writegen | audio/flac   
+mhas | rfmhas | writegen | audio/mpegh   
+mlp | rftruehd | writegen | audio/truehd   
+thd | rftruehd | writegen | audio/truehd   
+truehd | rftruehd | writegen | audio/truehd   
+ffv1 | n/a | writegen | video/x-ffv1   
+y4m | rfrawvid | writegen | video/x-yuv4mpeg   
+idx | vobsubdmx | n/a | text/vobsub   
+m3u | flist | n/a | application/x-gpac-playlist   
+pl | flist | n/a | application/x-gpac-playlist   
+gsf | gsfdmx | gsfmx | application/x-gpac-sf   

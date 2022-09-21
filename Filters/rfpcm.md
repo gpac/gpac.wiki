@@ -6,7 +6,7 @@
 Register name used to load filter: __rfpcm__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter parses raw PCM file/data and outputs corresponding raw audio PID and frames.  
+This filter parses raw PCM file/data or WAVE files and outputs corresponding raw audio PID and frames.  
   
 
 # Options    

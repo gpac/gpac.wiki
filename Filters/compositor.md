@@ -225,7 +225,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 * gui: player mode with GUI auto-start  
   
 <a id="noaudio">__noaudio__</a> (bool, default: _false_): disable audio output  
-<a id="opfmt">__opfmt__</a> (pfmt, default: _none_, minmax: none,yuv420,yvu420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,uyvl,vyul,yuyl,yvyl,nv12,nv21,nv1l,nv2l,yuva,yuvd,yuv444a,yuv444p,v308,yuv444ap,v408,v410,v210,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,rgbs,rgbas,uncv): pixel format to use for output. Ignored in [player](#player) mode  
+<a id="opfmt">__opfmt__</a> (pfmt, default: _none_, minmax: none,yuv420,yvu420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,uyvl,vyul,yuyl,yvyl,nv12,nv21,nv1l,nv2l,yuva,yuvd,yuv444a,yuv444p,v308,yuv444ap,v408,v410,v210,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,uncv): pixel format to use for output. Ignored in [player](#player) mode  
 <a id="drv">__drv__</a> (enum, default: _auto_): indicate if graphics driver should be used  
 * no: never loads a graphics driver, software blit is used, no 3D possible (in player mode, disables OpenGL)  
 * yes: always loads a graphics driver, output pixel format will be RGB (in player mode, same as `auto`)  

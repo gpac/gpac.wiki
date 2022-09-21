@@ -64,10 +64,11 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs - use `-hx` to include unmapped codecs (ffmpeg, ...)  
+* formats: print the supported formats (`-ha`: print filter names, `-hx`: include meta filters (ffmpeg,...), `-hh`: print mime types)  
+* protocols: print the supported protocol schemes (`-ha`: print filter names, `-hx`: include meta filters (ffmpeg,...), `-hh`: print all)  
 * props: print the supported builtin PID and packet properties  
 * props PNAME: print the supported builtin PID and packet properties mentioning `PNAME`  
 * colors: print the builtin color names and their values  
-* exts: print the builtin extensions and mime types - use `-hx` to include meta filters (ffmpeg, ...)  
 * layouts: print the builtin CICP audio channel layout names and their values  
 * links: print possible connections between each supported filters (use -hx to view src->dst cap bundle detail)  
 * links FNAME: print sources and sinks for filter `FNAME` (either builtin or JS filter)  

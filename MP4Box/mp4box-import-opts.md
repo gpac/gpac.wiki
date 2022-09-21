@@ -137,6 +137,11 @@ __level__ (int):               `S` override AVC level, if value < 6, interpreted
 __compat__ (int):              `S` force the profile compatibility flags for the H.264 content  
 __novpsext__:                  remove VPS extensions from HEVC VPS  
 __keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might help if source file had losses  
+__dlba__ (string):             `S` force DolbyAtmos mode for EAC3. Value can be  
+* no: disable Atmos signaling  
+* auto: use Atmos signaling from first sample  
+* N: force Atmos signaling using complexibility type index N  
+  
 __font__ (string):             specify font name for text import (default `Serif`)  
 __size__ (int):                specify font size for text import (default `18`)  
 __text_layout__ (string):      specify the track text layout as WxHxXxY  
