@@ -141,6 +141,7 @@
 [[OGG multiplexer (oggmx)|oggmx]]  
 [[DekTec SDIOut (dtout)|dtout]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
+[[GPU texture uploader (glpush)|glpush]]  
 [[Thumbnail collection generator (thumbs)|thumbs]]  
 [[Audio Video Mixer (avmix)|avmix]]  
 [[AV Counter Generator (avgen)|avgen]]  
