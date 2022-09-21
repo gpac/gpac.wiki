@@ -734,3 +734,30 @@ idx | vobsubdmx | n/a | text/vobsub
 m3u | flist | n/a | application/x-gpac-playlist   
 pl | flist | n/a | application/x-gpac-playlist   
 gsf | gsfdmx | gsfmx | application/x-gpac-sf   
+
+# Protocol Schemes  
+  
+_NOTE: This table does not include meta filters (ffmpeg, ...), use `gpac -hx protocols` to list them._  
+  
+ Scheme | Input Filter(s) | Output Filter(s)  
+ --- | --- | ---    
+file | fin | fout  
+isobmf | fin |  n/a  
+gmem | fin httpin |  n/a  
+gfio | fin | fout  
+http | httpin | httpout  
+https | httpin | httpout  
+tcp | sockin | sockout  
+udp | sockin | sockout  
+tcpu | sockin | sockout  
+udpu | sockin | sockout  
+rtp | rtpin | rtpout  
+rtsp | rtpin | rtspout  
+rtspu | rtpin |  n/a  
+satip | rtpin |  n/a  
+pipe | pin | pout  
+atsc | routein | routeout  
+route | routein | routeout  
+video | ffavin |  n/a  
+audio | ffavin |  n/a  
+av | ffavin |  n/a  
