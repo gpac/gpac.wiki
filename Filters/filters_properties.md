@@ -589,6 +589,7 @@ mp2 | rfmp3 | writegen | audio/mp3 audio/x-mp3
 mp1 | rfmp3 | writegen | audio/mp3 audio/x-mp3   
 ac3 | rfac3 | writegen | audio/ac3   
 eac3 | rfac3 | writegen | audio/eac3   
+ec3 | rfac3 | n/a | audio/x-ac3 audio/ac3 audio/x-eac3 audio/eac3   
 amr | rfamr | writegen | audio/amr   
 awb | rfamr | writegen | audio/amr   
 evc | rfamr | writegen | audio/x-evc   
