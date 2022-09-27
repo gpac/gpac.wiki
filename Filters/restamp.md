@@ -9,7 +9,7 @@ Filters of this class can connect to each-other.
   
 This filter rewrites timing (offsets and rate) of packets.  
   
-The specified delay per stream class can be either positive (stream presented later) or negative (stream presented sooner).  
+The delays (global or per stream class) can be either positive (stream presented later) or negative (stream presented sooner).  
   
 The specified [fps](#fps) can be either 0, positive or negative.  
 - if 0 or if the stream is audio, stream rate is not modified.  
@@ -26,6 +26,7 @@ _Note: frames are simply copied or dropped with no motion compensation._
 # Options    
   
 <a id="fps">__fps__</a> (frac, default: _0/1_): target fps  
+<a id="delay">__delay__</a> (frac, default: _0/1_, updatable): delay to add to all streams  
 <a id="delay_v">__delay_v__</a> (frac, default: _0/1_, updatable): delay to add to video streams  
 <a id="delay_a">__delay_a__</a> (frac, default: _0/1_, updatable): delay to add to audio streams  
 <a id="delay_t">__delay_t__</a> (frac, default: _0/1_, updatable): delay to add to text streams  

@@ -735,6 +735,7 @@ idx | vobsubdmx | n/a | text/vobsub
 m3u | flist | n/a | application/x-gpac-playlist   
 pl | flist | n/a | application/x-gpac-playlist   
 gsf | gsfdmx | gsfmx | application/x-gpac-sf   
+`ignore | `n/a | writeuf | n/a   
 
 # Protocol Schemes  
   
