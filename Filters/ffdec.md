@@ -23,7 +23,7 @@ Each entry in the list is formatted as `GID@name` or `GID@+name`, with:
   
 Example
 ```
-gpac -i source --ffcmap=BKV1@binkvideo vout
+gpac -i source.mp4 --ffcmap=BKV1@binkvideo vout
 ```  
 This will map an ISOBMFF track declared with coding type `BKV1` to binkvideo.  
   

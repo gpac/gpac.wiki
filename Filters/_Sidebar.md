@@ -132,6 +132,7 @@
 [[FFMPEG encoder (ffenc)|ffenc]]  
 [[FFMPEG multiplexer (ffmx)|ffmx]]  
 [[FFMPEG AVFilter (ffavf)|ffavf]]  
+[[FFMPEG BitStream filter (ffbsf)|ffbsf]]  
 [[JavaScript filter (jsf)|jsf]]  
 [[ROUTE output (routeout)|routeout]]  
 [[TrueHD reframer (rftruehd)|rftruehd]]  
