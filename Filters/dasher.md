@@ -460,4 +460,5 @@ The segmenter adds the following properties to the output PIDs:
 <a id="gencues">__gencues__</a> (bool, default: _false_): only insert segment boundaries and do not generate manifests  
 <a id="force_init">__force_init__</a> (bool, default: _false_): force init segment creation in bitstream switching mode  
 <a id="keep_src">__keep_src__</a> (bool, default: _false_): keep source URLs in manifest generation mode  
+<a id="gxns">__gxns__</a> (bool, default: _false_): insert some gpac extensions in manifest (for now, only tfdt of first segment)  
   

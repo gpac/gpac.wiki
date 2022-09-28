@@ -6,7 +6,7 @@
 Register name used to load filter: __tx3g2srt__  
 This filter may be automatically loaded during graph resolution.  
   
-This filter converts a single ISOBMFF TX3G stream to a TTXT, SRT, WebVTT or TTML output file.  
+This filter converts a single ISOBMFF TX3G stream to an SRT unframed stream.  
   
 
 # Options    
