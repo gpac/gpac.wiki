@@ -236,4 +236,6 @@ Such packets are only injected when a whole in the timeline is detected.
 * cmf2: use CMAF `cmf2` guidelines (turns on `nofragdef`)  
   
 <a id="pad_sparse">__pad_sparse__</a> (bool, default: _true_): inject sample with no data (size 0) to keep durations in unknown sparse text and metadata tracks  
+<a id="force_dv">__force_dv__</a> (bool, default: _false_): force DV sample entry types even when AVC/HEVC compatibility is signaled  
+<a id="tsalign">__tsalign__</a> (bool, default: _true_): enable timeline realignment to 0 for first sample in fragmented mode  
   

@@ -23,10 +23,15 @@ Input files must be in UTF-8 or UTF-16 format, with or without BOM. The internal
   
 # TTML Support  
   
-The [ttml_dur](#ttml_dur) option controls how the TTML document is split into packets:  
-- if negative (default), TTML document is split in independent time segments by inspecting all overlapping subtitles in the body  
-- if 0, the input document is not split, forwarded as a single frame with `CTS` matching the first active time in document and a duration equal to the document duration  
-- if &gt;0, the input document is not split, forwarded as a single frame with `CTS=0` and the specified duration in `timescale` units.  
+If [ttml_split](#ttml_split) option is set, the TTML document is split in independent time segments by inspecting all overlapping subtitles in the body.  
+Empty periods in TTML will result in empty TTML documents or will be skipped if [no_empty](#no_empty) option is set.  
+  
+The first sample has a CTS assigned as indicated by [ttml_cts](#ttml_cts):  
+- a numerator of -2 indicates the first CTS is 0  
+- a numerator of -1 indicates the first CTS is the first active time in document  
+- a numerator &gt;= 0 indicates the CTS to use for first sample  
+  
+When TTML splitting is disabled, the duration of the TTML sample is given by [ttml_dur](#ttml_dur) if not 0, or set to the document duration  
   
 By default, media resources are kept as declared in TTML2 documents.  
   
@@ -65,7 +70,10 @@ MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 <a id="txty">__txty__</a> (uint, default: _0_): default vertical offset of text area: -1 (bottom), 0 (center) or 1 (top)  
 <a id="zorder">__zorder__</a> (sint, default: _0_): default z-order of the PID  
 <a id="timescale">__timescale__</a> (uint, default: _1000_): default timescale of the PID  
-<a id="ttml_dur">__ttml_dur__</a> (sint, default: _-1_): force single sample mode  
+<a id="ttml_split">__ttml_split__</a> (bool, default: _true_): split ttml doc in non-overlapping samples  
+<a id="ttml_cts">__ttml_cts__</a> (lfrac, default: _-1/1_): first sample cts - see filter help  
+<a id="ttml_dur">__ttml_dur__</a> (frac, default: _0/1_): sample duration when not spliting split - see filter help  
 <a id="ttml_embed">__ttml_embed__</a> (bool, default: _false_): force embedding TTML resources  
 <a id="ttml_zero">__ttml_zero__</a> (str): set subtitle zero time for TTML  
+<a id="no_empty">__no_empty__</a> (bool, default: _false_): do not send empty samples  
   

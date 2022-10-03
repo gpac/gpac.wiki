@@ -36,4 +36,5 @@ _Note: frames are simply copied or dropped with no motion compensation._
 * force: force decoding all video streams  
 * dyn: decoding video streams if not all intra  
   
+<a id="tsinit">__tsinit__</a> (lfrac, default: _-1/1_): initial timestamp to resync to, negative values disables resync  
   

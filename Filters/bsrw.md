@@ -40,6 +40,7 @@ The filter will work in passthrough mode for all other codecs and media types.
 <a id="m4vpl">__m4vpl__</a> (sint, default: _-1_, updatable): set ProfileLevel for MPEG-4 video part two  
 <a id="fullrange">__fullrange__</a> (bool, default: _false_, updatable): video full range flag  
 <a id="novsi">__novsi__</a> (bool, default: _false_, updatable): remove video_signal_type from VUI in AVC|H264 and HEVC  
+<a id="novuitiming">__novuitiming__</a> (bool, default: _false_, updatable): remove timing_info from VUI in AVC|H264 and HEVC  
 <a id="prof">__prof__</a> (sint, default: _-1_, updatable): profile indication for AVC|H264  
 <a id="lev">__lev__</a> (sint, default: _-1_, updatable): level indication for AVC|H264, level_idc for VVC  
 <a id="pcomp">__pcomp__</a> (sint, default: _-1_, updatable): profile compatibility for AVC|H264  

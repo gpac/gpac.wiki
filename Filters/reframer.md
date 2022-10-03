@@ -59,7 +59,7 @@ The formats allowed for times specifiers are:
 * 'F'NUM: specify time as frame number  
 * XML DateTime: specify absolute UTC time  
     
-In this mode, the timestamps are rewritten to form a continuous timeline.  
+In this mode, the timestamps are rewritten to form a continuous timeline, unless [xots](#xots) is set.  
 When multiple ranges are given, the filter will try to seek if needed and supported by source.  
   
 Example
@@ -172,6 +172,7 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 * closest: use I-frame closest to range start  
   
 <a id="xadjust">__xadjust__</a> (bool, default: _false_): adjust end time of extraction range to be before next I-frame  
+<a id="xots">__xots__</a> (bool, default: _false_): keep original timestamps after extraction  
 <a id="nosap">__nosap__</a> (bool, default: _false_): do not cut at SAP when extracting range (may result in broken streams)  
 <a id="splitrange">__splitrange__</a> (bool, default: _false_): signal file boundary at each extraction first packet for template-base file generation  
 <a id="seeksafe">__seeksafe__</a> (dbl, default: _10.0_): rewind play requests by given seconds (to make sure the I-frame preceding start is catched)  

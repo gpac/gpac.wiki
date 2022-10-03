@@ -39,7 +39,7 @@ You can also pass a WebGLContextAttributes object to the constructor:
 let gl = new WebGLContext(width, height, {depth: false});
 ```
 
-The second important thing regarding WebGL in GPAC is that (at least currently) a filter is responsible for deciding when to issue GL calls, and this is not always in the process callback. Your therefore must call `activate` on the context before issuing calls:
+The second important thing regarding WebGL in GPAC is that a filter is responsible for deciding when to issue GL calls, and this is not always in the process callback. Your therefore must call `activate` on the context before issuing calls:
 
  ```
 gl.activate(true);
@@ -216,18 +216,6 @@ You can setup your WebGL context to work on the main (primary) framebuffer. This
 ```
 let gl = new WebGLContext(width, height, {primary: true});
 ```
-
-Note however that you must make sure that there is an existing OpenGL context setup before creating the filter; this is typically done by loading the `vout`  filter before loading your script:
-
-```
-gpac vout source.js
-```
-
-or if your pipeline uses input files:
-```
-gpac -i source.mp4 vout:SID=1 source.js:FID=1
-```
-The above command will ensure that `vout` only accepts connections from the JS filter, and will load the OpenGL context (through `vout`) before loading the JS filter.
 
 You can then dispatch your output packets as usual:
 ```

@@ -34,13 +34,13 @@ _Note: The filter uses negative CTS offsets: CTS is correct, but some frames may
 <a id="dv_mode">__dv_mode__</a> (enum, default: _auto_): signaling for DolbyVision  
 * none: never signal DV profile  
 * auto: signal DV profile if RPU or EL are found  
-* force: always signal DV profile  
 * clean: do not signal and remove RPU and EL NAL units  
-* single: remove EL NAL units  
+* single: signal DV profile if RPU are found and remove EL NAL units  
   
-<a id="dv_profile">__dv_profile__</a> (uint, default: _5_): profile for DolbyVision (currently defined profiles are 4, 5, 7, 8, 9)  
-<a id="dv_compatid">__dv_compatid__</a> (enum, default: _none_): cross-compatibility ID for DolbyVision  
-* none: do not signal compatibility  
+<a id="dv_profile">__dv_profile__</a> (uint, default: _0_): profile for DolbyVision (currently defined profiles are 4, 5, 7, 8, 9), 0 for auto-detect  
+<a id="dv_compatid">__dv_compatid__</a> (enum, default: _auto_): cross-compatibility ID for DolbyVision  
+* auto: auto-detect  
+* none: no cross-compatibility  
 * hdr10: CTA HDR10, as specified by EBU TR 03  
 * bt709: SDR BT.709  
 * hlg709: HLG BT.709 gamut in ITU-R BT.2020  
