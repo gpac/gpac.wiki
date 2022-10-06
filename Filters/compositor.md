@@ -28,6 +28,7 @@ The default output pixel format in filter mode is:
 - `rgb` when the filter is explicitly loaded by the application  
 - `rgba` when the filter is loaded during a link resolution  
 This can be changed by assigning the [opfmt](#opfmt) option.  
+If either [opfmt](#opfmt) specifies alpha channel or [bc](#bc) is not 0 but has alpha=0, background creation in default scene will be skipped.  
   
 In filter-only mode, the special URL `gpid://` is used to locate PIDs in the scene description, in order to design scenes independently from source media.  
 When such a PID is associated to a `Background2D` node in BIFS (no SVG mapping yet), the compositor operates in pass-through mode.  
@@ -240,4 +241,5 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="subfs">__subfs__</a> (uint, default: _0_, updatable): font size for subtitles renderers (0 means automatic)  
 <a id="subd">__subd__</a> (sint, default: _0_, updatable): subtitle delay in milliseconds for subtitles renderers  
 <a id="audd">__audd__</a> (sint, default: _0_, updatable): audio delay in milliseconds  
+<a id="clipframe">__clipframe__</a> (bool, default: _false_): visual output is clipped to bounding rectangle  
   

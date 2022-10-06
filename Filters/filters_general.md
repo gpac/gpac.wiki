@@ -18,6 +18,7 @@ Each filter exposes a set of argument to configure itself, using property types 
 * fraction: formatted as `num/den` or `num-den` or `num`, in which case the denominator is 1 if `num` is an integer, or 1000000 if `num` is a floating-point value.  
 * unsigned 32 bit integer: formatted as number or hexadecimal using the format `0xAABBCCDD`.  
 * N-dimension (vectors): formatted as `DIM1xDIM2[xDIM3[xDIM4]]` values, without unit multiplier.  
+  * For 2D integer vectors, the following resolution names can be used: `360`, `480`, `576`, `720`, `1080`, `hd`, `2k`, `2160`, `4k`, `4320`, `8k`  
 * string: formatted as:  
   * `value`: copies value to string.  
   * `file@FILE`: load string from local `FILE` (opened in binary mode).  
@@ -414,6 +415,7 @@ Destination URLs can be dynamically constructed using templates. Pattern `$KEYWO
 * Type: name of stream type of PID (`video`, `audio` ...)  
 * p4cc=ABCD: uses PID property with 4CC value `ABCD`  
 * pname=VAL: uses PID property with name `VAL`  
+* cts, dts, dur, sap: uses properties of first packet in PID at template resolution time  
 * OTHER: locates property 4CC for the given name, or property name if no 4CC matches.  
     
 `$$` is an escape for $  

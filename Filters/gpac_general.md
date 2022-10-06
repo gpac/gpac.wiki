@@ -22,7 +22,8 @@ The possible options for gpac are:
 <a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
 <a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
-<a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds  
+<a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds, exit with full session flush  
+<a id="runforf">__-runforf__</a> (int): run for the given amount of milliseconds, exit with fast session flush  
 <a id="runforx">__-runforx__</a> (int): run for the given amount of milliseconds and exit with no cleanup  
 <a id="runfors">__-runfors__</a> (int): run for the given amount of milliseconds and exit with segfault (tests)  
 <a id="runforl">__-runforl__</a> (int): run for the given amount of milliseconds and wait forever at end (tests)  

@@ -114,7 +114,7 @@ TransY | sint |  | Vertical translation of the video (positive towards up) | VTR
 TransXRight | sint |  | Horizontal offset of the video from right (positive towards right), for cases where reference width is unknown | VTRx    
 TransYTop | sint |  | Vertical translation of the video (0 is top, positive towards down), for cases where reference height is unknown | VTRy    
 Hidden | bool |  | PID is hidden in visual/audio rendering | HIDE    
-CropOrigin | v2di |  | Position in source window, X,Y indicates coord in source | VCXY    
+CropOrigin | v2di |  | Position in source window, X,Y indicate coordinates in source (0,0 for top-left) | VCXY    
 OriginalSize | v2di |  | Original resolution of video | VOWH    
 SRD | v4di |  | Position and size of the video in the referential given by SRDRef | SRD     
 SRDRef | v2di |  | Width and Height of the SRD referential | SRDR    
