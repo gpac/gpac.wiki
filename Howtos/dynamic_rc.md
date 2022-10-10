@@ -303,6 +303,8 @@ We used VBR rate control in this example, but other modes can be used depending 
 To check which paramters of your encoder can be updated:
 
 `gpac -hx ffenc | grep updatable`: list all generic encoder options in ffenc that can be updated at run time
+
+
 `gpac -hx ffenc:libx264 | grep updatable`: list all generic encoder options in ffenc that can be updated at run time
  
 _Warning: There is no guarantee that an updatable option in ffenc (or in ffmpeg in general) is taken into account at run-time. You can force encoder reloading using [`rld`](ffenc#rld) option of ffenc, but this will likely increase latency._
