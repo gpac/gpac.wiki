@@ -19,6 +19,7 @@
 - [GPAC and NodeJS](nodejs)  
 - [In-place Editing](mp4box-inplace)  
 - [Audio-Video Mixer](avmix_tuto)  
+- [Dynamic Rate Control](dynamic_rc)  
  
 **Categories**
 - [[DASH & HLS|DASH-intro]]  
