@@ -3,7 +3,7 @@
 
 # Overview
 
-We discuss here how to implement dynamic rate control using [GPAC Filters](Filters). Examples are in Python but API is also available for JSF and NodeJS. 
+We discuss here how to implement dynamic rate control using [GPAC Filters](Filters). Examples are in Python but API is also available for [JSF](jsfilter) and [NodeJS](nodejs). 
 
 You will need two instances of GPAC, one for the client and one for the encoder/sender.
 
