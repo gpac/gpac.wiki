@@ -26,6 +26,10 @@ If [fintra](#fintra) is not set and the output of the encoder is a DASH session 
   
 The filter will look for property `logpass` on input PID to set 2-pass log filename, otherwise defaults to `ffenc2pass-PID.log`.  
   
+Arguments may be updated at runtime. If [rld](#rld) is set, the encoder will be flushed then reloaded with new options.  
+If codec is video and [fintra](#fintra) is set, reload will happen at next forced intra; otherwise, reload happens at next encode.  
+The [rld](#rld) option is usually needed for dynamic updates of rate control parameters, since most encoders in ffmpeg do not support it.  
+  
 
 # Options    
   
@@ -35,5 +39,6 @@ The filter will look for property `logpass` on input PID to set 2-pass log filen
 <a id="all_intra">__all_intra__</a> (bool, default: _false_, updatable): only produce intra frames  
 <a id="ls">__ls__</a> (bool, default: _false_): log stats  
 <a id="rc">__rc__</a> (bool, default: _false_): reset encoder when forcing intra frame (some encoders might not support intra frame forcing)  
+<a id="rld">__rld__</a> (bool, default: _false_, updatable): force reloading of encoder when arguments are updated  
 <a id="*">__*__</a> (str):     any possible options defined for AVCodecContext and sub-classes. see `gpac -hx ffenc` and `gpac -hx ffenc:*`  
   

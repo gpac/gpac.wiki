@@ -15,4 +15,5 @@ This filter decodes video streams through OSX/iOS VideoToolBox (MPEG-2, H263, AV
 <a id="no_copy">__no_copy__</a> (bool, default: _true_): dispatch decoded frames as OpenGL textures (true) or as copied packets (false)   
 <a id="ofmt">__ofmt__</a> (pfmt, default: _nv12_): set default pixel format for decoded video. If not found, fall back to `nv12`  
 <a id="disable_hw">__disable_hw__</a> (bool, default: _false_): disable hardware decoding  
+<a id="wait_sync">__wait_sync__</a> (bool, default: _false_, updatable): wait for sync frame before decoding  
   
