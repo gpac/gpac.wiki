@@ -1,5 +1,4 @@
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
-<title>Overview</title>
 
 # Overview  
   
