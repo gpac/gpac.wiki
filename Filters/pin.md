@@ -20,7 +20,8 @@ Example
 ```
 gpac -i - vout  
 gpac -i stdin vout
-```  
+```
+  
   
 # Named pipes  
   

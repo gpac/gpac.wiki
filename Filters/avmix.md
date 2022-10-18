@@ -381,7 +381,8 @@ The `JSFun` specified by `fun` takes one argument `ratio` and must return the re
 Example
 ```
 "fun": "return ratio*ratio;"
-```  
+```
+  
   
 ## Timers and animations  
 ### Properties for `timer` objects  
@@ -426,13 +427,15 @@ The `JSFun` specified by `mode` has one input parameter `interp` equal to the in
 Example
 ```
 "mode":"return interp*interp;" 
-```  
+```
+  
   
 The `JSFun` specified by `postfun` has two input parameters `res` (the current interplation result) and `interp` (the interpolation factor), and must return the new interpolated value.  
 Example
 ```
 "postfun": "if (interp<0.5) return res*res; return res;" 
-```  
+```
+  
   
 ## Scripts  
 ### Properties for `script` objects  
@@ -477,13 +480,15 @@ Only the `active` property can be animated or updated in a watcher.
 Example
 ```
 {'watch': 's1@rotation', 'target': 's2@rotation'}
-```  
+```
+  
 This will copy s1.rotation to s2.rotation.  
   
 Example
 ```
 {'watch': 's1@rotation', 'target': 'get_scene('s2').set('rotation', -value); }
-```  
+```
+  
 This will copy the -1*s1.rotation to s2.rotation.  
   
 ### Watching UI events  
@@ -502,7 +507,8 @@ The javascript function will be called with a single argument `evt` containing t
 Example
 ```
 {'watch': 'mousemove', 'target': 'let s = mouse_over(evt); get_scene('s2').set('fill', (s && (s.id=='s1') ? 'white' : 'black' );'}
-```  
+```
+  
 This will set s1 fill color to white of mouse is over s2 and to black otherwise.  
   
 ## Styles  
@@ -587,7 +593,8 @@ Example
   ]  
  }  
 ]
-```  
+```
+  
   
 # Updates Format  
   
@@ -621,7 +628,8 @@ Example
  {"replace": "scene1@x", "with": 20},  
  {"replace": "seq1@start", "with": "now"}  
 ]
-```  
+```
+  
   
 # Scene modules  
   
@@ -726,7 +734,8 @@ The code is exposed the scene as `this`. The variable `this.path` is created, re
 Example
 ```
 "shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el);"
-```  
+```
+  
   
 The default behaviour is to use the shape width and height as reference size for texture mapping.  
 If your custom path is textured, with bounding rectangle size different from the indicated shape size, set the variable `this.tx_adjust` to true.  
@@ -736,7 +745,8 @@ In the previous example, the texture mapping will not be impacted by the custom 
 Example
 ```
 "shape": "this.path.add_rectangle(0, 0, this.width, this.height); let el = new evg.Path().ellipse(0, 0, this.width, this.height/3); this.path.add_path(el); this.tx_adjust = true;"
-```  
+```
+  
 In this example, the texture mapping will be adjusted to the desired size.  
   
 The global variables and functions are available (c.f. `gpac -h avmix:global`):  

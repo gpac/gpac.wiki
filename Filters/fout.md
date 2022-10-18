@@ -26,7 +26,8 @@ When recording a DASH or HLS session, the number of segments to keep per quality
 Example
 ```
 gpac -i LIVE_MPD dashin:forward=file -o rec/$File$:max_cache_segs=3
-```  
+```
+  
 This will force keeping a maximum of 3 media segments while recording the DASH session.  
   
 

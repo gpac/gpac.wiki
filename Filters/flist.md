@@ -87,7 +87,8 @@ __Warning: There shall not be any other space/tab characters between sources.__
 Example
 ```
 audio.mp4 && video.mp4
-```  
+```
+  
 
 ## Source with filter chains  
 Each URL can be followed by a chain of one or more filters, using the `@` link directive as used in gpac (see `gpac -h doc`).  
@@ -98,20 +99,23 @@ __Warning: There shall be a single character, with value space (' '), before and
 Example
 ```
 src.mp4 @ reframer:rt=on
-```  
+```
+  
 This will inject a reframer with real-time regulation between source and `flist` filter.  
 Example
 ```
 src.mp4 @ reframer:saps=1 @1 reframer:saps=0,2,3  
 src.mp4 @ reframer:saps=1 @-1 reframer:saps=0,2,3
-```  
+```
+  
 This will inject a reframer filtering only SAP1 frames and a reframer filtering only non-SAP1 frames between source and `flist` filter  
   
 Link options can be specified (see `gpac -h doc`).  
 Example
 ```
 src.mp4 @#video reframer:rt=on
-```  
+```
+  
 This will inject a reframer with real-time regulation between video PID of source and `flist` filter.  
   
 When using filter chains, the `flist` filter will only accept PIDs from the last declared filter in the chain.  
@@ -119,14 +123,16 @@ In order to accept other PIDs from the source, you must specify a final link dir
 Example
 ```
 src.mp4 @#video reframer:rt=on @-1#audio
-```  
+```
+  
 This will inject a reframer with real-time regulation between video PID of source and `flist` filter, and will also allow audio PIDs from source to connect to `flist` filter.  
   
 The empty link directive can also be used on the last declared filter  
 Example
 ```
 src.mp4 @ reframer:rt=on @#audio
-```  
+```
+  
 This will inject a reframer with real-time regulation between source and `flist` filter and only connect audio PIDs to `flist` filter.  
 
 ## Splicing  
@@ -171,7 +177,8 @@ Example
 ```
 #out=2 in=4 mark sprops=#xlink=http://foo.bar/  
 src:#Period=main
-```  
+```
+  
 This will inject property xlink on the output PIDs in the splice zone (corresponding to period `main_2`) but not in the rest of the main media.  
   
 Directives `mark`, `keep` and `sprops` are reset at the end of the splice period.  

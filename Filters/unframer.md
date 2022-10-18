@@ -10,7 +10,8 @@ This filter is used to force reframing of input sources using the same internal 
 Example
 ```
 gpac -i src.mp4 unframer -o dst.mp4
-```  
+```
+  
 This will:  
 - force input PIDs of unframer to be in serialized form (AnnexB, ADTS, ...)  
 - trigger reframers to be instanciated after the `unframer` filter.  

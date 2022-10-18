@@ -27,19 +27,22 @@ When DASHing for ROUTE or single service ATSC, a file extension, either in [dst]
 Example
 ```
 "route://IP:PORT/manifest.mpd", "route://IP:PORT/:ext=mpd"
-```  
+```
+  
   
 When DASHing for multi-service ATSC, forcing an extension will force all service to use the same formats.  
 Example
 ```
 "atsc://:ext=mpd", "route://IP:PORT/manifest.mpd"
-```  
+```
+  
 If multiple services with different formats are needed, you will need to explicit your filters:  
 Example
 ```
 gpac -i DASH_URL:#ServiceID=1 dashin:forward=file:FID=1 -i HLS_URL:#ServiceID=2 dashin:forward=file:FID=2 -o atsc://:SID=1,2  
 gpac -i MOVIE1:#ServiceID=1 dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID=2 dasher:FID=2:mname=manifest.m3u8 -o atsc://:SID=1,2
-```  
+```
+  
   
 __Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
   
@@ -83,45 +86,53 @@ Multiplexing an existing DASH session in route:
 Example
 ```
 gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/
-```  
+```
+  
 Multiplexing an existing DASH session in atsc:  
 Example
 ```
 gpac -i source.mpd dashin:forward=file -o atsc://
-```  
+```
+  
 Dashing and multiplexing in route:  
 Example
 ```
 gpac -i source.mp4 dasher:profile=live -o route://225.1.1.0:6000/manifest.mpd
-```  
+```
+  
 Dashing and multiplexing in route Low Latency:  
 Example
 ```
 gpac -i source.mp4 dasher -o route://225.1.1.0:6000/manifest.mpd:profile=live:cdur=0.2:llmode
-```  
+```
+  
   
 Sending a single file in ROUTE using half a second upload time, 2 seconds carousel:  
 Example
 ```
 gpac -i URL:#ROUTEUpload=0.5:#ROUTECarousel=2 -o route://225.1.1.0:6000/
-```  
+```
+  
   
 Common mistakes:  
 Example
 ```
 gpac -i source.mpd -o route://225.1.1.0:6000/
-```  
+```
+  
 This will only send the manifest file as a regular object and will not load the dash session.  
 Example
 ```
 gpac -i source.mpd dashin:forward=file -o route://225.1.1.0:6000/manifest.mpd
-```  
+```
+  
 This will force the ROUTE multiplexer to only accept .mpd files, and will drop all segment files (same if [ext](#ext) is used).  
 Example
 ```
 gpac -i source.mpd dasher -o route://225.1.1.0:6000/  
 gpac -i source.mpd dasher -o route://225.1.1.0:6000/manifest.mpd
-```  
+```
+  
 These will demultiplex the input, re-dash it and send the output of the dasher to ROUTE  
   
 

@@ -55,13 +55,15 @@ The compositor can act as a source filter when the [src](#src) option is explici
 Example
 ```
 gpac compositor:src=source.mp4 vout
-```  
+```
+  
   
 The compositor can act as a source filter when the source url uses one of the compositor built-in protocol schemes:  
 Example
 ```
 gpac -i mosaic://URL1:URL2 vout
-```  
+```
+  
   
 
 # Options    

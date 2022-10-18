@@ -36,7 +36,8 @@ This filter can force input media streams to be decoded using the [raw](#raw) op
 Example
 ```
 gpac -i m.mp4 reframer:raw=av [dst]
-```  
+```
+  
 
 # Real-time Regulation  
   
@@ -45,7 +46,8 @@ For example to simulate a live DASH:
 Example
 ```
 gpac -i m.mp4 reframer:rt=on -o live.mpd:dynamic
-```  
+```
+  
     
 
 # Range extraction  
@@ -65,7 +67,8 @@ When multiple ranges are given, the filter will try to seek if needed and suppor
 Example
 ```
 gpac -i m.mp4 reframer:xs=T00:00:10,T00:01:10,T00:02:00:xe=T00:00:20,T00:01:20 [dst]
-```  
+```
+  
 This will extract the time ranges [10s,20s], [1m10s,1m20s] and all media starting from 2m  
   
 If no end range is found for a given start range:  
@@ -75,12 +78,14 @@ If no end range is found for a given start range:
 Example
 ```
 gpac -i m.mp4 reframer:xs=0,10,25:xe=5,20 [dst]
-```  
+```
+  
 This will extract the time ranges [0s,5s], [10s,20s] and all media starting from 25s  
 Example
 ```
 gpac -i m.mp4 reframer:xs=0,10,25 [dst]
-```  
+```
+  
 This will extract the time ranges [0s,10s], [10s,25s] and all media starting from 25s  
   
 It is possible to signal range boundaries in output packets using [splitrange](#splitrange).  
@@ -91,7 +96,8 @@ This will expose on the first packet of each range in each PID the following pro
 Example
 ```
 gpac -i m.mp4 reframer:xs=T00:00:10,T00:01:10:xe=T00:00:20:splitrange -o dump_$FS$.264 [dst]
-```  
+```
+  
 This will create two output files dump_T00.00.10_T00.02.00.264 and dump_T00.01.10.264.  
 _Note: The `:` and `/` characters are replaced by `.` in `FileSuffix` property._  
   
@@ -102,7 +108,8 @@ __Warning: The option must be escaped using double separators in order to be par
 Example
 ```
 gpac -i m.mp4 reframer:xs=0,30::props=#Period=P1,#Period=P2:#foo=bar [dst]
-```  
+```
+  
 This will assign to output PIDs  
 * during the range [0,30]: property `Period` to `P1`  
 * during the range [30, end]: properties `Period` to `P2` and property `foo` to `bar`  

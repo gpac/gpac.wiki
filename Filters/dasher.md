@@ -21,19 +21,22 @@ If you need per-frame real-time regulation on non-real-time inputs, insert a [re
 Example
 ```
 gpac -i file.mp4 reframer:rt=on -o live.mpd:dmode=dynamic
-```  
+```
+  
 
 ## Template strings  
 The segmenter uses templates to derive output file names, regardless of the DASH mode (even when templates are not used). The default one is `$File$_dash` for ondemand and single file modes, and `$File$_$Number$` for separate segment files  
 Example
 ```
 template=Great_$File$_$Width$_$Number$
-```  
+```
+  
 If input is `foo.mp4` with `640x360` video resolution, this will resolve in `Great_foo_640_$Number$` for the DASH template.  
 Example
 ```
 template=Great_$File$_$Width$
-```  
+```
+  
 If input is `foo.mp4` with `640x360` video resolution, this will resolve in `Great_foo_640.mp4` for onDemand case.  
   
 Standard DASH replacement strings:   
@@ -77,59 +80,70 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 Example
 ```
 gpac -i test.mp4:#Bitrate=1M -o test.mpd
-```  
+```
+  
 This will force declaring a bitrate of 1M for the representation, regardless of actual input bitrate.  
 Example
 ```
 gpac -i muxav.mp4 -o test.mpd
-```  
+```
+  
 This will create un-multiplexed DASH segments.  
 Example
 ```
 gpac -i muxav.mp4:#Representation=1 -o test.mpd
-```  
+```
+  
 This will create multiplexed DASH segments.  
 Example
 ```
 gpac -i m1.mp4 -i m2.mp4:#Period=Yep -o test.mpd
-```  
+```
+  
 This will put src `m1.mp4` in first period, `m2.mp4` in second period.  
 Example
 ```
 gpac -i m1.mp4:#BUrl=http://foo/bar -o test.mpd
-```  
+```
+  
 This will assign a baseURL to src `m1.mp4`.  
 Example
 ```
 gpac -i m1.mp4:#ASCDesc=&lt;ElemName val="attval"&gt;text&lt;/ElemName&gt; -o test.mpd
-```  
+```
+  
 This will assign the specified XML descriptor to the adaptation set.  
 _Note:  this can be used to inject most DASH descriptors not natively handled by the segmenter._  
 The segmenter handles the XML descriptor as a string and does not attempt to validate it. Descriptors, as well as some segmenter filter arguments, are string lists (comma-separated by default), so that multiple descriptors can be added:  
 Example
 ```
 gpac -i m1.mp4:#RDesc=&lt;Elem attribute="1"/&gt;,&lt;Elem2&gt;text&lt;/Elem2&gt; -o test.mpd
-```  
+```
+  
 This will insert two descriptors in the representation(s) of `m1.mp4`.  
 Example
 ```
 gpac -i video.mp4:#Template=foo$Number$ -i audio.mp4:#Template=bar$Number$ -o test.mpd
-```  
+```
+  
 This will assign different templates to the audio and video sources.  
 Example
 ```
 gpac -i null:#xlink=http://foo/bar.xml:#PDur=4 -i m.mp4:#PStart=-1 -o test.mpd
-```  
+```
+  
 This will insert an create an MPD with first a remote period then a regular one.  
 Example
 ```
 gpac -i null:#xlink=http://foo/bar.xml:#PStart=6 -i m.mp4 -o test.mpd
-```  
+```
+  
 This will create an MPD with first a regular period, dashing only 6s of content, then a remote one.  
 Example
 ```
 gpac -i v1:#SRD=0x0x1280x360:#SRDRef=1280x720 -i v2:#SRD=0x360x1280x360 -o test.mpd
-```  
+```
+  
 This will layout the `v2` below `v1` using a global SRD size of 1280x720.  
   
 The segmenter will create multiplexing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
@@ -155,7 +169,8 @@ For regular segmentation, you should enable segment regulation [sreg](#sreg) if 
 Example
 ```
 gpac -i source.mp4 -o live.mpd:segdur=2:profile=live:dmode=dynamic:sreg
-```  
+```
+  
   
 For low latency segmentation with fMP4, you will need to specify the following options:  
 * cdur: set the fMP4 fragment duration  
@@ -165,36 +180,42 @@ If your sources are not real-time, insert a reframer filter with real-time regul
 Example
 ```
 gpac -i source.mp4 reframer:rt=on -o live.mpd:segdur=2:cdur=0.2:asto=1.8:profile=live:dmode=dynamic
-```  
+```
+  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and indicate to the client that requests can be made 1.8 seconds earlier than segment complete availability on server.  
 Example
 ```
 gpac -i source.mp4 reframer:rt=on -o live.m3u8:segdur=2:cdur=0.2:llhls=br:dmode=dynamic
-```  
+```
+  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using byte ranges in the final segment.  
 Example
 ```
 gpac -i source.mp4 reframer:rt=on -o live.m3u8:segdur=2:cdur=0.2:llhls=sf:dmode=dynamic
-```  
+```
+  
 This will create DASH segments of 2 seconds made of fragments of 200 ms and produce HLS low latency parts using dedicated files.  
   
 You can combine LL-HLS and DASH-LL generation:  
 Example
 ```
 gpac -i source.mp4 reframer:rt=on -o live.mpd:dual:segdur=2:cdur=0.2:asto=1.8:llhls=br:profile=live:dmode=dynamic
-```  
+```
+  
   
 For DASH, the filter will use the local clock for UTC anchor points in DASH.  
 The filter can fetch and signal clock in other ways using [utcs](#utcs).  
 Example
 ```
 [opts]:utcs=inband
-```  
+```
+  
 This will use the local clock and insert in the MPD a UTCTiming descriptor containing the local clock.  
 Example
 ```
 [opts]::utcs=http://time.akamai.com[::opts]
-```  
+```
+  
 This will fetch time from `http://time.akamai.com`, use it as the UTC reference for segment generation and insert in the MPD a UTCTiming descriptor containing the time server URL.  
 _Note: if not set as a global option using `--utcs=`, you must escape the url using double `::` or use other separators._  
   
@@ -220,7 +241,8 @@ This feature is typically combined with a list of files as input:
 Example
 ```
 gpac -i list.m3u:sigcues -o res/live.mpd
-```  
+```
+  
 This will load the `flist` filter in cue mode, generating continuous timelines from the sources and injecting a `CueStart` property at each new file.  
   
 If the [cues](#cues) option equals `none`, the `DashCue` property of input PIDs will be ignored.  
@@ -243,22 +265,26 @@ The manifest generation-only mode supports both MPD and HLS generation.
 Example
 ```
 gpac -i ondemand_src.mp4 -o dash.mpd:sigfrag:profile=onDemand
-```  
+```
+  
 This will generate a DASH manifest for onDemand Profile based on the input file.  
 Example
 ```
 gpac -i ondemand_src.mp4 -o dash.m3u8:sigfrag
-```  
+```
+  
 This will generate a HLS manifest based on the input file.  
 Example
 ```
 gpac -i seglist.txt -o dash.mpd:sigfrag
-```  
+```
+  
 This will generate a DASH manifest in Main Profile based on the input files.  
 Example
 ```
 gpac -i seglist.txt:Template=$XInit=init$$q1/$Number$ -o dash.mpd:sigfrag:profile=live
-```  
+```
+  
 This will generate a DASH manifest in live Profile based on the input files. The input file will contain `init.mp4`, `q1/1.m4s`, `q1/2.m4s`...  
   
 ## Cue Generation only mode  
@@ -277,12 +303,14 @@ This mode can be used to pre-segment the streams for later processing that must 
 Example
 ```
 gpac -i source.mp4 dasher:gencues cecrypt:cfile=roll_seg.xml -o live.mpd
-```  
+```
+  
 This will allow the encrypter to locate dash boundaries and roll keys at segment boundaries.  
 Example
 ```
 gpac -i s1.mp4 -i s2.mp4:#CryptInfo=clear:#Period=3 -i s3.mp4:#Period=3 dasher:gencues cecrypt:cfile=roll_period.xml -o live.mpd
-```  
+```
+  
 If the DRM file uses `keyRoll=period`, this will generate:  
 - first period crypted with one key  
 - second period clear  

@@ -59,7 +59,8 @@ To force a positive integer to use signed storage, add `+` in front of the numbe
 Example
 ```
 -tags io.gpac.some_tag=s+32
-```  
+```
+  
 This will force storing value `32` in signed 16 bit format.  
 The `tag_value` can also be formatted as:  
 * XxY@WxH: a rectangle type  

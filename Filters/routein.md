@@ -36,7 +36,8 @@ If needed, one PID per TSI can be used rather than a single PID. This avoids mix
 Example
 ```
 gpac -i atsc://gcache=false -o $ServiceID$/$File$:dynext
-```  
+```
+  
 This will grab the files and forward them as output PIDs, consumed by the [fout](fout) filter.  
   
 If [max_segs](#max_segs) is set, file deletion event will be triggered in the filter chain.  
@@ -47,7 +48,8 @@ In standalone mode, the filter does not produce any output PID and writes receiv
 Example
 ```
 gpac -i atsc://:odir=output
-```  
+```
+  
 This will grab the files and write them to `output` directory.  
   
 If [max_segs](#max_segs) is set, old files will be deleted.  
@@ -67,12 +69,14 @@ For ATSC, you will have to do this for the base signaling multicast (224.0.23.60
 Example
 ```
 route add -net 224.0.23.60/32 -interface vboxnet0
-```  
+```
+  
 Then for each ROUTE service in the multicast:  
 Example
 ```
 route add -net 239.255.1.4/32 -interface vboxnet0
-```  
+```
+  
   
 
 # Options    

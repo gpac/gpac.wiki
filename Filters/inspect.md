@@ -62,7 +62,8 @@ When the option is not present, all properties are dumped. Otherwise, only prope
 Example
 ```
 fmt="PID $pid.ID$ packet $pn$ DTS $dts$ CTS $cts$ $lf$"
-```  
+```
+  
 This dumps packet number, cts and dts as follows: `PID 1 packet 10 DTS 100 CTS 108 \n`  
     
 An unrecognized keyword or missing property will resolve to an empty string.  

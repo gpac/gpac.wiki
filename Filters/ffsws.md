@@ -19,7 +19,8 @@ When output sample aspect ratio is set, the output dimensions are divided by the
 Example
 ```
 ffsws:osize=288x240:osar=3/2
-```  
+```
+  
 The output dimensions will be 192x240.  
   
 When aspect ratio is not kept ([keepar=off](#keepar=off)):  

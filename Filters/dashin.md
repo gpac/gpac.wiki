@@ -17,12 +17,14 @@ The default behavior is to perform adaptation according to [algo](#algo), but th
 Example
 ```
 gpac -i MANIFEST_URL:algo=none:start_with=max_bw -o dest.mp4
-```  
+```
+  
 - run with no adaptation, fetching all qualities.  
 Example
 ```
 gpac -i MANIFEST_URL:split_as -o dst=$File$.mp4:clone
-```  
+```
+  
   
 # File mode  
   
@@ -36,7 +38,8 @@ To expose a live DASH session to route:
 Example
 ```
 gpac -i MANIFEST_URL dashin:forward=file -o route://225.0.0.1:8000/
-```  
+```
+  
   
 _Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
   
@@ -51,13 +54,15 @@ This mode can be used to process media data and regenerate the same manifest/seg
 Example
 ```
 gpac -i MANIFEST_URL:forward=mani cecrypt:cfile=DRM.xml -o encrypted/live.mpd:pssh=mv
-```  
+```
+  
 This will encrypt an existing DASH session, inject PSSH in manifest and segments.  
   
 Example
 ```
 gpac -i MANIFEST_URL:forward=segb cecrypt:cfile=DRM.xml -o encrypted/live.m3u8
-```  
+```
+  
 This will encrypt an existing DASH session and republish it as HLS, using same segment names and boundaries.  
   
 This mode will force [noseek](#noseek)=`true` to ensure the first segment fetched is complete, and [split_as](#split_as)=`true` to fetch all qualities.  

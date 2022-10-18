@@ -38,12 +38,14 @@ __Warning: This does not modify generated files location (see segment template).
 Example
 ```
 source.mp4:@c=avc:b=1M@@c=avc:b=500k
-```  
+```
+  
 This will load a filter chain with two encoders connected to the source and to the dasher.  
 Example
 ```
 source.mp4:@c=avc:b=1M@c=avc:b=500k
-```  
+```
+  
 This will load a filter chain with the second encoder connected to the output of the first (!!).  
   
 _Note: `@f` must be placed after all other options._  

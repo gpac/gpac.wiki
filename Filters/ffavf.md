@@ -17,13 +17,15 @@ The filter loads a filter or a filter chain description from the [f](#f) option.
 Example
 ```
 ffavf:f=showspectrum
-```  
+```
+  
   
 Unlike other FFMPEG bindings in GPAC, this filter does not parse other libavfilter options, you must specify them directly in the filter chain, and the [f](#f) option will have to be escaped.  
 Example
 ```
 ffavf::f=showspectrum=size=320x320 or ffavf::f=showspectrum=size=320x320::pfmt=rgb
-```  
+```
+  
   
 The filter will automatically create `buffer` and `buffersink` AV filters for data exchange between GPAC and libavfilter.  
 The builtin options ( [pfmt](#pfmt), [afmt](#afmt) ...) can be used to configure the `buffersink` filter to set the output format of the filter.  
@@ -36,7 +38,8 @@ When a graph has several inputs, input PID names shall be assigned by the user u
 Example
 ```
 gpac -i video:#ffid=a -i logo:#ffid=b ffavf::f=[a][b]overlay=main_w-overlay_w-10:main_h-overlay_h-10 vout
-```  
+```
+  
 In this example:  
 - the video source is identified as `a`  
 - the logo source is identified as `b`  
@@ -46,7 +49,8 @@ When a graph has several outputs, output PIDs will be identified using the `ffid
 Example
 ```
 gpac -i source ffavf::f=split inspect:SID=#ffid=out0 vout#SID=out1
-```  
+```
+  
 In this example:  
 - the splitter produces 2 video streams `out0` and `out1`  
 - the inspector only process stream with ffid `out0`  

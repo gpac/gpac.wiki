@@ -27,7 +27,8 @@ The [skp](#skp) option may also be used to specify which property to drop:
 Example
 ```
 skp="4CC1,Name2
-```  
+```
+  
 This will remove properties of type `4CC1` and properties (built-in or not) of name `Name2`.  
   
 # File mode  
@@ -36,13 +37,15 @@ By default the filter only accepts framed media streams as input PID, not files.
 Example
 ```
 gpac -i source.mp4 gsfmx:dst=manifest.mpd -o dump.gsf
-```  
+```
+  
 This will DASH the source and store every files produced as PIDs in the GSF mux.  
 In order to demultiplex such a file, the `gsfdmx`filter will likely need to be explicitly loaded:  
 Example
 ```
 gpac -i mux.gsf gsfdmx -o dump/$File$:dynext:clone
-```  
+```
+  
 This will extract all files from the GSF mux.  
   
 By default when working in file mode, the filter only accepts PIDs of type `file` as input.  
@@ -50,7 +53,8 @@ To allow a mix of files and streams, use [mixed](#mixed):
 Example
 ```
 gpac -i source.mp4 gsfmx:dst=manifest.mpd:mixed -o dump.gsf
-```  
+```
+  
 This will DASH the source, store the manifest file and the media streams with their packet properties in the GSF mux.  
   
 

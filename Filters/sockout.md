@@ -27,12 +27,14 @@ If the numerator is 0, a packet is randomly chosen in that window.
 Example
 ```
 :pckd=4/10
-```  
+```
+  
 This drops every 4th packet of each 10 packet window.  
 Example
 ```
 :pckr=0/100
-```  
+```
+  
 This reverts the send order of one random packet in each 100 packet window.  
   
 

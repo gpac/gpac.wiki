@@ -19,7 +19,8 @@ In this mode, it is usually needed to specify the desired format using [ext](#ex
 Example
 ```
 gpac -i src -o rtp://localhost:1234/:ext=ts
-```  
+```
+  
 This will indicate that the RTP streamer expects a MPEG-2 TS mux as an input.  
 
 # RTP Packets  

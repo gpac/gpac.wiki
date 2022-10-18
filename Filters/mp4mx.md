@@ -16,13 +16,15 @@ To prevent source items to be multiplexed as items, use [-itemid](mp4dmx/#itemid
 Example
 ```
 gpac -i source.mp4:itemid=false -o file.mp4
-```  
+```
+  
     
 To force non-item streams to be multiplexed as items, use _#ItemID_ option on that PID:  
 Example
 ```
 gpac -i source.jpg:#ItemID=1 -o file.mp4
-```  
+```
+  
     
 
 # Storage  
@@ -44,12 +46,14 @@ Per PID box patch can be specified through the PID property `boxpatch`.
 Example
 ```
 gpac -i source:#boxpatch=myfile.xml -o mux.mp4
-```  
+```
+  
 Per Item box patch can be specified through the PID property `boxpatch`.  
 Example
 ```
 gpac -i source:1ItemID=1:#boxpatch=myfile.xml -o mux.mp4
-```  
+```
+  
     
 The box patch is applied before writing the initial `moov box in fragmented mode, or when writing the complete file otherwise.`  
 The box patch can either be a filename or the full XML string.  
@@ -78,7 +82,8 @@ Example
 ```
 gpac -i src.mp4:#udta_tagc='My Awesome Tag' -o tag.mp4  
 gpac -i src.mp4:#mudtab=data@box.bin -o tag.mp4
-```  
+```
+  
     
 
 # Custom sample group descriptions and sample auxiliary info  
@@ -102,7 +107,8 @@ The filter watches the property `DSIWrap` (4CC as int or string) on incoming PID
 Example
 ```
 -i unkn.mkv:#ISOMSubtype=VIUK:#DSIWrap=cfgv -o t.mp4
-```  
+```
+  
 This will wrap the unknown stream using `VIUK` code point in `stsd` and wrap any decoder configuration data in a `cfgv` box.  
   
 If [pad_sparse](#pad_sparse) is set, the filter watches the property `Sparse` on incoming PID to decide whether empty packets should be injected to keep packet duration info.  
