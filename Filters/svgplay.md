@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » SVG loader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # SVG loader  

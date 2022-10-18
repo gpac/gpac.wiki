@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » AVI multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # AVI multiplexer  

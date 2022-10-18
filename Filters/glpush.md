@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » GPU texture uploader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # GPU texture uploader  

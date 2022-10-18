@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » Media DASH<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
 # DASH Options  
   

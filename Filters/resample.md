@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Audio resampler
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Audio resampler  

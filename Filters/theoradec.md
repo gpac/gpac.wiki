@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Theora decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Theora decoder  

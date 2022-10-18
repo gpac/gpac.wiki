@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » FFMPEG BitStream filter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # FFMPEG BitStream filter  

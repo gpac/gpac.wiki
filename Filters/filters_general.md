@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » General Concepts
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Overview  

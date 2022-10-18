@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » AV Counter Generator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # AV Counter Generator  

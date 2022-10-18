@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » General<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
+<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 # Syntax
 MP4Box [option] input [option] [other_dash_inputs]  
     

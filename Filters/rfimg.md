@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » JPG/J2K/PNG/BMP reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # JPG/J2K/PNG/BMP reframer  

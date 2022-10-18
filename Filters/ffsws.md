@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » FFMPEG video rescaler
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # FFMPEG video rescaler  

@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » pipe output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # pipe output  

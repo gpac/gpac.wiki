@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » DASH and HLS segmenter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # DASH and HLS segmenter  

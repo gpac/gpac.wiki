@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » MAD decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # MAD decoder  

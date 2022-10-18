@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » WebVTT decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # WebVTT decoder  

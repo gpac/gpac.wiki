@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Video flip
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Video flip  

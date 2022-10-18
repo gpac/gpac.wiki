@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » ROUTE input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # ROUTE input  

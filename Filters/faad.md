@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » FAAD decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # FAAD decoder  

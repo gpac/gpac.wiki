@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » FFMPEG encoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # FFMPEG encoder  

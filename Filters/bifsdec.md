@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » MPEG-4 BIFS decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # MPEG-4 BIFS decoder  

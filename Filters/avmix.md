@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Audio Video Mixer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Audio Video Mixer  

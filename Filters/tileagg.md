@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » HEVC tile aggregator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # HEVC tile aggregator  

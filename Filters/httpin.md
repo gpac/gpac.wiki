@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » HTTP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # HTTP input  

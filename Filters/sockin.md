@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » UDP/TCP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # UDP/TCP input  

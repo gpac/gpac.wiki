@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » AMR/EVRC reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # AMR/EVRC reframer  

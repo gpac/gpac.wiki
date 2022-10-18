@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » HTTP Server
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # HTTP Server  

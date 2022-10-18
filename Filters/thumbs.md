@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Thumbnail collection generator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Thumbnail collection generator  

@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Stream to file
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Stream to file  

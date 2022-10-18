@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Core Options
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 # GPAC Core Options
 

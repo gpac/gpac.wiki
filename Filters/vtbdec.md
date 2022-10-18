@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » VideoToolBox decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # VideoToolBox decoder  

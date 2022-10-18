@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » TTXT/TX3G decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # TTXT/TX3G decoder  

@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Usage
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 # General Usage of gpac
 Usage: gpac [options] FILTER [LINK] FILTER [...]   

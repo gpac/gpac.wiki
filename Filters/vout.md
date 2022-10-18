@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Video output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Video output  

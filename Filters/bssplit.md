@@ -1,4 +1,3 @@
-[**HOME**](Home) » [**Filters**](Filters) » Compressed layered bitstream splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # Compressed layered bitstream splitter  
