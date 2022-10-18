@@ -3,11 +3,19 @@
 
 # A52 decoder
 
-  
-Register name used to load filter: __a52dec__  
-This filter may be automatically loaded during graph resolution.  
-  
-This filter decodes AC3 streams through a52dec library.  
-  
-No options  
-  
+
+
+Register name used to load filter: __a52dec__
+
+This filter may be automatically loaded during graph resolution.
+
+
+
+This filter decodes AC3 streams through a52dec library.
+
+
+
+No options
+
+
+
