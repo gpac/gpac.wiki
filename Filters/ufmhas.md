@@ -1,15 +1,26 @@
 [**HOME**](Home) » [**Filters**](Filters) » MHAS writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# MHAS writer +
- +
-Register name used to load filter: __ufmhas__ +
-This filter may be automatically loaded during graph resolution. +
- +
-This filter converts MPEG-H Audio streams into MHAS encapsulated data. +
- +
+# MHAS writer 
 
-# Options   +
- +
-<a id="syncp">__syncp__</a> (bool, default: _yes_): if set, insert sync packet at each frame, otherwise only at SAP +
- +
+ 
+
+Register name used to load filter: __ufmhas__ 
+
+This filter may be automatically loaded during graph resolution. 
+
+ 
+
+This filter converts MPEG-H Audio streams into MHAS encapsulated data. 
+
+ 
+
+
+# Options   
+
+ 
+
+<a id="syncp">__syncp__</a> (bool, default: _yes_): if set, insert sync packet at each frame, otherwise only at SAP 
+
+ 
+
