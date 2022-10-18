@@ -166,14 +166,14 @@ __rate__ (int):                force average rate and max rate to VAL (in bps) i
 __stz2__:                      `S` use compact size table (for low-bitrates)  
 __bitdepth__ (int):            set bit depth to VAL for imported video content (default is 24)  
 __colr__ (string):             `S` set color profile for imported video content (see ISO/IEC 23001-8). Value is formatted as:  
-  * nclc,p,t,m: with p colour primary (int or string), t transfer characteristics (int or string) and m matrix coef (int or string)  
+  * nclc,p,t,m: with p colour primary (int or string), t transfer characteristics (int or string) and m matrix coef (int or string), cf `-h cicp`  
   * nclx,p,t,m,r: same as `nclx` with r full range flag (`yes`, `on` or `no`, `off`)  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
   * 'none': removes color info  
   
 __hdr__ (string):              `S` set HDR info on track (see [-hdr](mp4box-gen-opts/#hdr) ), 'none' removes HDR info  
-__dv-profile__ (string):       `S` set the Dolby Vision profile on imported track  
+__dvp__,__-dv-profile__ (string): `S` set the Dolby Vision profile on imported track  
 - Profile is an integer, or `none` to remove DV signaling  
 - Profile can be suffixed with compatibility ID, e.g. `5.hdr10`  
 - Allowed compatibility ID are `none`, `hdr10`, `bt709`, `hlg709`, `hlg2100`, `bt2020`, `brd`, or integer value as per DV spec  

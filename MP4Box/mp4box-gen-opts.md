@@ -80,7 +80,7 @@ An option of type `boolean` expects no following value.
 <a id="kind">__-kind__</a> `tkID=schemeURI=value`: set kind for the track or for all tracks using `all=schemeURI=value`  
 <a id="kind-rem">__-kind-rem__</a> `tkID=schemeURI=value`: remove kind if given schemeID for the track or for all tracks with `all=schemeURI=value`  
 <a id="name">__-name__</a> `tkID=NAME`: set track handler name to NAME (UTF-8 string)  
-<a id="itags">__-itags__</a> (string): set iTunes tags to file, see `-h tags`  
+<a id="tags">__-tags__</a>,__-itags__ (string): set iTunes tags to file, see `-h tags`  
 <a id="group-add">__-group-add__</a> (string): create a new grouping information in the file. Format is a colon-separated list of following options:  
 * refTrack=ID: track used as a group reference. If not set, the track will belong to the same group as the previous trackID specified. If 0 or no previous track specified, a new alternate group will be created  
 * switchID=ID: ID of the switch group to create. If 0, a new ID will be computed for you. If <0, disables SwitchGroup  

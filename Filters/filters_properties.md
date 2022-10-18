@@ -501,8 +501,9 @@ usac xheaac | xHEAAC / USAC Audio
 ffv1 | FFMPEG Video Codec 1    
 dvbs | DVB Subtitles    
 dvbs | DVB-TeleText    
+div3 | MS-MPEG4 V3    
 
-# CICP code points for audio channel layout  
+# Audio channel layout code points (ISO/IEC 23091-3)  
   
  Name | Integer value | ChannelMask    
  --- | ---  | ---    
@@ -526,6 +527,63 @@ stereo | 2 | 0x0000000000000003
 6/7.1 | 18 | 0x00000600023e003f    
 5/6.1 | 19 | 0x000000000036630f    
 7/6.1 | 20 | 0x000000600036630f    
+
+# Color Primaries code points (ISO/IEC 23091-2)  
+  
+ Name | Integer value   
+ reserved0 | 0   
+ BT709 | 1   
+ undef | 2   
+ reserved3 | 3   
+ BT470M | 4   
+ BT470G | 5   
+ SMPTE170 | 6   
+ SMPTE240 | 7   
+ FILM | 8   
+ BT2020 | 9   
+ SMPTE428 | 10   
+ SMPTE431 | 11   
+ SMPTE432 | 12   
+ EBU3213 | 22   
+
+# Transfer Characteristics code points (ISO/IEC 23091-2)  
+  
+ Name | Integer value   
+ reserved0 | 0   
+ BT709 | 1   
+ undef | 2   
+ reserved3 | 3   
+ BT470M | 4   
+ BT470BG | 5   
+ SMPTE170 | 6   
+ SMPTE249 | 7   
+ Linear | 8   
+ Log100 | 9   
+ Log316 | 10   
+ IEC61966 | 11   
+ BT1361 | 12   
+ sRGB | 13   
+ BT2020_10 | 14   
+ BT2020_12 | 15   
+ SMPTE2084 | 16   
+ SMPTE428 | 17   
+ STDB67 | 18   
+
+# Matrix Coefficients code points (ISO/IEC 23091-2)  
+  
+ Name | Integer value   
+ GBR | 0   
+ BT709 | 1   
+ undef | 2   
+ unknown | 3   
+ FCC | 4   
+ BT601 | 5   
+ SMPTE170 | 6   
+ SMPTE240 | 7   
+ YCgCo | 8   
+ BT2020 | 9   
+ BT2020cl | 10   
+ YDzDx | 11   
 
 # Extensions and mime types  
   

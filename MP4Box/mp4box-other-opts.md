@@ -40,7 +40,36 @@ Tags can also be loaded from a text file using `-itags filename`. The file must 
     
 If tag name starts with `WM/`, the tag is added to `Xtra` box (WMA tag, string only).  
     
-Supported tag names, values, types, aliases:  
+
+## QT metadata key  
+The tag is added as a QT metadata key if:  
+- `tag_name` starts with `QT/`  
+- or `tag_name` is not recognized and longer than 4 characters  
+    
+The `tag_name` can optionnally be prefixed with `HDLR@`, indicating the tag namespace 4CC, the default namespace being `mdta`.  
+The `tag_value` can be prefixed with:  
+* S: force string encoding (must be placed first) instead of parsing the tag value  
+* b: use 8-bit encoding for signed or unsigned int  
+* s: use 16-bit encoding for signed or unsigned int  
+* l: use 32-bit encoding for signed or unsigned int  
+* L: use 64-bit encoding for signed or unsigned int  
+* f: force float encoding for numbers  
+Numbers are converted by default and stored in variable-size mode.  
+To force a positive integer to use signed storage, add `+` in front of the number.  
+Example
+```
+-tags io.gpac.some_tag=s+32
+```  
+This will force storing value `32` in signed 16 bit format.  
+The `tag_value` can also be formatted as:  
+* XxY@WxH: a rectangle type  
+* XxY: a point type  
+* W@H: a size type  
+* A,B,C,D,E,F,G,H,I: a 3x3 matrix  
+* FNAME: data is loaded from `FNAME`, type set to jpeg or png if needed  
+    
+
+## Supported tag names (name, value, type, aliases)  
 __title__ (A9nam) string (`alias` name)  
 __artist__ (A9ART) string  
 __album_artist__ (aART) string (`alias` albumArtist)  
@@ -105,3 +134,4 @@ __thanks__ (A9thx) string
 __online_info__ (A9url) string  
 __exec_producer__ (A9xpd) string  
 __genre__ (A9gen) string (ID3 genre tag)  
+__location__ (A9xyz) string  
