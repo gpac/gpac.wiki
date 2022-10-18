@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Filters**](Filters) » Built-in Properties
+
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
 # GPAC Built-in properties  
