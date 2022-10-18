@@ -531,6 +531,7 @@ stereo | 2 | 0x0000000000000003
 # Color Primaries code points (ISO/IEC 23091-2)  
   
  Name | Integer value   
+ --- | ---    
  reserved0 | 0   
  BT709 | 1   
  undef | 2   
@@ -549,6 +550,7 @@ stereo | 2 | 0x0000000000000003
 # Transfer Characteristics code points (ISO/IEC 23091-2)  
   
  Name | Integer value   
+ --- | ---    
  reserved0 | 0   
  BT709 | 1   
  undef | 2   
@@ -572,6 +574,7 @@ stereo | 2 | 0x0000000000000003
 # Matrix Coefficients code points (ISO/IEC 23091-2)  
   
  Name | Integer value   
+ --- | ---    
  GBR | 0   
  BT709 | 1   
  undef | 2   
