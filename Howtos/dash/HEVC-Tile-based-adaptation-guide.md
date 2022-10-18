@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » HEVC Tiling
-
-
 GPAC supports HEVC tile-based adaptation in DASH. This page gives a quick walk-through on how to build and play such sequences.
 
 # Content Preparation
@@ -9,7 +6,7 @@ You can check GPAC test suite [HEVC Tiling examples](https://github.com/gpac/tes
 
 ## Encoding your video
 
-Thanks to our friends at [TUT](http://ultravideo.cs.tut.fi/#main), recent updates to the open-source [Kvazaar](https://github.com/ultravideo/kvazaar) encoder now allow anyone to encode HEVC with motion constrained tiling. In order to perform tile-based adaptation in DASH, the tiles must be constrained in motion prediction, and each tile has to be encapsulated in one slice (typical configuration). 
+Thanks to our friends at [TUT](http://ultravideo.cs.tut.fi/#main), recent updates to the open-source [Kvazaar](https://github.com/ultravideo/kvazaar) encoder allow anyone to encode HEVC with motion constrained tiling. In order to perform tile-based adaptation in DASH, the tiles must be constrained in motion prediction, and each tile has to be encapsulated in one slice (typical configuration). 
 
 Putting all your tiles in the same slice will not work, since the slice NALU(s) will likely not be split in different tracks, thereby forbidding individual downloads of tiles in DASH. In terms of Kvazaar encoding options, this means that you have to add to your usual command lines the following;
 

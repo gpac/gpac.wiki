@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](DASH-intro)
-
 ## Foreword
 
 GPAC has extended support for MPEG-DASH and HLS content generation and playback. 

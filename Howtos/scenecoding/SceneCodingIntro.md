@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » Scene Description
-
 # Multimedia scene description 
 
 A scene description is a language describing animations, interactivity, 2D and 3D shapes, audio and video relationship in a presentation. 

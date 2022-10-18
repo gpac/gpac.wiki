@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » HEIF Image Extraction
-
-
 # Overview
 
 We discuss here how to import items to create HEIF file collections. For track import, use the regular tools from GPAC.

@@ -1,7 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **AVMix** » AVMix Filter
-
-
-
 # Overview
 
 We discuss here how to use the AVMix filter to do offline or live video editing.

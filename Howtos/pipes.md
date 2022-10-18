@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Pipes
-
-
 # Overview
 
 We discuss here how to use pipes in GPAC.  

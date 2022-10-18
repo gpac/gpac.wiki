@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**MP4Box**](MP4Box) » MP4Box vs gpac
-
 # MP4Box vs gpac
 
 Following the introduction of the filter architecture and the gpac application, you may have a hard time choosing between MP4Box and gpac.

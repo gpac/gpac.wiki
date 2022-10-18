@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » GPAC in NodeJS
-
-
 # Overview
 
 We discuss here how to use [GPAC Filters](Filters) in NodeJS. 

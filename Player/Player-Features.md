@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**Player**](player) » Playback Features
-
-
 # Foreword
 
 A true multimedia player is a complex system involving networking, media and user interactions management, rasterizing, etc. The following section is a more or less exhaustive list of supported features in the GPAC player.

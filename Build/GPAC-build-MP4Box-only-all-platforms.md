@@ -1,12 +1,3 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Old docs » MP4Box only
-
-
-Dear readers,
-
-As many of you know, GPAC is [a full framework](https://gpac.wp.imt.fr/home/) providing [authoring tools](https://gpac.wp.imt.fr/authoring/), [packagers](http://gpac.wp.imt.fr/mp4box/), [streamers](http://gpac.wp.imt.fr/dashcast/), a [player](http://gpac.io/player/) and now [some js stuff](https://github.com/gpac/mp4box.js). This can make GPAC cumbersome to build.
-
-However many of you are mainly interested in MP4Box which is easy to build. Whether you are on Linux, Windows or MacOS, here is the definite guide to build MP4Box easily :)
-
 
 ## Build MP4Box with Visual Studio
 

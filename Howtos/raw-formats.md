@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » RAW Formats
-
-
 # Overview
 
 We discuss here how to work with RAW, uncompressed audio and video data in GPAC.  

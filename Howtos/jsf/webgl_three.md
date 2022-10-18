@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » WebGL and Three.js
-
-
 # Foreword
 
 We discuss here how to use the [JavaScript Filter](jsf) WebGL along with Three.js in GPAC.

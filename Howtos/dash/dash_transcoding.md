@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Transcoding
-
 # Foreword
 
 In this howto, we will study various setups for DASH transcoding. 

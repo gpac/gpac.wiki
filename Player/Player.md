@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**Player**](player) » GPAC Player
-
 # Overview
 GPAC provides a highly configurable multimedia player through the [compositor](compositor) filter.
 

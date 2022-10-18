@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Archives**](Archives) » SVC
-
 GPAC supports packaging and playback of Scalable Video Coding (SVC) and layered-HEVC (L-HEVC).
 
 
@@ -40,7 +38,7 @@ SVC and L-HEVC can be imported in MPEG-2 TS one PID per layer, using ISOBMF file
 
 ### RTP streaming and hinting Encapsulation
 
-SVC files can now be hinted or streamed over RTP according to the [IETF RFC](http://tools.ietf.org/html/rfc6190) using MP4Box, with one RTP stream PID per layer, using ISOBMF source files where each SVC tracks are in different layers. No specific option is required for the MP4Boxutility.
+SVC files can be hinted or streamed over RTP according to the [IETF RFC](http://tools.ietf.org/html/rfc6190) using MP4Box, with one RTP stream PID per layer, using ISOBMF source files where each SVC tracks are in different layers. No specific option is required for the MP4Boxutility.
 
 Support for L-HEVC over RTP is experimental and has not been tested with third-party implementations.
 

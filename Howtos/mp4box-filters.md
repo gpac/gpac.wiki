@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » MP4Box and Filters
-
-
 # Overview
 
 We discuss here how to use the [MP4Box](MP4Box-introduction) together with filters in GPAC.

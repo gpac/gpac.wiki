@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JavaScript FilterSession
-
-
 # Overview
 
 We discuss here how to use [gpac](gpac_general) or the [JavaScript Filter](jsf) to query and control from JavaScript the filter session in GPAC.  

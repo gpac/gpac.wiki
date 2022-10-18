@@ -1,6 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » DASH Sequences
-
-Telecom ParisTech has been generating a set of DASH sequences, and is making them available for DASH conformance testing. 
+Telecom Paris has been generating a set of DASH sequences, and is making them available for DASH conformance testing. 
 
 These sequences are distributed under the terms of the [Creative Common by-nc-nd Licence](http://creativecommons.org/licenses/by-nc-nd/3.0).
 

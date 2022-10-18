@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Playlist
-
-
 # Overview
 
 We discuss here how to use the [flist](flist) filter to deal with playlists in GPAC.  

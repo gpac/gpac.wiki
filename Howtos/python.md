@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » GPAC in Python
-
-
 # Overview
 
 We discuss here how to use [GPAC Filters](Filters) in Python. 

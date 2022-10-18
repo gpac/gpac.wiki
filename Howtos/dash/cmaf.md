@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » CMAF
-
 # CMAF Generation
 
 GPAC can be used to generate DASH or HLS following the CMAF specification.

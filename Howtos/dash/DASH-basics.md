@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro)
-
 ## DASH Basics: MPD and Segments
 
 Let's quickly summarize how a DASH content is made of:

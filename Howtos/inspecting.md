@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » File Inspection
-
-
 # Overview
 
 We discuss here how to use the [inspect](inspect) filter to get information on sources in GPAC.  

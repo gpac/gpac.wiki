@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JavaScript Filters
-
-
 # Overview
 
 We discuss here how to use the [JavaScript Filter](jsf) to write JavaScript-based custom filters in GPAC.  

@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Log system
-
-
 # Introduction
 
 A log is a way of keeping record of what's happening when executing a software. The GPAC framework has log capabilities to analyze what is going on when running MP4Box, gpac or other libgpac based applications.

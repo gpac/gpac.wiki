@@ -1,5 +1,3 @@
-[**HOME**](Home) » Build 
-
 This section describes how to build GPAC from scratch and how to develop with it. 
 
 You can get pre-compiled binaries on [the GPAC website](https://gpac.wp.imt.fr/downloads/gpac-nightly-builds/).

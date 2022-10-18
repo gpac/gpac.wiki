@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) »  **JSFilters** » JS 2D Graphics
-
-
 # Overview
 
 We discuss here how to use the [JavaScript Filter](jsf) to generate 3D vector graphics in GPAC.  

@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../DASH-Intro) » Low Latency HLS
-
 # Foreword
 Please make sure you have read [DASH Low Latency](dash_low_latency) and [HLS Generation](hls) before reading this. 
 

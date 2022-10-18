@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Real-Time Simulation
-
-
 # Overview
 
 We discuss here how to simulate real-time sources in GPAC.  

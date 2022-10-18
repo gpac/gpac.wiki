@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » [**DASH & HLS**](../Intro) » HAS-advanced
-
 # Foreword
 In this howto, we will study complex use cases for DASH and HLS (and sometimes SmoothStreaming) powered by GPAC.
 

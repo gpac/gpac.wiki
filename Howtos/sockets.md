@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Sockets
-
-
 # Overview
 
 We discuss here how to use sockets in GPAC for generic IO.  

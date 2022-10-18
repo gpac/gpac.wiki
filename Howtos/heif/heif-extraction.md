@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » HEIF Image Extraction
-
-
 # Overview
 
 We discuss here how to extract items from HEIF file collections. For track extraction, use the regular tools from GPAC.

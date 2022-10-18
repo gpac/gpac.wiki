@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Windows
-
-
 To build on Windows, you'll need: 
  * [Git](https://git-scm.com/download/win)
  * [Visual Studio](https://visualstudio.microsoft.com/vs/community/) (at least VS2015 is recommended)

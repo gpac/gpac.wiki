@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » Encoding
-
-
 # Overview
 
 We discuss here how to use encoders in GPAC.  

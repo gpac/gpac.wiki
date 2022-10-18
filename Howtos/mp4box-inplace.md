@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](howtos) » MP4Box and Filters
-
-
 # Overview
 
 As of GPAC 2.0, MP4Box supports in-place editing of MP4 files.

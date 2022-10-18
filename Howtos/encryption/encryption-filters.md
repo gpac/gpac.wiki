@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Encryption**](Encryption-Introduction) » Encryption and Filters
-
-
 # Overview
 
 We discuss here how to use encryption in a filter chain in GPAC.  

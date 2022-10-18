@@ -1,5 +1,4 @@
-[**HOME**](Home) » [**XML Formats**](xmlformats) » NHML
-
+# NHML Overview
 The `NHML`  (Network Hint Markup Language) format has been developed at Telecom Paris in order to provide import support on media formats not natively supported by GPAC, typically for ISOBMFF file constructions. It is an XML translation and extension of a binary format called [[NHNT Format]] used during the development of MPEG-4 Systems.
 
 The NHML format is an XML-based description of a single media stream, allowing to specify media stream properties and media samples in GPAC.
@@ -12,7 +11,7 @@ The root element of an NHML file is the `NHNTStream` element, containing zero o
 
 The `NHNTStream`, `NHNTSample`,`SAI` and `P` elements may use child [bitstream constructors](XML-Binary), allow assembling bytes and files as needed to construct the desired data.
 
-## Syntax Overview
+## NHML Syntax
 
 The following shows the different elements defined in NHML.
 ```

@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Upgrading or Changing branch
-
 # In source tree building
 If you build GPAC directly in the source tree (i.e., running `./configure && make` in the same directory as the configure script), the following steps must be done when upgrading your code base to a new version of GPAC, or when switching branches:
 

@@ -1,7 +1,4 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » HEIF Image Files
-
-
-### Context
+## Context
 
 HEIF is a new image format defined within MPEG, by companies such as Apple, Nokia, Canon, ... and by the GPAC team and Telecom Paris ! 
 
@@ -10,7 +7,7 @@ HEIF is based on the various constructs of ISOBMFF, supported in GPAC. For examp
 Nice examples of HEIF images and of its benefits compared to other formats can also be found [on the website of some playback tools developed by Nokia](http://nokiatech.github.io/heif/), or on your iOS devices.
 
 
-### Generating HEIF images
+## Generating HEIF images
 
 GPAC supports generating HEIF images using MP4Box, with the following command line:
 
@@ -34,7 +31,7 @@ MP4Box -add-image tiled.hvc:split_tiles:primary -ab heic -new tiled.heic
 
 For more options, look at `MP4Box -h meta`.
 
-### Playback 
+## Playback 
 
 Playback of HEIF (avc and hevc codecs) is also possible using the usual syntax:
 

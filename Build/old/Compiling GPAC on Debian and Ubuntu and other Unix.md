@@ -1,5 +1,3 @@
-[**HOME**](Home) » [**Build**](Build-Introduction) » Old docs » Linux
-
 # Introduction
 
 Starting from a fresh Ubuntu 10.10, Ubuntu 12.04 or Debian testing 6 (Wheezy), the following steps will provide you with a fully working GPAC.

@@ -1,6 +1,3 @@
-[**HOME**](Home) » [**HOWTOs**](Howtos) » [**Scene Description**](SceneCodingIntro) » BT and XMT tips
-
-
 ## Minimal Stream Descriptors for MP4Box (BT and XMT)
 
 When encoding a BIFS or OD ES\_Descriptor, MP4Box must find at least:
