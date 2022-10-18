@@ -165,8 +165,8 @@ __txtflags__ (int):            set display flags (hexa number) of text track. Us
 __rate__ (int):                force average rate and max rate to VAL (in bps) in btrt box. If 0, removes btrt box  
 __stz2__:                      `S` use compact size table (for low-bitrates)  
 __bitdepth__ (int):            set bit depth to VAL for imported video content (default is 24)  
-__colr__ (string):             `S` set color profile for imported video content (see ISO/IEC 23001-8). Value is formatted as:  
-  * nclc,p,t,m: with p colour primary (int or string), t transfer characteristics (int or string) and m matrix coef (int or string), cf `-h cicp`  
+__colr__ (string):             `S` set color profile for imported video content. Value is formatted as:  
+  * nclc,p,t,m: with `p` colour primary (int or string), `t` transfer characteristics (int or string) and `m` matrix coef (int or string), cf `-h cicp`  
   * nclx,p,t,m,r: same as `nclx` with r full range flag (`yes`, `on` or `no`, `off`)  
   * prof,path: with path indicating the file containing the ICC color profile  
   * rICC,path: with path indicating the file containing the restricted ICC color profile  
