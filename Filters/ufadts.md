@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » ADTS writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# ADTS writer  
+# ADTS writer
+
   
 Register name used to load filter: __ufadts__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter converts AAC streams into ADTS encapsulated data.  
   
 
-# Options    
+# Options  
+
   
 <a id="mpeg2">__mpeg2__</a> (enum, default: _auto_): signal as MPEG2 AAC  
 * auto: selects based on AAC profile  

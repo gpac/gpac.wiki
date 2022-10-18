@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » DekTec SDIOut
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# DekTec SDIOut  
+# DekTec SDIOut
+
   
 Register name used to load filter: __dtout__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter provides SDI output to be used with _DTA 2174_ or _DTA 2154_ cards.  
   
 
-# Options    
+# Options  
+
   
 <a id="bus">__bus__</a> (sint, default: _-1_): PCI bus number. If not set, device discovery is used  
 <a id="slot">__slot__</a> (sint, default: _-1_): PCI bus number. If not set, device discovery is used  

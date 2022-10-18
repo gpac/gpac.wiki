@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# AVC/HEVC reframer  
+# AVC/HEVC reframer
+
   
 Register name used to load filter: __rfnalu__  
 This filter may be automatically loaded during graph resolution.  
@@ -11,7 +12,8 @@ This filter produces ISOBMFF-compatible output: start codes are removed, NALU le
 _Note: The filter uses negative CTS offsets: CTS is correct, but some frames may have DTS greater than CTS._  
   
 
-# Options    
+# Options  
+
   
 <a id="fps">__fps__</a> (frac, default: _0/1000_): import frame rate (0 default to FPS from bitstream or 25 Hz)  
 <a id="index">__index__</a> (dbl, default: _-1.0_): indexing window length. If 0, bitstream is not probed for duration. A negative value skips the indexing if the source file is larger than 100M (slows down importers) unless a play with start range > 0 is issued  

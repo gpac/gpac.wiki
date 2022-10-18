@@ -1,6 +1,7 @@
 :toc:
 
-# Overview  
+# Overview
+
   
 Filters are configurable processing units consuming and producing data packets. These packets are carried between filters through a data channel called _PID_. A PID is in charge of allocating/tracking data packets, and passing the packets to the destination filter(s). A filter output PID may be connected to zero or more filters. This fan-out is handled internally by GPAC (no such thing as a tee filter in GPAC).  
 _Note: When a PID cannot be connected to any filter, a warning is thrown and all packets dispatched on this PID will be destroyed. The session may however still run, unless [-full-link](core_options/#full-link) is set._  
@@ -9,7 +10,8 @@ Each output PID carries a set of properties describing the data it delivers (e.g
     
 Each filter exposes a set of argument to configure itself, using property types and values described as strings formatted with separators. This help is given with default separator sets `:=#,@` to specify filters, properties and options. Use [-seps](gpac_general/#seps) to change them.  
 
-# Property and filter option format  
+# Property and filter option format
+
   
 * boolean: formatted as `yes`,`true`,`1` or `no`,`false`,`0`  
 * enumeration (for filter arguments only): must use the syntax given in the argument description, otherwise value `0` (first in enum) is assumed.  
@@ -33,7 +35,8 @@ Each filter exposes a set of argument to configure itself, using property types 
 * integer lists: formatted as `val1,val2[,...]`  
 _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be configured._  
 
-# Filter declaration [_FILTER_]  
+# Filter declaration [_FILTER_]
+
   
 ## Generic declaration  
 Each filter is declared by its name, with optional filter arguments appended as a list of colon-separated `name=value` pairs. Additional syntax is provided for:  
@@ -155,7 +158,8 @@ f:a=foo::b=bar:c::d=fun
   
 This will set option `a` to `foo`, `b` to `bar:c` and the option `d` to `fun` on the filter.  
   
-# Filter linking [_LINK_]  
+# Filter linking [_LINK_]
+
   
 Each filter exposes one or more sets of capabilities, called _capability bundle_, which are property type and values that must be matched or excluded by connecting PIDs.  
 To check the possible sources and destination for a filter `FNAME`, use `gpac -h links FNAME`  
@@ -213,7 +217,8 @@ This will connect `video1` AND `video2` to `reframer->ffsws->output`
   
 The _implicit mode_ allows specifying linear processing chains (no PID fan-out except for final output(s)) without link directives, simplifying command lines for common cases.  
 
-__Warning: Argument order really matters in implicit mode!__  
+__Warning: Argument order really matters in implicit mode!__
+
   
 Example
 ```
@@ -353,7 +358,8 @@ gpac -i vid.mp4 @#Width=640#Height+380 vout
   
 This indicates to connect to `vout` only PIDs with `Width` property equal to `640` and `Height` greater than `380`.  
   
-__Warning: If a PID directly connects to one or more explicitly loaded filters, no further dynamic link resolution will be done to connect it to other filters with no sourceID set. Link directives should be carefully setup.__  
+__Warning: If a PID directly connects to one or more explicitly loaded filters, no further dynamic link resolution will be done to connect it to other filters with no sourceID set. Link directives should be carefully setup.__
+
   
 Example
 ```
@@ -403,7 +409,8 @@ gpac -i in1.mp4 -o out1.mp4 -i in2.mp4 -o out2.mp4
   
 This will result in in1 mixed to out1 and in2 mixed to out2, these last two filters belonging to a different sub-session.  
   
-# Arguments inheriting  
+# Arguments inheriting
+
   
 Unless explicitly disabled (see [-max-chain](core_options/#max-chain)), the filter engine will resolve implicit or explicit (_LINK_) connections between filters and will allocate any filter chain required to connect the filters. In doing so, it loads new filters with arguments inherited from both the source and the destination.  
 Example
@@ -446,7 +453,8 @@ A filter may be assigned a name (for inspection purposes, not inherited) using `
 A filter may be assigned a tag (any string) using `:TAG=name` option. This tag does not need to be unique, and can be used to exclude filter in link resolution. Tags are not inherited, therefore dynamically loaded filters never have a tag.  
     
 
-# URL templating  
+# URL templating
+
   
 Destination URLs can be dynamically constructed using templates. Pattern `$KEYWORD$` is replaced in the template with the resolved value and `$KEYWORD%%0Nd$` is replaced in the template with the resolved integer, padded with up to N zeros if needed.  
 `KEYWORD` is __case sensitive__, and may be present multiple times in the string. Supported `KEYWORD`:  
@@ -470,7 +478,8 @@ gpac -i dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k -
   
 This will create a cropped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the cropped version and `dump_0x0x640x360.264` for the non-cropped one.  
 
-# Cloning filters  
+# Cloning filters
+
   
 When a filter accepts a single connection and has a connected input, it is no longer available for dynamic resolution. There may be cases where this behavior is undesired. Take a HEIF file with N items and do:  
 Example
@@ -509,12 +518,14 @@ gpac -i dual_audio resample:osr=48k:clone=0 c=aac -o dst
   
 The first audio will connect to the `resample` filter, the second to the `enc` filter and the `resample` output will connect to a clone of the `enc` filter.  
   
-# Templating filter chains  
+# Templating filter chains
+
   
 There can be cases where the number of desired outputs depends on the source content, for example dumping a multiplex of N services into N files. When the destination involves multiplexing the input PIDs, the `:clone` option is not enough since the multiplexer will always accept the input PIDs.  
 To handle this, it is possible to use a PID property name in the sourceID of a filter with the value `*` or an empty value. In this case, whenever a new PID with a new value for the property is found, the filter with such sourceID will be dynamically cloned.  
 
-__Warning: This feature should only be called with a single property set to `*` (or empty) per source ID, results are undefined otherwise.__  
+__Warning: This feature should only be called with a single property set to `*` (or empty) per source ID, results are undefined otherwise.__
+
   
 Example
 ```
@@ -532,7 +543,8 @@ gpac -i dual_audio -o dst_$PID$.aac
   
 Each audio track will be dumped to aac (potentially reencoding if needed).  
   
-# Assigning PID properties  
+# Assigning PID properties
+
   
 It is possible to define properties on output PIDs that will be declared by a filter. This allows tagging parts of the graph with different properties than other parts (for example `ServiceID`). The syntax is the same as filter option, and uses the fragment separator to identify properties, e.g. `#Name=Value`.  
 This sets output PIDs property (4cc, built-in name or any name) to the given value. Value can be omitted for boolean (defaults to true, e.g. `:#Alpha`).  
@@ -545,7 +557,8 @@ Non built-in properties are parsed as follows:
 User-assigned PID properties on filter `fA` will be inherited by all filters dynamically loaded to solve `fA -> fB` connection.  
 If `fB` also has user-assigned PID properties, these only apply starting from `fB` in the chain and are not inherited by filters between `fA` and `fB`.  
   
-__Warning: Properties are not filtered and override the properties of the filter's output PIDs, be careful not to break the session by overriding core properties such as width/height/samplerate/... !__  
+__Warning: Properties are not filtered and override the properties of the filter's output PIDs, be careful not to break the session by overriding core properties such as width/height/samplerate/... !__
+
   
 Example
 ```
@@ -584,11 +597,13 @@ gpac -i source.mp4:#MyProp=(Width+1280)HD
   
 This will assign property `MyProp` to `HD` for PIDs with property `Width` greater than 1280.  
 
-# Using option files  
+# Using option files
+
   
 It is possible to use a file to define options of a filter, by specifying the target file name as an option without value, i.e. `:myopts.txt`.  
 
-__Warning: Only local files are allowed.__  
+__Warning: Only local files are allowed.__
+
   
 An option file is a simple text file containing one or more options or PID properties on one or more lines.  
 A line beginning with "//" is a comment and is ignored.  
@@ -601,11 +616,13 @@ gpac -i source.mp4:myopts.txt:foo=bar -o dst
   
 Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options and PID properties given in `myopts.txt`.  
 
-# Specific filter options  
+# Specific filter options
+
   
 Some specific keywords are replaced when processing filter options.  
 
-__Warning: These keywords do not apply to PID properties. Multiple keywords cannot be defined for a single option.__  
+__Warning: These keywords do not apply to PID properties. Multiple keywords cannot be defined for a single option.__
+
   
 Defined keywords:  
 * $GSHARE: replaced by system path to GPAC shared directory (e.g. /usr/share/gpac)  
@@ -639,7 +656,8 @@ As seen previously, the following options may be set on any filter, but are not 
 * gfopt: following options are not tracked  
 * gpac: argument separator for URLs  
   
-# External filters  
+# External filters
+
   
 GPAC comes with a set of built-in filters in libgpac. It may also load external filters in dynamic libraries, located in default module folder or folders listed in [-mod-dirs](core_options/#mod-dirs) option. The files shall be named `gf_*` and shall export a single function `RegisterFilter` returning a filter register - see [libgpac documentation](https://doxygen.gpac.io/) for more details.  
   

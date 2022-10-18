@@ -1,14 +1,16 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEG-2 TS multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# MPEG-2 TS multiplexer  
+# MPEG-2 TS multiplexer
+
   
 Register name used to load filter: __m2tsmx__  
 This filter may be automatically loaded during graph resolution.  
   
 This filter multiplexes one or more input PIDs into a MPEG-2 Transport Stream multiplex.  
   
-# PID selection  
+# PID selection
+
   
 The MPEG-2 TS multiplexer assigns M2TS PID for media streams using the PID of the PMT plus the stream index.  
 For example, the default config creates the first program with a PMT PID 100, the first stream will have a PID of 101.  
@@ -19,7 +21,8 @@ Streams are grouped in programs based on input PID property ServiceID if present
 - [first_pts](#first_pts) option is overridden by input PID property `"tsmux:force_pts"`  
 - [temi](#temi) option is overridden by input PID property `"tsmux:temi"`  
   
-# Time and External Media Information (TEMI)  
+# Time and External Media Information (TEMI)
+
   
 The [temi](#temi) option allows specifying a list of URLs or timeline IDs to insert in streams of a program.  
 One or more TEMI timeline can be specified per PID.  
@@ -73,9 +76,11 @@ temi="#N#D500#PV#T30000#4"
   
 Inserts an external TEMI with ID 4 and timescale 30000, NTP injection and carousel of 500 ms in the video stream of all programs.  
   
-__Warning: multipliers (k,m,g) are not supported in TEMI options.__  
+__Warning: multipliers (k,m,g) are not supported in TEMI options.__
+
   
-# Adaptive Streaming  
+# Adaptive Streaming
+
   
 In DASH and HLS mode:  
 - the PCR is always initialized at 0, and [flush_rap](#flush_rap) is automatically set.  
@@ -87,7 +92,8 @@ The filter will look for property `M2TSRA` set on the input stream.
 The value can either be a 4CC or a string, indicating the MP2G-2 TS Registration tag for unknown media types.  
   
 
-# Options    
+# Options  
+
   
 <a id="breq">__breq__</a> (uint, default: _100_): buffer requirements in ms for input PIDs  
 <a id="pmt_id">__pmt_id__</a> (uint, default: _100_): define the ID of the first PMT to use in the mux  

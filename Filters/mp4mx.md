@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# ISOBMFF/QT multiplexer  
+# ISOBMFF/QT multiplexer
+
   
 Register name used to load filter: __mp4mx__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter multiplexes streams to ISOBMFF (14496-12 and derived specifications) or QuickTime  
     
 
-# Tracks and Items  
+# Tracks and Items
+
   
 By default all input PIDs with ItemID property set are multiplexed as items, otherwise they are multiplexed as tracks.  
 To prevent source items to be multiplexed as items, use [-itemid](mp4dmx/#itemid) option from ISOBMFF demultiplexer.  
@@ -27,7 +29,8 @@ gpac -i source.jpg:#ItemID=1 -o file.mp4
   
     
 
-# Storage  
+# Storage
+
   
 The [store](#store) option allows controlling if the file is fragmented or not, and when not fragmented, how interleaving is done. For cases where disk requirements are tight and fragmentation cannot be used, it is recommended to use either `flat` or `fstart` modes.  
     
@@ -38,7 +41,8 @@ The [vodcache](#vodcache) option allows controlling how DASH onDemand segments a
 The `on` and `insert` modes will produce exactly the same file, while the mode `replace` may inject a `free` box before the sidx.  
     
 
-# Custom boxes  
+# Custom boxes
+
   
 Custom boxes can be specified as box patches:  
 For movie-level patch, the [boxpatch](#boxpatch) option of the filter should be used.  
@@ -59,7 +63,8 @@ The box patch is applied before writing the initial `moov box in fragmented mode
 The box patch can either be a filename or the full XML string.  
     
 
-# Tagging  
+# Tagging
+
   
 When tagging is enabled, the filter will watch the property `CoverArt` and all custom properties on incoming PID.  
 The built-in tag names are indicated by `MP4Box -h tags`.  
@@ -70,7 +75,8 @@ Other tag class may be specified using `tag_NAME` property names, and will be ad
 - the CRC32 of the `NAME` as a box 4CC if `NAME` is not four characters long  
     
 
-# User data  
+# User data
+
   
 The filter will look for the following PID properties to create user data entries:  
 * `udtab`: set the track user-data box to the property value which _must_ be a serialized box array blob  
@@ -86,7 +92,8 @@ gpac -i src.mp4:#mudtab=data@box.bin -o tag.mp4
   
     
 
-# Custom sample group descriptions and sample auxiliary info  
+# Custom sample group descriptions and sample auxiliary info
+
   
 The filter watches the following custom data properties on incoming packets:  
 * `grp_A4CC`: maps packet to sample group description of type `A4CC` and entry set to property payload  
@@ -99,7 +106,8 @@ The property `grp_EMSG` consists in one or more `EventMessageBox` as defined in 
 - in regular mode, an internal sample group of type `EMSG` is currently used for `emsg` box storage  
     
 
-# Notes  
+# Notes
+
   
 The filter watches the property `FileNumber` on incoming packets to create new files (regular mode) or new segments (DASH mode).  
     
@@ -118,7 +126,8 @@ Such packets are only injected when a whole in the timeline is detected.
 - if `Sparse` is false, empty packet is never injected  
   
 
-# Options    
+# Options  
+
   
 <a id="m4sys">__m4sys__</a> (bool, default: _false_): force MPEG-4 Systems signaling of tracks  
 <a id="dref">__dref__</a> (bool, default: _false_): only reference data from source file - not compatible with all media sources  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » ISOBMFF/QT demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# ISOBMFF/QT demultiplexer  
+# ISOBMFF/QT demultiplexer
+
   
 Register name used to load filter: __mp4dmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter demultiplexes ISOBMF and QT files.  
 Input ISOBMFF/QT can be regular or fragmented, and available as files or as raw bytestream.  
 
-# Track Selection  
+# Track Selection
+
   
 The filter can use fragment identifiers of source to select a single track for playback. The allowed fragments are:  
  * #audio: only use the first audio track  
@@ -21,7 +23,8 @@ The filter can use fragment identifiers of source to select a single track for p
  * #ID=VAL: only use the track with given ID  
  * #VAL: only use the track with given ID  
   
-# Scalable Tracks  
+# Scalable Tracks
+
   
 When scalable tracks are present in a file, the reader can operate in 3 modes using [smode](#smode) option:  
 * smode=single: resolves all extractors to extract a single bitstream from a scalable set. The highest level is used  
@@ -31,10 +34,12 @@ and an enhancement decoder config.
 * smode=splitx: extractors are kept in the bitstream, and every track of the scalable set is declared. In this mode, each enhancement track has a base decoder config  
  (copied from base) and an enhancement decoder config. This is mostly used for DASHing content.  
 
-__Warning: smode=splitx will result in extractor NAL units still present in the output bitstream, which shall only be true if the output is ISOBMFF based__  
+__Warning: smode=splitx will result in extractor NAL units still present in the output bitstream, which shall only be true if the output is ISOBMFF based__
+
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): local file name of source content (only used when explicitly loading the filter)  
 <a id="allt">__allt__</a> (bool, default: _false_): load all tracks even if unknown media type  

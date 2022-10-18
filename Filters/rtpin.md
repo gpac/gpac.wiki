@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTP/RTSP/SDP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# RTP/RTSP/SDP input  
+# RTP/RTSP/SDP input
+
   
 Register name used to load filter: __rtpin__  
 This filter may be automatically loaded during graph resolution.  
@@ -14,7 +15,8 @@ This filter handles SDP/RTSP/RTP input reading. It supports:
 The filter produces either PIDs with media frames, or file PIDs with multiplexed data (e.g. MPEG-2 TS).  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): location of source content (SDP, RTP or RTSP URL)  
 <a id="firstport">__firstport__</a> (uint, default: _0_): default first port number to use (0 lets the filter decide)  

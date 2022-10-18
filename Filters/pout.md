@@ -1,14 +1,16 @@
 [**HOME**](Home) » [**Filters**](Filters) » pipe output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# pipe output  
+# pipe output
+
   
 Register name used to load filter: __pout__  
 This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic output pipes (mono-directional) in blocking mode only.  
 
-__Warning: Output pipes do not currently support non blocking mode.__  
+__Warning: Output pipes do not currently support non blocking mode.__
+
   
 The associated protocol scheme is `pipe://` when loaded as a generic output (e.g. -o `pipe://URL` where URL is a relative or absolute pipe name).  
 Data format of the pipe __shall__ be specified using extension (either in filename or through [ext](#ext) option) or MIME type through [mime](#mime)  
@@ -26,7 +28,8 @@ When a keep-alive pipe is broken, input data is discarded and the filter will ke
 It is therefore recommended to use this mode with real-time inputs (use a [reframer](reframer) if needed).  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): name of destination pipe  
 <a id="ext">__ext__</a> (str): indicate file extension of pipe data  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Sources concatenator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Sources concatenator  
+# Sources concatenator
+
   
 Register name used to load filter: __flist__  
 This filter may be automatically loaded during graph resolution.  
@@ -13,7 +14,8 @@ The filter loads any source supported by GPAC: remote or local files or streamin
 The filter demultiplexes inputs and recomputes input timestamps into a continuous timeline.  
 At each new source, the filter tries to remap input PIDs to already declared output PIDs of the same type, if any, or declares new output PIDs otherwise. If no input PID matches the type of an output, no packets are send for that PID.  
   
-# Source list mode  
+# Source list mode
+
   
 The source list mode is activated by using `flist:srcs=f1[,f2]`, where f1 can be a file or a directory to enumerate.  
 The syntax for directory enumeration is:  
@@ -33,7 +35,8 @@ When sorting by names:
 - shorter filenames are inserted before longer filenames  
 - alphabetical sorting is used if same filename length  
   
-# Playlist mode  
+# Playlist mode
+
   
 The playlist mode is activated when opening a playlist file (m3u format, utf-8 encoding, no BOM, default extensions `m3u`, `txt` or `pl`).  
 In this mode, directives can be given in a comment line, i.e. a line starting with `#` before the line with the file name.  
@@ -82,7 +85,8 @@ The loaded sources do not inherit arguments from the parent playlist filter.
   
 The URL given can either be a single URL, or a list of URLs separated by " && " to load several sources for the active entry.  
 
-__Warning: There shall not be any other space/tab characters between sources.__  
+__Warning: There shall not be any other space/tab characters between sources.__
+
   
 Example
 ```
@@ -94,7 +98,8 @@ audio.mp4 && video.mp4
 Each URL can be followed by a chain of one or more filters, using the `@` link directive as used in gpac (see `gpac -h doc`).  
 A negative link index (e.g. `@-1`) can be used to setup a new filter chain starting from the last specified source in the line.  
 
-__Warning: There shall be a single character, with value space (' '), before and after each link directive.__  
+__Warning: There shall be a single character, with value space (' '), before and after each link directive.__
+
   
 Example
 ```
@@ -184,7 +189,8 @@ This will inject property xlink on the output PIDs in the splice zone (correspon
 Directives `mark`, `keep` and `sprops` are reset at the end of the splice period.  
   
 
-# Options    
+# Options  
+
   
 <a id="floop">__floop__</a> (sint, default: _0_): loop playlist/list of files, `0` for one time, `n` for n+1 times, `-1` for indefinitely  
 <a id="srcs">__srcs__</a> (strl): list of files to play  

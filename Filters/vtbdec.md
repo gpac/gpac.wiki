@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » VideoToolBox decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# VideoToolBox decoder  
+# VideoToolBox decoder
+
   
 Register name used to load filter: __vtbdec__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter decodes video streams through OSX/iOS VideoToolBox (MPEG-2, H263, AVC|H264, HEVC, ProRes). It allows GPU frame dispatch or direct frame copy.  
   
 
-# Options    
+# Options  
+
   
 <a id="reorder">__reorder__</a> (uint, default: _6_): number of frames to wait for temporal re-ordering  
 <a id="no_copy">__no_copy__</a> (bool, default: _true_): dispatch decoded frames as OpenGL textures (true) or as copied packets (false)   

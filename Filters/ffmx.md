@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG multiplexer  
+# FFMPEG multiplexer
+
   
 Register name used to load filter: __ffmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -19,7 +20,8 @@ The filter can however use template names for its output, using the first input 
 The filter watches the property `FileNumber` on incoming packets to create new files.  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): location of destination file or remote URL  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. A negative value means percent of media duration with -1 equal to duration  

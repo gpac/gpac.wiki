@@ -1,12 +1,14 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Media DASH<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
-# DASH Options  
+# DASH Options
+
   
 Also see:  
 - the [dasher `gpac -h dash`](dasher) filter documentation  
 - [[DASH wiki|DASH-intro]].  
   
-# Specifying input files  
+# Specifying input files
+
   
 Input media files to dash can use the following modifiers  
 * #trackID=N: only use the track ID N from the source file  
@@ -18,7 +20,8 @@ Input media files to dash can use the following modifiers
 * :period=NAME: set the representation's period to NAME. Multiple periods may be used. Periods appear in the MPD in the same order as specified with this option  
 * :BaseURL=NAME: set the BaseURL. Set multiple times for multiple BaseURLs  
 
-__Warning: This does not modify generated files location (see segment template).__  
+__Warning: This does not modify generated files location (see segment template).__
+
   
 * :bandwidth=VALUE: set the representation's bandwidth to a given value  
 * :pdur=VALUE: sets the duration of the associated period to VALUE seconds (fraction) (alias for period_duration:VALUE). This is only used when no input media is specified (remote period insertion), e.g. `:period=X:xlink=Z:pdur=Y`  
@@ -50,7 +53,8 @@ This will load a filter chain with the second encoder connected to the output of
   
 _Note: `@f` must be placed after all other options._  
   
-# Options  
+# Options
+
   
 <a id="dash">__-dash__</a> (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  
 <a id="dash-live">__-dash-live__</a> (number): generate a live DASH session using the given segment duration in ms; using `-dash-live=F` will also write the live context to `F`. MP4Box will run the live session until `q` is pressed or a fatal error occurs  
@@ -79,7 +83,8 @@ _Note: `@f` must be placed after all other options._
 <a id="insert-utc">__-insert-utc__</a>: insert UTC clock at the beginning of each ISOBMF segment  
 <a id="base-url">__-base-url__</a> (string): set Base url at MPD level. Can be used several times.    
 
-__Warning: this does not  modify generated files location__  
+__Warning: this does not  modify generated files location__
+
   
 <a id="mpd-title">__-mpd-title__</a> (string): set MPD title  
 <a id="mpd-source">__-mpd-source__</a> (string): set MPD source  
@@ -150,7 +155,8 @@ __Warning: this does not  modify generated files location__
   
 <a id="start-date">__-start-date__</a> (string): for live mode, set start date (as xs:date, e.g. YYYY-MM-DDTHH:MM:SSZ). Default is current UTC  
 
-__Warning: Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size__  
+__Warning: Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size__
+
   
 <a id="cues">__-cues__</a> (string): ignore dash duration and segment according to cue times in given XML file (tests/media/dash_cues for examples)  
 <a id="strict-cues">__-strict-cues__</a>: throw error if something is wrong while parsing cues or applying cue-based segmentation  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG encoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG encoder  
+# FFMPEG encoder
+
   
 Register name used to load filter: __ffenc__  
 This filter may be automatically loaded during graph resolution.  
@@ -31,7 +32,8 @@ If codec is video and [fintra](#fintra) is set, reload will happen at next force
 The [rld](#rld) option is usually needed for dynamic updates of rate control parameters, since most encoders in ffmpeg do not support it.  
   
 
-# Options    
+# Options  
+
   
 <a id="c">__c__</a> (str):     codec identifier. Can be any supported GPAC codec name or ffmpeg codec name  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format for input video. When not set, input format is used  

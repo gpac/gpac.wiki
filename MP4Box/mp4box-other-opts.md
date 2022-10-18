@@ -1,6 +1,7 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Other Features<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
-# Hinting Options  
+# Hinting Options
+
   
 IsoMedia hinting consists in creating special tracks in the file that contain transport protocol specific information and optionally multiplexing information. These tracks are then used by the server to create the actual packets being sent over the network, in other words they provide the server with hints on how to build packets, hence their names `hint tracks`.  
 MP4Box supports creation of hint tracks for RTSP servers supporting these such as QuickTime Streaming Server, DarwinStreaming Server or 3GPP-compliant RTSP servers.  
@@ -26,7 +27,8 @@ Options:
 <a id="idx">__-idx__</a>:      signal AU sequence numbers in RTP packets (MPEG-4 Systems)  
 <a id="iod">__-iod__</a>:      prevent systems tracks embedding in IOD (MPEG-4 Systems), not compatible with [-isma](#isma)  
 
-# Tagging support  
+# Tagging support
+
   
 Tags are specified as a colon-separated list `tag_name=tag_value[:tag2=val2]`  
 Setting a tag with no value or value `NULL` removes the tag.  

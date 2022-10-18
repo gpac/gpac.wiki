@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVI multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# AVI multiplexer  
+# AVI multiplexer
+
   
 Register name used to load filter: __avimx__  
 This filter may be automatically loaded during graph resolution.  
@@ -17,7 +18,8 @@ The value can either be a 4CC or a string, indicating the mux format for the PID
 If the string is prefixed with `+` and the decoder configuration is present and formatted as an ISOBMFF box, the box header will be removed.  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): location of destination file  
 <a id="fps">__fps__</a> (frac, default: _25/1_): default framerate if none indicated in stream  

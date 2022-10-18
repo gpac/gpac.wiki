@@ -3,7 +3,8 @@
 MP4Box [option] input [option] [other_dash_inputs]  
     
 
-# General Options  
+# General Options
+
   
 MP4Box is a multimedia packager, with a vast number of functionalities: conversion, splitting, hinting, dumping, DASH-ing, encryption, transcoding and others.  
 MP4Box provides a large set of options, classified by categories (see [-h](#h)). These options do not follow any particular ordering.  
@@ -88,7 +89,8 @@ An option of type `boolean` expects no following value.
 * trackID=ID: track to add to this group  
     
 
-__Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:trackID=2` is different from `criteria=lang:trackID=1:trackID=2`__  
+__Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:trackID=2` is different from `criteria=lang:trackID=1:trackID=2`__
+
   
   
   
@@ -130,7 +132,8 @@ _Note: If no source is set, UDTA of type CODE will be removed_
 <a id="time">__-time__</a> `[tkID=]DAY/MONTH/YEAR-H:M:S`: set movie or track creation time  
 <a id="mtime">__-mtime__</a> `tkID=DAY/MONTH/YEAR-H:M:S`: set media creation time  
 
-# Encryption/Decryption Options  
+# Encryption/Decryption Options
+
   
 MP4Box supports encryption and decryption of ISMA, OMA and CENC content, see [encryption filter `gpac -h cecrypt`](cecrypt).  
 It requires a specific XML file called `CryptFile`, whose syntax is available at https://wiki.gpac.io/Common-Encryption  

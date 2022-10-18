@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » CENC  encryptor
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# CENC  encryptor  
+# CENC  encryptor
+
   
 Register name used to load filter: __cecrypt__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -14,7 +15,8 @@ When the DRM config file is set globally (not per PID), the first `CrypTrack` in
 If no DRM config file is defined for a given PID, this PID will not be encrypted, or an error will be thrown if [allc](#allc) is specified.  
   
 
-# Options    
+# Options  
+
   
 <a id="cfile">__cfile__</a> (str): crypt file location  
 <a id="allc">__allc__</a> (bool): throw error if no DRM config file is found for a PID  

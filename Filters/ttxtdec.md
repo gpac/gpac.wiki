@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » TTXT/TX3G decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# TTXT/TX3G decoder  
+# TTXT/TX3G decoder
+
   
 Register name used to load filter: __ttxtdec__  
 This filter may be automatically loaded during graph resolution.  
@@ -15,7 +16,8 @@ In stand-alone rendering (no associated video), the filter will use:
 - otherwise, [txtw](#txtw) and [txth](#txth)  
   
 
-# Options    
+# Options  
+
   
 <a id="texture">__texture__</a> (bool, default: _false_): use texturing for output text  
 <a id="outline">__outline__</a> (bool, default: _false_): draw text outline  

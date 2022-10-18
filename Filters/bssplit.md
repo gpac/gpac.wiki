@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Compressed layered bitstream splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Compressed layered bitstream splitter  
+# Compressed layered bitstream splitter
+
   
 Register name used to load filter: __bssplit__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -42,7 +43,8 @@ The filter can also be used on AVC and HEVC DolbyVision streams to split base st
 The filter does not create aggregator or extractor NAL units.  
   
 
-# Options    
+# Options  
+
   
 <a id="ltid">__ltid__</a> (strl): temporal and layer ID of output streams  
 <a id="svcqid">__svcqid__</a> (bool, default: _false_): use qualityID instead of dependencyID for SVC splitting  

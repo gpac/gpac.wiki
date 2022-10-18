@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » PCM reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# PCM reframer  
+# PCM reframer
+
   
 Register name used to load filter: __rfpcm__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter parses raw PCM file/data or WAVE files and outputs corresponding raw audio PID and frames.  
   
 
-# Options    
+# Options  
+
   
 <a id="sr">__sr__</a> (uint, default: _44100_): sample rate  
 <a id="safmt">__safmt__</a> (afmt, default: _none_, minmax: none,u8,s16,s16b,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): audio format  

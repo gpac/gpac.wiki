@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Compressed layered bitstream aggregator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Compressed layered bitstream aggregator  
+# Compressed layered bitstream aggregator
+
   
 Register name used to load filter: __bsagg__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -19,7 +20,8 @@ The filter can also be used on AVC and HEVC DolbyVision dual-streams to aggregat
 The filter does not forward aggregator or extractor NAL units.  
   
 
-# Options    
+# Options  
+
   
 <a id="svcqid">__svcqid__</a> (bool, default: _false_): use qualityID instead of dependencyID for SVC splitting  
   

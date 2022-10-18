@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » ROUTE input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# ROUTE input  
+# ROUTE input
+
   
 Register name used to load filter: __routein__  
 This filter may be automatically loaded during graph resolution.  
@@ -12,7 +13,8 @@ This filter is a receiver for ROUTE sessions (ATSC 3.0 and generic ROUTE).
   
 The filter can work in cached mode, source mode or standalone mode.  
 
-# Cached mode  
+# Cached mode
+
   
 The cached mode is the default filter behavior. It populates GPAC HTTP Cache with the received files, using `http://groute/serviceN/` as service root, `N being the ROUTE service ID.`  
 In cached mode, repeated files are always pushed to cache.  
@@ -29,7 +31,8 @@ The cached files are assigned the following headers:
   
 If [max_segs](#max_segs) is set, file deletion event will be triggered in the filter chain.  
   
-# Source mode  
+# Source mode
+
   
 In source mode, the filter outputs files on a single output PID of type `file`. The files are dispatched once fully received, the output PID carries a sequence of complete files. Repeated files are not sent unless requested.  
 If needed, one PID per TSI can be used rather than a single PID. This avoids mixing files of different mime types on the same PID (e.g. HAS manifest and ISOBMFF).  
@@ -42,7 +45,8 @@ This will grab the files and forward them as output PIDs, consumed by the [fout]
   
 If [max_segs](#max_segs) is set, file deletion event will be triggered in the filter chain.  
   
-# Standalone mode  
+# Standalone mode
+
   
 In standalone mode, the filter does not produce any output PID and writes received files to the [odir](#odir) directory.  
 Example
@@ -54,7 +58,8 @@ This will grab the files and write them to `output` directory.
   
 If [max_segs](#max_segs) is set, old files will be deleted.  
   
-# File Repair  
+# File Repair
+
   
 In case of losses or incomplete segment reception (during tune-in), the files are patched as follows:  
 * MPEG-2 TS: all lost ranges are adjusted to 188-bytes boundaries, and transformed into NULL TS packets.  
@@ -62,7 +67,8 @@ In case of losses or incomplete segment reception (during tune-in), the files ar
   
 If [kc](#kc) option is set, corrupted files will be kept. If [fullseg](#fullseg) is not set and files are only partially received, they will be kept.  
   
-# Interface setup  
+# Interface setup
+
   
 On some systems (OSX), when using VM packet replay, you may need to force multicast routing on your local interface.  
 For ATSC, you will have to do this for the base signaling multicast (224.0.23.60):  
@@ -79,7 +85,8 @@ route add -net 239.255.1.4/32 -interface vboxnet0
   
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="ifce">__ifce__</a> (str): default interface to use for multicast. If NULL, the default system interface will be used  

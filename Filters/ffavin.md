@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG AV Capture
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG AV Capture  
+# FFMPEG AV Capture
+
   
 Register name used to load filter: __ffavin__  
 This filter may be automatically loaded during graph resolution.  
@@ -10,7 +11,8 @@ Reads from audio/video capture devices using FFMPEG.
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details.  
 To list all supported grabbers for your GPAC build, use `gpac -h ffavin:*`.  
   
-# Device identification  
+# Device identification
+
   
 Typical classes are `dshow` on windows, `avfoundation` on OSX, `video4linux2` or `x11grab` on linux  
   
@@ -39,7 +41,8 @@ gpac -i av://::dev=0:1 ...
   
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (str): url of device, `video://`, `audio://` or `av://`  
 <a id="fmt">__fmt__</a> (str): name of device class. If not set, defaults to first device class  

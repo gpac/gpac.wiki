@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVC/HEVC to AnnexB writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# AVC/HEVC to AnnexB writer  
+# AVC/HEVC to AnnexB writer
+
   
 Register name used to load filter: __ufnalu__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter converts AVC|H264 and HEVC streams into AnnexB format, with inband parameter sets and start codes.  
   
 
-# Options    
+# Options  
+
   
 <a id="rcfg">__rcfg__</a> (bool, default: _true_): force repeating decoder config at each I-frame  
 <a id="extract">__extract__</a> (enum, default: _all_): layer extraction mode  

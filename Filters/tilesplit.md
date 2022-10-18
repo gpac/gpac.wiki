@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » HEVC tile bitstream splitter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# HEVC tile bitstream splitter  
+# HEVC tile bitstream splitter
+
   
 Register name used to load filter: __tilesplit__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -14,12 +15,15 @@ Each tile PID will be assigned the following properties:
 * `ID`: equal to the base PID ID (same as input) plus the 1-based index of the tile in raster scan order.  
 * `TileID`: equal to the 1-based index of the tile in raster scan order.  
   
-__Warning: The filter does not check if tiles are independently-coded (MCTS) !__  
+__Warning: The filter does not check if tiles are independently-coded (MCTS) !__
+
   
-__Warning: Support for dynamic changes of tiling grid has not been tested !__  
+__Warning: Support for dynamic changes of tiling grid has not been tested !__
+
   
 
-# Options    
+# Options  
+
   
 <a id="tiledrop">__tiledrop__</a> (uintl, updatable): specify indexes of tiles to drop (0-based, in tile raster scan order)  
   

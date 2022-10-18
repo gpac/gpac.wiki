@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » File input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# File input  
+# File input
+
   
 Register name used to load filter: __fin__  
 This filter may be automatically loaded during graph resolution.  
@@ -17,7 +18,8 @@ The special file name `randsc` is used to generate random data with `0x000001` s
 The filter handles both files and GF_FileIO objects as input URL.  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): location of source file  
 <a id="block_size">__block_size__</a> (uint, default: _0_): block size used to read file. 0 means 5000 if file less than 500m, 1M otherwise  

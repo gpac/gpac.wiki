@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » DVB for Linux
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# DVB for Linux  
+# DVB for Linux
+
   
 Register name used to load filter: __dvbin__  
 This filter may be automatically loaded during graph resolution.  
@@ -13,7 +14,8 @@ The URL syntax is `dvb://CHANNAME[@FRONTEND]`, with:
  * frontend: the index of the DVB adapter to use (optional, default is 0)  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="block_size">__block_size__</a> (uint, default: _65536_): block size used to read file  

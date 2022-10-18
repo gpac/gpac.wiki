@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » AVI demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# AVI demultiplexer  
+# AVI demultiplexer
+
   
 Register name used to load filter: __avidmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter demultiplexes AVI files to produce media PIDs and frames.  
   
 
-# Options    
+# Options  
+
   
 <a id="fps">__fps__</a> (frac, default: _1/0_): import frame rate, default is AVI one  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import results  

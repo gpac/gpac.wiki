@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » GSF demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# GSF demultiplexer  
+# GSF demultiplexer
+
   
 Register name used to load filter: __gsfdmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -13,7 +14,8 @@ This allows either reading a session saved to file, or receiving the state/data 
 The stream format can be encrypted in AES 128 CBC mode, in which case the demultiplexing filter must be given a 128 bit key.  
   
 
-# Options    
+# Options  
+
   
 <a id="key">__key__</a> (mem): key for decrypting packets  
 <a id="magic">__magic__</a> (str): magic string to check in setup packet  

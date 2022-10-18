@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » HTTP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# HTTP input  
+# HTTP input
+
   
 Register name used to load filter: __httpin__  
 This filter may be automatically loaded during graph resolution.  
@@ -12,7 +13,8 @@ Content format can be forced through [mime](#mime) and file extension can be cha
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="block_size">__block_size__</a> (uint, default: _100000_): block size used to read file  

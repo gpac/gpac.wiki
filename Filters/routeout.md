@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » ROUTE output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# ROUTE output  
+# ROUTE output
+
   
 Register name used to load filter: __routeout__  
 This filter may be automatically loaded during graph resolution.  
@@ -44,7 +45,8 @@ gpac -i MOVIE1:#ServiceID=1 dasher:FID=1:mname=manifest.mpd -i MOVIE2:#ServiceID
 ```
   
   
-__Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__  
+__Warning: When forwarding an existing DASH/HLS session, do NOT set any extension or manifest name.__
+
   
 By default, all streams in a service are assigned to a single route session, and differentiated by ROUTE TSI (see [splitlct](#splitlct)).  
 TSI are assigned as follows:  
@@ -54,7 +56,8 @@ TSI are assigned as follows:
   
 Init segments and HLS child playlists are sent before each new segment, independently of [carousel](#carousel).  
 
-# ATSC 3.0 mode  
+# ATSC 3.0 mode
+
   
 In this mode, the filter allows multiple service multiplexing, identified through the `ServiceID` property.  
 By default, a single multicast IP is used for route sessions, each service will be assigned a different port.  
@@ -62,13 +65,15 @@ The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PI
   
 The ATSC short service name can be set using PID property `ShortServiceName`. If not found, `ServiceName` is checked, otherwise default to `GPAC`.  
   
-# ROUTE mode  
+# ROUTE mode
+
   
 In this mode, only a single service can be distributed by the ROUTE session.  
 _Note: [ip](#ip) is ignored, and [first_port](#first_port) is used if no port is specified in [dst](#dst)._  
 The ROUTE session will include a multi-part MIME unsigned package containing manifest and S-TSID, sent on TSI=0.  
   
-# Low latency mode  
+# Low latency mode
+
   
 When using low-latency mode, the input media segments are not re-assembled in a single packet but are instead sent as they are received.  
 In order for the real-time scheduling of data chunks to work, each fragment of the segment should have a CTS and timestamp describing its timing.  
@@ -76,7 +81,8 @@ If this is not the case (typically when used with an existing DASH session in fi
 If this fails, the filter will trigger warnings and send as fast as possible.  
 _Note: The LCT objects are sent with no length (TOL header) assigned until the final segment size is known, potentially leading to a final 0-size LCT fragment signaling only the final size._  
   
-# Examples  
+# Examples
+
   
 Since the ROUTE filter only consumes files, it is required to insert:  
 - the dash demultiplexer in file forwarding mode when loading a DASH session  
@@ -136,7 +142,8 @@ gpac -i source.mpd dasher -o route://225.1.1.0:6000/manifest.mpd
 These will demultiplex the input, re-dash it and send the output of the dasher to ROUTE  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): destination URL  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  

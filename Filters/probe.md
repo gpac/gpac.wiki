@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Probe source
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Probe source  
+# Probe source
+
   
 Register name used to load filter: __probe__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -12,7 +13,8 @@ The filter outputs the number of input PIDs in the file specified by [log](#log)
 It is up to the app developer to query input PIDs of the prober and take appropriated decisions.  
   
 
-# Options    
+# Options  
+
   
 <a id="log">__log__</a> (str, default: _stdout_, minmax: fileName, stderr, stdout GLOG or null): set probe log filename to print number of streams, GLOG uses GPAC logs `app@info`(default for android)  
   

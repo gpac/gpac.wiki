@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » TTML decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# TTML decoder  
+# TTML decoder
+
   
 Register name used to load filter: __ttmldec__  
 This filter may be automatically loaded during graph resolution.  
@@ -16,7 +17,8 @@ In stand-alone rendering (no associated video), the filter will use:
 - otherwise, [txtw](#txtw) and [txth](#txth)  
   
 
-# Options    
+# Options  
+
   
 <a id="script">__script__</a> (str, default: _$GSHARE/scripts/ttml-renderer.js_): location of TTML SVG JS renderer  
 <a id="font">__font__</a> (str, default: _SANS_, updatable): font  

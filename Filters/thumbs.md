@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Thumbnail collection generator
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Thumbnail collection generator  
+# Thumbnail collection generator
+
   
 Register name used to load filter: __thumbs__  
 This is a JavaScript filter, not checked during graph resolution and needs explicit loading.  
@@ -58,7 +59,8 @@ This will inject text over each frame and keep timing and other packet propertie
   
 A json output can be specified in input [list](#list) to let applications retrieve frame position in output image from its timing.  
   
-# Scene change detection  
+# Scene change detection
+
   
 The filter can compute the absolute and/or square error metrics between consecutive images and drop image if the computed metric is less than the given threshold.  
 If both [mae](#mae) and [mse](#mse) thresholds are 0, scene detection is not performed (default).  
@@ -83,7 +85,8 @@ gpac -i src reframer:saps=1 thumbs:mae=15 -o dump/$num$.png
 The [maxsnap](#maxsnap) option can be used to force insertion after the given time if no scene cut is found.  
   
 
-# Options    
+# Options  
+
   
 <a id="grid">__grid__</a> (v2di, default: _6x0_): number of images per lines and columns  
 <a id="scale">__scale__</a> (dbl, default: _-1_): scale factor for input size  

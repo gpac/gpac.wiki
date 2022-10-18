@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Video output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Video output  
+# Video output
+
   
 Register name used to load filter: __vout__  
 This filter may be automatically loaded during graph resolution.  
@@ -16,7 +17,8 @@ In this case, the window is not visible and only the listed frames are drawn to 
 The pixel format of the dumped frame is always RGB in OpenGL and matches the video backbuffer format in 2D mode.  
   
 
-# Options    
+# Options  
+
   
 <a id="drv">__drv__</a> (cstr): video driver name  
 <a id="vsync">__vsync__</a> (bool, default: _true_): enable video screen sync  

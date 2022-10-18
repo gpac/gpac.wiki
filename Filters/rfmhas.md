@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » MPEH-H Audio Stream reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# MPEH-H Audio Stream reframer  
+# MPEH-H Audio Stream reframer
+
   
 Register name used to load filter: __rfmhas__  
 This filter may be automatically loaded during graph resolution.  
@@ -11,7 +12,8 @@ By default, the filter expects a MHAS stream with SYNC packets set, otherwise tu
 The default behavior is to dispatch a framed MHAS bitstream. To demultiplex into a raw MPEG-H Audio, use [mpha](#mpha).  
   
 
-# Options    
+# Options  
+
   
 <a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
 <a id="mpha">__mpha__</a> (bool, default: _false_): demultiplex MHAS and only forward audio frames  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FLAC reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FLAC reframer  
+# FLAC reframer
+
   
 Register name used to load filter: __rfflac__  
 This filter may be automatically loaded during graph resolution.  
@@ -12,7 +13,8 @@ By default the reframer will only check CRC footer of frames if a change in samp
 This should accomodate for most configurations, but CRC check can be enforced using [docrc](#docrc).  
   
 
-# Options    
+# Options  
+
   
 <a id="index">__index__</a> (dbl, default: _1.0_): indexing window length  
 <a id="docrc">__docrc__</a> (bool, default: _false_): perform CRC check after each frame  

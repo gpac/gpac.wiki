@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » OpenHEVC decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# OpenHEVC decoder  
+# OpenHEVC decoder
+
   
 Register name used to load filter: __ohevcdec__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter decodes HEVC and LHVC (HEVC scalable extensions) from one or more PIDs through the OpenHEVC library  
   
 
-# Options    
+# Options  
+
   
 <a id="threading">__threading__</a> (enum, default: _frame_): set threading mode  
 * frameslice: parallel decoding of both frames and slices  

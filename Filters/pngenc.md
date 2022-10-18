@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » PNG encoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# PNG encoder  
+# PNG encoder
+
   
 Register name used to load filter: __pngenc__  
 This filter may be automatically loaded during graph resolution.  

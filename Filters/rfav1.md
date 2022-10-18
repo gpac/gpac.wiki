@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » AV1/IVF/VP9 reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# AV1/IVF/VP9 reframer  
+# AV1/IVF/VP9 reframer
+
   
 Register name used to load filter: __rfav1__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,7 +10,8 @@ This filter may be automatically loaded during graph resolution.
 This filter parses AV1 OBU, AV1 AnnexB or IVF with AV1 or VP9 files/data and outputs corresponding visual PID and frames.  
   
 
-# Options    
+# Options  
+
   
 <a id="fps">__fps__</a> (frac, default: _0/1000_): import frame rate (0 default to FPS from bitstream or 25 Hz)  
 <a id="index">__index__</a> (dbl, default: _-1.0_): indexing window length. If 0, bitstream is not probed for duration. A negative value skips the indexing if the source file is larger than 100M (slows down importers) unless a play with start range > 0 is issued  

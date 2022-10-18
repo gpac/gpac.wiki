@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » NHML writer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# NHML writer  
+# NHML writer
+
   
 Register name used to load filter: __nhmlw__  
 This filter may be automatically loaded during graph resolution.  
@@ -10,7 +11,8 @@ This filter converts a single stream to an NHML output file.
 NHML documentation is available at https://wiki.gpac.io/NHML-Format  
   
 
-# Options    
+# Options  
+
   
 <a id="exporter">__exporter__</a> (bool, default: _false_): compatibility with old exporter, displays export results  
 <a id="dims">__dims__</a> (bool, default: _false_): use DIMS mode  

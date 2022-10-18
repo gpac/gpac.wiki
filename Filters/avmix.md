@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Audio Video Mixer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Audio Video Mixer  
+# Audio Video Mixer
+
   
 Register name used to load filter: __avmix__  
 This is a JavaScript filter, not checked during graph resolution and needs explicit loading.  
@@ -25,7 +26,8 @@ The default behavior is to do this detection only at the first generated frame, 
   
 The filter can be extended through JavaScript modules. Currently only scenes and transition effects use this feature.  
   
-# Live vs offline  
+# Live vs offline
+
   
 When operating offline, the mixer will wait for video frames to be ready for 10 times `lwait`. After this timeout, the filter will abort if no input is available.  
 This implies that there shall always be a media to compose, i.e. no "holes" in the timeline.  
@@ -35,7 +37,8 @@ When operating live, the mixer will initially wait for video frames to be ready 
 - 'No signal' if no input is available (no source frames) or no scene is defined  
 - 'Signal lost' if no new input data has been received for `lwait` on a source  
   
-# Playlist Format  
+# Playlist Format
+
   
 ## Overview  
 The main components in a playlist are:  
@@ -115,11 +118,13 @@ Scene and group options must be accessed through getters and setters:
 * group.get(prop_name): gets the group option  
 * group.set(prop_name, value): sets the group option  
   
-__Warning: Results are undefined if JS code modifies the scene/group objects in any other way.__  
+__Warning: Results are undefined if JS code modifies the scene/group objects in any other way.__
+
   
 Other playlist objects (as well as scene and group objects) can be queried using `query_element(ID, propName)` or modified using `update_element(ID, propName, value)` (see playlist update below).     
   
-__Warning: There is no protection of global variables and state, write your script carefully!__  
+__Warning: There is no protection of global variables and state, write your script carefully!__
+
   
 Additionally, scripts executed within scene modules can modify the internal playlist using:  
 * remove_element(ID):  removes a scene, group, sequence, timer, script or watcher with given ID from playlist  
@@ -131,7 +136,8 @@ Additionally, scripts executed within scene modules can modify the internal play
 All these playlist-related functions must be called within the update() callback of the scene module.  
   
 ## Sequences  
-### Properties for `sequence` objects:  
+### Properties for `sequence` objects:
+
   
  * id (null): sequence identifier  
  * loop (0): number of loops for the sequence (0 means no loop, -1 will loop forever)  
@@ -140,7 +146,8 @@ All these playlist-related functions must be called within the update() callback
  * transition (null): a `transition` object to apply between sources of the sequence  
  * seq ([]): array of one or more `source` objects  
   
-### Notes  
+### Notes
+
   
 Media source timing does not depend on the media being used by a scene or not, it is only governed by the `sequence` parameters.  
 This means that a `sequence` not used by any active scene will not be rendered (video nor audio).  
@@ -160,7 +167,8 @@ When reloading the playlist:
 - if the sequence was over, `start` value is updated only of greater than previous resolved UTC start time.   
   
 ## Sources  
-### Properties for `source` objects  
+### Properties for `source` objects
+
   
 * id (null): source identifier, used when reloading the playlist  
 * src ([]): list of `sourceURL` describing the URLs to play. Multiple sources will be played in parallel  
@@ -178,7 +186,8 @@ When reloading the playlist:
 * hold (false): if media duration is known and media stop time is greater than media duration, activate no signal mode until desired stop time is reached (disable transition), otherwise move to next source at end of stream  
   
 ## Source Locations  
-### Properties for `sourceURL` objects  
+### Properties for `sourceURL` objects
+
   
 * id (null): source URL identifier, used when reloading the playlist  
 * in (null): input URL or filter chain to load as string. Words starting with `-` are ignored. The first entry must specify a source URL, and additional filters and links can be specified using `@N[#LINKOPT]` and `@@N[#LINKOPT]` syntax, as in gpac  
@@ -191,14 +200,17 @@ When reloading the playlist:
 * media ('all'): filter input media by type, `a` for audio, `v` for video, `t` for text (several characters allowed, e.g. `av` or `va`), `all` accept all input media  
 * raw (true): indicate if input port is decoded AV (true) or compressed AV (false) when using a dedicated gpac process, ignored otherwise  
   
-### Notes  
+### Notes
+
   
 When launching a child process, the input filter is created first and the child process launched afterwards.  
   
-__Warning: When launching a child process directly (e.g. `in="ffmpeg ..."`), any relative URL used in `in` must be relative to the current working directory.__  
+__Warning: When launching a child process directly (e.g. `in="ffmpeg ..."`), any relative URL used in `in` must be relative to the current working directory.__
+
   
 ## 2D and 3D transformation  
-### Common properties for `group` and `scene` objects  
+### Common properties for `group` and `scene` objects
+
   
 * active (true): indicate if the object is active or not. An inactive object will not be refreshed nor rendered  
 * x (0): horizontal translation  
@@ -230,7 +242,8 @@ __Warning: When launching a child process directly (e.g. `in="ffmpeg ..."`), any
 * znear (0): near Z plane distance, 0 means default  
 * zfar (0): far Z plane distance, 0 means default  
   
-### Coordinate System  
+### Coordinate System
+
   
 Each group or scene is specified in a local coordinate system for which:  
 - {0,0} represents the center  
@@ -278,12 +291,14 @@ The `viewport` parameter is specified as an array `[x, y, w, h]`, where:
 * w: width of the viewport, in group or scene units, or 'height' to use `h` value.  
 * h: height of the viewport, in group or scene units, or 'width' to use `w` value.  
   
-### z-ordering  
+### z-ordering
+
   
 `zorder` specifies the display order of the element in the offscreen canvas of the enclosing offscreen group, or on the output frame if no offscreen group in parent tree.  
 This order is independent of the parent group z-ordering. This allows moving objects of a group up and down the display stack without modifying the groups.  
   
-### Coordinate modifications through JS  
+### Coordinate modifications through JS
+
   
 The `JSFun` specified in `mxjs` has a single parameter `tr`.  
   
@@ -297,7 +312,8 @@ The `JSFun` may return false to indicate that the scene should be considered as 
 EX: "mxjs": "tr.rotation = (get_media_time() % 8) * 360 / 8; tr.update=true;"  
   
 ## Grouping  
-### Properties for `group` objects  
+### Properties for `group` objects
+
   
 * id (null): group identifier  
 * scenes ([]): zero or more `group` or `scene` objects, cannot be animated or updated  
@@ -316,7 +332,8 @@ EX: "mxjs": "tr.rotation = (get_media_time() % 8) * 360 / 8; tr.update=true;"
 * reverse (false): reverse scenes order before draw  
 * reference (false): group is a reference space for relative coordinate of children nodes   
   
-### Notes  
+### Notes
+
   
 The maximum depth of a branch in the scene graph is `maxdepth` (traversing aborts after this limit).  
   
@@ -330,7 +347,8 @@ When enforcing `scaler>1` on a group with `opacity==1`, offscreen rendering will
 When enforcing `width` and `height` on a group with `opacity<1`, the display may be truncated if children objects are out of the offscreen canvas bounds.  
   
 ## Scenes  
-### Properties for `scene` objects  
+### Properties for `scene` objects
+
   
 * id (null): scene identifier  
 * js ('shape'): scene type, either builtin (see below) or path to a JS module, cannot be animated or updated  
@@ -354,7 +372,8 @@ When enforcing `width` and `height` on a group with `opacity<1`, the display may
 * styles ([]): list of style IDs to use  
 - any other property exposed by the underlying scene JS module.  
   
-### Notes  
+### Notes
+
   
 Inputs to a scene, whether `sequence` or offscreen `group`, must be declared prior to the scene itself.  
   
@@ -363,7 +382,8 @@ A default scene will be injected if none is found when initially loading the pla
 If a scene uses one or more sequences and `autoshow` is not set, the scene will be drawn with no sequence attached if all sequences are inactive (not yet started or over).  
   
 ## Transitions and Mixing effects  
-### JSON syntax  
+### JSON syntax
+
   
 Properties for `transition` objects:  
 * id (null): transition identifier  
@@ -372,7 +392,8 @@ Properties for `transition` objects:
 * fun (null): JS code modifying the ratio effect  
 - any other property exposed by the underlying transition module.  
   
-### Notes  
+### Notes
+
   
 A `sequence` of two media with playback duration (as indicated in `source`) of D1 and D2 using a transition of duration DT will result in a sequence lasting `D1 + D2 - DT`.  
   
@@ -385,7 +406,8 @@ Example
   
   
 ## Timers and animations  
-### Properties for `timer` objects  
+### Properties for `timer` objects
+
   
 * id (null): id of the timer  
 * dur (0): duration of the timer in seconds  
@@ -396,7 +418,8 @@ Example
 * keys ([]): list of keys used for interpolation, ordered list between 0.0 and 1.0  
 * anims ([]): list of `animation` objects  
   
-### Properties for `animation` objects  
+### Properties for `animation` objects
+
   
 * values ([]): list of values to interpolate, there must be as many values as there are keys  
 * color (false): indicate the values are color (as strings)  
@@ -413,7 +436,8 @@ Example
   * ID@option: modifies property `option` of object with given ID  
   * ID@option[IDX]: modifies value at index `IDX` of array property `option` of object with given ID  
   
-### Notes  
+### Notes
+
   
 Currently, only `scene`, `group`, `transition` and `script` objects can be modified through timers (see playlist updates).  
   
@@ -438,13 +462,15 @@ Example
   
   
 ## Scripts  
-### Properties for `script` objects  
+### Properties for `script` objects
+
   
 * id (null): id of the script  
 * script (null): JavaScript code or path to JavaScript file to execute, cannot be animated or updated  
 * active (true): indicate if script is active or not  
   
-### Notes  
+### Notes
+
   
 Script objects allow read and write access to the playlist from script. They currently can only be used to modify scenes and groups and to activate/deactivate other scripts.  
   
@@ -454,7 +480,8 @@ EX: { "script": "let s=get_scene('s1'); let rot = s.get('rotation'); rot += 10; 
 This will change scene `s1` rotation every 2 seconds   
   
 ## Watchers  
-### Properties for `watcher` objects  
+### Properties for `watcher` objects
+
   
 * id (null): ID of the watcher  
 * active (true): indicate if watcher is active or not  
@@ -465,7 +492,8 @@ This will change scene `s1` rotation every 2 seconds
   * otherwise: action must be JS code, and the resulting `JSFun` has one argument `value` containing the watched value, and no return value check  
 * with (undefined): for targets in the form `ID@prop`, use this value instead of the watched value  
   
-### Notes  
+### Notes
+
   
 A watcher can be used to monitor changes in an object in the playlist.  
 Any object property that can be animated or updated can be monitored by a watcher.  
@@ -491,7 +519,8 @@ Example
   
 This will copy the -1*s1.rotation to s2.rotation.  
   
-### Watching UI events  
+### Watching UI events
+
   
 Watchers can also be used to monitor GPAC user events by setting `watch` to:  
 - an event name to monitor, one of `keydown`, `keyup`, `mousemove`, `mouseup`, `mousedown`, `wheel`, `textInput`  
@@ -512,13 +541,15 @@ Example
 This will set s1 fill color to white of mouse is over s2 and to black otherwise.  
   
 ## Styles  
-### Properties for `style` objects  
+### Properties for `style` objects
+
   
 * id (null): ID of the style  
 * forced (false): always apply style even when no modifications  
 * other: any property to share between scene  
   
-### Notes  
+### Notes
+
   
 A style object allows scenes to share the same values for a given set of properties.  
   
@@ -596,12 +627,14 @@ Example
 ```
   
   
-# Updates Format  
+# Updates Format
+
   
 Updates can be sent to modify the playlist, rather than reloading the entire playlist.  
 Updates are read from a separate file specified in `updates`, inactive by default.  
   
-__Warning: The `updates` file is only read when modified _AFTER_ the initialization of the filter.__  
+__Warning: The `updates` file is only read when modified _AFTER_ the initialization of the filter.__
+
   
 The `updates` file content shall be either a single JSON object or an array of JSON objects.  
 The properties of these objects are:  
@@ -631,7 +664,8 @@ Example
 ```
   
   
-# Scene modules  
+# Scene modules
+
   
 ## Scene `mask`  
 This scene sets the canvas alpha mask mode.  
@@ -695,7 +729,8 @@ Color replacement operations can be specified for base scenes using source video
 - the image data if `img` is set, potentially altered using `*_rep` options  
 - otherwise a linear gradient if `fill=linear` or a radial gradient if `fill=radial` (NOT supported in GPU mode, use an offscreen group for this).  
   
-__Warning: Color replacement operations cannot be used with transition or mix effects.__  
+__Warning: Color replacement operations cannot be used with transition or mix effects.__
+
   
 ## Text options   
   
@@ -859,7 +894,8 @@ Options:
 * rs_rep (false): same as `rs` for local image in replace mode  
 * rt_rep (false): same as `rt` for local image in replace mode  
 
-# Transition modules  
+# Transition modules
+
   
 ## Transition `gltrans` - GPU only  
 This transition module wraps gl-transitions, see https://gl-transitions.com/ and `gpac -h avmix:gltrans` for builtin transitions  
@@ -895,7 +931,8 @@ Options:
 * color ('black'): fade color  
   
 
-# Options    
+# Options  
+
   
 <a id="pl">__pl__</a> (str, default: _avmix.json_): local playlist file to load  
 <a id="live">__live__</a> (bool, default: _true_): live mode  

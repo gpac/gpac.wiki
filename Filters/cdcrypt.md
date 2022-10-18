@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » CENC decryptor
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# CENC decryptor  
+# CENC decryptor
+
   
 Register name used to load filter: __cdcrypt__  
 This filter may be automatically loaded during graph resolution.  
@@ -15,7 +16,8 @@ The DRM config file can be set per PID using the property `DecryptInfo` (highest
 When the file is set per PID, the first `CryptInfo` with the same ID is used, otherwise the first `CryptInfo` is used.When the file is set globally (not per PID), the first `CrypTrack` in the DRM config file with the same ID is used, otherwise the first `CrypTrack` with ID 0 or not set is used.  
   
 
-# Options    
+# Options  
+
   
 <a id="cfile">__cfile__</a> (str): crypt file location  
 <a id="decrypt">__decrypt__</a> (enum, default: _full_): decrypt mode (CENC only)  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Compositor
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Compositor  
+# Compositor
+
   
 Register name used to load filter: __compositor__  
 This filter may be automatically loaded during graph resolution.  
@@ -9,14 +10,16 @@ This filter may be automatically loaded during graph resolution.
 The GPAC compositor allows mixing audio, video, text and graphics in a timed fashion.  
 The compositor operates either in media-client or filter-only mode.  
   
-# Media-client mode  
+# Media-client mode
+
   
 In this mode, the compositor acts as a pseudo-sink for the video side and creates its own output window.  
 The video frames are dispatched to the output video PID in the form of frame pointers requiring later GPU read if used.  
 The audio part acts as a regular filter, potentially mixing and resampling the audio inputs to generate its output.  
 User events are directly processed by the filter in this mode.  
   
-# Filter mode  
+# Filter mode
+
   
 In this mode, the compositor acts as a regular filter generating frames based on the loaded scene.  
 It will generate its outputs based on the input video frames, and will process user event sent by consuming filter(s).  
@@ -40,7 +43,8 @@ In this case, in-place processing (rasterizing over the input frame data) will b
   
 If 3D graphics are used or display driver is forced, OpenGL will be used on offscreen surface and the output packet will be an OpenGL texture.  
   
-# Specific URL syntaxes  
+# Specific URL syntaxes
+
   
 The compositor accepts any URL type supported by GPAC. It also accepts the following schemes for URLs:  
 * views:// : creates an auto-stereo scene of N views from `views://v1::.::vN`  
@@ -66,7 +70,8 @@ gpac -i mosaic://URL1:URL2 vout
   
   
 
-# Options    
+# Options  
+
   
 <a id="aa">__aa__</a> (enum, default: _all_, updatable): set anti-aliasing mode for raster graphics; whether the setting is applied or not depends on the graphics module or graphic card  
 * none: no anti-aliasing  

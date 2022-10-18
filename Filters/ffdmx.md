@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG demultiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG demultiplexer  
+# FFMPEG demultiplexer
+
   
 Register name used to load filter: __ffdmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -14,7 +15,8 @@ Input protocols are listed with `Description: Input protocol`, and the subclass 
 For example, if `ffdmx:rtmp` is listed as input protocol, this means `rtmp://` source URLs are supported.  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="*">__*__</a> (str):     any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffdmx` and `gpac -hx ffdmx:*`  

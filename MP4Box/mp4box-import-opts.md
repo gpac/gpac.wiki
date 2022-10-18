@@ -1,8 +1,10 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Media Import<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
-# Importing Options  
+# Importing Options
+
   
-# File importing  
+# File importing
+
   
 Syntax is [-add](#add) / [-cat](#cat) `URL[#FRAGMENT][:opt1...:optN=val]`  
 This process will create the destination file if not existing, and add the track(s) to it. If you wish to always create a new destination file, add [-new](mp4box-gen-opts/#new).  
@@ -112,7 +114,8 @@ __deps__:                      import sample dependency information for AVC and 
 __ccst__:                      `S` add default HEIF ccst box to visual sample entry  
 __forcesync__:                 force non IDR samples with I slices (OpenGOP or GDR) to be marked as sync points  
 
-__Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__  
+__Warning: RESULTING FILE IS NOT COMPLIANT WITH THE SPEC but will fix seeking in most players__
+
   
 __xps_inband__:                `XC` set xPS inband for AVC/H264 and HEVC (for reverse operation, re-import from raw media)  
 __xps_inbandx__:               `XC` same as xps_inband and also keep first xPS in sample description  
@@ -210,7 +213,8 @@ __@f1[:args][@fN:args]__:      set a filter chain to insert before the multiplex
   
 _Note: `sopt`, `dopt` and `@f` must be placed after all other options._  
 
-# Global import options  
+# Global import options
+
   
 <a id="add">__-add__</a> (string): add given file tracks to file. Multiple inputs can be specified using `+`, e.g. `-add url1+url2`  
 <a id="cat">__-cat__</a> (string): concatenate given file samples to file, creating tracks if needed. Multiple inputs can be specified using `+`, e.g/ `-cat url1+url2`.    
@@ -221,7 +225,8 @@ _Note: Each listed file is concatenated as if called with -cat_
 <a id="unalign-cat">__-unalign-cat__</a>: do not attempt to align timestamps of samples in-between tracks  
 <a id="force-cat">__-force-cat__</a>: skip media configuration check when concatenating file.    
 
-__Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__  
+__Warning: THIS MAY BREAK THE CONCATENATED TRACK(S)__
+
   
 <a id="keep-sys">__-keep-sys__</a>: keep all MPEG-4 Systems info when using [-add](#add) and [-cat](#cat) (only used when adding IsoMedia files)  
 <a id="dref">__-dref__</a>:    keep media data in original file using `data referencing`. The resulting file only contains the meta-data of the presentation (frame sizes, timing, etc...) and references media data in the original file. This is extremely useful when developing content, since importing and storage of the MP4 file is much faster and the resulting file much smaller.    

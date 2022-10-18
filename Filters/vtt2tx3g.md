@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » WebVTT to TX3G
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# WebVTT to TX3G  
+# WebVTT to TX3G
+
   
 Register name used to load filter: __vtt2tx3g__  
 This filter may be automatically loaded during graph resolution.  
@@ -16,7 +17,8 @@ Unframed WebVTT packets consist in single cues:
 - packet timing contains the cue timing (start and duration)  
   
 
-# Options    
+# Options  
+
   
 <a id="fontname">__fontname__</a> (str): default font  
 <a id="fontsize">__fontsize__</a> (uint, default: _18_): default font size  

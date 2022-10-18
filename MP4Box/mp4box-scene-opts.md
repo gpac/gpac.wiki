@@ -1,6 +1,7 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Scene Description<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
-# MPEG-4 Scene Encoding Options  
+# MPEG-4 Scene Encoding Options
+
   
 ## General considerations  
 MP4Box supports encoding and decoding of of BT, XMT, VRML and (partially) X3D formats int MPEG-4 BIFS, and encoding and decoding of XSR and SVG into MPEG-4 LASeR  
@@ -30,7 +31,8 @@ Options:
 <a id="auto-quant">__-auto-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but coord-bits and scale-bits are inferred (LASeR encoding)  
 <a id="global-quant">__-global-quant__</a> (int): resolution is given as if using [-resolution](#resolution) but the res is inferred (BIFS encoding)  
 
-# Live Scene Encoder Options  
+# Live Scene Encoder Options
+
   
 The options shall be specified as `opt_name=opt_val.`  
 Options:  
@@ -57,7 +59,8 @@ Runtime options:
 * F: forces RAP regeneration and sending  
 * p: dumps current scene  
 
-# SWF Importer Options  
+# SWF Importer Options
+
   
 MP4Box can import simple Macromedia Flash files (".SWF")  
 You can specify a SWF input file with '-bt', '-xmt' and '-mp4' options  

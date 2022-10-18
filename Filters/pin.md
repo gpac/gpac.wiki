@@ -1,19 +1,22 @@
 [**HOME**](Home) » [**Filters**](Filters) » pipe input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# pipe input  
+# pipe input
+
   
 Register name used to load filter: __pin__  
 This filter may be automatically loaded during graph resolution.  
   
 This filter handles generic input pipes (mono-directional) in blocking or non blocking mode.  
 
-__Warning: Input pipes cannot seek.__  
+__Warning: Input pipes cannot seek.__
+
   
 Data format of the pipe may be specified using extension (either in file name or through [ext](#ext)) or MIME type through [mime](#mime).  
 _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe) ), file extensions are usually ignored and format probing is done on the first data block._  
   
-# stdin pipe  
+# stdin pipe
+
   
 The filter can handle reading from stdin, by using `-` or `stdin` as input file name.  
 Example
@@ -23,7 +26,8 @@ gpac -i stdin vout
 ```
   
   
-# Named pipes  
+# Named pipes
+
   
 The filter can handle reading from named pipes. The associated protocol scheme is `pipe://` when loaded as a generic input (e.g. `-i pipe://URL` where URL is a relative or absolute pipe name).  
 On Windows hosts, the default pipe prefix is `\\.\pipe\gpac\` if no prefix is set.  
@@ -47,7 +51,8 @@ This can be useful to pipe raw streams from different process into gpac:
 The pipe input can be created in blocking mode or non-blocking mode.  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): name of source pipe  
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to read pipe  

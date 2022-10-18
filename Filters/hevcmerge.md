@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » HEVC Tile merger
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# HEVC Tile merger  
+# HEVC Tile merger
+
   
 Register name used to load filter: __hevcmerge__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -63,7 +64,8 @@ src1:CropOrigin=0x0  src1:CropOrigin=640x0
 Assuming the two sources are encoded at 320x240 and merged as src1 above src2, the output will be a 320x480 video with a `SRDMap` of `{0,0,320,240,0,0,320,240,640,0,320,240,0,240,320,240}`  
   
 
-# Options    
+# Options  
+
   
 <a id="strict">__strict__</a> (bool, default: _false_): strict comparison of SPS and PPS of input PIDs  
 <a id="mrows">__mrows__</a> (bool, default: _false_): signal multiple rows in tile grid when possible  

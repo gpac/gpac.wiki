@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Audio output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Audio output  
+# Audio output
+
   
 Register name used to load filter: __aout__  
 This filter may be automatically loaded during graph resolution.  
@@ -13,7 +14,8 @@ The longer the audio buffering [bdur](#bdur) is, the longer the audio latency wi
 If [clock](#clock) is set, the filter will report system time (in us) and corresponding packet CTS for other filters to use for AV sync.  
   
 
-# Options    
+# Options  
+
   
 <a id="drv">__drv__</a> (cstr): audio driver name  
 <a id="bnum">__bnum__</a> (uint, default: _2_): number of audio buffers (0 for auto)  

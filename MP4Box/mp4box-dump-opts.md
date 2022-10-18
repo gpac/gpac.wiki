@@ -1,6 +1,7 @@
 [**HOME**](Home) » [**MP4Box**](MP4Box) » Media Dump and Export<!-- automatically generated - do not edit, patch gpac/applications/mp4box/mp4box.c -->
 
-# Extracting Options  
+# Extracting Options
+
   
 MP4Box can be used to extract media tracks from MP4 files. If you need to convert these tracks however, please check the [filters doc](Filters).  
     
@@ -22,11 +23,13 @@ Options:
 _Note: This only provides basic conversion, for more advanced conversions, see `gpac -h dasher`_  
     
 
-__Warning: This is not compatible with other DASH options and does not convert associated segments__  
+__Warning: This is not compatible with other DASH options and does not convert associated segments__
+
   
   
 
-# File Dumping  
+# File Dumping
+
   
     
 MP4Box has many dump functionalities, from simple track listing to more complete reporting of special tracks.  
@@ -90,7 +93,8 @@ Options:
 <a id="check-xml">__-check-xml__</a>: check XML output format for -dnal*, -diso* and -dxml options  
     
 
-# File splitting  
+# File splitting
+
   
 MP4Box can split input files by size, duration or extract a given part of the file to new IsoMedia file(s).  
 This requires that at most one track in the input file has non random-access points (typically one video track at most).  

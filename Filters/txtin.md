@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Subtitle loader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Subtitle loader  
+# Subtitle loader
+
   
 Register name used to load filter: __txtin__  
 This filter may be automatically loaded during graph resolution.  
@@ -21,7 +22,8 @@ Input files must be in UTF-8 or UTF-16 format, with or without BOM. The internal
 * TTML: ISO/IEC 14496-30 XML subtitles  
 * Others: 3GPP/QT Timed Text  
   
-# TTML Support  
+# TTML Support
+
   
 If [ttml_split](#ttml_split) option is set, the TTML document is split in independent time segments by inspecting all overlapping subtitles in the body.  
 Empty periods in TTML will result in empty TTML documents or will be skipped if [no_empty](#no_empty) option is set.  
@@ -43,7 +45,8 @@ The embedded data is added as a subsample to the TTML frame, and the referring e
   
 A `subtitle zero` may be specified using [ttml_zero](#ttml_zero). This will remove all subtitles before the given time `T0`, and rewrite each subtitle begin/end `T` to `T-T0` using millisecond accuracy.  
 
-__Warning: Original time formatting (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__  
+__Warning: Original time formatting (tick, frames/subframe ...) will be lost when this option is used, converted to `HH:MM:SS.ms`.__
+
   
 The subtitle zero time __must__ be prefixed with `T` when the option is not set as a global argument:  
 Example
@@ -57,7 +60,8 @@ MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
   
   
 
-# Options    
+# Options  
+
   
 <a id="webvtt">__webvtt__</a> (bool, default: _false_): force WebVTT import of SRT files  
 <a id="nodefbox">__nodefbox__</a> (bool, default: _false_): skip default text box  

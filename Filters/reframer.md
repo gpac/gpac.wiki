@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Media Reframer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Media Reframer  
+# Media Reframer
+
   
 Register name used to load filter: __reframer__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -18,19 +19,22 @@ This filter forces input PIDs to be properly framed (1 packet = 1 Access Unit).
 It is typically needed to force remultiplexing in file to file operations when source and destination files use the same format.  
     
 
-# SAP filtering  
+# SAP filtering
+
   
 The filter can remove packets based on their SAP types using [saps](#saps) option.  
 For example, this can be used to extract only the key frame (SAP 1,2,3) of a video to create a trick mode version.  
     
 
-# Frame filtering  
+# Frame filtering
+
   
 This filter can keep only specific Access Units of the source using [frames](#frames) option.  
 For example, this can be used to extract only specific key pictures of a video to create a HEIF collection.  
     
 
-# Frame decoding  
+# Frame decoding
+
   
 This filter can force input media streams to be decoded using the [raw](#raw) option.  
 Example
@@ -39,7 +43,8 @@ gpac -i m.mp4 reframer:raw=av [dst]
 ```
   
 
-# Real-time Regulation  
+# Real-time Regulation
+
   
 The filter can perform real-time regulation of input packets, based on their timescale and timestamps.  
 For example to simulate a live DASH:  
@@ -50,7 +55,8 @@ gpac -i m.mp4 reframer:rt=on -o live.mpd:dynamic
   
     
 
-# Range extraction  
+# Range extraction
+
   
 The filter can perform time range extraction of the source using [xs](#xs) and [xe](#xe) options.  
 The formats allowed for times specifiers are:  
@@ -103,7 +109,8 @@ _Note: The `:` and `/` characters are replaced by `.` in `FileSuffix` property._
   
 It is possible to modify PID properties per range using [props](#props). Each set of property must be specified using the active separator set.  
 
-__Warning: The option must be escaped using double separators in order to be parsed properly.__  
+__Warning: The option must be escaped using double separators in order to be parsed properly.__
+
   
 Example
 ```
@@ -128,7 +135,8 @@ When [xround](#xround) is not set to `seek`, compressed audio streams will still
 Consequently, these streams will have modified edit lists in ISOBMFF which might not be properly handled by players.  
 This can be avoided using [no_audio_seek](#no_audio_seek), but this will introduce audio delay.  
   
-# UTC-based range extraction  
+# UTC-based range extraction
+
   
 The filter can perform range extraction based on UTC time rather than media time. In this mode, the end time must be:  
 * a UTC date: range extraction will stop after this date  
@@ -139,7 +147,8 @@ If UTC signal from media source is used, the filter will probe for [utc_probe](#
   
 The properties `SenderNTP` and, if absent, `UTC` of source packets are checked for establishing the UTC reference.  
 
-# Other split actions  
+# Other split actions
+
   
 The filter can perform splitting of the source using [xs](#xs) option.  
 The additional formats allowed for [xs](#xs) option are:  
@@ -151,7 +160,8 @@ The additional formats allowed for [xs](#xs) option are:
 _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are implicitly set._  
   
 
-# Options    
+# Options  
+
   
 <a id="exporter">__exporter__</a> (bool, default: _false_): compatibility with old exporter, displays export results  
 <a id="rt">__rt__</a> (enum, default: _off_): real-time regulation mode of input  

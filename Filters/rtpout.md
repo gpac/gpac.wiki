@@ -1,18 +1,21 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTP Streamer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# RTP Streamer  
+# RTP Streamer
+
   
 Register name used to load filter: __rtpout__  
 This filter may be automatically loaded during graph resolution.  
   
 The RTP streamer handles SDP/RTP output streaming.  
 
-# SDP mode  
+# SDP mode
+
   
 When the destination URL is an SDP, the filter outputs an SDP on a file PID and streams RTP packets over UDP, starting from the indicated [port](#port).  
 
-# Direct RTP mode  
+# Direct RTP mode
+
   
 When the destination URL uses the protocol scheme `rtp://IP:PORT`, the filter does not output any SDP and streams a single input over RTP, using PORT indicated in the destination URL, or the first [port](#port) configured.  
 In this mode, it is usually needed to specify the desired format using [ext](#ext) or [mime](#mime).  
@@ -23,7 +26,8 @@ gpac -i src -o rtp://localhost:1234/:ext=ts
   
 This will indicate that the RTP streamer expects a MPEG-2 TS mux as an input.  
 
-# RTP Packets  
+# RTP Packets
+
   
 The RTP packets produced have a maximum payload set by the [mtu](#mtu) option (IP packet will be MTU + 40 bytes of IP+UDP+RTP headers).  
 The real-time scheduling algorithm works as follows:  
@@ -34,7 +38,8 @@ The real-time scheduling algorithm works as follows:
 - finally compare the packet mapped timestamp _TS_ to the system clock _SC_. When _TS_ - _SC_ is less than [tt](#tt), the RTP packets for the source packet are sent  
   
 
-# Options    
+# Options  
+
   
 <a id="ip">__ip__</a> (str):   destination IP address (NULL is 127.0.0.1)  
 <a id="port">__port__</a> (uint, default: _7000_): port for first stream in session  

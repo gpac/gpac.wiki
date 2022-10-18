@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG video rescaler
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG video rescaler  
+# FFMPEG video rescaler
+
   
 Register name used to load filter: __ffsws__  
 This filter may be automatically loaded during graph resolution.  
@@ -45,7 +46,8 @@ When sample aspect ratio is kept, the filter will:
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
   
 
-# Options    
+# Options  
+
   
 <a id="osize">__osize__</a> (v2di): osize of output video  
 <a id="ofmt">__ofmt__</a> (pfmt, default: _none_, minmax: none,yuv420,yvu420,yuv420_10,yuv422,yuv422_10,yuv444,yuv444_10,uyvy,vyuy,yuyv,yvyu,uyvl,vyul,yuyl,yvyl,nv12,nv21,nv1l,nv2l,yuva,yuvd,yuv444a,yuv444p,v308,yuv444ap,v408,v410,v210,grey,algr,gral,rgb4,rgb5,rgb6,rgba,argb,bgra,abgr,rgb,bgr,xrgb,rgbx,xbgr,bgrx,rgbd,rgbds,uncv): pixel format for output video. When not set, input format is used  

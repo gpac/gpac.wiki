@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Packet timestamp rewriter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Packet timestamp rewriter  
+# Packet timestamp rewriter
+
   
 Register name used to load filter: __restamp__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -23,7 +24,8 @@ The specified [fps](#fps) can be either 0, positive or negative.
 _Note: frames are simply copied or dropped with no motion compensation._  
   
 
-# Options    
+# Options  
+
   
 <a id="fps">__fps__</a> (frac, default: _0/1_): target fps  
 <a id="delay">__delay__</a> (frac, default: _0/1_, updatable): delay to add to all streams  

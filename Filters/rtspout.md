@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » RTSP Server
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# RTSP Server  
+# RTSP Server
+
   
 Register name used to load filter: __rtspout__  
 This filter may be automatically loaded during graph resolution.  
@@ -45,7 +46,8 @@ Consequently, only DESCRIBE methods are processed for such sessions, other metho
 The scheduling algorithm and RTP options are the same as the RTP output filter, see [gpac -h rtpout](rtpout)  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): location of destination resource  
 <a id="port">__port__</a> (uint, default: _554_): server port  

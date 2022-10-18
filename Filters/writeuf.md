@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » Stream to unframed format
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# Stream to unframed format  
+# Stream to unframed format
+
   
 Register name used to load filter: __writeuf__  
 This filter may be automatically loaded during graph resolution.  

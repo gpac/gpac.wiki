@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » FFMPEG AVFilter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# FFMPEG AVFilter  
+# FFMPEG AVFilter
+
   
 Register name used to load filter: __ffavf__  
 This filter is not checked during graph resolution and needs explicit loading.  
@@ -11,7 +12,8 @@ This filter provides libavfilter raw audio and video tools.
 See FFMPEG documentation (https://ffmpeg.org/documentation.html) for more details  
 To list all supported avfilters for your GPAC build, use `gpac -h ffavf:*`.  
   
-# Declaring a filter  
+# Declaring a filter
+
   
 The filter loads a filter or a filter chain description from the [f](#f) option.  
 Example
@@ -30,7 +32,8 @@ ffavf::f=showspectrum=size=320x320 or ffavf::f=showspectrum=size=320x320::pfmt=r
 The filter will automatically create `buffer` and `buffersink` AV filters for data exchange between GPAC and libavfilter.  
 The builtin options ( [pfmt](#pfmt), [afmt](#afmt) ...) can be used to configure the `buffersink` filter to set the output format of the filter.  
   
-# Naming of PIDs  
+# Naming of PIDs
+
   
 For simple filter graphs with only one input and one output, the input PID is assigned the avfilter name `in` and the output PID is assigned the avfilter name `out`  
   
@@ -58,14 +61,16 @@ In this example:
   
 The name(s) of the final output of the avfilter graph cannot be configured in GPAC. You can however name intermediate output(s) in a complex filter chain as usual.  
   
-# Filter graph commands  
+# Filter graph commands
+
   
 The filter handles option updates as commands passed to the AV filter graph. The syntax expected in the option name is:  
 * com_name=value: sends command `com_name` with value `value` to all filters  
 * name#com_name=value: sends command `com_name` with value `value` to filter named `name`  
   
 
-# Options    
+# Options  
+
   
 <a id="f">__f__</a> (str):     filter or filter chain description  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format of output. If not set, let AVFilter decide  

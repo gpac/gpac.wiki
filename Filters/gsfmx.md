@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » GSF Multiplexer
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# GSF Multiplexer  
+# GSF Multiplexer
+
   
 Register name used to load filter: __gsfmx__  
 This filter may be automatically loaded during graph resolution.  
@@ -12,7 +13,8 @@ It serializes the stream states (config/reconfig/info update/remove/eos) and pac
 The default behavior does not insert sequence numbers. When running over general protocols not ensuring packet order, this should be inserted.  
 The serializer sends tune-in packets (global and per PID) at the requested carousel rate - if 0, no carousel. These packets are marked as redundant so that they can be discarded by output filters if needed.  
   
-# Encryption  
+# Encryption
+
   
 The stream format can be encrypted in AES 128 CBC mode. For all packets, the packet header (header, size, frame size/block offset and optional seq num) are in the clear and the following bytes until the last byte of the last multiple of block size (16) fitting in the payload are encrypted.  
 For data packets, each fragment is encrypted individually to avoid error propagation in case of losses.  
@@ -20,7 +22,8 @@ For other packets, the entire packet is encrypted before fragmentation (fragment
 For header/tunein packets, the first 25 bytes after the header are in the clear (signature,version,IV and pattern).  
 The [IV](#IV) is constant to avoid packet overhead, randomly generated if not set and sent in the initial stream header. Pattern mode can be used (cf CENC cbcs) to encrypt K block and leave N blocks in the clear.  
   
-# Filtering properties  
+# Filtering properties
+
   
 The header/tunein packet may get quite big when all PID properties are kept. In order to help reduce its size, the [minp](#minp) option can be used: this will remove all built-in properties marked as droppable (cf property help) as well as all non built-in properties.  
 The [skp](#skp) option may also be used to specify which property to drop:  
@@ -31,7 +34,8 @@ skp="4CC1,Name2
   
 This will remove properties of type `4CC1` and properties (built-in or not) of name `Name2`.  
   
-# File mode  
+# File mode
+
   
 By default the filter only accepts framed media streams as input PID, not files. This can be changed by explicitly loading the filter with [ext](#ext) or [dst](#dst) set.  
 Example
@@ -58,7 +62,8 @@ gpac -i source.mp4 gsfmx:dst=manifest.mpd:mixed -o dump.gsf
 This will DASH the source, store the manifest file and the media streams with their packet properties in the GSF mux.  
   
 
-# Options    
+# Options  
+
   
 <a id="sigsn">__sigsn__</a> (bool, default: _false_): signal packet sequence number after header field and before size field. Sequence number is per PID, encoded on 16 bits. Header packet does not have a SN  
 <a id="sigdur">__sigdur__</a> (bool, default: _true_): signal duration  

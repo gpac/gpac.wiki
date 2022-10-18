@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » OpenSVC decoder
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# OpenSVC decoder  
+# OpenSVC decoder
+
   
 Register name used to load filter: __osvcdec__  
 This filter may be automatically loaded during graph resolution.  

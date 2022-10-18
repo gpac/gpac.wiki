@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » GPU texture uploader
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# GPU texture uploader  
+# GPU texture uploader
+
   
 Register name used to load filter: __glpush__  
 This is a JavaScript filter, not checked during graph resolution and needs explicit loading.  

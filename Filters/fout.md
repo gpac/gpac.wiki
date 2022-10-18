@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » File output
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# File output  
+# File output
+
   
 Register name used to load filter: __fout__  
 This filter may be automatically loaded during graph resolution.  
@@ -11,12 +12,14 @@ In regular mode, the filter only accept PID of type file. It will dump to file i
 If the output file name is `std` or `stdout`, writes to stdout.  
 The output file name can use gpac templating mechanism, see `gpac -h doc`.The filter watches the property `FileNumber` on incoming packets to create new files.  
   
-# Discard sink mode  
+# Discard sink mode
+
   
 When the destination is `null`, the filter is a sink dropping all input packets.  
 In this case it accepts ANY type of input PID, not just file ones.  
   
-# HTTP streaming recording  
+# HTTP streaming recording
+
   
 When recording a DASH or HLS session, the number of segments to keep per quality can be set using [max_cache_segs](#max_cache_segs).  
 - value `0`  keeps everything (default behaviour)  
@@ -31,7 +34,8 @@ gpac -i LIVE_MPD dashin:forward=file -o rec/$File$:max_cache_segs=3
 This will force keeping a maximum of 3 media segments while recording the DASH session.  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): location of destination file  
 <a id="append">__append__</a> (bool, default: _false_): open in append mode  

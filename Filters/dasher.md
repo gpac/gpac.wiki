@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » DASH and HLS segmenter
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# DASH and HLS segmenter  
+# DASH and HLS segmenter
+
   
 Register name used to load filter: __dasher__  
 This filter may be automatically loaded during graph resolution.  
@@ -157,7 +158,8 @@ This behavior can be changed to find the best SAP packet around a segment theore
 * `closest` mode: the segment will start at the closest SAP of the theoretical boundary  
 * `in` mode: the segment will start at or before the theoretical boundary  
 
-__Warning: These modes will introduce delay in the segmenter (typically buffering of one GOP) and should not be used for low-latency modes.__  
+__Warning: These modes will introduce delay in the segmenter (typically buffering of one GOP) and should not be used for low-latency modes.__
+
   
 The segmenter can also be configured to:  
 - completely ignore SAP when segmenting using [sap](#sap).  
@@ -234,7 +236,8 @@ The children of &lt;Stream&gt; are one or more &lt;Cue&gt; elements, with attrib
 * dts: long integer giving the decoding time stamp of a sample at which splitting shall happen  
 * cts: long integer giving the composition / presentation time stamp of a sample at which splitting shall happen  
 
-__Warning: Cues shall be listed in decoding order.__  
+__Warning: Cues shall be listed in decoding order.__
+
   
 If the `DashCue` property of a PID equals `inband`, the PID will be segmented according to the `CueStart` property of input packets.  
 This feature is typically combined with a list of files as input:  
@@ -338,7 +341,8 @@ The segmenter adds the following properties to the output PIDs:
 * LLHLS: identifies LLHLS is used; the multiplexer must send fragment size events back to the dasher, and set `LLHLSFragNum` on the first packet of each fragment  
   
 
-# Options    
+# Options  
+
   
 <a id="segdur">__segdur__</a> (frac, default: _0/0_): target segment duration in seconds. A value less than or equal to 0 defaults to 1.0 second  
 <a id="tpl">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  

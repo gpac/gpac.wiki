@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » UDP/TCP input
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# UDP/TCP input  
+# UDP/TCP input
+
   
 Register name used to load filter: __sockin__  
 This filter may be automatically loaded during graph resolution.  
@@ -22,7 +23,8 @@ When ports are specified in the URL and the default option separators are used (
 On OSX with VM packet replay you will need to force multicast routing, e.g. `route add -net 239.255.1.4/32 -interface vboxnet0`  
   
 
-# Options    
+# Options  
+
   
 <a id="src">__src__</a> (cstr): address of source content  
 <a id="block_size">__block_size__</a> (uint, default: _0x60000_): block size used to read socket  

@@ -1,7 +1,8 @@
 [**HOME**](Home) » [**Filters**](Filters) » HTTP Server
 <!-- automatically generated - do not edit, patch gpac/applications/gpac/gpac.c -->
 
-# HTTP Server  
+# HTTP Server
+
   
 Register name used to load filter: __httpout__  
 This filter may be automatically loaded during graph resolution.  
@@ -19,7 +20,8 @@ Single or multiple byte ranges are supported for both GET and PUT/POST methods, 
 - for PUT/POST, the received data is pushed to the target file according to the byte ranges specified in the client request.  
     
 
-__Warning: the partial PUT request is RFC2616 compliant but not compliant with RFC7230. PATCH method is not yet implemented in GPAC.__  
+__Warning: the partial PUT request is RFC2616 compliant but not compliant with RFC7230. PATCH method is not yet implemented in GPAC.__
+
   
     
 When a single read directory is specified, the server root `/` is the content of this directory.  
@@ -31,11 +33,13 @@ When disabled, a GET on a directory will fail.
 When enabled, a GET on a directory will return a simple HTML listing of the content inspired from Apache.  
     
 
-__Warning: the server is currently using blocking IOs for sockets and will likely not scale for many input clients.__  
+__Warning: the server is currently using blocking IOs for sockets and will likely not scale for many input clients.__
+
   
     
 
-# Simple HTTP server  
+# Simple HTTP server
+
   
 In this mode, the filter does not need any input connection and exposes all files in the directories given by [rdirs](#rdirs).  
 PUT and POST methods are only supported if a write directory is specified by [wdir](#wdir) option.  
@@ -61,7 +65,8 @@ gpac httpout:rdirs=outcoming:wdir=incoming:port=8080
 This sets up a read-write server running on [port](#port) 8080.  
     
 
-# HTTP server sink  
+# HTTP server sink
+
   
 In this mode, the filter will forward input PIDs to connected clients, trashing the data if no client is connected unless [hold](#hold) is specified.  
 The filter does not use any read directory in this mode.  
@@ -93,7 +98,8 @@ Once one complete input file is sent, it is no longer available for download unl
 This mode should not be used with multiple files muxers such as DASH or HLS.  
     
 
-# HTTP server file sink  
+# HTTP server file sink
+
   
 In this mode, the filter will write input PIDs to files in the first read directory specified, acting as a file output sink.  
 The filter uses a read directory in this mode, which must be writable.  
@@ -121,7 +127,8 @@ If [max_cache_segs](#max_cache_segs) value `N` is not 0, each incoming PID will 
 - unlimited otherwise (files stored locally, `N` is positive and no time-shift info)  
     
 
-# HTTP client sink  
+# HTTP client sink
+
   
 In this mode, the filter will upload input PIDs data to remote server using PUT (or POST if [post](#post) is set).  
 This mode must be explicitly activated using [hmode](#hmode).  
@@ -134,7 +141,8 @@ gpac -i SOURCE -o http://targethost:8080/live.mpd:gpac:hmode=push
 In this example, the filter will send PUT methods to the server running on [port](#port) 8080 at `targethost` location (IP address or name).  
     
 
-# HTTP server source  
+# HTTP server source
+
   
 In this mode, the server acts as a source rather than a sink. It declares incoming PUT or POST methods as output PIDs  
 This mode must be explicitly activated using [hmode](#hmode).  
@@ -147,14 +155,16 @@ gpac httpout:hmode=source vout aout
 In this example, the filter will try to play uploaded files through video and audio output.  
     
 
-# HTTPS server  
+# HTTPS server
+
   
 The server can run over TLS (https) for all the server modes. TLS is enabled by specifying [cert](#cert) and [pkey](#pkey) options.  
 Both certificate and key must be in PEM format.  
 The server currently only operates in either HTTPS or HTTP mode and cannot run both modes at the same time. You will need to use two httpout filters for this, one operating in HTTPS and one operating in HTTP.  
     
 
-# Multiple destinations on single server  
+# Multiple destinations on single server
+
   
 When running in server mode, multiple HTTP outputs with same URL/port may be used:  
 - the first loaded HTTP output filter with same URL/port will be reused  
@@ -170,7 +180,8 @@ This will:
 - reuse the HTTP server and regenerate the manifest (through `D2` and `sigfrag` option), using `live_rw.mpd` as manifest name  
   
 
-# Options    
+# Options  
+
   
 <a id="dst">__dst__</a> (cstr): location of destination resource  
 <a id="port">__port__</a> (uint, default: _0_): server port  
