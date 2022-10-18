@@ -1,6 +1,6 @@
-Undersatnding GPAC filters
-
 :toc:
+
+Undersatnding GPAC filters
 
 
 
