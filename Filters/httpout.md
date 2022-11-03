@@ -30,10 +30,6 @@ When disabled, a GET on a directory will fail.
 When enabled, a GET on a directory will return a simple HTML listing of the content inspired from Apache.  
     
 
-__Warning: the server is currently using blocking IOs for sockets and will likely not scale for many input clients.__  
-  
-    
-
 # Simple HTTP server  
   
 In this mode, the filter does not need any input connection and exposes all files in the directories given by [rdirs](#rdirs).  
@@ -168,7 +164,7 @@ This will:
 <a id="wdir">__wdir__</a> (str): directory to expose for write  
 <a id="cert">__cert__</a> (str): certificate file in PEM format to use for TLS mode  
 <a id="pkey">__pkey__</a> (str): private key file in PEM format to use for TLS mode  
-<a id="block_size">__block_size__</a> (uint, default: _100000_): block size used to read and write TCP socket  
+<a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read and write TCP socket  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
 <a id="close">__close__</a> (bool, default: _false_): close HTTP connection after each request  
 <a id="maxc">__maxc__</a> (uint, default: _100_): maximum number of connections, 0 is unlimited  
@@ -197,4 +193,6 @@ This will:
 <a id="max_client_errors">__max_client_errors__</a> (uint, default: _20_): force disconnection after specified number of consecutive errors from HTTTP 1.1 client (ignored in H/2 or when `close` is set)  
 <a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _5_): maximum number of segments cached per HAS quality (see filter help)  
 <a id="reopen">__reopen__</a> (bool, default: _false_): in server mode with no read dir, accept requests on files already over but with input pid not in end of stream  
+<a id="max_async_buf">__max_async_buf__</a> (uint, default: _100000_): maximum async buffer size in bytes when sharing output over multiple connection without file IO  
+<a id="blockio">__blockio__</a> (bool, default: _false_): use blocking IO in push or source mode or in server mode with no read dir  
   

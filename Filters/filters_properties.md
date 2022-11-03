@@ -816,6 +816,7 @@ udpu | sockin | sockout
 rtp | rtpin | rtpout  
 rtsp | rtpin | rtspout  
 rtspu | rtpin |  n/a  
+rtsph | rtpin |  n/a  
 satip | rtpin |  n/a  
 pipe | pin | pout  
 atsc | routein | routeout  

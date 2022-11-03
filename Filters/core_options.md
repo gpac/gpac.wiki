@@ -32,6 +32,7 @@
 <a id="startup-file">__-startup-file__</a> (string): startup file of compositor in GUI mode  
 <a id="docs-dir">__-docs-dir__</a> (string): default documents directoty (for GUI on iOS and Android)  
 <a id="last-dir">__-last-dir__</a> (string): last working directory (for GUI)  
+<a id="no-poll">__-no-poll__</a>: disable poll and use select for socket groups  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
@@ -41,8 +42,8 @@
 <a id="offline-cache">__-offline-cache__</a>: enable offline HTTP caching (no re-validation of existing resource in cache)  
 <a id="clean-cache">__-clean-cache__</a>: indicate if HTTP cache should be clean upon launch/exit  
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
-<a id="head-timeout">__-head-timeout__</a> (int, default: __5000__): set HTTP head request timeout in milliseconds  
-<a id="req-timeout">__-req-timeout__</a> (int, default: __20000__): set HTTP/RTSP request timeout in milliseconds  
+<a id="tcp-timeout">__-tcp-timeout__</a> (int, default: __5000__): time in milliseconds to wait for HTTP/RTSP connect before error  
+<a id="req-timeout">__-req-timeout__</a> (int, default: __10000__): time in milliseconds to wait on HTTP/RTSP request before error  
 <a id="no-timeout">__-no-timeout__</a>: ignore HTTP 1.1 timeout in keep-alive  
 <a id="broken-cert">__-broken-cert__</a>: enable accepting broken SSL certificates  
 <a id="user-agent">__-user-agent__</a>,__-ua__ (string): set user agent name for HTTP/RTSP  

@@ -11,6 +11,8 @@ Only aggregated control is supported for PLAY and PAUSE, PAUSE/PLAY on single st
 The server only runs on TCP, and handles request in sequence: it will not probe for commands until previous response is sent.  
 The server supports both RTP over UDP delivery and RTP interleaved over RTSP delivery.  
   
+# Sink mode  
+  
 The filter can work as a simple output filter by specifying the [dst](#dst) option:  
 Example
 ```
@@ -18,6 +20,8 @@ gpac -i source -o rtsp://myip/sessionname
 gpac -i source -o rtsp://myip/sessionname
 ```  
 In this mode, only one session is possible. It is possible to [loop](#loop) the input source(s).  
+  
+# Server mode  
   
 The filter can work as a regular RTSP server by specifying the [mounts](#mounts) option to indicate paths of media file to be served:  
 Example
@@ -40,6 +44,11 @@ Consequently, only DESCRIBE methods are processed for such sessions, other metho
   
 The scheduling algorithm and RTP options are the same as the RTP output filter, see [gpac -h rtpout](rtpout)  
   
+# HTTP Tunnel  
+  
+The server mode supports handling RTSP over HTTP tunnel by default. This can be disabled using [htun](#htun).  
+The tunnel conforms to QT specification, and only HTTP 1.0 and 1.1 tunnels are supported.  
+  
 
 # Options    
   
@@ -61,7 +70,7 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 <a id="block_size">__block_size__</a> (uint, default: _10000_): block size used to read TCP socket  
 <a id="maxc">__maxc__</a> (uint, default: _100_): maximum number of connections  
 <a id="user_agent">__user_agent__</a> (str, default: _$GUA_): user agent string, by default solved from GPAC preferences  
-<a id="close">__close__</a> (bool, default: _true_): close RTSP connection after each request, except when RTP over RTSP is used  
+<a id="close">__close__</a> (bool, default: _false_): close RTSP connection after each request, except when RTP over RTSP is used  
 <a id="loop">__loop__</a> (bool, default: _true_): loop all streams in session (not always possible depending on source type)  
 <a id="dynurl">__dynurl__</a> (bool, default: _false_): allow dynamic service assembly  
 <a id="mcast">__mcast__</a> (enum, default: _off_): control multicast setup of a session  
@@ -69,4 +78,6 @@ The scheduling algorithm and RTP options are the same as the RTP output filter, 
 * on: clients can create multicast sessions  
 * mirror: clients can create a multicast session. Any later request to the same URL will use that multicast session  
   
+<a id="quit">__quit__</a> (bool, default: _false_): exit server once first session is over (for test purposes)  
+<a id="htun">__htun__</a> (bool, default: _true_): enable RTSP over HTTP tunnel  
   
