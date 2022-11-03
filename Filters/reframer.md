@@ -154,7 +154,7 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 <a id="saps">__saps__</a> (uintl, minmax: 0|1|2|3|4): list of SAP types (0,1,2,3,4) to forward, other packets are dropped (forwarding only sap 0 will break the decoding)  
   
 <a id="refs">__refs__</a> (bool, default: _false_): forward only frames used as reference frames, if indicated in the input stream  
-<a id="speed">__speed__</a> (dbl, default: _1.0_): speed for real-time regulation mode  
+<a id="speed">__speed__</a> (dbl, default: _0.0_): speed for real-time regulation mode, a value of 0 uses speed from play commands  
 <a id="raw">__raw__</a> (enum, default: _no_): force input AV streams to be in raw format  
 * no: do not force decoding of inputs  
 * av: force decoding of audio and video inputs  

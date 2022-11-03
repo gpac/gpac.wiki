@@ -12,6 +12,8 @@ If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID propert
 Otherwise, all properties are dumped.  
 _Note: specifying [xml](#xml), [analyze](#analyze), [fmt](#fmt) or using `-for-test` will force [full](#full) to true._  
   
+# Custom property duming  
+  
 The packet inspector can be configured to dump specific properties of packets using [fmt](#fmt).  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by `$TOKEN$` are printed. You may use '$', '@' or '%' for `TOKEN` separator. `TOKEN` can be:  
 * pn: packet (frame in framed mode) number  
@@ -69,6 +71,18 @@ An unrecognized keyword or missing property will resolve to an empty string.
   
 _Note: when dumping in interleaved mode, there is no guarantee that the packets will be dumped in their original sequence order since the inspector fetches one packet at a time on each PID._  
   
+# Note on playback  
+  
+Buffering can be enabled to check the input filter chain behaviour, e.g. check HAS adaptation logic.  
+The various buffering options control when packets are consumed. Buffering events are logged using `media@info` for state changes and `media@debug` for media filling events.  
+The [speed](#speed) option is only used to configure the filter chain but is ignored by the filter when consuming packets.  
+If real-time consumption is required, a reframer filter must be setup before the inspect filter.  
+Example
+```
+gpac -i SRC reframer:rt=on inspect:buffer=10000:rbuffer=1000:mbuffer=30000:speed=2
+```  
+This will play the session at 2x speed, using 30s of maximum buffering, consumming packets after 10s of media are ready and rebuffering if less than 1s of media.  
+  
 
 # Options    
   
@@ -102,7 +116,9 @@ _Note: when dumping in interleaved mode, there is no guarantee that the packets 
 <a id="crc">__crc__</a> (bool, default: _false_, updatable): dump crc of samples of subsamples (NALU or OBU) when analyzing  
 <a id="fftmcd">__fftmcd__</a> (bool, default: _false_, updatable): consider timecodes use ffmpeg-compatible signaling rather than QT compliant one  
 <a id="dtype">__dtype__</a> (bool, default: _false_, updatable): dump property type  
-<a id="buffer">__buffer__</a> (uint, default: _0_): set buffer in ms (mostly used for testing DASH algo)  
+<a id="buffer">__buffer__</a> (uint, default: _0_): set playback buffer in ms  
+<a id="mbuffer">__mbuffer__</a> (uint, default: _0_): set max buffer occupancy in ms. If less than buffer, use buffer  
+<a id="rbuffer">__rbuffer__</a> (uint, default: _0_, updatable): rebuffer trigger in ms. If 0 or more than buffer, disable rebuffering  
 <a id="test">__test__</a> (enum, default: _no_, updatable): skip predefined set of properties, used for test mode  
 * no: no properties skipped  
 * noprop: all properties/info changes on PID are skipped, only packets are dumped  
