@@ -536,7 +536,8 @@ It is possible to use a file to define options of a filter, by specifying the ta
 __Warning: Only local files are allowed.__  
   
 An option file is a simple text file containing one or more options or PID properties on one or more lines.  
-A line beginning with "//" is a comment and is ignored.  
+- A line beginning with "//" is a comment and is ignored (not configurable).  
+- A line beginning with ":" indicates an escaped option (the entire line is parsed as a single option).  
 Options in an option file may point to other option files, with a maximum redirection level of 5.  
 An option file declaration (`filter:myopts.txt`) follows the same inheritance rules as regular options.  
 Example

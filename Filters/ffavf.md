@@ -21,7 +21,19 @@ ffavf:f=showspectrum
 Unlike other FFMPEG bindings in GPAC, this filter does not parse other libavfilter options, you must specify them directly in the filter chain, and the [f](#f) option will have to be escaped.  
 Example
 ```
-ffavf::f=showspectrum=size=320x320 or ffavf::f=showspectrum=size=320x320::pfmt=rgb
+ffavf::f=showspectrum=size=320x320 or ffavf::f=showspectrum=size=320x320::pfmt=rgb  
+ffavf::f=anullsrc=channel_layout=5.1:sample_rate=48000
+```  
+  
+For complex filter graphs, it is possible to store options in a file (e.g. `opts.txt`):  
+Example
+```
+:f=anullsrc=channel_layout=5.1:sample_rate=48000
+```  
+And load arguments from file:  
+Example
+```
+ffavf:opts.txt aout
 ```  
   
 The filter will automatically create `buffer` and `buffersink` AV filters for data exchange between GPAC and libavfilter.  

@@ -188,6 +188,15 @@ Mux sources to MKV (for builds with FFMPEG support) - _see [filter](ffmx)_
 gpac -i source -o dst.mkv
 ```
 
+# Remultiplexing
+
+Reux sources to MP4 forcing bitstream reparsing (all syntaxes are equivalent)  
+```
+gpac -i source unframer -o dst.mp4
+MP4Box -add source:unframer -new dst.mp4
+```
+
+
 # Encoding
 
 Encode an MP3 to an AAC file at 100 kbps - _see [filter](ffenc)_  

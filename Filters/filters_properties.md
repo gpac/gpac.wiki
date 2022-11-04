@@ -246,6 +246,7 @@ Chroma | uint | D | Chroma format (see ISO/IEC 23001-8 / 23091-2) | CFMT
 ChromaLoc | uint | D | Chroma location (see ISO/IEC 23001-8 / 23091-2) | CLOC    
 ContentLightLevel | mem | D | Content light level, payload of clli box (see ISO/IEC 14496-12), can be set as a list of 2 integers in fragment declaration (e.g. "=max_cll,max_pic_avg_ll") | CLLI    
 MasterDisplayColour | mem | D | Master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
+ICC | mem | D | ICC profile (see ISO 15076-1 or ICC.1) | ICCP    
 SrcMagic | luint | D | Magic number to store in the track, only used by importers | PSMG    
 MuxIndex | luint | D | Target track index in destination file, stored by lowest value first (not set by demultiplexers) | TIDX    
 NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used by TS multiplexer output) | NTSL    
@@ -791,6 +792,7 @@ thd | rftruehd | writegen | audio/truehd
 truehd | rftruehd | writegen | audio/truehd   
 ffv1 | n/a | writegen | video/x-ffv1   
 y4m | rfrawvid | writegen | video/x-yuv4mpeg   
+dts | ffdmx | writegen | audio/dts   
 idx | vobsubdmx | n/a | text/vobsub   
 m3u | flist | n/a | application/x-gpac-playlist   
 pl | flist | n/a | application/x-gpac-playlist   
