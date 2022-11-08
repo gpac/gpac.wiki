@@ -210,6 +210,7 @@ Representation | str | D | ID of DASH representation | DRID
 ASID | uint | D | ID of parent DASH AS | DAID    
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by multiplexer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
+SegSync | bool | D | Indicate segment must be completely flushed before sending segment/fragment size events | DFSS    
 DashDur | frac | D | DASH target segment duration in seconds | DDUR    
 Role | strl | D | List of roles for this PID, where each role string can be a DASH role, a `URN:role-value` or any other string (this will throw a warning and use a custom URI for the role) | ROLE    
 PDesc | strl | D | List of descriptors for the DASH period containing this PID | PDES    

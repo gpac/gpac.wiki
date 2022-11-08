@@ -148,6 +148,10 @@ The segmenter can also be configured to:
 - completely ignore SAP when segmenting using [sap](#sap).  
 - ignore SAP on non-video streams when segmenting using [strict_sap](#strict_sap).  
   
+The segmenter will by default announce a new segment in the manifest(s) as soon as its size/offset is known or its name is known, but the segment (or part in LL-HLS) may still not be completely written/sent.  
+This may result in temporary mismatches between segment/part size currently received versus size as advertized in manifest.  
+If the target destination cannot support this, use [seg_sync](#seg_sync) to update manifest(s) only once segments/parts are completely flushed; this will however slightly increase the latency of manifest updates.  
+  
 ## Dynamic (real-time live) Mode  
 The dasher does not perform real-time regulation by default.  
 For regular segmentation, you should enable segment regulation [sreg](#sreg) if your sources are not real-time.  
@@ -307,6 +311,7 @@ The segmenter adds the following properties to the output PIDs:
 * DashMode: identifies VoD (single file with global index) or regular DASH mode used by segmenter  
 * DashDur: identifies target DASH segment duration - this can be used to estimate the SIDX size for example  
 * LLHLS: identifies LLHLS is used; the multiplexer must send fragment size events back to the dasher, and set `LLHLSFragNum` on the first packet of each fragment  
+* SegSync: indicates that fragments/segments must be completely flushed before sending back size events  
   
 
 # Options    
@@ -449,6 +454,7 @@ The segmenter adds the following properties to the output PIDs:
 * mas: use absolute URL only in master playlist  
 * both: use absolute URL everywhere  
   
+<a id="seg_sync">__seg_sync__</a> (bool, default: _false_): force waiting for last packet of fragment/segment to be written before announcing segment in DASH/HLS playlist  
 <a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  
