@@ -75,4 +75,5 @@ If multiple [views](#views) are generated, they are assigned the names `videoN_v
 <a id="disparity">__disparity__</a> (uint, default: _20_): disparity in pixels between left-most and right-most views  
 <a id="views">__views__</a> (uint, default: _1_): number of views  
 <a id="rates">__rates__</a> (strl): number of target bitrates to assign, one per size  
+<a id="logt">__logt__</a> (bool): log frame time to console  
   

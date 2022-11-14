@@ -176,7 +176,7 @@ This will:
 * push: run in client mode using PUT or POST  
 * source: use server as source filter on incoming PUT/POST  
   
-<a id="timeout">__timeout__</a> (uint, default: _30_): timeout in seconds for persistent connections (0 disable timeout)  
+<a id="timeout">__timeout__</a> (uint, default: _5_): timeout in seconds for persistent connections (0 disable timeout)  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="quit">__quit__</a> (bool, default: _false_): exit server once all input PIDs are done and client disconnects (for test purposes)  

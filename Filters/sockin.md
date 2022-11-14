@@ -37,4 +37,6 @@ On OSX with VM packet replay you will need to force multicast routing, e.g. `rou
 <a id="timeout">__timeout__</a> (uint, default: _10000_): set timeout in ms for UDP socket(s), 0 to disable timeout  
 <a id="reorder_pck">__reorder_pck__</a> (uint, default: _100_): number of packets delay for RTP reordering (M2TS over RTP)   
 <a id="reorder_delay">__reorder_delay__</a> (uint, default: _10_): number of ms delay for RTP reordering (M2TS over RTP)  
+<a id="ssm">__ssm__</a> (strl): list of IP to include for source-specific multicast  
+<a id="ssmx">__ssmx__</a> (strl): list of IP to exclude for source-specific multicast  
   

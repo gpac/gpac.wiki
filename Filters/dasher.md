@@ -164,6 +164,9 @@ For low latency segmentation with fMP4, you will need to specify the following o
 * cdur: set the fMP4 fragment duration  
 * asto: set the availability time offset for DASH. This value should be equal or slightly greater than segment duration minus cdur  
 * llhls: enable low latency for HLS  
+  
+_Note: [llhls](#llhls) will force CMAF to `cmfc` if [cmaf](#cmaf) is not set._  
+  
 If your sources are not real-time, insert a reframer filter with real-time regulation  
 Example
 ```

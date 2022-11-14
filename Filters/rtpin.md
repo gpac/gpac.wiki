@@ -49,4 +49,6 @@ The filter will use RTSP over HTTP tunnel if server port is 80 or 8080 or if pro
   
 <a id="rtcpsync">__rtcpsync__</a> (bool, default: _true_): use RTCP to adjust synchronization  
 <a id="forceagg">__forceagg__</a> (bool, default: _false_): force RTSP control aggregation (patch for buggy servers)  
+<a id="ssm">__ssm__</a> (strl): list of IP to include for source-specific multicast  
+<a id="ssmx">__ssmx__</a> (strl): list of IP to exclude for source-specific multicast  
   

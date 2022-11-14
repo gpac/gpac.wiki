@@ -503,6 +503,7 @@ ffv1 | FFMPEG Video Codec 1
 dvbs | DVB Subtitles    
 dvbs | DVB-TeleText    
 div3 | MS-MPEG4 V3    
+caf | Apple Lossless Audio    
 
 # Audio channel layout code points (ISO/IEC 23091-3)  
   
