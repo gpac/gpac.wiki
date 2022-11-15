@@ -239,6 +239,7 @@ DFVariantName | strl | D | Value of variant playlist name in forward mode | DHLN
 DFPStart | luint | D | Value of active period start time in forward mode | DPST    
 HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS full segment encryption creation, Key URI otherwise ( decoding and sample-AES) | HLSK    
 HLSIV | mem |  | Init Vector for HLS decode | HLSI    
+CKUrl | str |  | URL for ClearKey licence server | CCKU    
 ColorPrimaries | cprm | D | Color primaries | CPRM    
 ColorTransfer | ctfc | D | Color transfer characteristics | CTRC    
 ColorMatrix | cmxc | D | Color matrix coefficient | CMXC    
@@ -276,7 +277,7 @@ InitalPose | v3di | D | Initial pose for 360 video, in degrees expressed as 16.1
 CMPad | uint | D | Number of pixels to pad from edge of each face in cube map | PCMP    
 EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y is bottom, z is left and w is right) | PEQC    
 SceneNode | bool |  | PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
-OrigCryptoScheme | uint |  | Original crypto scheme on a decrypted PID | POCS    
+OrigCryptoScheme | 4cc |  | Original crypto scheme on a decrypted PID | POCS    
 TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 IsManifest | bool | D | PID is a HAS manifest | PHSM    
 Sparse | bool | D | PID has potentially empty times between packets | PSPA    
