@@ -30,4 +30,5 @@ If [clock](#clock) is set, the filter will report system time (in us) and corres
 <a id="adelay">__adelay__</a> (frac, default: _0_, updatable): set audio delay in sec  
 <a id="buffer_done">__buffer_done__</a> (bool): buffer done indication (readonly, for user app)  
 <a id="rebuffer">__rebuffer__</a> (luint): system time in us at which last rebuffer started, 0 if not rebuffering (readonly, for user app)  
+<a id="media_offset">__media_offset__</a> (dbl, default: _0_): media offset (substract this value to CTS to get media time - readonly)  
   

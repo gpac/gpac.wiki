@@ -25,6 +25,17 @@ When a single read directory is specified, the server root `/` is the content of
 When multiple read directories are specified, the server root `/` contains the list of the mount points with their directory names.  
 When a write directory is specified, the upload resource name identifies a file in this directory (the write directory name is not present in the URL).  
     
+A directory rule file (cf `gpac -h creds`) can be specified in [rdirs](#rdirs) but NOT in [wdir](#wdir). When rules are used:  
+- if a directory has a `name` rule, it will be used in the URL  
+- otherwise, the directory is directly available under server root `/`  
+- read and write access rights are checked  
+Example
+```
+[foodir]  
+name=bar
+```  
+Content `RES` of this directory is exposed as `http://SERVER/bar/RES`.  
+    
 Listing can be enabled on server using [dlist](#dlist).  
 When disabled, a GET on a directory will fail.  
 When enabled, a GET on a directory will return a simple HTML listing of the content inspired from Apache.  

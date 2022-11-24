@@ -49,6 +49,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="buffer_done">__buffer_done__</a> (bool): buffer done indication (readonly)  
 <a id="rebuffer">__rebuffer__</a> (luint): system time in us at which last rebuffer started, 0 if not rebuffering (readonly)  
 <a id="vjs">__vjs__</a> (bool, default: _true_): use default JS script for vout control  
+<a id="media_offset">__media_offset__</a> (dbl, default: _0_): media offset (substract this value to CTS to get media time - readonly)  
 <a id="vflip">__vflip__</a> (enum, default: _no_, updatable): flip video (GL only)  
 * no: no flipping  
 * v: vertical flip  

@@ -61,6 +61,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * cfg: print the GPAC configuration help  
 * prompt: print the GPAC prompt help when running in interactive mode (see [-k](gpac_general/#k) )  
 * modules: print available modules  
+* creds: print credential help  
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  
 * codecs: print the supported builtin codecs - use `-hx` to include unmapped codecs (ffmpeg, ...)  
@@ -91,6 +92,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 <a id="wfx">__-wfx__</a>:      write all filter options and all meta filter arguments in the config file unless already set (_large config file !_)  
 <a id="xopt">__-xopt__</a>:    unrecognized options and filters declaration following this option are ignored - used to pass arguments to GUI  
   
+<a id="creds">__-creds__</a> (string): setup credentials as used by servers  
   
     
 The following libgpac core options allow customizing the filter session:  
@@ -173,3 +175,59 @@ The command `gpac plist f1 f2 f3` expands to `gpac aout vout flist:srcs="f1,f2,f
 Alias documentation can be set using `gpac -aliasdoc="NAME VALUE"`, with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  
   
+# Credentials Setup
+
+# Credentials  
+  
+Some servers in GPAC can use user-based and group-based authentication.  
+The information is stored by default in the file `users.cfg` located in the GPAC profile directory.  
+The file can be overwritten using the [-users](core_options/#users) option.  
+  
+By default, this file does not exist until at least one user has been configured.  
+  
+The [creds](#creds) option allows inspecting or modifying the users and groups information. The syntax for the option value is:  
+* `show` or no value: prints the `users.cfg` file  
+* `reset`: deletes the `users.cfg` file (i.e. deletes all users and groups)  
+* `NAME`: show information of user `NAME`  
+* `+NAME`: adds user `NAME`  
+* `+NAME:I1=V1[,I2=V2]`: sets info `I1` with value `V1` to user `NAME`. the info name `password` resets password without prompt.  
+* `-NAME`: removes user `NAME`  
+* `_NAME`: force password change of user `NAME`  
+* `@NAME`: show information of group `NAME`  
+* `@+NAME[:u1[,u2]]`: adds group `NAME` if not existing and adds specified users to group  
+* `@-NAME:u1[,u2]`: removes specified users from group `NAME`  
+* `@-NAME`: removes group `NAME`  
+  
+By default all added users are members of the group `users`.  
+Passwords are not stored, only a hash is stored.  
+  
+Servers using authentication rules can use a configuration file instead of a directory name.  
+This configuration file is organized in sections, each section name descibing a directory.  
+Example
+```
+[somedir]  
+ru=foo  
+rg=bar
+```  
+  
+The following keys are defined per directory, but may be ignored by the server depending on its operation mode:  
+* ru: comma-separated list of user names with read access to the directory  
+* rg: comma-separated list of group names with read access to the directory  
+* wu: comma-separated list of user names with write access to the directory  
+* wg: comma-separated list of group names with write access to the directory  
+* mcast: comma-separated list of user names with multicast creation rights (RTSP server only)  
+* filters: comma-separated list of filter names for which the directory is valid. If not found or `all`, applies to all filters  
+  
+Rights can be configured on sub-directories by adding sections for the desired directories.  
+Example
+```
+[d1]  
+rg=bar  
+[d1/d2]  
+ru=foo
+```  
+With this configuration:  
+- the directory `d1` will be readable by all members of group `bar`  
+- the directory `d1/d2` will be readable by user `foo` only  
+  
+Servers in GPAC currently only support the `Basic` HTTP authentication scheme, and should preferably be run over TLS.  

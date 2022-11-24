@@ -33,6 +33,7 @@
 <a id="docs-dir">__-docs-dir__</a> (string): default documents directoty (for GUI on iOS and Android)  
 <a id="last-dir">__-last-dir__</a> (string): last working directory (for GUI)  
 <a id="no-poll">__-no-poll__</a>: disable poll and use select for socket groups  
+<a id="no-tls-rcfg">__-no-tls-rcfg__</a>: disble automatic TCP to TLS reconfiguration  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
