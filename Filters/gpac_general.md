@@ -198,7 +198,7 @@ The [creds](#creds) option allows inspecting or modifying the users and groups i
 * `@-NAME`: removes group `NAME`  
   
 By default all added users are members of the group `users`.  
-Passwords are not stored, only a hash is stored.  
+Passwords are not stored, only a SHA256 hash is stored.  
   
 Servers using authentication rules can use a configuration file instead of a directory name.  
 This configuration file is organized in sections, each section name descibing a directory.  
