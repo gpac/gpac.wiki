@@ -175,9 +175,8 @@ The command `gpac plist f1 f2 f3` expands to `gpac aout vout flist:srcs="f1,f2,f
 Alias documentation can be set using `gpac -aliasdoc="NAME VALUE"`, with `NAME` the alias name and `VALUE` the documentation.  
 Alias documentation will then appear in gpac help.  
   
-# Credentials Setup
 
-# Credentials  
+# User Credentials  
   
 Some servers in GPAC can use user-based and group-based authentication.  
 The information is stored by default in the file `users.cfg` located in the GPAC profile directory.  
