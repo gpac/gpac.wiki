@@ -66,7 +66,7 @@ __stype__ (string):            `S` force sample description type to given code p
 __tkhd__ (int):                `S` set track header flags has hex integer or as comma-separated list of `enable`, `movie`, `preview`, `size_ar` keywords (use `tkhd+=FLAGS` to add and `tkhd-=FLAGS` to remove)  
 __disable__:                   `S` disable imported track(s), use `disable=no` to force enabling a disabled track  
 __group__ (int):               `S` add the track as part of the G alternate group. If G is 0, the first available GroupID will be picked  
-__fps__ (string):              same as [-fps](#fps)  
+__fps__ (string):              `S` same as [-fps](#fps)  
 __rap__:                       `DS` import only RAP samples  
 __refs__:                      `DS` import only reference pictures  
 __trailing__:                  keep trailing 0-bytes in AVC/HEVC samples  
@@ -232,6 +232,6 @@ _Note: Data referencing may fail on some files because it requires the framed da
 <a id="psx">__-psx__</a>:      non-backward compatible signaling of AAC-PS  
 <a id="ovsbr">__-ovsbr__</a>:  oversample SBR import (SBR AAC, PS AAC and oversampled SBR cannot be detected at import time)  
 <a id="fps">__-fps__</a> (string): force frame rate for video and SUB subtitles import to the given value, expressed as a number, as `TS-inc` or `TS/inc`.    
-_Note: For raw H263 import, default FPS is `15`, otherwise `25`. This is ignored for ISOBMFF import, use `:rescale` option for that_  
+_Note: For raw H263 import, default FPS is `15`, otherwise `25`. This is accepted for ISOBMFF import but `:rescale` option should be preferred_  
 <a id="mpeg4">__-mpeg4__</a>:  force MPEG-4 sample descriptions when possible. For AAC, forces MPEG-4 AAC signaling even if MPEG-2  
 <a id="agg">__-agg__</a> (int): aggregate N audio frames in 1 sample (3GP media only, maximum value is 15)  

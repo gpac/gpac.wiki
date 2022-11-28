@@ -381,7 +381,7 @@ The segmenter adds the following properties to the output PIDs:
   
 <a id="pssh">__pssh__</a> (enum, default: _v_): storage mode for PSSH box  
 * f: stores in movie fragment only  
-* v: stores in movie only  
+* v: stores in movie only, or movie and fragments if key roll is detected  
 * m: stores in mpd only  
 * mf: stores in mpd and movie fragment  
 * mv: stores in mpd and movie  
@@ -470,4 +470,9 @@ The segmenter adds the following properties to the output PIDs:
 <a id="force_init">__force_init__</a> (bool, default: _false_): force init segment creation in bitstream switching mode  
 <a id="keep_src">__keep_src__</a> (bool, default: _false_): keep source URLs in manifest generation mode  
 <a id="gxns">__gxns__</a> (bool, default: _false_): insert some gpac extensions in manifest (for now, only tfdt of first segment)  
+<a id="dkid">__dkid__</a> (enum, default: _auto_): control injection of default KID in MPD  
+* off: default KID not injected  
+* on: default KID always injected  
+* auto: default KID only injected if no key roll is detected (as per DASH-IF guidelines)  
+  
   

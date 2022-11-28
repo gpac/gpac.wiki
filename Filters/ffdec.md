@@ -30,5 +30,6 @@ This will map an ISOBMFF track declared with coding type `BKV1` to binkvideo.
 # Options    
   
 <a id="ffcmap">__ffcmap__</a> (strl): codec map  
+<a id="c">__c__</a> (str):     codec name (GPAC or ffmpeg), only used to query possible arguments - updated to ffmpeg codec name after initialization  
 <a id="*">__*__</a> (str):     any possible options defined for AVCodecContext and sub-classes. See `gpac -hx ffdec` and `gpac -hx ffdec:*`  
   

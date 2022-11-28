@@ -161,6 +161,7 @@ Such packets are only injected when a whole in the timeline is detected.
 <a id="psshs">__psshs__</a> (enum, default: _moov_): set `pssh` boxes store mode  
 * moof: in first moof of each segments  
 * moov: in movie box  
+* both: in movie box and in first moof of each segment  
 * none: pssh is discarded  
   
 <a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  

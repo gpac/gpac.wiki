@@ -32,7 +32,7 @@ The [rld](#rld) option is usually needed for dynamic updates of rate control par
 
 # Options    
   
-<a id="c">__c__</a> (str):     codec identifier. Can be any supported GPAC codec name or ffmpeg codec name  
+<a id="c">__c__</a> (str):     codec identifier. Can be any supported GPAC codec name or ffmpeg codec name - updated to ffmpeg codec name after initialization  
 <a id="pfmt">__pfmt__</a> (pfmt, default: _none_): pixel format for input video. When not set, input format is used  
 <a id="fintra">__fintra__</a> (frac, default: _-1/1_): force intra / IDR frames at the given period in sec, e.g. `fintra=2` will force an intra every 2 seconds and `fintra=1001/1000` will force an intra every 30 frames on 30000/1001=29.97 fps video; ignored for audio  
 <a id="all_intra">__all_intra__</a> (bool, default: _false_, updatable): only produce intra frames  
