@@ -157,11 +157,14 @@ When no link instructions are given (see below), the default linking strategy us
 Each PID is checked for possible connection to all defined filters, in their declaration order.  
 For each filter `DST` accepting a connection from the PID, directly or with intermediate filters:  
 - if `DST` filter has link directives, use them to allow or reject PID connection.  
-- otherwise, if _complete mode_ is enabled, allow connection.  
+- otherwise, if _complete mode_ is enabled, allow connection..  
 - otherwise (_implicit mode_):  
  - if `DST` is not a sink and is the first matching filter with no link directive, allow connection.  
  - otherwise, if `DST` is not a sink and is not the first matching filter with no link directive, reject connection.  
  - otherwise (`DST` is a sink) and no previous connections to a non-sink filter, allow connection.  
+  
+In all linking modes, a filter can prevent being linked to a filter with no link directives by setting `RSID` option on the filter.  
+This is typically needed when dynamically inserting/removing filters in an existing session where some filters have no ID defined and are not desired for the inserted chain.  
   
 Example
 ```
@@ -572,16 +575,17 @@ This will dump first service in dump_10.ts, second service in dump_12.ts, etc...
   
 As seen previously, the following options may be set on any filter, but are not visible in individual filter help:  
 * FID: filter identifier  
-* SID: filter source(s)  
-* N: filter name  
-* FS: sub-session identifier  
-* TAG: filter tag  
-* clone: filter cloning flag  
-* nomux: enable/disable direct file copy  
-* gfreg: preferred filter registry names for link solving  
-* gfloc: following options are local to filter declaration (not inherited)  
-* gfopt: following options are not tracked  
-* gpac: argument separator for URLs  
+* SID: filter source(s) (string value)  
+* N=NAME: filter name (string value)  
+* FS: sub-session identifier (unsigned int value)  
+* RSID: require sourceID to be present on target filters (no value)  
+* TAG: filter tag (string value)  
+* clone: filter cloning flag (no value)  
+* nomux: enable/disable direct file copy (no value)  
+* gfreg: preferred filter registry names for link solving (string value)  
+* gfloc: following options are local to filter declaration, not inherited (no value)  
+* gfopt: following options are not tracked (no value)  
+* gpac: argument separator for URLs (no value)  
   
 # External filters  
   

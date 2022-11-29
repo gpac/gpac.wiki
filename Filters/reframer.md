@@ -161,7 +161,7 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 * a: force decoding of audio inputs  
 * v: force decoding of video inputs  
   
-<a id="frames">__frames__</a> (uintl): drop all except listed frames (first being 1)  
+<a id="frames">__frames__</a> (sintl): drop all except listed frames (first being 1). A negative value `-V` keeps only first frame every `V` frames  
 <a id="xs">__xs__</a> (strl):  extraction start time(s)  
 <a id="xe">__xe__</a> (strl):  extraction end time(s). If less values than start times, the last time interval extracted is an open range  
 <a id="xround">__xround__</a> (enum, default: _before_): adjust start time of extraction range to I-frame  

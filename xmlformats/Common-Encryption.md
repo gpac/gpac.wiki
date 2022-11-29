@@ -293,9 +293,38 @@ Adobe's Protection Scheme is supported in GPAC (dump/encrypt/decrypt) using the 
 In this example, `metadata` is a string used by the DRM client to retrieve decryption key
 
 # Playing an encrypted file with GPAC Player
+## GPAC DRM format
 
-GPAC Player can play protected files which use the GPAC SystemID, in which keys are carried unencrypted in a PSSH box :)
+GPAC Player can play protected files which use the GPAC SystemID. This system is mostly used for test purposes, as keys are carried encrypted with a fixed, public _system_ key.
+
+The SystemID and _system_ key are _0x6770616363656E6364726D746F6F6C31_.
+
+The PSSH version is used as follows:
+- version 0 (no KID) indicates that inband keys are used (key rolling)
+- version 1 identifies regular keys.
+
+_Note: a version 1 with a single KID set to GPAC SystemID is equivalent to a version 0._
+
+The specific DRM info (following KIDs + 32 bits private_data_len) is structured as:
+
+- 8 bit field indicating a length `N` followed by `N` bytes of clear data `D`. This may be omitted.
+  - if the first 6 bytes of `D` equal `master`, this indicates a master key - only the first KID/KEY value is used
+  - if the first 4 bytes of `D` equal `leaf`, this indicates a leaf key - only the first KID/KEY value is used
+  - if `N=0` or field is absent, this indicates a leaf key if a master key is in place, or regular keys otherwise. If inband keys are used or key is a leaf key, only the first KID/KEY value is used.
+
+- encrypted keys (nbKIDs * 16 bytes)
+	- a leaf key is encrypted in CBC using master key
+	- an inband key is encrypted in CBC using _system_ key
+	- all other keys are encrypted in CTR mode with an IV value of 1
+
+- the remainder of the data is ignored
+
+
+## ClearKey
+GPAC can fetch keys from ClearKey server as announced in the DASH manifest
+
+## Custom formats
 
 If you want to play with the sample decryption module to add your own CENC system, have a look at [gpac/src/filters/decrypt\_cenc\_isma.c](https://github.com/gpac/gpac/blob/master/src/filters/decrypt_cenc_isma.c).
 
-
+You don't need to modify the encryptor, only inject the data you need in the DRM configuration.
