@@ -102,8 +102,7 @@ The arguments are, in order:
  - **`<PATH_TO_VCVARSALL>`**: path to the "Developer Command Prompt" init script. You can get this path by checking the destination of "Developer Command Prompt" shortcut in windows. Some possible values: 
    * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat"` for VS 2015
    * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat"` for VS 2017 Community
-   * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` should also work with VS 2017
-   * `"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat"` for VS 2022 Community
+   * `""C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat""` for VS 2022 Community
  - **`<PATH_TO_CYGWIN_BASH>`**: if the cygwin bash is in your PATH, you can remove this argument. 
 
 ## Copying dependencies
