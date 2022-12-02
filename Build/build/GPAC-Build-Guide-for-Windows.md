@@ -103,13 +103,14 @@ The arguments are, in order:
    * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat"` for VS 2015
    * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat"` for VS 2017 Community
    * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` should also work with VS 2017
+   * `"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat"` for VS 2022 Community
  - **`<PATH_TO_CYGWIN_BASH>`**: if the cygwin bash is in your PATH, you can remove this argument. 
 
 ## Copying dependencies
 
 To run this script properly, you will have to have the `wget` and `unzip` commands available in your `PATH`. 
 
-You can get them here: http://gnuwin32.sourceforge.net/packages.html. Just download them and put them in a location reachable from the `PATH`. 
+You can get wget from https://eternallybored.org/misc/wget/ and unzip from http://gnuwin32.sourceforge.net/packages.html. Just download them and put them in a location reachable from the `PATH`. 
 
 Then run: 
 
