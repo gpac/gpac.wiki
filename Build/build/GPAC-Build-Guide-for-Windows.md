@@ -31,7 +31,7 @@ It might be called something else depending on your version of Visual Studio. Th
 <a name="toolset"></a>
 You can adjust the parameters: 
  - `/p:Platform=x64`: Change to `/p:Platform=Win32` to get a 32 bits build
- - `/p:PlatformToolset=v140` and `/p:WindowsTargetPlatformVersion=8.1`: Change this depending on your Visual Studio version and the Windows SDK version you have installed. 
+ - `/p:PlatformToolset=v140` and `/p:WindowsTargetPlatformVersion=8.1`: Change this depending on your Visual Studio version and the Windows SDK version you have installed. (e.g.: `/p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0` for VS 2022 on Windows 10)
  
  You can find out what versions you have by opening the gpac.sln solution in Visual Studio, opening the property page of one the project, and checking the "Platform Toolset" and "Windows SDK Version" fields. 
 
@@ -77,41 +77,9 @@ Run:
 
 See the [remarks above to adjust the parameters](#toolset).
 
-## Building OpenHEVC
-
-The OpenHEVC build on Windows is a bit tricky. 
-
-The easiest way is to use Cygwin to handle the configure/make scripts but still use the Visual Studio compiler to generate native binaries. 
-
-There might be other ways (like using MinGW/MSYS2), but the way explained here seem to be working pretty well. You can get more details about OpenHEVC at https://github.com/OpenHEVC/openHEVC. 
-
-1. Install Cygwin
-
-Make sure to have at least these cygwin packages installed: `yasm, pkg-config, make`. 
-
-We'll assume that cygwin is installed in `C:\cygwin64`. If you installed it elsewhere, update the next steps accordingly. 
-
-2. From a windows command prompt (cmd), run: 
-
-```batch
-<GPAC_ROOT_DIR>\deps_windows > build_openhevc.bat x64 "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" "C:\cygwin64\bin\bash.exe"
-```
-
-The arguments are, in order: 
- - **`x86` or `x64`**: for 32 or 64 bits build
- - **`<PATH_TO_VCVARSALL>`**: path to the "Developer Command Prompt" init script. You can get this path by checking the destination of "Developer Command Prompt" shortcut in windows. Some possible values: 
-   * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat"` for VS 2015
-   * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat"` for VS 2017 Community
-   * `"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat"` for VS 2022 Community
- - **`<PATH_TO_CYGWIN_BASH>`**: if the cygwin bash is in your PATH, you can remove this argument. 
-
 ## Copying dependencies
 
-To run this script properly, you will have to have the `wget` and `unzip` commands available in your `PATH`. 
-
-You can get wget from https://eternallybored.org/misc/wget/ and unzip from http://gnuwin32.sourceforge.net/packages.html. Just download them and put them in a location reachable from the `PATH`. 
-
-Then run: 
+Simply run: 
 
 ```batch
 <GPAC_ROOT_DIR>\deps_windows > CopyLibs2Public.bat all
@@ -127,7 +95,7 @@ Now that all dependencies have been set up, we can be build GPAC proper by simpl
 
 See the [previous remarks about how to adjust the toolset options](#toolset).
 
-Of course you can also open the `gpac.sln` solution in the Visual Studio GUI and build/debug from there. 
+Of course you can also open the `gpac.sln` solution in the Visual Studio GUI and build/debug from there. In Visual Studio you can use right-click on the gpac solution > "Retarget Solution" to adjust the SDK and toolset parameters according to your system. 
 
 The binaries will be in 
 ```batch
