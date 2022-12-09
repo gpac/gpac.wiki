@@ -82,6 +82,7 @@
 [[AVI multiplexer (avimx)|avimx]]  
 [[Audio output (aout)|aout]]  
 [[M4V writer (ufm4v)|ufm4v]]  
+[[VC1 writer (ufvc1)|ufvc1]]  
 [[Audio resampler (resample)|resample]]  
 [[Video output (vout)|vout]]  
 [[Video crop (vcrop)|vcrop]]  

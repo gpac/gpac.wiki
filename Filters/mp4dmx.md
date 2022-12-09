@@ -17,8 +17,9 @@ The filter can use fragment identifiers of source to select a single track for p
  * #pict: only use the first picture track  
  * #text: only use the first text track  
  * #trackID=VAL: only use the track with given ID  
- * #ID=VAL: only use the track with given ID  
- * #VAL: only use the track with given ID  
+ * #itemID=VAL: only use the item with given ID  
+ * #ID=VAL: only use the track/item with given ID  
+ * #VAL: only use the track/item with given ID  
   
 # Scalable Tracks  
   

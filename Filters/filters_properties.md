@@ -789,6 +789,7 @@ theo | n/a | writegen | video/x-theora
 vorb | n/a | writegen | audio/x-vorbis   
 flac | rfflac | writegen | audio/flac   
 mhas | rfmhas | writegen | audio/mpegh   
+vc1 | ffdmx | writegen | video/vc1   
 mlp | rftruehd | writegen | audio/truehd   
 thd | rftruehd | writegen | audio/truehd   
 truehd | rftruehd | writegen | audio/truehd   
