@@ -37,8 +37,6 @@ Example
 gpac -i MANIFEST_URL dashin:forward=file -o route://225.0.0.1:8000/
 ```  
   
-_Note: This mode used to be trigger by [filemode](#filemode) option, still recognized._  
-  
 If the source has dependent media streams (scalability) and all qualities and initialization segments need to be forwarded, add [split_as](#split_as).  
   
 # Segment bound modes  

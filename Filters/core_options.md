@@ -81,6 +81,9 @@
 <a id="blacklist">__-blacklist__</a> (string): blacklist the filters listed in the given string (comma-separated list). If first character is '-', this is a whitelist, i.e. only filters listed in the given string will be allowed  
 <a id="no-graph-cache">__-no-graph-cache__</a>: disable internal caching of filter graph connections. If disabled, the graph will be recomputed at each link resolution (lower memory usage but slower)  
 <a id="no-reservoir">__-no-reservoir__</a>: disable memory recycling for packets and properties. This uses much less memory but stresses the system memory allocator much more  
+<a id="buffer-gen">__-buffer-gen__</a> (int, default: __1000__): default buffer size in microseconds for non-decoder input pids  
+<a id="buffer-dec">__-buffer-dec__</a> (int, default: __1000000__): default buffer size in microseconds for decoder input pids  
+<a id="buffer-units">__-buffer-units__</a> (int, default: __1__): default buffer size in frames when timing not available  
 <a id="switch-vres">__-switch-vres__</a>: select smallest video resolution larger than scene size, otherwise use current video resolution  
 <a id="hwvmem">__-hwvmem__</a> (Enum, default: __auto__): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed  
 * always: always on hardware  

@@ -580,12 +580,23 @@ As seen previously, the following options may be set on any filter, but are not 
 * FS: sub-session identifier (unsigned int value)  
 * RSID: require sourceID to be present on target filters (no value)  
 * TAG: filter tag (string value)  
+* FBT: buffer time in microseconds (unsigned int value)  
+* FBU: buffer units for output pids (unsigned int value)  
 * clone: filter cloning flag (no value)  
 * nomux: enable/disable direct file copy (no value)  
 * gfreg: preferred filter registry names for link solving (string value)  
 * gfloc: following options are local to filter declaration, not inherited (no value)  
 * gfopt: following options are not tracked (no value)  
 * gpac: argument separator for URLs (no value)  
+  
+The buffer control options (`FBT` and `FBU`) are used to change the default buffering size of output pids of a filter.  
+If another filter sends buffer requirement messages, these options will be ignored.  
+These options can be set:  
+* per filter instance: `fA reframer:FBU=2`  
+* globally for the run: `--reframer@FBU=2`  
+* in the GPAC config file in a per-filter section: `[filter@reframer]FBU=2`  
+  
+The default values are defined by the session default parameters `-buffer-gen` and `buffer-units`.  
   
 # External filters  
   
