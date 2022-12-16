@@ -23,4 +23,5 @@ The filter handles both files and GF_FileIO objects as input URL.
 <a id="range">__range__</a> (lfrac, default: _0-0_): byte range  
 <a id="ext">__ext__</a> (cstr): override file extension  
 <a id="mime">__mime__</a> (cstr): set file mime type  
+<a id="pck">__pck__</a> (mem): data to use instead of file  
   

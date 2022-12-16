@@ -12,4 +12,5 @@ This filter demultiplexes AVI files to produce media PIDs and frames.
   
 <a id="fps">__fps__</a> (frac, default: _1/0_): import frame rate, default is AVI one  
 <a id="importer">__importer__</a> (bool, default: _false_): compatibility with old importer, displays import results  
+<a id="noreframe">__noreframe__</a> (bool, default: _false_): skip media reframer  
   

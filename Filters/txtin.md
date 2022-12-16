@@ -54,6 +54,19 @@ gpac -i test.ttml --ttml_zero=T10:00:00 [...]
 MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 ```  
   
+# Simple Text Support  
+  
+The text loader can convert input files in simple text streams of a single packet, by forcing the codec type on the input:EX gpac -i test.txt:#CodecID=stxt  [...]  
+Example
+```
+gpac fin:pck="Text Data":#CodecID=stxt  [...]
+```  
+  
+The content of the source file will be the payload of the text sample. The [stxtmod](#stxtmod) option allows specifying WebVTT, TX3G or simple text mode for output format.  
+In this mode, the [stxtdur](#stxtdur) option is used to control the duration of the generated subtitle:  
+- a positive value always forces the duration  
+- a negative value forces the duration if input packet duration is not known  
+  
 
 # Options    
   
@@ -75,4 +88,9 @@ MP4Box -add test.ttml --ttml_zero=10:00:00 [...]
 <a id="ttml_embed">__ttml_embed__</a> (bool, default: _false_): force embedding TTML resources  
 <a id="ttml_zero">__ttml_zero__</a> (str): set subtitle zero time for TTML  
 <a id="no_empty">__no_empty__</a> (bool, default: _false_): do not send empty samples  
+<a id="stxtdur">__stxtdur__</a> (frac, default: _1_): duration for simple text  
+<a id="stxtmod">__stxtmod__</a> (enum, default: _none_): simple text stream mode- none: declares output PID as simple text stream  
+* tx3g: declares output PID as TX3G/Apple stream  
+* vtt: declares output PID as WebVTT stream  
+  
   

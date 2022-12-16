@@ -45,6 +45,7 @@ The pixel format of the dumped frame is always RGB in OpenGL and matches the vid
 <a id="rbuffer">__rbuffer__</a> (uint, default: _0_, updatable): rebuffer trigger in ms. If 0 or more than buffer, disable rebuffering  
 <a id="dumpframes">__dumpframes__</a> (uintl): ordered list of frames to dump, 1 being first frame. Special value `0` means dump all frames  
 <a id="out">__out__</a> (str, default: _dump_): radical of dump frame filenames. If no extension provided, frames are exported as `$OUT_%d.PFMT`  
+<a id="async">__async__</a> (bool, default: _true_): sync video to audio output if any  
 <a id="owsize">__owsize__</a> (v2di): output window size (readonly)  
 <a id="buffer_done">__buffer_done__</a> (bool): buffer done indication (readonly)  
 <a id="rebuffer">__rebuffer__</a> (luint): system time in us at which last rebuffer started, 0 if not rebuffering (readonly)  

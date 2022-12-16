@@ -23,7 +23,7 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 <a id="dst">__dst__</a> (cstr): location of destination file or remote URL  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. A negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If negative and start is 0, start is set to -1  
-<a id="interleave">__interleave__</a> (bool, default: _true_): write frame in interleave mode  
+<a id="ileave">__ileave__</a> (frac, default: _1_): interleave window duration in second, a value of 0 disable interleaving  
 <a id="nodisc">__nodisc__</a> (bool, default: _false_): ignore stream configuration changes while multiplexing, may result in broken streams  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="ffiles">__ffiles__</a> (bool, default: _false_): force complete files to be created for each segment in DASH modes  
