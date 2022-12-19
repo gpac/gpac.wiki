@@ -581,7 +581,8 @@ As seen previously, the following options may be set on any filter, but are not 
 * RSID: require sourceID to be present on target filters (no value)  
 * TAG: filter tag (string value)  
 * FBT: buffer time in microseconds (unsigned int value)  
-* FBU: buffer units for output pids (unsigned int value)  
+* FBU: buffer units (unsigned int value)  
+* FBD: decode buffer time in microseconds (unsigned int value)  
 * clone: filter cloning flag (no value)  
 * nomux: enable/disable direct file copy (no value)  
 * gfreg: preferred filter registry names for link solving (string value)  
@@ -589,14 +590,19 @@ As seen previously, the following options may be set on any filter, but are not 
 * gfopt: following options are not tracked (no value)  
 * gpac: argument separator for URLs (no value)  
   
-The buffer control options (`FBT` and `FBU`) are used to change the default buffering size of output pids of a filter.  
-If another filter sends buffer requirement messages, these options will be ignored.  
+The buffer control options are used to change the default buffering of PIDs of a filter:  
+- `FBT` controls the maximum buffer time of output PIDs of a filter  
+- `FBU` controls the maximum number of packets in buffer of output PIDs of a filter when timing is not available  
+- `FBD` controls the maximum buffer time of input PIDs of a decoder filter, ignored for other filters  
+  
+If another filter sends a buffer requirement messages, the maximum value of `FBT` (resp. `FBD`) and the user requested buffer time will be used for output buffer time (resp. decoding buffer time).  
+  
 These options can be set:  
 * per filter instance: `fA reframer:FBU=2`  
-* globally for the run: `--reframer@FBU=2`  
+* per filter class for the run: `--reframer@FBU=2`  
 * in the GPAC config file in a per-filter section: `[filter@reframer]FBU=2`  
   
-The default values are defined by the session default parameters `-buffer-gen` and `buffer-units`.  
+The default values are defined by the session default parameters `-buffer-gen`, `buffer-units` and `-buffer-dec`.  
   
 # External filters  
   
