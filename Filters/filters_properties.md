@@ -280,6 +280,7 @@ OrigCryptoScheme | 4cc |  | Original crypto scheme on a decrypted PID | POCS
 TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
 IsManifest | bool | D | PID is a HAS manifest | PHSM    
 Sparse | bool | D | PID has potentially empty times between packets | PSPA    
+CharSet | str | D | Character set for input text PID | PCHS    
 ChapTimes | uintl | D | Chapter start times | CHPT    
 ChapNames | strl | D | Chapter names | CHPN    
 SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
@@ -783,6 +784,7 @@ av1 | rfav1 | writegen | video/x-ivf video/av1
 av1b | rfav1 | writegen | video/x-ivf video/av1   
 ivf | rfav1 | writegen | video/x-ivf video/av1   
 prores | rfprores | writegen | video/prores   
+txt | n/a | writegen | x-subtitle/srt subtitle/srt text/srt   
 xml | n/a | writegen | subtitle/ttml text/ttml application/xml+ttml   
 qcelp | n/a | writegen | audio/x-qcelp   
 theo | n/a | writegen | video/x-theora   

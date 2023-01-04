@@ -266,6 +266,7 @@ A sourceID name can be further extended using fragment identifier (`#` by defaul
 * name#TYPE: accepts only PIDs of matching media type. TYPE can be `audio`, `video`, `scene`, `text`, `font`, `meta`  
 * name#TYPEN: accepts only `N` (1-based index) PID of matching type from source (e.g. `video2` to only accept second video PID)  
 * name#TAG=VAL: accepts the PID if its parent filter has no tag or a tag matching `VAL`  
+* name#ITAG=VAL: accepts the PID if its parent filter has no inherited tag or an inherited tag matching `VAL`  
 * name#P4CC=VAL: accepts only PIDs with builtin property of type `P4CC` and value `VAL`.  
 * name#PName=VAL: same as above, using the builtin name corresponding to the property.  
 * name#AnyName=VAL: same as above, using the name of a non built-in property.  
@@ -404,6 +405,8 @@ This will warn if `OPTFOO` is not consumed, but will not track `OPTBAR`.
 A filter may be assigned a name (for inspection purposes, not inherited) using `:N=name` option. This name is not used in link resolution and may be changed at runtime by the filter instance.  
     
 A filter may be assigned a tag (any string) using `:TAG=name` option. This tag does not need to be unique, and can be used to exclude filter in link resolution. Tags are not inherited, therefore dynamically loaded filters never have a tag.  
+    
+A filter may also be assigned an inherited tag (any string) using `:ITAG=name` option. Such tags are inherited, and are typically used to track dynamically loaded filters.  
     
 
 # URL templating  
@@ -580,6 +583,7 @@ As seen previously, the following options may be set on any filter, but are not 
 * FS: sub-session identifier (unsigned int value)  
 * RSID: require sourceID to be present on target filters (no value)  
 * TAG: filter tag (string value)  
+* ITAG: filter inherited tag (string value)  
 * FBT: buffer time in microseconds (unsigned int value)  
 * FBU: buffer units (unsigned int value)  
 * FBD: decode buffer time in microseconds (unsigned int value)  
