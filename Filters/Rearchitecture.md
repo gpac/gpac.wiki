@@ -156,7 +156,7 @@ __Note__ For operations using a filter session in MP4Box, it is possible to view
 - -fgraph: this will print the connections between the filters in the session
 
 
-# MP4Client
+# MP4Client [DEPRECATED as of GPAC 2.2]
 MP4Client (and consequently the _GF_Terminal_ API) is now a wrapper to a filter session running in multi-threaded mode by default, and using the [compositor](compositor) filter as a sink filter for video. 
 
 All avi/raw extraction functions from MP4Client have been deprecated, as they are provided by the generic filter management [gpac](gpac_general) application. e.g.:
