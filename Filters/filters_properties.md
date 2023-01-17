@@ -149,6 +149,7 @@ MovieTime | lfrac | D | ISOBMFF movie header duration and timescale | MHTS
 HasSync | bool | D | PID has sync points | PSYN    
 ServiceWidth | uint | D | Display width of service | DWDT    
 ServiceHeight | uint | D | Display height of service | DHGT    
+IsDefault | bool | D | Default PID for this stream type | PDEF    
 CarouselRate | uint | D | Repeat rate in ms for systems carousel data | CARA    
 AudioVolume | uint | D | Volume of audio | AVOL    
 AudioPan | uint | D | Balance/Pan of audio | APAN    
@@ -249,7 +250,7 @@ ContentLightLevel | mem | D | Content light level, payload of clli box (see ISO/
 MasterDisplayColour | mem | D | Master display colour info, payload of mdcv box (see ISO/IEC 14496-12), can be set as a list of 10 integers in fragment declaration (e.g. "=dpx0,dpy0,dpx1,dpy1,dpx2,dpy2,wpx,wpy,max,min") | MDCV    
 ICC | mem | D | ICC profile (see ISO 15076-1 or ICC.1) | ICCP    
 SrcMagic | luint | D | Magic number to store in the track, only used by importers | PSMG    
-MuxIndex | luint | D | Target track index in destination file, stored by lowest value first (not set by demultiplexers) | TIDX    
+MuxIndex | uint | D | Target track index in destination file, stored by lowest value first (not set by demultiplexers) | TIDX    
 NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used by TS multiplexer output) | NTSL    
 MHAProfiles | uintl | D | List of compatible profiles for this MPEG-H Audio object | MHCP    
 FragStart | uint | DP | Packet is a fragment start (value 1) or a segment start (value 2) | PFRB    

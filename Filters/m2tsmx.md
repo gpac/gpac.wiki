@@ -80,6 +80,10 @@ The filter watches the property `FileNumber` on incoming packets to create new f
 The filter will look for property `M2TSRA` set on the input stream.  
 The value can either be a 4CC or a string, indicating the MP2G-2 TS Registration tag for unknown media types.  
   
+# Notes  
+  
+In LATM mux mode, the decoder configuration is inserted at the given [repeat_rate](#repeat_rate) or `CarouselRate` PID property if defined.  
+  
 
 # Options    
   
