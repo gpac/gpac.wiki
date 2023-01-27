@@ -315,7 +315,7 @@ gpac -i source.mp4 -o udp://234.0.0.1:1234/:ext=ts:realtime
 
 
 # DASH and HLS generation
-See Howtos [DASH](DASH-intro),  [DASH Low Latency](dash_low_latency) and [dasher](dasher) filter.
+See Howtos [DASH](DASH-intro),  [DASH Low Latency](LL-DASH) and [dasher](dasher) filter.
 
 Generating a live profile, static MPD  
 ```

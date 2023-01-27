@@ -141,7 +141,7 @@ The resulting filter graph is quite fun (use `-graph` to check it) and shows:
 _Note_
 In the above command, the `ffsws` filter is injected to make sure a single video conversion will be used. If not set, the PID capability negotiation will create a dedicated adaptation chain for each connection, resulting in two `ffsws` instances (working but less efficient).
 
-As usual, the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](dash_low_latency), or even to a [ROUTE](route) session !
+As usual, the output does not need to be a file, you can output as an HTTP server or as an HTTP PUT sink, as discussed [here](LL-DASH), or even to a [ROUTE](route) session !
 
 __Warning__
 - You need to specify `rc-algorithm` option for Kvazaar to handle the `b` option. If not setting it, you will need to pass the `bitrate` option as part of the `kvazar-params` on each encoder instance, but then you won't be able to use global options.

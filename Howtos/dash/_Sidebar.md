@@ -9,8 +9,8 @@
 [[HLS Generation|hls]]  
 [[CMAF Generation|cmaf]]  
 
-[[DASH Low Latency|dash_low_latency]]  
-[[HLS Low Latency|llhls]]  
+[[DASH Low Latency|LL-DASH]]  
+[[HLS Low Latency|LL-HLS]]  
 
 [Custom DASH Algorithms](jsdash)  
 

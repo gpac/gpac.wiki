@@ -23,7 +23,7 @@ GPAC can be used to generate both static and live DASH/HLS content. For live cas
 - through its own HTTP server
 - by pushing them to a remote HTTP server
 
-We recommend reading the [HTTP server](httpout) filter help, and looking at the [DASH](dash_low_latency) and [HLS](llhls) low latency HowTos.
+We recommend reading the [HTTP server](httpout) filter help, and looking at the [DASH](LL-DASH) and [HLS](LL-HLS) low latency HowTos.
 
 
 ## Content Playback

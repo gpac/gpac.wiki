@@ -1,12 +1,12 @@
 # Foreword
-Please make sure you have read [DASH Low Latency](dash_low_latency) and [HLS Generation](hls) before reading this. 
+Please make sure you have read [DASH Low Latency](LL-DASH) and [HLS Generation](hls) before reading this. 
 
 In this howto, we will study various setups for HLS live streaming in low latency mode (LL-HLS), using both [MP4Box](MP4Box) and [gpac](gpac_general).
 
 
 # HLS Low Latency setup
 
-The same setup for configuring segments and CMAF chunks is used as the [DASH low latency](dash_low_latency#dash-low-latency-setup) setup.
+The same setup for configuring segments and CMAF chunks is used as the [DASH low latency](LL-DASH#dash-low-latency-setup) setup.
 
 When you have low-latency producing of your HLS media segments, you need to indicate to the client how to access LL-HLS `parts` (CMAF chunks) while they are produced. LL-HLS offers two possibilities to describe these parts in the manifest:
 - file mode: advertise the chunks as dedicated files, i.e. each chunk will create its own file. This requires double storage for segments close to the live edge, increases disk IOs and might not be very practical if you setup a PUSH origin (twice the bandwidth is required)
@@ -35,7 +35,7 @@ In the above example, we indicate the LLHLS parts are independent files.
 
 # LLHLS Origin Server setup
 
-The same setup for configuring the server is used as the [DASH low latency](dash_low_latency#dash-origin-server-setup) setup.
+The same setup for configuring the server is used as the [DASH low latency](LL-DASH#dash-origin-server-setup) setup.
 
 The server will need a local directory where files are stored.
 
