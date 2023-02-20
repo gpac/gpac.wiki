@@ -172,10 +172,26 @@ Given that importers and exporters of MP4Box are simply wrappers on a filter ses
 ```
 gpac -i subtitle.srt -o sub.mp4
 gpac -i subtitle.srt -o sub.vtt
-gpac -i sub.mp4 -o sub.vtt
+gpac -i subtitle.vtt -o sub.srt
+gpac -i subtitle.mp4 -o sub.vtt
 ...
 ```
 
+# Apple and QuickTime specifics
+
+You need to change the QT handler name to ```stbl```, using:
+```
+MP4Box -i SRC:hdlr=sbtl ... 
+```
+
+The alternate group shall be set if multiple subs are present e.g.:
+```
+gpac -i video.264 \
+   -i audio.aac:#udta_tagc="public.accessibility.describes-video":#udta_name="English (describes video)":#Language=en \
+   -i sub-fr.srt:#Language=fr:#AltGroup=2:#StreamSubtype=sbtl:#Disable \
+   -i sub-en.srt:#Language=en:#AltGroup=2:#StreamSubtype=sbtl \
+  -o result.mp4
+```
  
 # Rendering support
 GPAC support rendering of text:tx3g, text:wvtt and subt:stpp. The former is natively supported while the latter are supported through JavaScript by converting WebVTT or TTML samples to SVG.
