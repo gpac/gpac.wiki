@@ -103,7 +103,6 @@ BitDepthChroma | uint |  | Bit depth for chroma components | CBPS
 FPS | frac |  | Video framerate | VFPF    
 Interlaced | bool |  | Video is interlaced | VILC    
 SAR | frac |  | Sample (i.e. pixel) aspect ratio | PSAR    
-PAR | frac | D | Picture aspect ratio | VPAR    
 MaxWidth | uint |  | Maximum width (video / text / graphics) of all enhancement layers | MWID    
 MaxHeight | uint |  | Maximum height (video / text / graphics) of all enhancement layers | MHEI    
 ZOrder | sint |  | Z-order of the video, from 0 (first) to max int (last) | VZIX    
