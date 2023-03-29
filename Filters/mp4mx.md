@@ -238,5 +238,12 @@ Such packets are only injected when a whole in the timeline is detected.
   
 <a id="pad_sparse">__pad_sparse__</a> (bool, default: _true_): inject sample with no data (size 0) to keep durations in unknown sparse text and metadata tracks  
 <a id="force_dv">__force_dv__</a> (bool, default: _false_): force DV sample entry types even when AVC/HEVC compatibility is signaled  
+<a id="dvsingle">__dvsingle__</a> (bool, default: _false_): ignore DolbyVision profile 8 in xps inband mode if profile 5 is already set  
 <a id="tsalign">__tsalign__</a> (bool, default: _true_): enable timeline realignment to 0 for first sample in fragmented mode  
+<a id="chapm">__chapm__</a> (enum, default: _both_): chapter storage mode  
+* off: disable chapters  
+* tk: use chapter track (QT-style)  
+* udta: use user-data box chapters  
+* both: use both chapter tracks and udta  
+  
   

@@ -17,5 +17,7 @@ For example, if `ffdmx:rtmp` is listed as input protocol, this means `rtmp://` s
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="reparse">__reparse__</a> (bool, default: _false_): force reparsing of stream content (AVC,HEVC,VVC,AV1 only for now)  
+<a id="block_size">__block_size__</a> (uint, default: _4096_): block size used to read file when using GFIO context  
+<a id="strbuf_min">__strbuf_min__</a> (uint, default: _1MB_): internal buffer size when demuxing from GPAC's input stream  
 <a id="*">__*__</a> (str):     any possible options defined for AVFormatContext and sub-classes. See `gpac -hx ffdmx` and `gpac -hx ffdmx:*`  
   

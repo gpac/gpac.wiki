@@ -18,7 +18,7 @@ _Note: Unless disabled at session level (see [-no-probe](core_options/#no-probe)
   
 <a id="src">__src__</a> (cstr): URL of source content  
 <a id="block_size">__block_size__</a> (uint, default: _100000_): block size used to read file  
-<a id="cache">__cache__</a> (enum, default: _disk_): set cache mode  
+<a id="cache">__cache__</a> (enum, default: _none_): set cache mode  
 * auto: cache to disk if content length is known, no cache otherwise  
 * disk: cache to disk,  discard once session is no longer used  
 * keep: cache to disk and keep  

@@ -483,6 +483,7 @@ ialaw | IBM ALAW
 iadpcl | IBM ADPCL    
 swf | Adobe Flash    
 raw | Raw media    
+uncv | Raw Video    
 av1 ivf obu av1b | AOM AV1 Video    
 vp8 ivf | VP8 Video    
 vp9 ivf | VP9 Video    
@@ -791,13 +792,13 @@ theo | n/a | writegen | video/x-theora
 vorb | n/a | writegen | audio/x-vorbis   
 flac | rfflac | writegen | audio/flac   
 mhas | rfmhas | writegen | audio/mpegh   
-vc1 | ffdmx | writegen | video/vc1   
+vc1 | n/a | writegen | video/vc1   
 mlp | rftruehd | writegen | audio/truehd   
 thd | rftruehd | writegen | audio/truehd   
 truehd | rftruehd | writegen | audio/truehd   
 ffv1 | n/a | writegen | video/x-ffv1   
 y4m | rfrawvid | writegen | video/x-yuv4mpeg   
-dts | ffdmx | writegen | audio/dts   
+dts | n/a | writegen | audio/dts   
 idx | vobsubdmx | n/a | text/vobsub   
 m3u | flist | n/a | application/x-gpac-playlist   
 pl | flist | n/a | application/x-gpac-playlist   

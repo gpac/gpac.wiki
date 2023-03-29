@@ -165,7 +165,7 @@ For low latency segmentation with fMP4, you will need to specify the following o
 * asto: set the availability time offset for DASH. This value should be equal or slightly greater than segment duration minus cdur  
 * llhls: enable low latency for HLS  
   
-_Note: [llhls](#llhls) will force CMAF to `cmfc` if [cmaf](#cmaf) is not set._  
+_Note: [llhls](#llhls) does not force `cmaf` mode to allow for multiplexed media in segments but it enforces to `tfdt_traf` in the muxer._  
   
 If your sources are not real-time, insert a reframer filter with real-time regulation  
 Example
@@ -463,6 +463,11 @@ The segmenter adds the following properties to the output PIDs:
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  
 * cmf2: use CMAF `cmf2` guidelines  
+  
+<a id="pswitch">__pswitch__</a> (enum, default: _single_): period switch control mode  
+* single: change period if PID configuration changes  
+* force: force period switch at each PID reconfiguration instead of absorbing PID reconfiguration (for splicing or add insertion not using periodID)  
+* stsd: change period if PID configuration changes unless new configuration was advertised in initial config  
   
 <a id="chain">__chain__</a> (str): URL of next MPD for regular chaining  
 <a id="chain_fbk">__chain_fbk__</a> (str): URL of fallback MPD  

@@ -26,10 +26,10 @@ __Warning: This does not modify generated files location (see segment template).
 * :xlink=VALUE: set the xlink value for the period containing this element. Only the xlink declared on the first rep of a period will be used  
 * :asID=VALUE: set the AdaptationSet ID to VALUE (unsigned int)  
 * :role=VALUE: set the role of this representation (cf DASH spec). Media with different roles belong to different adaptation sets.  
-* :desc_p=VALUE: add a descriptor at the Period level. Value must be a properly formatted XML element.  
-* :desc_as=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Two input files with different values will be in different AdaptationSet elements.  
-* :desc_as_c=VALUE: add a descriptor at the AdaptationSet level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
-* :desc_rep=VALUE: add a descriptor at the Representation level. Value must be a properly formatted XML element. Value is ignored while creating AdaptationSet elements.  
+* :desc_p=VALUE: add a descriptor at the Period level.  
+* :desc_as=VALUE: add a descriptor at the AdaptationSet level. Two input files with different values will be in different AdaptationSet elements.  
+* :desc_as_c=VALUE: add a descriptor at the AdaptationSet level. Value is ignored while creating AdaptationSet elements.  
+* :desc_rep=VALUE: add a descriptor at the Representation level. Value is ignored while creating AdaptationSet elements.  
 * :sscale: force movie timescale to match media timescale of the first track in the segment.  
 * :trackID=N: only use the track ID N from the source file  
 * @f1[:args][@fN:args][@@fK:args]: set a filter chain to insert between the source and the dasher. Each filter in the chain is formatted as a regular filter, see [filter doc `gpac -h doc`](filters_general). If several filters are set:  
@@ -48,6 +48,8 @@ This will load a filter chain with the second encoder connected to the output of
   
 _Note: `@f` must be placed after all other options._  
   
+_Note: Descriptors value must be a properly formatted XML element(s), value is not checked. Syntax can use `file@FILENAME` to load content from file._  
+
 # Options  
   
 <a id="dash">__-dash__</a> (number): create DASH from input files with given segment (subsegment for onDemand profile) duration in ms  

@@ -47,6 +47,7 @@ The possible options for gpac are:
 <a id="o">__-o__</a>,__-dst__ (string): specify an output file - see [filters help (-h doc)](filters_general)  
   
 <a id="ib">__-ib__</a> (string): specify an input file to wrap as GF_FileIO object (testing of GF_FileIO)  
+<a id="ibx">__-ibx__</a> (string): specify an input file to wrap as GF_FileIO object without caching (testing of GF_FileIO)  
 <a id="ob">__-ob__</a> (string): specify an output file to wrap as GF_FileIO object (testing of GF_FileIO)  
 <a id="cl">__-cl__</a>:        force complete mode when no link directive are set - see [filters help (-h doc)](filters_general)  
   

@@ -135,6 +135,12 @@ If the KID attribute is not specified, the key will match any KID in the file. S
 *    `hlsInfo`: the associated info for HLS, must contain at least `URI="..."`  and may also contain other params of EXT-X-KEY, except `METHOD` which is set by GPAC. Multiple key options may be specified using `URI="uri1",KEYFORMAT="identity",URI="uri1",KEYFORMAT="myown"` (the code will look for `,URI` as a separator.
 *   `IV_size` : the IV size of the key. If not set, use the one defined at the CryptTrack level.
 *   `constant_IV` : constant IV associated with key. If not set, use the one defined at the CryptTrack level.
+*   `rep` : ID of DASH representation (decryption only).
+*   `period` : ID of DASH period (decryption only).
+*   `as` : ID of DASH AdaptationSet (decryption only).
+
+
+The `rep`, `period` and `as` attributes can be used to differentiate keys with the same KID but with different key values used in different DASH qualities, Adaptation Sets or periods while using a single DRM file.
 
 
 ## DRMInfoTemplate Element Semantics
