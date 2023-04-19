@@ -47,4 +47,5 @@ This will force keeping a maximum of 3 media segments while recording the DASH s
 <a id="mvbk">__mvbk__</a> (uint, default: _8192_): block size used when moving parts of the file around in patch mode  
 <a id="redund">__redund__</a> (bool, default: _false_): keep redundant packet in output file  
 <a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _0_): maximum number of segments cached per HAS quality when recording live sessions (0 means no limit)  
+<a id="force_null">__force_null__</a> (bool, default: _false_): force no output regardless of file name  
   

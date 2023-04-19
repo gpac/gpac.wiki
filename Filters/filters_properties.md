@@ -254,6 +254,7 @@ NoTSLoop | bool |  | Timestamps on this PID are adjusted in case of loops (used 
 MHAProfiles | uintl | D | List of compatible profiles for this MPEG-H Audio object | MHCP    
 FragStart | uint | DP | Packet is a fragment start (value 1) or a segment start (value 2) | PFRB    
 FragRange | lfrac | DP | Start and end position in bytes of fragment if packet is a fragment or segment start | PFRR    
+FragTFDT | luint | DP | Decode time of first packet in fragmentt | PFRT    
 SIDXRange | lfrac | DP | Start and end position in bytes of sidx if packet is a fragment or segment start | PFSR    
 MoofTemplate | mem | DP | Serialized moof box corresponding to the start of a movie fragment or segment (with styp and optionally sidx) | MFTP    
 InitSeg | bool | P | Set to true if packet is a complete DASH init segment file | PCKI    
@@ -802,6 +803,8 @@ dts | n/a | writegen | audio/dts
 idx | vobsubdmx | n/a | text/vobsub   
 m3u | flist | n/a | application/x-gpac-playlist   
 pl | flist | n/a | application/x-gpac-playlist   
+ghix | ghidmx | dasher | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml application/x-gpac-ghi application/x-gpac-ghix   
+ghi | n/a | dasher | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml application/x-gpac-ghi application/x-gpac-ghix   
 gsf | gsfdmx | gsfmx | application/x-gpac-sf   
 `ignore | `n/a | writeuf | n/a   
 

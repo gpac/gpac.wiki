@@ -72,6 +72,7 @@ The filter will look for the following PID properties to create user data entrie
 * `mudtab`: set the movie user-data box to the property value which _must_ be a serialized box array blob  
 * `udta_U4CC`: set track user-data box entry of type `U4CC` to property value  
 * `mudta_U4CC`: set movie user-data box entry of type `U4CC` to property value  
+* `tkgp_T4CC`: set/remove membership to track group with type `T4CC` and ID given by property value. A negative value N removes from track group with ID -N  
     
 Example
 ```
@@ -239,11 +240,12 @@ Such packets are only injected when a whole in the timeline is detected.
 <a id="pad_sparse">__pad_sparse__</a> (bool, default: _true_): inject sample with no data (size 0) to keep durations in unknown sparse text and metadata tracks  
 <a id="force_dv">__force_dv__</a> (bool, default: _false_): force DV sample entry types even when AVC/HEVC compatibility is signaled  
 <a id="dvsingle">__dvsingle__</a> (bool, default: _false_): ignore DolbyVision profile 8 in xps inband mode if profile 5 is already set  
-<a id="tsalign">__tsalign__</a> (bool, default: _true_): enable timeline realignment to 0 for first sample in fragmented mode  
+<a id="tsalign">__tsalign__</a> (bool, default: _true_): enable timeline realignment to 0 for first sample - if false, this will keep original timing with empty edit (possibly long) at begin)  
 <a id="chapm">__chapm__</a> (enum, default: _both_): chapter storage mode  
 * off: disable chapters  
 * tk: use chapter track (QT-style)  
 * udta: use user-data box chapters  
 * both: use both chapter tracks and udta  
   
+<a id="patch_dts">__patch_dts__</a> (bool, default: _false_): patch previous samples duration when dts do not increase monotonically  
   

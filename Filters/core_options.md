@@ -34,6 +34,9 @@
 <a id="last-dir">__-last-dir__</a> (string): last working directory (for GUI)  
 <a id="no-poll">__-no-poll__</a>: disable poll and use select for socket groups  
 <a id="no-tls-rcfg">__-no-tls-rcfg__</a>: disble automatic TCP to TLS reconfiguration  
+<a id="no-fd">__-no-fd__</a>:  use buffered IO instead of file descriptor for read/write - this can speed up operations on small files  
+  
+<a id="no-mx">__-no-mx__</a>:  disable all mutexes, threads and semaphores (do not use if unsure about threading used)  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  
@@ -59,6 +62,7 @@
 <a id="h2-copy">__-h2-copy__</a>: enable intermediate copy of data in nghttp2 (default is disabled but may report as broken frames in wireshark)  
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
+<a id="no-dynf">__-no-dynf__</a>: disable dynamically loaded filters  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
 * fanout: disable blocking on fan-out, unblocking the PID as soon as one of its destinations requires a packet  

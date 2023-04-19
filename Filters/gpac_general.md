@@ -82,7 +82,11 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * OPT: look in filter names and options for `OPT` and suggest possible matches if none found. Use `-hx` to look for keyword in all option descriptions  
   
   
-<a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. Reserved name `0` means a new profile, not stored to disk. Appending `:reload` to the profile name will force recreating a new configuration file  
+<a id="p">__-p__</a> (string): use indicated profile for the global GPAC config. If not found, config file is created. If a file path is indicated, this will load profile from that file. Otherwise, this will create a directory of the specified name and store new config there. The following reserved names create a temporary profile (not stored on disk):  
+* 0: full profile  
+* n: null profile disabling shared modules/filters and system paths in config (may break GUI and other filters)  
+Appending `:reload` to the profile name will force recreating a new configuration file  
+  
 <a id="alias">__-alias__</a> (string): assign a new alias or remove an alias. Can be specified several times. See [alias usage (-h alias)](#using-aliases)  
 <a id="aliasdoc">__-aliasdoc__</a> (string): assign documentation for a given alias (optional). Can be specified several times  
 <a id="uncache">__-uncache__</a>: revert all items in GPAC cache directory to their original name and server path  
@@ -100,6 +104,7 @@ The following libgpac core options allow customizing the filter session:
     
 <a id="dbg-edges">__-dbg-edges__</a>: log edges status in filter graph before dijkstra resolution (for debug). Edges are logged as edge_source(status, weight, src_cap_idx, dst_cap_idx)  
 <a id="full-link">__-full-link__</a>: throw error if any PID in the filter graph cannot be linked  
+<a id="no-dynf">__-no-dynf__</a>: disable dynamically loaded filters  
 <a id="no-block">__-no-block__</a> (Enum, default: __no__): disable blocking mode of filters  
 * no: enable blocking mode  
 * fanout: disable blocking on fan-out, unblocking the PID as soon as one of its destinations requires a packet  

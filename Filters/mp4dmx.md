@@ -49,7 +49,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="alltk">__alltk__</a> (bool, default: _false_): declare disabled tracks  
 <a id="frame_size">__frame_size__</a> (uint, default: _1024_): frame size for raw audio samples (dispatches frame_size samples per packet)  
 <a id="expart">__expart__</a> (bool, default: _false_): expose cover art as a dedicated video PID  
-<a id="sigfrag">__sigfrag__</a> (bool, default: _false_): signal fragment and segment boundaries of source on output packets  
+<a id="sigfrag">__sigfrag__</a> (bool, default: _false_): signal fragment and segment boundaries of source on output packets, fails if source is not fragmented  
 <a id="tkid">__tkid__</a> (str): declare only track based on given param  
 * integer value: declares track with the given ID  
 * audio: declares first audio track  
@@ -68,5 +68,6 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * auto: resolves to `keep` for `smode=splix` (dasher mode), `rem` otherwise  
   
 <a id="nodata">__nodata__</a> (bool, default: _false_): do not load sample data  
+<a id="lightp">__lightp__</a> (bool, default: _false_): load minimal set of properties  
 <a id="initseg">__initseg__</a> (str): local init segment name when input is a single ISOBMFF segment  
   

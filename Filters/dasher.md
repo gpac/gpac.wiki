@@ -45,9 +45,11 @@ _Note: these strings are not replaced in the manifest templates elements._
 Additional replacement strings (not DASH, not generic GPAC replacements but may occur multiple times in template):  
 * $Init=NAME$: replaced by NAME for init segment, ignored otherwise  
 * $XInit=NAME$: complete replace by NAME for init segment, ignored otherwise  
+* $InitExt=EXT$: replaced by EXT for init segment file extensions, ignored otherwise  
 * $Index=NAME$: replaced by NAME for index segments, ignored otherwise  
 * $Path=PATH$: replaced by PATH when creating segments, ignored otherwise  
 * $Segment=NAME$: replaced by NAME for media segments, ignored for init segments  
+* $SegExt=EXT$: replaced by EXT for media segment file extensions, ignored for init segments  
 * $FS$ (FileSuffix): replaced by `_trackN` in case the input is an AV multiplex, or kept empty otherwise  
 _Note: these strings are replaced in the manifest templates elements._  
   
@@ -148,9 +150,9 @@ The segmenter can also be configured to:
 - completely ignore SAP when segmenting using [sap](#sap).  
 - ignore SAP on non-video streams when segmenting using [strict_sap](#strict_sap).  
   
-The segmenter will by default announce a new segment in the manifest(s) as soon as its size/offset is known or its name is known, but the segment (or part in LL-HLS) may still not be completely written/sent.  
+When [seg_sync](#seg_sync) is disabled, the segmenter will by default announce a new segment in the manifest(s) as soon as its size/offset is known or its name is known, but the segment (or part in LL-HLS) may still not be completely written/sent.  
 This may result in temporary mismatches between segment/part size currently received versus size as advertized in manifest.  
-If the target destination cannot support this, use [seg_sync](#seg_sync) to update manifest(s) only once segments/parts are completely flushed; this will however slightly increase the latency of manifest updates.  
+When [seg_sync](#seg_sync) is enabled, the segmenter will wait for the last byte of the fragment/segment to be pushed before announcing a new segment in the manifest(s). This can however slightly increase the latency in MPEG-DASH low-latency.  
   
 ## Dynamic (real-time live) Mode  
 The dasher does not perform real-time regulation by default.  
@@ -458,7 +460,11 @@ The segmenter adds the following properties to the output PIDs:
 * mas: use absolute URL only in master playlist  
 * both: use absolute URL everywhere  
   
-<a id="seg_sync">__seg_sync__</a> (bool, default: _false_): force waiting for last packet of fragment/segment to be written before announcing segment in DASH/HLS playlist  
+<a id="seg_sync">__seg_sync__</a> (enum, default: _auto_): control how waiting on last packet P of fragment/segment to be written impacts segment injection in manifest  
+* no: do not wait for P  
+* yes: wait for P  
+* auto: wait for P if HLS is used  
+  
 <a id="cmaf">__cmaf__</a> (enum, default: _no_): use cmaf guidelines  
 * no: CMAF not enforced  
 * cmfc: use CMAF `cmfc` guidelines  

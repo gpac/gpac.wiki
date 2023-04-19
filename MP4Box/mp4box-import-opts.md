@@ -200,6 +200,7 @@ __ID__ (int):                  `S` set target ID
   - a value of -1 will ignore source track ID  
   - other value will try to set track ID to this value if no other track with same ID is present  
   
+__tkgp__ (string):             `S` assign tack group to track. Value is formatted as `TYPE,N` with TYPE the track group type (4CC) and N the track group ID. A negative ID removes from track group ID -N  
 __stats__,__-fstat__:          `C` print filter session stats after import  
 __graph__,__-fgraph__:         `C` print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  
