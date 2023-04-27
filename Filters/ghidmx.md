@@ -64,7 +64,7 @@ Example
 gpac -i index.ghi:rep=V2:sn=5:mux=A-V2 -o dash/vod.mpd
 ```  
   
-The filter does not store any state, it is the user respansability to use consistent informations across calls:  
+The filter does not store any state, it is the user responsability to use consistent informations across calls:  
 - do not change segment templates  
 - do not change muxed representations to configurations not advertised in the generated manifests  
   
