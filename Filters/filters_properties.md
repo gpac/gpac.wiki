@@ -284,6 +284,7 @@ Sparse | bool | D | PID has potentially empty times between packets | PSPA
 CharSet | str | D | Character set for input text PID | PCHS    
 ChapTimes | uintl | D | Chapter start times | CHPT    
 ChapNames | strl | D | Chapter names | CHPN    
+IsChap | bool | D | Subtitle PID is chapter (for QT-like chapters) | PCHP    
 SkipBegin | uint | P | Amount of media to skip from beginning of packet in PID timescale | PCKS    
 SkipPres | bool | P | Packet and any following with CTS greater than this packet shall not be presented (used by reframer to create edit lists) | PCKD    
 HLSRef | luint | DP | HLS playlist reference, gives a unique ID identifying media mux, and indicated in packets carrying child playlists | HPLR    

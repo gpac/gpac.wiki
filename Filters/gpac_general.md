@@ -28,6 +28,7 @@ The possible options for gpac are:
 <a id="runforl">__-runforl__</a> (int): run for the given amount of milliseconds and wait forever at end (tests)  
 <a id="stats">__-stats__</a>:  print stats after execution  
 <a id="graph">__-graph__</a>:  print graph after execution  
+<a id="qe">__-qe__</a>:        enable quick exit (no mem cleanup)  
 <a id="k">__-k__</a>:          enable keyboard interaction from command line  
 <a id="r">__-r__</a> (string): enable reporting  
 * r: runtime reporting  

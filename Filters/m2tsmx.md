@@ -127,4 +127,5 @@ In LATM mux mode, the decoder configuration is inserted at the given [repeat_rat
 <a id="log_freq">__log_freq__</a> (uint, default: _500_): delay between logs for realtime mux  
 <a id="latm">__latm__</a> (bool, default: _false_): use LATM AAC encapsulation instead of regular ADTS  
 <a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx (negative value disables sidx)  
+<a id="keepts">__keepts__</a> (bool, default: _false_): keep cts/dts untouched and adjust PCR accordingly, used to keep TS unmodified when dashing  
   

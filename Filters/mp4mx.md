@@ -110,6 +110,19 @@ Such packets are only injected when a whole in the timeline is detected.
 - if `Sparse` is absent, empty packet is inserted for unknown text and metadata streams  
 - if `Sparse` is true, empty packet is inserted for all stream types  
 - if `Sparse` is false, empty packet is never injected  
+    
+The default media type used for a PID can be overriden using property `StreamSubtype`.   
+Example
+```
+-i src.srt:#StreamSubtype=sbtl [-i ...]  -o test.mp4 
+```  
+This will force the text stream to use `sbtl` handler type instead of default `text` one.  
+Subtitle streams may be used as chapters by setting the property `IsChap` on the desired PID.  
+Example
+```
+-i src.srt:#IsChap  [-i ...] -o test.mp4 
+```  
+This will force the text stream to be used as a QT chapter track.    
   
 
 # Options    
