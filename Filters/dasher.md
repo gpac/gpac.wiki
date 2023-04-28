@@ -328,6 +328,7 @@ The segmenter adds the following properties to the output PIDs:
 * static: static content  
 * dynamic: live generation  
 * dynlast: last call for live, will turn the MPD into static  
+* dynauto: live generation and move to static manifest upon end of stream  
   
 <a id="sseg">__sseg__</a> (bool, default: _false_): single segment is used  
 <a id="sfile">__sfile__</a> (bool, default: _false_): use a single file for all segments (default in on_demand)  

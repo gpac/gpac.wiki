@@ -8,7 +8,7 @@ Author: GPAC team - (c) Telecom ParisTech 2023 - license LGPL v2
   
 This filter provides generation of test images for ISO/IEC 23001-17  
 Generated pixels can be:  
-- a pattern of colors in columns or in rectangles if [sq](#sq) is used using the spectified palette.  
+- a pattern of colors in columns, or in rectangles if [sq](#sq) is set, using the specified palette.  
 - an image source if [img](#img) is used.  
   
 Colors specified in the palette can be default GPAC colors (see gpac -h colors), 0xRRGGBB or 0xAARRGGBB  
@@ -23,9 +23,9 @@ Components are described as N[bpc][+k] with
 
 # Options    
   
-<a id="vsize">__vsize__</a> (v2d, default: _128x128_): width of output image  
+<a id="vsize">__vsize__</a> (v2d, default: _128x128_): width and height of output image  
 <a id="c">__c__</a> (strl, default: _R8,G8,B8_): image components  
-<a id="tiles">__tiles__</a> (v2d, default: _1x1_): number of horizontal tiles  
+<a id="tiles">__tiles__</a> (v2d, default: _1x1_): number of horizontal and vertical tiles  
 <a id="interleave">__interleave__</a> (enum, default: _pix_): interleave type  
 * comp: component-based interleaving (planar modes)  
 * pix: pixel-based interleaving (packed modes)  
@@ -52,11 +52,12 @@ Components are described as N[bpc][+k] with
 <a id="asize">__asize__</a> (bool, default: _false_): use input image size  
 <a id="pal">__pal__</a> (strl, default: _red,green,blue,white,black,yellow,cyan,grey,orange,violet_): default palette for color generation  
 <a id="fa">__fa__</a> (strl, default: _B,G,G,R_): bayer-like filter - only 2x2 on R,G,B components is supported  
-<a id="bpm">__bpm__</a> (strl, default: __): set broken pixel map  
+<a id="bpm">__bpm__</a> (strl, default: __): set sensor bad pixel map  
 <a id="fps">__fps__</a> (frac, default: _25/1_): frame rate to generate - using 0 will trigger item muxing  
 <a id="dur">__dur__</a> (frac, default: _1/1_): duration to generate - using 0 will trigger item muxing  
-<a id="cloc">__cloc__</a> (uint, default: _-1_, minmax: -1,6): set chrom location type  
+<a id="cloc">__cloc__</a> (uint, default: _-1_, minmax: -1,6): set chroma location type  
 <a id="stereo">__stereo__</a> (bool, default: _false_): dump a stereo image  
 <a id="sq">__sq__</a> (flt, default: _0_): generate square patterns instead of columns  
 <a id="shade">__shade__</a> (bool, default: _false_): shade pixels from black at bottom to full intensity at top  
+<a id="scpt">__scpt__</a> (bool, default: _false_): use single color per tile, first tile using the first color in palette  
   

@@ -12,7 +12,7 @@ If [full](#full) is not set, [mode=frame](#mode=frame) is forced and PID propert
 Otherwise, all properties are dumped.  
 _Note: specifying [xml](#xml), [analyze](#analyze), [fmt](#fmt) or using `-for-test` will force [full](#full) to true._  
   
-# Custom property duming  
+# Custom property dumping  
   
 The packet inspector can be configured to dump specific properties of packets using [fmt](#fmt).  
 When the option is not present, all properties are dumped. Otherwise, only properties identified by `$TOKEN$` are printed. You may use '$', '@' or '%' for `TOKEN` separator. `TOKEN` can be:  
@@ -81,7 +81,7 @@ Example
 ```
 gpac -i SRC reframer:rt=on inspect:buffer=10000:rbuffer=1000:mbuffer=30000:speed=2
 ```  
-This will play the session at 2x speed, using 30s of maximum buffering, consumming packets after 10s of media are ready and rebuffering if less than 1s of media.  
+This will play the session at 2x speed, using 30s of maximum buffering, consuming packets after 10s of media are ready and rebuffering if less than 1s of media.  
   
 
 # Options    
