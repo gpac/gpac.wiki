@@ -14,10 +14,10 @@ gpac -i source1 -i source2 -o res/live.m3u8:profile=live
 
 
 This will by default generate ISOBMFF / fmp4 files.  To generate MPEG-2 TS files, use:  
-```gpac -i source1 -i source2 -o res/live.m3u8:profile=live:m2ts```
+```gpac -i source1 -i source2 -o res/live.m3u8:profile=live:muxtype=ts```
 
 Note that gpac will by default generate non-multiplexed outputs. To generate a multiplexed file, you need to flag inputs as belonging to the same quality , or `Representation` in DASH terminology:  
-```gpac -i video:#Representation=main -i audio:#Representation=main -o res/live.m3u8:profile=live:m2ts```
+```gpac -i video:#Representation=main -i audio:#Representation=main -o res/live.m3u8:profile=live:muxtype=ts```
 
 ## HLS with a single file for all segments
 Generating an HLS with one file per quality is equivalent to dashing under the onDemand profile.
