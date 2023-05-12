@@ -145,6 +145,7 @@
 [[Stream to unframed format (writeuf)|writeuf]]  
 [[UNCV decoder (uncvdec)|uncvdec]]  
 [[GHI demultiplexer (ghidmx)|ghidmx]]  
+[[EVG video rescaler (evgs)|evgs]]  
 [[DekTec SDIOut (dtout)|dtout]]  
 [[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
 [[Uncompressed Video File Format Generator Utility (uncvg)|uncvg]]  

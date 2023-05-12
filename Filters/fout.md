@@ -43,7 +43,11 @@ This will force keeping a maximum of 3 media segments while recording the DASH s
 * auto: only cat if files have same names  
 * all: always cat regardless of file names  
   
-<a id="ow">__ow__</a> (bool, default: _true_): overwrite output if existing  
+<a id="ow">__ow__</a> (enum, default: _yes_): overwrite output mode when concatenation is not used  
+* yes: override file if existing  
+* no: throw error if file existing  
+* ask: interactive prompt  
+  
 <a id="mvbk">__mvbk__</a> (uint, default: _8192_): block size used when moving parts of the file around in patch mode  
 <a id="redund">__redund__</a> (bool, default: _false_): keep redundant packet in output file  
 <a id="max_cache_segs">__max_cache_segs__</a> (sint, default: _0_): maximum number of segments cached per HAS quality when recording live sessions (0 means no limit)  

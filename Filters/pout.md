@@ -34,6 +34,6 @@ It is therefore recommended to use this mode with real-time inputs (use a [refra
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. A negative value means percent of media duration with -1 equal to duration  
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback speed. If negative and start is 0, start is set to -1  
 <a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found  
-<a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to write to pipe, windows only  
+<a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to write to pipe, Windows only  
 <a id="ka">__ka__</a> (bool, default: _false_): keep pipe alive when broken pipe is detected  
   

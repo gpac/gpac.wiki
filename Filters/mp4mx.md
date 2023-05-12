@@ -221,7 +221,7 @@ This will force the text stream to be used as a QT chapter track.
 <a id="tfdt64">__tfdt64__</a> (bool, default: _false_): use 64 bit tfdt and sidx even for 32 bits timestamps  
 <a id="compress">__compress__</a> (enum, default: _no_): set top-level box compression mode  
 * no: disable box compression  
-* moov: compress only moov box  
+* moov: compress only moov box (uses cmov for QT)  
 * moof: compress only moof boxes  
 * sidx: compress moof and sidx boxes  
 * ssix: compress moof, sidx and ssix boxes  
