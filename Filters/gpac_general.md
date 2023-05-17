@@ -61,6 +61,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * log: print the log system help  
 * core: print the supported libgpac core options. Use -ha/-hx/-hh for advanced/expert options  
 * cfg: print the GPAC configuration help  
+* net: print network interfaces  
 * prompt: print the GPAC prompt help when running in interactive mode (see [-k](gpac_general/#k) )  
 * modules: print available modules  
 * creds: print credential help  
