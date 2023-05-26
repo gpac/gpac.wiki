@@ -211,6 +211,7 @@ This will force the text stream to be used as a QT chapter track.
 * v0s: use v0 signaling and force channel count to 2 (stereo) if more than 2 channels  
 * v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
 * v1qt: use v1 signaling, QTFF style  
+* v2qt: use v2 signaling, QTFF style (lpcm entry type)  
   
 <a id="ssix">__ssix__</a> (bool, default: _false_): create `ssix` box when `sidx` box is present, level 1 mapping I-frames byte ranges, level 0xFF mapping the rest  
 <a id="ccst">__ccst__</a> (bool, default: _false_): insert coding constraint box for video tracks  
@@ -261,4 +262,10 @@ This will force the text stream to be used as a QT chapter track.
 * both: use both chapter tracks and udta  
   
 <a id="patch_dts">__patch_dts__</a> (bool, default: _false_): patch previous samples duration when dts do not increase monotonically  
+<a id="uncv">__uncv__</a> (enum, default: _prof_): use uncv (ISO 23001-17) for raw video  
+* off: disabled (always the case when muxing to QT)  
+* gen: enabled, do not write profile  
+* prof: enabled and write profile if known  
+* tiny: enabled and write reduced version if profile known and compatible  
+  
   

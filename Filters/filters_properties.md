@@ -81,6 +81,7 @@ Timescale | uint |  | Media timescale (a timestamp delta of N is N/timescale sec
 ProfileLevel | uint | D | MPEG-4 profile and level | PRPL    
 DecoderConfig | mem |  | Decoder configuration data | DCFG    
 DecoderConfigEnhancement | mem |  | Decoder configuration data of the enhancement layer(s). Also used by 3GPP/Apple text streams to give the full sample description table used in SDP. | ECFG    
+DSISuperset | bool |  | Decoder config is a superset of previous decoder config | DCFS    
 DecoderConfigIndex | uint |  | 1-based index of decoder config for ISO base media files | ICFG    
 SampleRate | uint |  | Audio sample rate | AUSR    
 SamplesPerFrame | uint |  | Number of audio sample in one coded frame | FRMS    
@@ -356,9 +357,13 @@ u8 | pc8 | 8 bit PCM
 s16 | pcm | 16 bit PCM Little Endian    
 s16b | pcmb | 16 bit PCM Big Endian    
 s24 | s24 | 24 bit PCM    
+s24b | s24b | 24 bit Big-Endian PCM    
 s32 | s32 | 32 bit PCM Little Endian    
+s32b | s32b | 32 bit PCM Big Endian    
 flt | flt | 32-bit floating point PCM    
+fltb | fltb | 32-bit floating point PCM Big Endian    
 dbl | dbl | 64-bit floating point PCM    
+dblb | dblb | 64-bit floating point PCM Big Endian    
 u8p | pc8p | 8 bit PCM planar    
 s16p | pcmp | 16 bit PCM Little Endian planar    
 s24p | s24p | 24 bit PCM planar    
@@ -772,9 +777,13 @@ pc8 | rfpcm | writegen | audio/x-pcm
 pcm | rfpcm | writegen | audio/x-pcm   
 pcmb | rfpcm | writegen | audio/x-pcm   
 s24 | rfpcm | writegen | audio/x-pcm   
+s24b | rfpcm | writegen | audio/x-pcm   
 s32 | rfpcm | writegen | audio/x-pcm   
+s32b | rfpcm | writegen | audio/x-pcm   
 flt | rfpcm | writegen | audio/x-pcm   
+fltb | rfpcm | writegen | audio/x-pcm   
 dbl | rfpcm | writegen | audio/x-pcm   
+dblb | rfpcm | writegen | audio/x-pcm   
 pc8p | rfpcm | writegen | audio/x-pcm   
 pcmp | rfpcm | writegen | audio/x-pcm   
 s24p | rfpcm | writegen | audio/x-pcm   

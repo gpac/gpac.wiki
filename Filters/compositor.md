@@ -112,7 +112,7 @@ Whether the setting is applied or not depends on the graphics module and player 
 <a id="asr">__asr__</a> (uint, default: _0_): force output sample rate (0 for auto)  
 <a id="ach">__ach__</a> (uint, default: _0_): force output channels (0 for auto)  
 <a id="alayout">__alayout__</a> (uint, default: _0_): force output channel layout (0 for auto)  
-<a id="afmt">__afmt__</a> (afmt, default: _s16_, minmax: none,u8,s16,s16b,s24,s32,flt,dbl,u8p,s16p,s24p,s32p,fltp,dblp): force output channel format (0 for auto)  
+<a id="afmt">__afmt__</a> (afmt, default: _s16_, minmax: none,u8,s16,s16b,s24,s24b,s32,s32b,flt,fltb,dbl,dblb,u8p,s16p,s24p,s32p,fltp,dblp): force output channel format (0 for auto)  
 <a id="asize">__asize__</a> (uint, default: _1024_): audio output packet size in samples  
 <a id="abuf">__abuf__</a> (uint, default: _100_): audio output buffer duration in ms - the audio renderer fills the output PID up to this value. A too low value will lower latency but can have real-time playback issues  
 <a id="avol">__avol__</a> (uint, default: _100_, updatable): audio volume in percent  

@@ -376,7 +376,7 @@ The segmenter adds the following properties to the output PIDs:
 * dashavc264.onDemand: DASH-IF onDemand profile  
 * dashif.ll: DASH IF low-latency profile (set UTC server to time.akamai.com if none set)  
   
-<a id="profX">__profX__</a> (str): list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used  
+<a id="profX">__profX__</a> (str): list of profile extensions, as used by DASH-IF and DVB. The string will be colon-concatenated with the profile used. If starting with `+`, the profile string by default is erased and `+` is skipped  
 <a id="cp">__cp__</a> (enum, default: _set_): content protection element location  
 * set: in adaptation set element  
 * rep: in representation element  
