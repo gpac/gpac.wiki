@@ -186,4 +186,9 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
   
 <a id="utc_probe">__utc_probe__</a> (uint, default: _5000_): timeout in milliseconds to try to acquire UTC reference from media  
 <a id="copy">__copy__</a> (bool, default: _false_): try copying frame interface into packets  
+<a id="cues">__cues__</a> (enum, default: _no_): cue filtering mode  
+* no: do no filter frames based on cue info  
+* segs: only forward frames marked as segment start  
+* frags: only forward frames marked as fragment start  
+  
   
