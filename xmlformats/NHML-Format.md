@@ -277,6 +277,8 @@ __WARNING Support for `Properties` requires GPAC 2.0 or above.__
 * `type`: property type. For non built-in properties, defaults to string or to data if bitstream constructors are used. Ignored for built-in properties.
 * `name`: property name
 * `value`: property value
+* `id`: assigns an ID of the element 
+* `ref`: uses the first `P` element with given ID found in the document.
 
 If `name` attribute is not set, the first non-recognized attribute name is the property name and its value the property value.
 
