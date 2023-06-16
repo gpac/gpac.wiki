@@ -88,11 +88,11 @@ gpac -i index.ghi:rep=V2:sn=5:mux=A@V2 -o dash/vod.mpd
 ```  
 This will generate the 5th segment containing representations `A` and `V2`.  
   
-The filter does not store any state, it is the user responsability to use consistent informations across calls:  
+The filter does not store any state, it is the user responsibility to use consistent information across calls:  
 - do not change segment templates  
 - do not change muxed representations to configurations not advertised in the generated manifests  
   
-# Recommandations  
+# Recommendations  
   
 Indexing supports fragmented and non-fragmented MP4, MPEG-2 TS and seekable inputs.  
 - It is recommended to use fragmented MP4 as input format since this greatly reduces file loading times.  

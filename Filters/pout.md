@@ -23,6 +23,8 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
 The pipe can be kept alive after a broken pipe is detected using [ka](#ka). This is typically used when clients crash/exits and resumes.  
 When a keep-alive pipe is broken, input data is discarded and the filter will keep trashing data as fast as possible.  
 It is therefore recommended to use this mode with real-time inputs (use a [reframer](reframer) if needed).  
+If [marker](#marker) is set, the string `GPACPIF` (8 bytes including 0-terminator) will be written to the pipe at each detected pipeline flush.  
+Pipeline flushing is currently triggered by DASH segment end or ISOBMF fragment end.  
   
 
 # Options    
@@ -36,4 +38,5 @@ It is therefore recommended to use this mode with real-time inputs (use a [refra
 <a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found  
 <a id="block_size">__block_size__</a> (uint, default: _5000_): buffer size used to write to pipe, Windows only  
 <a id="ka">__ka__</a> (bool, default: _false_): keep pipe alive when broken pipe is detected  
+<a id="marker">__marker__</a> (bool, default: _false_): inject marker upon pipeline flush events  
   

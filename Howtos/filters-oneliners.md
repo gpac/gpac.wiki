@@ -190,7 +190,7 @@ gpac -i source -o dst.mkv
 
 # Remultiplexing
 
-Reux sources to MP4 forcing bitstream reparsing (all syntaxes are equivalent)  
+Remux sources to MP4 forcing bitstream reparsing (all syntaxes are equivalent)  
 ```
 gpac -i source unframer -o dst.mp4
 MP4Box -add source:unframer -new dst.mp4
@@ -515,19 +515,19 @@ gpac -threads=0 -mp4c source
 
 __NOTE__ The `-mp4c` and `-gui` aliases will by default set `-threads=2`.
 
-# Thumbnailing
+# Thumbnails
 
-Create thumbnails based on keyframes in source, with at least 30 seconds between frames and dynamc thumbnail height
+Create thumbnails based on key frames in source, with at least 30 seconds between frames and dynamic thumbnail height
 ```
 gpac -i src reframer:saps=1 thumbs:snap=30 -o dump_$num$.png
 ```
 
-Create thumbnails based on keyframes in source, with at least 30 seconds between frames in a 6x6 layout with 5x downscale and json generation
+Create thumbnails based on key frames in source, with at least 30 seconds between frames in a 6x6 layout with 5x downscale and json generation
 ```
-gpac -i src reframer:saps=1 thumbs:snap=30:grid=6x6:list=thubs.json:scale=5 -o dump_$num$.png
+gpac -i src reframer:saps=1 thumbs:snap=30:grid=6x6:list=thumbs.json:scale=5 -o dump_$num$.png
 ```
 
-Create thumbnails of scene cuts based on keyframes in source
+Create thumbnails of scene cuts based on key frames in source
 ```
 gpac -i src reframer:saps=1 thumbs:snap=0:mae=15 -o dump_$num$.png
 ```

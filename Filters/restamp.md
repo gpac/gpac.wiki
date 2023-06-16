@@ -21,6 +21,9 @@ The specified [fps](#fps) can be either 0, positive or negative.
   
 _Note: frames are simply copied or dropped with no motion compensation._  
   
+When [align](#align) is not 0, if the difference between two consecutive timestamps is greater than the specified threshold, the new timestamp   
+is set to the last computed timestamp plus the minimum packet duration for the stream.  
+  
 
 # Options    
   
@@ -36,4 +39,5 @@ _Note: frames are simply copied or dropped with no motion compensation._
 * dyn: decoding video streams if not all intra  
   
 <a id="tsinit">__tsinit__</a> (lfrac, default: _-1/1_): initial timestamp to resync to, negative values disables resync  
+<a id="align">__align__</a> (uint, default: _0_): timestamp alignment threshold (0 disables alignment) - see filter help  
   

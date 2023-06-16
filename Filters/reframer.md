@@ -55,7 +55,7 @@ The formats allowed for times specifiers are:
 * 'T'H:M:S.MS, 'T'M:S.MS, 'T'S.MS: specify time in hours, minutes, seconds and milliseconds  
 * INT, FLOAT, NUM/DEN: specify time in seconds (number or fraction)  
 * 'D'INT, 'D'FLOAT, 'D'NUM/DEN: specify end time as offset to start time in seconds (number or fraction) - only valid for [xe](#xe)  
-* 'F'NUM: specify time as frame number  
+* 'F'NUM: specify time as frame number, 1 being first  
 * XML DateTime: specify absolute UTC time  
     
 In this mode, the timestamps are rewritten to form a continuous timeline, unless [xots](#xots) is set.  

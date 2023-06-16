@@ -20,7 +20,7 @@ If you only want to play the audio, use
 If you only want to play the video, use
 ````gpac -i source vout```
 
-If you only want to play the video as fast as possible without droping, use
+If you only want to play the video as fast as possible without dropping, use
 ````gpac -i source vout:vsync=0```
 
 

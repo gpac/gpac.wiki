@@ -20,7 +20,7 @@ Track identifier for track-based operations (usually referred to as `tkID` in th
 * `audioN`, `videoN`, `textN`: target is the `N`th `audio`, `video` or `text` track, with `N=1` being the first track of desired type  
     
 Option values:  
-Unless specified otherwise, a track operation option of type `integer` expects a track identifer value following it.  
+Unless specified otherwise, a track operation option of type `integer` expects a track identifier value following it.  
 An option of type `boolean` expects no following value.  
     
 <a id="mem-track">__-mem-track__</a>: enable memory tracker  
@@ -95,7 +95,7 @@ __Warning: Options modify state as they are parsed, `trackID=1:criteria=lang:tra
 <a id="group-rem-track">__-group-rem-track__</a> (int): remove given track from its group  
 <a id="group-rem">__-group-rem__</a> (int): remove the track's group  
 <a id="group-clean">__-group-clean__</a>: remove all group information from all tracks  
-<a id="ref">__-ref__</a> `tkID:XXXX:refID`: add a reference of type 4CC from track ID to track refID  
+<a id="ref">__-ref__</a> `tkID:R4CC:refID`: add a reference of type R4CC from track ID to track refID (remove track reference if refID is 0)  
 <a id="keep-utc">__-keep-utc__</a>: keep UTC timing in the file after edit  
 <a id="udta">__-udta__</a> `tkID:[OPTS]`: set udta for given track or movie if tkID is 0. OPTS is a colon separated list of:  
 * type=CODE: 4CC code of the UDTA (not needed for `box=` option)  

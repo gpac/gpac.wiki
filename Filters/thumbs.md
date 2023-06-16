@@ -8,7 +8,7 @@ Author: GPAC team
   
 This filter generates screenshots from a video stream.  
   
-The input video is downsampled by the [scale](#scale) factor. The output size is configured based on the number of images per line and per column in the [grid](#grid).   
+The input video is down-sampled by the [scale](#scale) factor. The output size is configured based on the number of images per line and per column in the [grid](#grid).   
 Once configured, the output size is no longer modified.  
   
 The [snap](#snap) option indicates to use one video frame every given seconds. If value is 0, all input frames are used.  
@@ -101,5 +101,5 @@ The [maxsnap](#maxsnap) option can be used to force insertion after the given ti
 <a id="scref">__scref__</a> (bool, default: _false_): use last inserted image as reference for scene change detection  
 <a id="dropfirst">__dropfirst__</a> (bool, default: _false_): drop first image  
 <a id="list">__list__</a> (str, default: _null_): export json list of frame times and positions to given file  
-<a id="lxy">__lxy__</a> (bool, default: _false_): add explict x and y in json export  
+<a id="lxy">__lxy__</a> (bool, default: _false_): add explicit x and y in json export  
   

@@ -16,7 +16,7 @@ Colors specified in the palette can be default GPAC colors (see gpac -h colors),
 When generating video, the pixels are shifted to the left at every frame  
   
 Components are described as N[bpc][+k] with  
-* N: component type, one of M(ono), Y, U, V, R, G, B, A, d(epth), disp, p(alette), f(ilterArray), x (pad)  
+* N: component type, one of M(mono), Y, U, V, R, G, B, A, d(depth), disp, p(palette), f(filterArray), x (pad)  
 * bpc: bits per component value, default is 8  
 * k: force component alignment on k bytes, default is 0 (no alignment)  
   
@@ -32,13 +32,13 @@ Components are described as N[bpc][+k] with
 * mix: pixel-based interleaving for UV (semi-planar modes)  
 * row: row-based interleaving  
 * tile: tile-component interleaving  
-* multi: pixel-based interleaving (packed modes) for subsampled modes  
+* multi: pixel-based interleaving (packed modes) for sub-sampled modes  
   
 <a id="sampling">__sampling__</a> (enum, default: _none_): sampling types  
-* none: no subsampling  
-* 422: YUV 4:2:2 subsampling  
-* 420: YUV 4:2:0 subsampling  
-* 411: YUV 4:1:1 subsampling  
+* none: no sub-sampling  
+* 422: YUV 4:2:2 sub-sampling  
+* 420: YUV 4:2:0 sub-sampling  
+* 411: YUV 4:1:1 sub-sampling  
   
 <a id="block_size">__block_size__</a> (uint, default: _0_): block size in bytes  
 <a id="pad_lsb">__pad_lsb__</a> (bool, default: _false_): padded bits are at LSB in the block  

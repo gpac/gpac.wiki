@@ -140,7 +140,7 @@ __keepav1t__:                  keep AV1 temporal delimiter OBU in samples, might
 __dlba__ (string):             `S` force DolbyAtmos mode for EAC3. Value can be  
 * no: disable Atmos signaling  
 * auto: use Atmos signaling from first sample  
-* N: force Atmos signaling using complexibility type index N  
+* N: force Atmos signaling using compatibility type index N  
   
 __font__ (string):             specify font name for text import (default `Serif`)  
 __size__ (int):                specify font size for text import (default `18`)  
@@ -201,7 +201,7 @@ __ID__ (int):                  `S` set target ID
   - other value will try to set track ID to this value if no other track with same ID is present  
   
 __tkgp__ (string):             `S` assign track group to track. Value is formatted as `TYPE,N` with TYPE the track group type (4CC) and N the track group ID. A negative ID removes from track group ID -N  
-__tkidx__ (string):            `S` set track position in tracklist, 1 being first track in file  
+__tkidx__ (string):            `S` set track position in track list, 1 being first track in file  
 __stats__,__-fstat__:          `C` print filter session stats after import  
 __graph__,__-fgraph__:         `C` print filter session graph after import  
 __sopt:[OPTS]__:               set `OPTS` as additional arguments to source filter. `OPTS` can be any usual filter argument, see [filter doc `gpac -h doc`](Filters)  

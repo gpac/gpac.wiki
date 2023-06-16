@@ -1,7 +1,8 @@
-echo "" > spell.txt
+rm spell.txt 2> /dev/null
 
 function check()
 {
+#echo "check $1"
 name=$1
 bname=$(basename $1)
 
@@ -40,13 +41,12 @@ fi
 }
 
 for i in * ; do
-
 check $i
 
 done
 
 
-if [ -s tmp.txt ] ; then
+if [ -s spell.txt ] ; then
 echo "Needs fixing"
 else
 echo "All OK"

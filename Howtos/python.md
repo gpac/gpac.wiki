@@ -569,7 +569,7 @@ if pck.frame_ifce_gl:
 else:
 	data=pck.data
 	if pck.frame_ifce:
-		#cf discussion in aprevious example
+		#cf discussion in previous example
 		clone=pck.clone()
 		data = clone.data
 	#push data or parts of data to appropriate textures using glTexImage2D & co

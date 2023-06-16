@@ -49,7 +49,7 @@ gpac -i src.mp4 cecrypt:cfile=drm.xml  -o dash/manifest.mpd --ckurl=http://ck.gp
 ```
 
 
-If streams have differn ClearKey licence server URL (we assume a single DRM.xml is needed here), specify `CKUrl` pid property on sources:
+If streams have different ClearKey licence server URL (we assume a single DRM.xml is needed here), specify `CKUrl` pid property on sources:
 
 ```
 gpac -i src.mp4:#CKUrl=http://ck.gpac.io/GetLicence  -i src2.mp4:#CKUrl=http://ck.gpac.io/GetLicence2  cecrypt:cfile=drm.xml -o dash/manifest.mpd

@@ -46,7 +46,7 @@ The tag is added as a QT metadata key if:
 - `tag_name` starts with `QT/`  
 - or `tag_name` is not recognized and longer than 4 characters  
     
-The `tag_name` can optionnally be prefixed with `HDLR@`, indicating the tag namespace 4CC, the default namespace being `mdta`.  
+The `tag_name` can optionally be prefixed with `HDLR@`, indicating the tag namespace 4CC, the default namespace being `mdta`.  
 The `tag_value` can be prefixed with:  
 * S: force string encoding (must be placed first) instead of parsing the tag value  
 * b: use 8-bit encoding for signed or unsigned int  

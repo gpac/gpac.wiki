@@ -36,19 +36,16 @@ On non windows hosts, the created pipe will delete the pipe file upon filter des
     
 Input pipes can be setup to run forever using [ka](#ka). In this case:  
 - any potential pipe close on the writing side will be ignored  
-- temporary end of stream will be triggered upon pipe close if [sigflush](#sigflush) is set  
+- pipeline flushing will be triggered upon pipe close if [sigflush](#sigflush) is set  
 - final end of stream will be triggered upon session close.  
     
 This can be useful to pipe raw streams from different process into gpac:  
 * Receiver side: `gpac -i pipe://mypipe:ext=.264:mkp:ka`  
 * Sender side: `cat raw1.264 > mypipe && gpac -i raw2.264 -o pipe://mypipe:ext=.264`    
-The temporary end of stream will trigger a pipeline flush by setting stream to EOS while keeping it active.  
+The pipeline flush is signaled as EOS while keeping the stream active.  
 This is typically needed for mux filters waiting for EOS to flush their data.  
-
-__Warning: Usage of  [sigflush](#sigflush) may not be properly supported by some filters.__  
-  
     
-The pipe input can be created in blocking mode or non-blocking mode.  
+If [marker](#marker) is set, the following strings (all 8-bytes with ``  
   
 
 # Options    
@@ -61,4 +58,6 @@ The pipe input can be created in blocking mode or non-blocking mode.
 <a id="ka">__ka__</a> (bool, default: _false_): keep-alive pipe when end of input is detected  
 <a id="mkp">__mkp__</a> (bool, default: _false_): create pipe if not found  
 <a id="sigflush">__sigflush__</a> (bool, default: _false_): signal end of stream upon pipe close - cf filter help  
+<a id="marker">__marker__</a> (bool, default: _false_): inspect payload for flush and reconfigure signals - cf filter help  
+<a id="bpcnt">__bpcnt__</a> (uint, default: _0_): number of broken pipe allowed before exiting, 0 means forever  
   

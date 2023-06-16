@@ -7,7 +7,7 @@ This filter may be automatically loaded during graph resolution.
   
 This filter multiplexes audio and video to produce an OGG stream.  
   
-The [cdur](#cdur) option allows specifiying the interleaving duration (max time difference between consecutive packets of different streams).   
+The [cdur](#cdur) option allows specifying the interleaving duration (max time difference between consecutive packets of different streams).   
   
 
 # Options    

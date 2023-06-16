@@ -296,6 +296,17 @@ If the DRM file uses `keyRoll=period`, this will generate:
 - second period clear  
 - third period crypted with another key  
   
+## Forced-Template mode  
+When [tpl_force](#tpl_force) is set, the [template](#template) string is not analyzed nor modified for missing elements.  
+This is typically used to redirect segments to a given destination regardless of the dash profile.  
+Example
+```
+gpac -i SRC -o null:ext=mpd:tpl_force --template=pipe://mypipe
+```  
+This will trash the manifest and open `mypipe` as destination for the muxer result.  
+
+__Warning: Options for segment destination cannot be set through the [template](#template), global options must be used.__  
+  
 ## Multiplexer development considerations  
 Output multiplexers allowing segmented output must obey the following:  
 - inspect packet properties  
@@ -487,4 +498,5 @@ The segmenter adds the following properties to the output PIDs:
 * on: default KID always injected  
 * auto: default KID only injected if no key roll is detected (as per DASH-IF guidelines)  
   
+<a id="tpl_force">__tpl_force__</a> (bool, default: _false_): use template string as is without trying to add extension or solve conflicts in names  
   

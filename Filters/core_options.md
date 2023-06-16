@@ -30,10 +30,10 @@
 <a id="no-check">__-no-check__</a>: disable compliance tests for inputs (ISOBMFF for now). This will likely result in random crashes  
 <a id="unhandled-rejection">__-unhandled-rejection__</a>: dump unhandled promise rejections  
 <a id="startup-file">__-startup-file__</a> (string): startup file of compositor in GUI mode  
-<a id="docs-dir">__-docs-dir__</a> (string): default documents directoty (for GUI on iOS and Android)  
+<a id="docs-dir">__-docs-dir__</a> (string): default documents directory (for GUI on iOS and Android)  
 <a id="last-dir">__-last-dir__</a> (string): last working directory (for GUI)  
 <a id="no-poll">__-no-poll__</a>: disable poll and use select for socket groups  
-<a id="no-tls-rcfg">__-no-tls-rcfg__</a>: disble automatic TCP to TLS reconfiguration  
+<a id="no-tls-rcfg">__-no-tls-rcfg__</a>: disable automatic TCP to TLS reconfiguration  
 <a id="no-fd">__-no-fd__</a>:  use buffered IO instead of file descriptor for read/write - this can speed up operations on small files  
   
 <a id="no-mx">__-no-mx__</a>:  disable all mutexes, threads and semaphores (do not use if unsure about threading used)  

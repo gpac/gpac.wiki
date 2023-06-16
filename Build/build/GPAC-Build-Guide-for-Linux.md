@@ -5,7 +5,7 @@ GPAC is a modular piece of software which depends on third-party libraries. Duri
  * build a minimal 'MP4Box' and 'gpac' (only contains GPAC core features like muxing and streaming),
  * build a complete GPAC by rebuilding all the dependencies manually.
 
-# Setting up the environement
+# Setting up the environment
 
 ## Development tools
 

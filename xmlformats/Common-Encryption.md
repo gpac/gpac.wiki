@@ -35,7 +35,7 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 ## DRMInfo Element Semantics
 The `DRMInfo` element contains information needed by a Content Protection System to play back the content such as SystemID, the URL of license server(s) or rights issuer(s) used, embedded licenses/rights, embedded keys(s), and/or other protection system specific metadata. It is possible to specify  more than one DRM system by using one DRMInfo element per system ID. 
 The children of this element use the binary XML construction of GPAC to build a binary blob representing:
-- the CENC PSSH box payload without box size, type, version and no DataSize field
+- the CENC PSSH box payload without box size, type, version and no data size field
 - or a complete pssh box 
 
 The payload of a DRMInfo describing a PSSH blob can be encrypted using AES-128 CTR mode. In this case, the first byte of PSSH data is the first byte after the SystemID (version 0 of PSSH) or after the list of keys (version 1 of PSSH).

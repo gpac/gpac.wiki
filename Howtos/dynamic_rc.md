@@ -297,7 +297,7 @@ You should see the video quality updated in realtime, from clean to really bad d
 The rate adaptation logic shown in these examples is more than basic, you may want to smooth statistics, use a bitstream ladder for the encoder, etc...
 
 We used VBR rate control in this example, but other modes can be used depending on the underlying encoder used.
-To check which paramters of your encoder can be updated:
+To check which parameters of your encoder can be updated:
 
 `gpac -hx ffenc | grep updatable`: list all generic encoder options in ffenc that can be updated at run time
 
