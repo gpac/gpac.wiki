@@ -5,14 +5,14 @@ GPAC is a modular piece of software which depends on third-party libraries. Duri
  * build a minimal 'MP4Box' and 'gpac' (only contains GPAC core features like muxing and streaming),
  * build a complete GPAC by rebuilding all the dependencies manually.
 
-# Setting up the environment
+# General case for all builds
 
 ## Development tools
 
 We first need to install some building tools: 
 
 ```bash
-$ sudo apt-get install build-essential pkg-config g++ git scons cmake yasm
+$ sudo apt-get install build-essential pkg-config g++ git cmake yasm
 ```
 
 ## Get the code
@@ -22,7 +22,7 @@ $ git clone https://github.com/gpac/gpac.git
 $ cd gpac
 ```
 
-## Build (general case)
+## Build 
 
 ```bash
 $ ./configure
@@ -64,6 +64,8 @@ This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish
 If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
 
 _[Also tested on **archlinux-2022.02.01-x86_64** with the following: `pacman -S zlib freetype2 libjpeg-turbo libpng libmad faad2 libogg libvorbis libtheora a52dec ffmpeg libxv mesa glu xvidcore openssl jack2 alsa-lib libpulse sdl2`]_
+
+Once the packages are installed, you can follow the general build instructions from the previous section. 
 
 # MP4Box & gpac only (minimal static build)
 
@@ -150,6 +152,8 @@ total 26836
 -rw-r--r-- 1 adavid adavid 1997878 Apr  1 14:09 libPltMediaServer.a
 -rw-r--r-- 1 adavid adavid  205428 Apr  1 14:09 libZlib.a
 ```
+
+(contents and versions may differ depending on updates and deprecations)
 
 ## Building GPAC
 
