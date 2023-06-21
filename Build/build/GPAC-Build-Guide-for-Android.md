@@ -153,6 +153,8 @@ total 24640
 -rwxr-xr-x 1 adavid adavid    83412 avril  2 14:12 libz.so*
 ```
 
+_(contents and versions may differ depending on updates and deprecations)_
+
 # Build GPAC
 
 We are now ready to build GPAC proper. 
