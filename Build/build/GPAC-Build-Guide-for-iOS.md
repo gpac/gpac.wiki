@@ -19,14 +19,8 @@ For the following, we'll call the working directory `<GPAC_ROOT_DIR>`.
 
 We need to keep the `gpac_public` for the main repository to have the scripts run smoothly.
 
-## Build SDL
 
-```bash
-<GPAC_ROOT_DIR>/deps_ios$ cd SDL_iOS
-<GPAC_ROOT_DIR>/deps_ios/SDL_iOS$ ./generate_SDL.sh
-```
-
-## Build other dependencies
+## Build dependencies
 
 ```bash
 <GPAC_ROOT_DIR>/deps_ios/SDL_iOS$ cd ../build/xcode_ios
