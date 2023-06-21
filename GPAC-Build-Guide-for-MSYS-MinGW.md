@@ -114,6 +114,8 @@ libcrypto-1_1-x64.dll  libpng-3.dll             libvorbisfile-3.dll
 libexpat-1.dll         librtmp.dll              libwinpthread-1.dll
 ```
 
+_(contents and versions may differ depending on updates and deprecations)_
+
 You can pick and choose which dependency will be built by editing the file `deps_mingw/zenbuild/zen-gpacdeps.sh` and removing lines in the `gpacdeps_get_deps` function.
 
 ## Build GPAC
@@ -123,7 +125,7 @@ If the dependencies have built successfully, we can now build gpac.
 The following is a configure command that should work in this particular set up and tries to enable the most features, but you can tweak it to suit your needs and the dependencies you have actually built. 
 
 ```
-gpac $ ./configure  --extra-ldflags=' -static-libstdc++ -static-libgcc ' --disable-lzma --use-zlib=local --enable-amr --enable-amr-nb-fixed --sdl-cfg=../deps_mingw/zenbuild/build/release/x86_64-w64-mingw32/bin
+gpac $ ./configure  --extra-ldflags=' -static-libstdc++ -static-libgcc ' --disable-lzma --use-zlib=local --sdl-cfg=../deps_mingw/zenbuild/build/release/x86_64-w64-mingw32/bin
 ```
 
 and then finally: 
