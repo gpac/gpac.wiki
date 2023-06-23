@@ -47,7 +47,7 @@
 <a id="clean-cache">__-clean-cache__</a>: indicate if HTTP cache should be clean upon launch/exit  
 <a id="cache-size">__-cache-size__</a> (int, default: __100M__): specify cache size in bytes  
 <a id="tcp-timeout">__-tcp-timeout__</a> (int, default: __5000__): time in milliseconds to wait for HTTP/RTSP connect before error  
-<a id="req-timeout">__-req-timeout__</a> (int, default: __10000__): time in milliseconds to wait on HTTP/RTSP request before error  
+<a id="req-timeout">__-req-timeout__</a> (int, default: __10000__): time in milliseconds to wait on HTTP/RTSP request before error (0 disables timeout)  
 <a id="no-timeout">__-no-timeout__</a>: ignore HTTP 1.1 timeout in keep-alive  
 <a id="broken-cert">__-broken-cert__</a>: enable accepting broken SSL certificates  
 <a id="user-agent">__-user-agent__</a>,__-ua__ (string): set user agent name for HTTP/RTSP  

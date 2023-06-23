@@ -187,7 +187,7 @@ This will:
 * push: run in client mode using PUT or POST  
 * source: use server as source filter on incoming PUT/POST  
   
-<a id="timeout">__timeout__</a> (uint, default: _5_): timeout in seconds for persistent connections (0 disable timeout)  
+<a id="timeout">__timeout__</a> (uint, default: _30_): timeout in seconds for persistent connections (0 disable timeout)  
 <a id="ext">__ext__</a> (cstr): set extension for graph resolution, regardless of file extension  
 <a id="mime">__mime__</a> (cstr): set mime type for graph resolution  
 <a id="quit">__quit__</a> (bool, default: _false_): exit server once all input PIDs are done and client disconnects (for test purposes)  
@@ -206,4 +206,5 @@ This will:
 <a id="reopen">__reopen__</a> (bool, default: _false_): in server mode with no read dir, accept requests on files already over but with input pid not in end of stream  
 <a id="max_async_buf">__max_async_buf__</a> (uint, default: _100000_): maximum async buffer size in bytes when sharing output over multiple connection without file IO  
 <a id="blockio">__blockio__</a> (bool, default: _false_): use blocking IO in push or source mode or in server mode with no read dir  
+<a id="ka">__ka__</a> (bool, default: _true_): keep input alive if failure in push mode  
   
