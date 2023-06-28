@@ -153,7 +153,7 @@ total 26836
 -rw-r--r-- 1 adavid adavid  205428 Apr  1 14:09 libZlib.a
 ```
 
-(contents and versions may differ depending on updates and deprecations)
+(contents and versions may differ depending on updates and deprecated features)
 
 ## Building GPAC
 

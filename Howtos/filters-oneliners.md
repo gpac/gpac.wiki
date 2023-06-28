@@ -632,6 +632,24 @@ gpac -i video.mp4:#ffid=dist -i ref.mp4:#ffid=ref \
 	@@ @@1 ffavf::f='[dist][ref]ssim=f=ssim2.log' @ -o null
 ```
 
+SRT session from local file (requires FFMPEG with SRT support)
+```
+#player listening for SRT handshake
+gpac -play srt://127.0.0.1:1234:gpac:mode=listener
+#streamer with real-time regulation
+gpac -i video.mp4 reframer:rt=on -o srt://127.0.0.1:1234:gpac:ffmt=mpegts
+```
+
+SRT session from avgen filter (requires FFMPEG with SRT support)
+```
+#player listening for SRT handshake
+gpac -play srt://127.0.0.1:1234:gpac:mode=listener
+#streamer with real-time regulation
+gpac avgen reframer:rt=on c=avc c=aac -o srt://127.0.0.1:1234:gpac:ffmt=mpegts
+```
+
+
+
 # Graphics
 
 All examples give the content of the JSON playlist (named `mix.json` here) - _see [filter](avmix), [howto](avmix_tuto)_  

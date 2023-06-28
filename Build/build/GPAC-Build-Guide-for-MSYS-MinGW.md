@@ -47,7 +47,7 @@ EOF
 
 ## Get the source
 
-In a common directory, clone the two repos:
+In a common directory, clone the two repositories:
 
 ```
 git clone https://github.com/gpac/gpac.git
@@ -114,7 +114,7 @@ libcrypto-1_1-x64.dll  libpng-3.dll             libvorbisfile-3.dll
 libexpat-1.dll         librtmp.dll              libwinpthread-1.dll
 ```
 
-_(contents and versions may differ depending on updates and deprecations)_
+_(contents and versions may differ depending on updates and deprecated features)_
 
 You can pick and choose which dependency will be built by editing the file `deps_mingw/zenbuild/zen-gpacdeps.sh` and removing lines in the `gpacdeps_get_deps` function.
 

@@ -82,7 +82,7 @@ total 42784
 -rw-r--r--  1 adavid  staff   166K Apr  2 15:50 libopenjpeg.a
 ```
 
-_(contents and versions may differ depending on updates and deprecations)_
+_(contents and versions may differ depending on updates and deprecated features)_
 
 ## Build gpac
 

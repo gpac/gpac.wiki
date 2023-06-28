@@ -451,10 +451,12 @@ eac3 | Enhanced AC3 Audio
 mlp | Dolby TrueHD    
 dra | DRA Audio    
 g719 | G719 Audio    
-dstca | DTS Coherent Acoustics Audio    
-dtsh | DTS-HD High Resolution Audio    
-dstm | DTS-HD Master Audio    
-dtsl | DTS Express low bit rate Audio    
+dstc | DTS Coherent Acoustics and Digital Surround Audio    
+dtsh | DTS-HD High Resolution Audio and DTS-Master Audio    
+dstl | DTS-HD Substream containing only XLLAudio    
+dtse | DTS Express low bit rate Audio    
+dtsx | DTS-X UHD Audio Profile 2    
+dtsy | DTS-X UHD Audio Profile 3    
 opus | Opus Audio    
 eti | DVB Event Information    
 svgr | SVG over RTP    

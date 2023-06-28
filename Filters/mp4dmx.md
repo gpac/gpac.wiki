@@ -38,7 +38,11 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
   
 <a id="src">__src__</a> (cstr): local file name of source content (only used when explicitly loading the filter)  
 <a id="allt">__allt__</a> (bool, default: _false_): load all tracks even if unknown media type  
-<a id="noedit">__noedit__</a> (bool, default: _false_): do not use edit lists  
+<a id="edits">__edits__</a> (enum, default: _auto_): do not use edit lists  
+* auto: track delay and no edit list when possible  
+* no: ignore edit list  
+* strict: use edit list even if only signaling a delay  
+  
 <a id="itt">__itt__</a> (bool, default: _false_): convert all items of root meta into a single PID  
 <a id="itemid">__itemid__</a> (bool, default: _true_): keep item IDs in PID properties  
 <a id="smode">__smode__</a> (enum, default: _split_): load mode for scalable/tile tracks  

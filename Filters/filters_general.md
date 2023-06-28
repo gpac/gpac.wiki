@@ -37,7 +37,7 @@ _Note: The special characters in property formats (0x,/,-,+I,-I,x) cannot be con
   
 ## Generic declaration  
 Each filter is declared by its name, with optional filter arguments appended as a list of colon-separated `name=value` pairs. Additional syntax is provided for:  
-* boolean: `value` can be omitted, defaulting to `true` (e.g. `:noedit`). Using `!` before the name negates the result (e.g. `:!moof_first`)  
+* boolean: `value` can be omitted, defaulting to `true` (e.g. `:allt`). Using `!` before the name negates the result (e.g. `:!moof_first`)  
 * enumerations: name can be omitted, e.g. `:disp=pbo` is equivalent to `:pbo`.  
   
     
