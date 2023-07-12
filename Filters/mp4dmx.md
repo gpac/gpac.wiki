@@ -69,7 +69,7 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 <a id="xps_check">__xps_check__</a> (enum, default: _auto_): parameter sets extraction mode from AVC/HEVC/VVC samples  
 * keep: do not inspect sample (assumes input file is compliant when generating DASH/HLS/CMAF)  
 * rem: removes all inband xPS and notify configuration changes accordingly  
-* auto: resolves to `keep` for `smode=splix` (dasher mode), `rem` otherwise  
+* auto: resolves to `keep` for `smode=splitx` (dasher mode), `rem` otherwise  
   
 <a id="nodata">__nodata__</a> (bool, default: _false_): do not load sample data  
 <a id="lightp">__lightp__</a> (bool, default: _false_): load minimal set of properties  

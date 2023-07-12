@@ -17,7 +17,15 @@ When generating video, the pixels are shifted to the left at every frame
   
 Components are described as N[bpc][+k] with  
 * N: component type, one of M(mono), Y, U, V, R, G, B, A, d(depth), disp, p(palette), f(filterArray), x (pad)  
-* bpc: bits per component value, default is 8  
+* bpc: bits per component value, default is 8. Non-integer values must be one of  
+  * sft: floating-point value on 16 bits  
+  * flt: floating-point value on 32 bits  
+  * dbl: floating-point value on 64 bits  
+  * dblx: floating-point value on 128 bits  
+  * cps: complex value as two floats on 16 bits each  
+  * cpf: complex value as two floats on 32 bits each  
+  * cpd: complex value as two floats on 64 bits each  
+  * cpx: complex value as two floats on 128 bits each  
 * k: force component alignment on k bytes, default is 0 (no alignment)  
   
 
@@ -52,7 +60,7 @@ Components are described as N[bpc][+k] with
 <a id="asize">__asize__</a> (bool, default: _false_): use input image size  
 <a id="pal">__pal__</a> (strl, default: _red,green,blue,white,black,yellow,cyan,grey,orange,violet_): default palette for color generation  
 <a id="fa">__fa__</a> (strl, default: _B,G,G,R_): bayer-like filter - only 2x2 on R,G,B components is supported  
-<a id="bpm">__bpm__</a> (strl, default: __): set sensor bad pixel map  
+<a id="bpm">__bpm__</a> (strl, default: __): set sensor bad pixel map as a list of cN (broken column), rM (broken row) or NxM (single pixel)  
 <a id="fps">__fps__</a> (frac, default: _25/1_): frame rate to generate - using 0 will trigger item muxing  
 <a id="dur">__dur__</a> (frac, default: _1/1_): duration to generate - using 0 will trigger item muxing  
 <a id="cloc">__cloc__</a> (uint, default: _-1_, minmax: -1,6): set chroma location type  

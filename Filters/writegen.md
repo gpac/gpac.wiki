@@ -26,4 +26,9 @@ The writegen filter should usually not be explicitly loaded without a source ID 
 <a id="send">__send__</a> (uint, default: _0_): end number of frame to forward. If less than start frame, all samples after start are forwarded  
 <a id="dur">__dur__</a> (frac, default: _0_): duration of media to forward after first sample. If 0, all samples are forwarded  
 <a id="merge_region">__merge_region__</a> (bool, default: _false_): merge TTML regions with same ID while reassembling TTML doc  
+<a id="vtth">__vtth__</a> (enum, default: _seg_): vtt header injection mode  
+* single: inject only at first frame of the stream  
+* seg: inject at each non-empty segment  
+* all: inject at each segment even empty ones  
+  
   

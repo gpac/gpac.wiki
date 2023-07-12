@@ -40,4 +40,5 @@ is set to the last computed timestamp plus the minimum packet duration for the s
   
 <a id="tsinit">__tsinit__</a> (lfrac, default: _-1/1_): initial timestamp to resync to, negative values disables resync  
 <a id="align">__align__</a> (uint, default: _0_): timestamp alignment threshold (0 disables alignment) - see filter help  
+<a id="reorder">__reorder__</a> (bool, default: _false_): reorder input packets by CTS (resulting PID may fail decoding)  
   
