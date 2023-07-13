@@ -536,8 +536,8 @@ gpac -i source.mp4:#MyProp=(Width+1280)HD
 This will assign property `MyProp` to `HD` for PIDs with property `Width` greater than 1280.  
   
 The property value can be templated using the following keywords:  
-* $GINC(init[,inc]) or @GINC(...): replaced by integer for each new pid (see specific filter options for details on syntax)  
-* `$PROP$` or @PROP@: replaced by serialized value of property `PROP` (name or 4CC) or with empty string if no such property  
+* $GINC(init[,inc]) or @GINC(...): replaced by integer for each new output PID of the filter (see specific filter options for details on syntax)  
+* PROP (enclosed between `$` or `@`): replaced by serialized value of property `PROP` (name or 4CC) of the PID or with empty string if no such property  
 Example
 ```
 gpac -i source.ts:#ASID=$PID$
