@@ -537,7 +537,7 @@ This will assign property `MyProp` to `HD` for PIDs with property `Width` greate
   
 The property value can be templated using the following keywords:  
 * $GINC(init[,inc]) or @GINC(...): replaced by integer for each new pid (see specific filter options for details on syntax)  
-* $PROP$ or @PROP@: replaced by serialized value of property `PROP` (name or 4CC) or with empty string if no such property  
+* `$PROP$` or @PROP@: replaced by serialized value of property `PROP` (name or 4CC) or with empty string if no such property  
 Example
 ```
 gpac -i source.ts:#ASID=$PID$
