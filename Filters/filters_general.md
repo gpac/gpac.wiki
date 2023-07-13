@@ -534,7 +534,21 @@ Example
 gpac -i source.mp4:#MyProp=(Width+1280)HD
 ```  
 This will assign property `MyProp` to `HD` for PIDs with property `Width` greater than 1280.  
-
+  
+The property value can be templated using the following keywords:  
+* $GINC(init[,inc]) or @GINC(...): replaced by integer for each new pid (see specific filter options for details on syntax)  
+* $PROP$ or @PROP@: replaced by serialized value of property `PROP` (name or 4CC) or with empty string if no such property  
+Example
+```
+gpac -i source.ts:#ASID=$PID$
+```  
+This will assign DASH AdaptationSet ID to the PID ID value.  
+Example
+```
+gpac -i source.ts:#RepresentationID=$ServiceID$
+```  
+This will assign DASH Representation ID to the PID ServiceID value.  
+  
 # Using option files  
   
 It is possible to use a file to define options of a filter, by specifying the target file name as an option without value, i.e. `:myopts.txt`.  
