@@ -64,6 +64,7 @@ _Note: The `@` character can be used in place of the `*` character. String param
 * net: print network interfaces  
 * prompt: print the GPAC prompt help when running in interactive mode (see [-k](gpac_general/#k) )  
 * modules: print available modules  
+* module NAME: print info and options of module `NAME`  
 * creds: print credential help  
 * filters: print name of all available filters  
 * filters:*: print name of all available filters, including meta filters  

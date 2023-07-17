@@ -88,28 +88,12 @@
 <a id="buffer-gen">__-buffer-gen__</a> (int, default: __1000__): default buffer size in microseconds for generic pids  
 <a id="buffer-dec">__-buffer-dec__</a> (int, default: __1000000__): default buffer size in microseconds for decoder input pids  
 <a id="buffer-units">__-buffer-units__</a> (int, default: __1__): default buffer size in frames when timing is not available  
-<a id="switch-vres">__-switch-vres__</a>: select smallest video resolution larger than scene size, otherwise use current video resolution  
-<a id="hwvmem">__-hwvmem__</a> (Enum, default: __auto__): specify (2D rendering only) memory type of main video backbuffer. Depending on the scene type, this may drastically change the playback speed  
-* always: always on hardware  
-* never: always on system memory  
-* auto: selected by GPAC based on content type (graphics or video)  
-  
-<a id="pref-yuv4cc">__-pref-yuv4cc__</a> (string): set preferred YUV 4CC for overlays (used by DirectX only)  
-<a id="offscreen-yuv">__-offscreen-yuv__</a>: indicate if offscreen yuv->rgb is enabled. can be set to false to force disabling  
-<a id="overlay-color-key">__-overlay-color-key__</a> (string): color to use for overlay keying, hex format  
 <a id="gl-bits-comp">__-gl-bits-comp__</a> (int, default: __8__): number of bits per color component in OpenGL  
 <a id="gl-bits-depth">__-gl-bits-depth__</a> (int, default: __16__): number of bits for depth buffer in OpenGL  
 <a id="gl-doublebuf">__-gl-doublebuf__</a>: enable OpenGL double buffering  
-<a id="sdl-defer">__-sdl-defer__</a>: use defer rendering for SDL  
-<a id="no-colorkey">__-no-colorkey__</a>: disable color keying at the video output level  
 <a id="glfbo-txid">__-glfbo-txid__</a> (int): set output texture ID when using `glfbo` output. The OpenGL context shall be initialized and gf_term_process shall be called with the OpenGL context active  
 <a id="video-output">__-video-output__</a> (string): indicate the name of the video output module to use (see `gpac -h modules`). The reserved name `glfbo` is used in player mode to draw in the OpenGL texture identified by [glfbo-txid](#glfbo-txid).  In this mode, the application is responsible for sending event to the compositor  
-<a id="dfb-sys">__-dfb-sys__</a> (string, default: __x11__): system DirectFB (x11, sdl, vnc, fbdev, osx ordevmem)  
-<a id="dfb-flip">__-dfb-flip__</a> (string, default: __waitsync__): vsync mode for DirectFB (waitsync, wait, sync or swap)  
 <a id="audio-output">__-audio-output__</a> (string): indicate the name of the audio output module to use  
-<a id="alsa-devname">__-alsa-devname__</a> (string): set ALSA dev name  
-<a id="force-alsarate">__-force-alsarate__</a> (int): force ALSA and OSS output sample rate  
-<a id="ds-disable-notif">__-ds-disable-notif__</a>: disable DirectSound audio buffer notifications when supported  
 <a id="font-reader">__-font-reader__</a> (string): indicate name of font reader module  
 <a id="font-dirs">__-font-dirs__</a> (string): indicate comma-separated list of directories to scan for fonts  
 <a id="rescan-fonts">__-rescan-fonts__</a>: indicate the font directory must be rescanned  
