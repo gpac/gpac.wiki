@@ -280,7 +280,7 @@ EQRClamp | v4di | D | Clamping of frame for EQR as 0.32 fixed point (x is top, y
 SceneNode | bool |  | PID is a scene node decoder (AFX BitWrapper in BIFS) | PSND    
 OrigCryptoScheme | 4cc |  | Original crypto scheme on a decrypted PID | POCS    
 TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set by dashin and dasher filters | PTSN    
-IsManifest | bool | D | PID is a HAS manifest | PHSM    
+IsManifest | uint | D | PID is a HAS manifest  <br/>* 0: not a manifest  <br/>* 1: DASH manifest  <br/>* 2: HLS manifest  <br/>* 3: GHI(X) manifest | PHSM    
 Sparse | bool | D | PID has potentially empty times between packets | PSPA    
 CharSet | str | D | Character set for input text PID | PCHS    
 ChapTimes | uintl | D | Chapter start times | CHPT    

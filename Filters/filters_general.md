@@ -123,7 +123,7 @@ Example
 gpac -i file.mp4 reframer:raw=av -o null
 ```  
 This will force decoding media from `file.mp4` and trash (send to `null`) the result (doing a decoder benchmark for example).  
-  
+
 ## Escaping option separators  
 When a filter uses an option defined as a string using the same separator character as gpac, you can either modify the set of separators, or escape the separator by duplicating it. The options enclosed by duplicated separator are not parsed. This is mostly used for meta filters, such as ffmpeg, to pass options to sub-filters such as libx264 (cf `x264opts` parameter).  
 Example
@@ -535,7 +535,7 @@ gpac -i source.mp4:#MyProp=(Width+1280)HD
 ```  
 This will assign property `MyProp` to `HD` for PIDs with property `Width` greater than 1280.  
   
-The property value can be templated using the following keywords:  
+The property value can use templates with the following keywords:  
 * $GINC(init[,inc]) or @GINC(...): replaced by integer for each new output PID of the filter (see specific filter options for details on syntax)  
 * PROP (enclosed between `$` or `@`): replaced by serialized value of property `PROP` (name or 4CC) of the PID or with empty string if no such property  
 Example
@@ -565,7 +565,28 @@ Example
 gpac -i source.mp4:myopts.txt:foo=bar -o dst
 ```  
 Any filter loaded between `source.mp4` and `dst` will inherit both `myopts.txt` and `foo` options and will resolve options and PID properties given in `myopts.txt`.  
-
+  
+# Ignoring filters at run-time  
+  
+The special option `ccp` can be used to replace filters with an identity filter at run-time based on the input codec ID.  
+The option is a list of codec IDs to check. For encoder filters, an empty list reuses the encoder codec type.  
+When the PID codec ID matches one of the specified codec, the filter is replaced with a reframer filter with single PID input and same name and ID.  
+Example
+```
+-i src c=avc:b=1m:ccp -o mux
+```  
+This will replace the encoder filter with a reframer if the input PID is in AVC|H264 format, or uses the encoder for other visual PIDs.  
+Example
+```
+-i src c=avc:b=1m:ccp=avc,hevc -o mux
+```  
+This will replace the encoder filter with a reframer if the input PID is in AVC|H264 or HEVC format, or uses the encoder for other visual PIDs.  
+Example
+```
+-i src cecrypt:cfile=drm.xml:ccp=aac -o mux
+```  
+This will replace the encryptor filter with a reframer if the input PID is in AAC format, or uses the encryptor for other PIDs.  
+  
 # Specific filter options  
   
 Some specific keywords are replaced when processing filter options.  
@@ -607,6 +628,7 @@ As seen previously, the following options may be set on any filter, but are not 
 * gfloc: following options are local to filter declaration, not inherited (no value)  
 * gfopt: following options are not tracked (no value)  
 * gpac: argument separator for URLs (no value)  
+* ccp: filter replacement control (string list value)  
   
 The buffer control options are used to change the default buffering of PIDs of a filter:  
 - `FBT` controls the maximum buffer time of output PIDs of a filter  
