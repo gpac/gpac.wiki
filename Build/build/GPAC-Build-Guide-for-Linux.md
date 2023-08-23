@@ -12,7 +12,7 @@ GPAC is a modular piece of software which depends on third-party libraries. Duri
 We first need to install some building tools: 
 
 ```bash
-$ sudo apt-get install build-essential pkg-config g++ git cmake yasm
+$ sudo apt install build-essential pkg-config g++ git cmake yasm
 ```
 
 ## Get the code
@@ -56,12 +56,12 @@ You can either:
 Install the development packages for the third-party libraries GPAC is able to leverage: 
 
 ```bash
-$ sudo apt-get install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
+$ sudo apt install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libnghttp2-dev libopenjp2-7-dev libcaca-dev libxv-dev x11proto-video-dev libgl1-mesa-dev libglu1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
 ```
 
 This list should work on Ubuntu from 14.04 (`trusty`) to at least 21.10 (`impish`). 
 
-If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work on at least Debian 9 (`stretch`) and 10 (`buster`).
+If you use Debian instead of Ubuntu, replace `libjpeg62-dev` with `libjpeg62-turbo-dev`. It should work at least from Debian 9 (`stretch`) to 12 (`bookworm`).
 
 _[Also tested on **archlinux-2022.02.01-x86_64** with the following: `pacman -S zlib freetype2 libjpeg-turbo libpng libmad faad2 libogg libvorbis libtheora a52dec ffmpeg libxv mesa glu xvidcore openssl jack2 alsa-lib libpulse sdl2`]_
 
@@ -76,13 +76,13 @@ To build only the MP4Box and gpac command line utilities, you need to:
 0. Install build tools
 
 ```bash
-$ sudo apt-get install build-essential pkg-config git
+$ sudo apt install build-essential pkg-config git
 ```
 
 1. Install zlib
 
 ```bash
-$ sudo apt-get install zlib1g-dev
+$ sudo apt install zlib1g-dev
 ```
 
 2. Get the code
@@ -139,18 +139,25 @@ If all went well, you should see some libs have been copied over to the gpac rep
 
 ```bash
 <GPAC_ROOT_DIR>/deps_unix$ ls -l ../gpac_public/extra_lib/lib/gcc/
-total 26836
--rw-r--r-- 1 adavid adavid 3160120 Apr  1 14:10 libavcap.a
--rw-r--r-- 1 adavid adavid  329528 Apr  1 14:09 libaxTLS.a
--rw-r--r-- 1 adavid adavid 4555206 Apr  1 14:12 libjs.a
--rw-r--r-- 1 adavid adavid 4764176 Apr  1 14:09 libNeptune.a
--rw-r--r-- 1 adavid adavid 3974842 Apr  1 14:12 libopenhevc.a
--rw-r--r-- 1 adavid adavid 1024832 Apr  1 14:10 libOpenSVCDec.a
--rw-r--r-- 1 adavid adavid 6425232 Apr  1 14:09 libPlatinum.a
--rw-r--r-- 1 adavid adavid  388740 Apr  1 14:09 libPltMediaConnect.a
--rw-r--r-- 1 adavid adavid  621284 Apr  1 14:09 libPltMediaRenderer.a
--rw-r--r-- 1 adavid adavid 1997878 Apr  1 14:09 libPltMediaServer.a
--rw-r--r-- 1 adavid adavid  205428 Apr  1 14:09 libZlib.a
+total 11240
+-rw-r--r-- 1 u g   11820 Aug 23 16:31 libArithCoding.a
+-rw-r--r-- 1 u g   72260 Aug 23 16:31 libcaption.a
+-rw-r--r-- 1 u g  108734 Aug 23 16:31 libDRCdec.a
+-rw-r--r-- 1 u g  129430 Aug 23 16:31 libFDK.a
+-rw-r--r-- 1 u g  119624 Aug 23 16:31 libFormatConverter.a
+-rw-r--r-- 1 u g  298372 Aug 23 16:31 libgVBAPRenderer.a
+-rw-r--r-- 1 u g   52192 Aug 23 16:31 libIGFdec.a
+-rw-r--r-- 1 u g  230002 Aug 23 16:31 libilo.a
+-rw-r--r-- 1 u g 5416016 Aug 23 16:32 libmmtisobmff.a
+-rw-r--r-- 1 u g  218566 Aug 23 16:32 libmmtisobmff_c.a
+-rw-r--r-- 1 u g  270460 Aug 23 16:31 libMpeghDec.a
+-rw-r--r-- 1 u g   22388 Aug 23 16:31 libMpeghUIMan.a
+-rw-r--r-- 1 u g   98452 Aug 23 16:31 libMpegTPDec.a
+-rw-r--r-- 1 u g 3431798 Aug 23 16:31 libopenhevc.a
+-rw-r--r-- 1 u g  888206 Aug 23 16:29 libOpenSVCDec.a
+-rw-r--r-- 1 u g   10514 Aug 23 16:31 libPCMutils.a
+-rw-r--r-- 1 u g   33888 Aug 23 16:31 libSYS.a
+-rw-r--r-- 1 u g   60078 Aug 23 16:31 libUIManager.a
 ```
 
 (contents and versions may differ depending on updates and deprecated features)
@@ -194,5 +201,5 @@ To generate a .deb package, you can use `make deb`.
 You will probably have to install some packaging tools to run it:
 
 ```bash
-$ sudo apt-get install fakeroot dpkg-dev devscripts debhelper ccache
+$ sudo apt install fakeroot dpkg-dev devscripts debhelper ccache
 ```
