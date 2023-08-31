@@ -60,4 +60,5 @@ If [marker](#marker) is set, the following strings (all 8-bytes with ``
 <a id="sigflush">__sigflush__</a> (bool, default: _false_): signal end of stream upon pipe close - cf filter help  
 <a id="marker">__marker__</a> (bool, default: _false_): inspect payload for flush and reconfigure signals - cf filter help  
 <a id="bpcnt">__bpcnt__</a> (uint, default: _0_): number of broken pipe allowed before exiting, 0 means forever  
+<a id="timeout">__timeout__</a> (uint, default: _0_): timeout in ms before considering input is in end of stream (0: no timeout)  
   

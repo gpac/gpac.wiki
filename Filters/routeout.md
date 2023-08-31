@@ -56,11 +56,14 @@ In this mode, the filter allows multiple service multiplexing, identified throug
 By default, a single multicast IP is used for route sessions, each service will be assigned a different port.  
 The filter will look for `ROUTEIP` and `ROUTEPort` properties on the incoming PID. If not found, the default [ip](#ip) and [port](#port) will be used.  
   
-The ATSC short service name can be set using PID property `ShortServiceName`. If not found, `ServiceName` is checked, otherwise default to `GPAC`.  
-Other PID properties used:  
-* RouteMajorNo: set major channel number of service  
-* RouteMinorNo: set minor channel number of service  
-* RouteServiceCat: set service category, default to 1 if not found  
+ATSC 3.0 attributes set by using the following PID properties:  
+* ATSC3ShortServiceName: set the short service name, maxiumu of 7 characters.  If not found, `ServiceName` is checked, otherwise default to `GPAC`.  
+* ATSC3MajorChannel: set major channel number of service. Default to 2.  This really should be set and should not use the default.  
+* ATSC3MinorChannel: set minor channel number of service. Default of 1.  
+* ATSC3ServiceCat: set service category, default to 1 if not found. 1=Linear a/v service. 2=Linear audio only service. 3=App-based service. 4=ESg service. 5=EA service. 6=DRM service.  
+* ATSC3hidden: set if service is hidden.  Boolean true or false. Default of false.  
+* ATSC3hideInGuide: set if service is hidden in ESG.  Boolean true or false. Default of false.  
+* ATSC3configuration: set service configuration.  Choices are Broadcast or Broadband.  Default of Broadcast  
   
 # ROUTE mode  
   
