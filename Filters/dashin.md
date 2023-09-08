@@ -173,4 +173,5 @@ When the [dasher](dasher) is used together with this mode, this will force all g
 * error: use MPD chaining once over or if error (MPD or segment download)  
   
 <a id="asloop">__asloop__</a> (bool, default: _false_): when auto switch is enabled, iterates back and forth from highest to lowest qualities  
+<a id="bsmerge">__bsmerge__</a> (bool, default: _true_): allow merging of video bitstreams (only HEVC for now)  
   

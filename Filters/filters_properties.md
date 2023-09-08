@@ -283,6 +283,7 @@ TSBSegs | uint | D | Time shift in number of segments for HAS streams, only set 
 IsManifest | uint | D | PID is a HAS manifest  <br/>* 0: not a manifest  <br/>* 1: DASH manifest  <br/>* 2: HLS manifest  <br/>* 3: GHI(X) manifest | PHSM    
 Sparse | bool | D | PID has potentially empty times between packets | PSPA    
 CharSet | str | D | Character set for input text PID | PCHS    
+ForcedSub | uint | D | PID or Packet is forced sub  <br/>0: not forced  <br/>1: forced frame  <br/>2: all frames are forced (PID only) | PFCS    
 ChapTimes | uintl | D | Chapter start times | CHPT    
 ChapNames | strl | D | Chapter names | CHPN    
 IsChap | bool | D | Subtitle PID is chapter (for QT-like chapters) | PCHP    

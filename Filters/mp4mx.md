@@ -268,4 +268,5 @@ This will force the text stream to be used as a QT chapter track.
 * prof: enabled and write profile if known  
 * tiny: enabled and write reduced version if profile known and compatible  
   
+<a id="trunv1">__trunv1__</a> (bool, default: _false_): force using version 1 of trun regardless of media type or CMAF brand  
   

@@ -472,6 +472,7 @@ The segmenter adds the following properties to the output PIDs:
 * mas: use absolute URL only in master playlist  
 * both: use absolute URL everywhere  
   
+<a id="hls_ap">__hls_ap__</a> (bool, default: _false_): use audio as primary media instead of video when generating playlists  
 <a id="seg_sync">__seg_sync__</a> (enum, default: _auto_): control how waiting on last packet P of fragment/segment to be written impacts segment injection in manifest  
 * no: do not wait for P  
 * yes: wait for P  

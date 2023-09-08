@@ -21,6 +21,7 @@
 [[HEVC Tile Adaptation Guide|HEVC Tile-based adaptation guide]]       
 [[DASH SRD and HEVC tiling|MPEG-DASH SRD and HEVC tiling for VR videos]]  
 [[360 Video tiled streaming|Tiled-Streaming]]   
+[[HEVC Tile Multi-Resolution Adaptation Guide|HEVC Tile multi resolution adaptation guide]]       
 
 **Old entries**
 
