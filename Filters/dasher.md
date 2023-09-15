@@ -307,6 +307,24 @@ This will trash the manifest and open `mypipe` as destination for the muxer resu
 
 __Warning: Options for segment destination cannot be set through the [template](#template), global options must be used.__  
   
+## Output redirecting  
+When loaded implicitly during link resolution, the dasher will only link its outputs to the target sink  
+Example
+```
+gpac -i SRC -o URL1:OPTS1 -o URL2:OPTS1
+```  
+This will create one dasher (with options OPTS1) for the URL1 and one dasher (with options OPTS1) for URL2.  
+This allows dashing to multiple outputs with different formats, dash durations, etc.  
+  
+It can be usefull to redirect all the filter outputs to several sinks, for example to push through ROUTE and through HTTP the same segments.  
+In order to do this, the filter MUST be explicitly loaded and all options related to dash and MP4 must be set either globally or on the dasher filter.  
+Example
+```
+gpac -i SRC dasher:cmfc:segdur=2 -o URL1 -o URL2
+```  
+This will create a single dasher whose outputs (manifests and segments) will be redirected to the given URLs.  
+When explicitly loading the filter, the [dual](#dual) option will be disabled unless [mname](#mname) is set to the alternate output name.  
+  
 ## Multiplexer development considerations  
 Output multiplexers allowing segmented output must obey the following:  
 - inspect packet properties  
@@ -453,7 +471,7 @@ The segmenter adds the following properties to the output PIDs:
 * comp: only generate the adaptation sets for all compatible profiles  
 * all: generate the adaptation set for the main profile and all compatible profiles  
   
-<a id="mname">__mname__</a> (str): output manifest name for ATSC3 multiplexing  
+<a id="mname">__mname__</a> (str): output manifest name for ATSC3 multiplexing (using 'm3u8' only toggles HLS generation)  
 <a id="llhls">__llhls__</a> (enum, default: _off_): HLS low latency type  
 * off: do not use LL-HLS  
 * br: use LL-HLS with byte-range for segment parts, pointing to full segment (DASH-LL compatible)  
