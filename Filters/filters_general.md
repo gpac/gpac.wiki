@@ -428,7 +428,7 @@ Destination URLs can be dynamically constructed using templates. Pattern `$KEYWO
 Templating can be useful when encoding several qualities in one pass.  
 Example
 ```
-gpac -i dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k -o dump_$CropOrigin$x$Width$x$Height$.264:clone
+gpac -i dump.yuv:size=640x360 vcrop:wnd=0x0x320x180 c=avc:b=1M @2 c=avc:b=750k -o dump_$CropOrigin$x$Width$x$Height$.264
 ```  
 This will create a cropped version of the source, encoded in AVC at 1M, and a full version of the content in AVC at 750k. Outputs will be `dump_0x0x320x180.264` for the cropped version and `dump_0x0x640x360.264` for the non-cropped one.  
 
@@ -444,12 +444,12 @@ Other items will not be connected since the destination only accepts one input P
 There is a special option `clone` allowing filters to be cloned with the same arguments. The cloned filters have the same ID as the original one.  
 Example
 ```
-gpac -i img.heif -o dump_$ItemID$.jpg:clone
+gpac -i img.heif -o dump_$ItemID$.jpg
 ```  
 In this case, the destination will be cloned for each item, and all will be exported to different JPEGs thanks to URL templating.  
 Example
 ```
-gpac -i vid.mpd c=avc:FID=1:clone -o transcode.mpd:SID=1
+gpac -i vid.mpd c=avc:FID=1 -o transcode.mpd:SID=1
 ```  
 In this case, the encoder will be cloned for each video PIDs in the source, and the destination will only use PIDs coming from the encoders.  
   

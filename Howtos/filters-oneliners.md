@@ -130,17 +130,17 @@ gpac -i source reframer:saps=1 -o dump/$num$.png
 
 Extract all tracks - _see [filter](writegen)_  
 ```
-gpac -i source reframer -o dump_$ID$:dynext:clone
+gpac -i source reframer -o dump_$ID$:dynext
 ```
 
 Extract all audio tracks - _see [doc](filters_general#complex-links)_  
 ```
-gpac -i source reframer @#audio -o dump_$ID$:dynext:clone
+gpac -i source reframer @#audio -o dump_$ID$:dynext
 ```
 
 Extract all AAC audio tracks - _see [doc](filters_general#complex-links)_  
 ```
-gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext:clone
+gpac -i source reframer @#CodecID=aac -o dump_$ID$:dynext
 ```
 
 # Multiplexing
@@ -379,7 +379,7 @@ gpac avgen enc:c=aac:b=100k:FID=1 enc:c=avc:b=2m:fintra=1:FID=2 -o http://127.0.
 
 Live UTC counter 2 resolutions over  HTTP in low latency  
 ```
-gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2:clone -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp
+gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M enc:c=aac:b=100k:FID=1 enc:c=avc:fintra=1:FID=2 -o http://127.0.0.1:8080/live.mpd:gpac:SID=1,2:dmode=dynamic:segdur=1:cdur=0.1:rdirs=/tmp
 ```
 
 Generate trick mode from source1 and use both source1 A+V, source2 V and trick mode in dash:

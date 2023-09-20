@@ -20,7 +20,7 @@ gpac -i MANIFEST_URL:algo=none:start_with=max_bw -o dest.mp4
 - run with no adaptation, fetching all qualities.  
 Example
 ```
-gpac -i MANIFEST_URL:split_as -o dst=$File$.mp4:clone
+gpac -i MANIFEST_URL:split_as -o dst=$File$.mp4
 ```  
   
 # File mode  

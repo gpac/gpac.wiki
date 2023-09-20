@@ -59,7 +59,7 @@ The important thing to remember about this mode is that it changes the link capa
 
 Recording on disk:
 ```
-gpac -i $HAS_URL dashin:forward=file -o grab/record_$File$:dynext:clone
+gpac -i $HAS_URL dashin:forward=file -o grab/record_$File$:dynext
 ```
 
 Acting as an HTTP proxy:

@@ -60,9 +60,9 @@ This will resize and extract the video from start time 10s until end range 15s.
 
 ## Extracting multiple raw videos from a file
 
-```gpac -i source.mp4 -o dump_$ID$.yuv:clone```
+```gpac -i source.mp4 -o dump_$ID$.yuv```
 
-The above command will dump each video track from `source.mp4` into a YUV420 8-bits  `dump_N.yuv` with `N` the video track ID, thanks to [URL templating](filters_general#url-templating). The `clone` directive is needed to instantiate 2 output filters, as [explained here](filters_general#cloning-filters).
+The above command will dump each video track from `source.mp4` into a YUV420 8-bits  `dump_N.yuv` with `N` the video track ID, thanks to [URL templating](filters_general#url-templating).
 
 ## Extracting Frames from a file
 

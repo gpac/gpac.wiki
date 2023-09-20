@@ -18,7 +18,7 @@ This however requires the item ID, hence an inspection of the file prior to extr
 
 To avoid this, you can use gpac as follows:
 ```
-gpac -i source.heic -o dump_$ItemID$.hvc:clone
+gpac -i source.heic -o dump_$ItemID$.hvc
 ```
 
 This will dump each item in `dump_$ItemID$.hvc`, with `$ItemID$` being replaced by the item ID.
@@ -30,12 +30,10 @@ This will dump each item in `dump_$ItemID$.hvc`, with `$ItemID$` being replaced 
 Transcoding is not possible using MP4Box. Using gpac, it is a fairly simple process:
 
 ```
-gpac -i source.heic -o dump_$ItemID$.jpg:clone
+gpac -i source.heic -o dump_$ItemID$.jpg
 ```
 
 This will transcode each item to JPEG  in `dump_$ItemID$.jpg`, with `$ItemID$` being replaced by the item ID. Changing the output extension to `png` will transcode to PNG.
-
-The `:clone` option indicates that the destination may be cloned if several PID try to connect to it (as is the case here).
 
 Each item will be declared as a media PID. This implies that there will be one decoder instance and one encoder instance created for each media PID.
 

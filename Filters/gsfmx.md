@@ -40,7 +40,7 @@ This will DASH the source and store every files produced as PIDs in the GSF mux.
 In order to demultiplex such a file, the `gsfdmx`filter will likely need to be explicitly loaded:  
 Example
 ```
-gpac -i mux.gsf gsfdmx -o dump/$File$:dynext:clone
+gpac -i mux.gsf gsfdmx -o dump/$File$:dynext
 ```  
 This will extract all files from the GSF mux.  
   
