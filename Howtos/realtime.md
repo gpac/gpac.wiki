@@ -28,7 +28,7 @@ Filters not connected:
 reframer (0x7f87e640c640)
 ```
 
-You need to specify a link between reframer and output, so that the output does not accept PIDs coming directly from the source:
+Before GPAC 2.0 you needed to specify a link between reframer and output, so that the output does not accept PIDs coming directly from the source:
 
 ```
 gpac [-cl] -i source.mp4 reframer @ -o dest.mp4 -graph
