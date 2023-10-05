@@ -2,7 +2,7 @@ GPAC can be used to encrypt or decrypt media streams in a more or less format-ag
 
 GPAC supports the ISMA E&A specification, better known as ISMACryp. This specification provides reliable transmission of encrypted media data with key signaling and cryptographic re-synchronization in case of packet loss or random access.
 
-GPAC partially supports the OMA DRM PDCF specification available [here](http://www.openmobilealliance.org/release_program/docs/CopyrightClick.asp?pck=DRM&file=V2_0-20060303-A/OMA-TS-DRM-DCF-V2_0-20060303-A.pdf). This specification is derived from the ISMA E&A specification and OMA DRM PDCF files have a structure almost equivalent to ISMA protected files. GPAC does NOT support the ROAP protocol and other tools from the OMA DRM framework, but this could be added through a dedicated OMA DRM filter.
+GPAC partially supports the OMA DRM PDCF specification available [here](https://www.openmobilealliance.org/release/DRM/V2_1_2-20110531-A/OMA-TS-DRM_DCF-V2_1-20081014-A.pdf). This specification is derived from the ISMA E&A specification and OMA DRM PDCF files have a structure almost equivalent to ISMA protected files. GPAC does NOT support the ROAP protocol and other tools from the OMA DRM framework, but this could be added through a dedicated OMA DRM filter.
 
 GPAC supports the complete Common Encryption specification. 
 

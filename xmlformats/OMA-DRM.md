@@ -4,7 +4,7 @@ In order to encrypt a 3GP/MP4 file into a PDCF file, MP4Box uses the same proces
 
 This page documents OMA-specific options of the DRM file, see [Common Encryption](Common-Encryption) for more details on generic options.
 
-An `CryptTrack` element may have children describing the optional textual headers defined in OMA DRM 2.0. Each textual header is inserted as is during OMA encryption, so be careful not to specify twice the same header. More information on textual headers can be found in the [OMA (P)DCF specification](http://www.openmobilealliance.org/release_program/docs/CopyrightClick.asp?pck=DRM&file=V2_0-20060303-A/OMA-TS-DRM-DCF-V2_0-20060303-A.pdf).
+An `CryptTrack` element may have children describing the optional textual headers defined in OMA DRM 2.0. Each textual header is inserted as is during OMA encryption, so be careful not to specify twice the same header. More information on textual headers can be found in the [OMA (P)DCF specification](https://www.openmobilealliance.org/release/DRM/V2_1_2-20110531-A/OMA-TS-DRM_DCF-V2_1-20081014-A.pdf).
 
 ## XML Syntax
 
