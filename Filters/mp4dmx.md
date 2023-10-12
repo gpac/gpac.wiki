@@ -71,7 +71,11 @@ __Warning: smode=splitx will result in extractor NAL units still present in the 
 * rem: removes all inband xPS and notify configuration changes accordingly  
 * auto: resolves to `keep` for `smode=splitx` (dasher mode), `rem` otherwise  
   
-<a id="nodata">__nodata__</a> (bool, default: _false_): do not load sample data  
+<a id="nodata">__nodata__</a> (enum, default: _no_): control sample data loading  
+* no: regular load  
+* yes: skip data loading  
+* fake: allocate sample but no data copy  
+  
 <a id="lightp">__lightp__</a> (bool, default: _false_): load minimal set of properties  
 <a id="initseg">__initseg__</a> (str): local init segment name when input is a single ISOBMFF segment  
   

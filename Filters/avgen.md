@@ -26,7 +26,7 @@ A size can be specified more than once, resulting in packet references when [cop
 Target encoding bitrates can be assigned to each output using [rates](#rates). This can be useful when generating dash:  
 Example
 ```
-gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M c=aac:FID=1 c=264:FID=2 -o live.mpd:SID=1,2
+gpac avgen:sizes=1280x720,1920x1080:rates=2M,5M c=aac:FID=1 c=264:FID=2:clone -o live.mpd:SID=1,2
 ```  
   
 # Multiview generation  

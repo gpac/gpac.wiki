@@ -37,6 +37,27 @@
 <a id="no-fd">__-no-fd__</a>:  use buffered IO instead of file descriptor for read/write - this can speed up operations on small files  
   
 <a id="no-mx">__-no-mx__</a>:  disable all mutexes, threads and semaphores (do not use if unsure about threading used)  
+<a id="netcap-dst">__-netcap-dst__</a> (string): output packets to indicated file  
+<a id="netcap-src">__-netcap-src__</a> (string): read packets from indicated file, as produced by -netcap-dst or a pcap or pcapng file  
+<a id="netcap-nrt">__-netcap-nrt__</a>: ignore real-time regulation when reading packet from capture file  
+<a id="netcap-loop">__-netcap-loop__</a> (int): set number of loops of capture file, -1 means forever  
+<a id="net-filter">__-net-filter__</a> (string): set packet filtering rules (live or from file). Value is a list of `{OPT,OPT2...}` with OPT in:  
+* m=N: set rule mode - `N` can be `r` for reception only (default), `w` for send only or `rw` for both  
+* s=N: set packet start range to `N`  
+* e=N: set packet end range to `N` (only used for `r` and `f` rules)  
+* n=N: set number of packets to drop to `N`, 0 or 1 means single packet  
+* r=N: random drop one packet every `N`  
+* f=N: drop first packet every `N`  
+* p=P: local port number to filter, if not set the rule applies to all packets  
+* o=N: patch packet instead of droping (always true for TCP), replacing byte at offset `N` (0 is first byte, <0 for random)  
+* v=N: set patch byte value to `N` (hexa) or negative value for random (default)  
+  
+Example
+```
+{p=1234,s=100,n=20}{r=200,s=500,o=10,v=FE}
+```  
+This will drop packets 100 to 119 on port 1234 and patch one random packet every 200 starting from packet 500, setting byte 10 to FE  
+  
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  
 <a id="proxy-name">__-proxy-name__</a> (string): set HTTP proxy address  

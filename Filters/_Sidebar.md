@@ -149,7 +149,6 @@
 [[EVG video rescaler (evgs)|evgs]]  
 [[Closed-Caption decoder (ccdec)|ccdec]]  
 [[DekTec SDIOut (dtout)|dtout]]  
-[[OpenHEVC decoder (ohevcdec)|ohevcdec]]  
 [[Uncompressed Video File Format Generator Utility (uncvg)|uncvg]]  
 [[GPU texture uploader (glpush)|glpush]]  
 [[Thumbnail collection generator (thumbs)|thumbs]]  

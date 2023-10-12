@@ -316,7 +316,7 @@ gpac -i SRC -o URL1:OPTS1 -o URL2:OPTS1
 This will create one dasher (with options OPTS1) for the URL1 and one dasher (with options OPTS1) for URL2.  
 This allows dashing to multiple outputs with different formats, dash durations, etc.  
   
-It can be usefull to redirect all the filter outputs to several sinks, for example to push through ROUTE and through HTTP the same segments.  
+It can be useful to redirect all the filter outputs to several sinks, for example to push through ROUTE and through HTTP the same segments.  
 In order to do this, the filter MUST be explicitly loaded and all options related to dash and MP4 must be set either globally or on the dasher filter.  
 Example
 ```

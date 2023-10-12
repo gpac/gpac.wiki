@@ -441,7 +441,6 @@ gpac -i img.heif -o dump_$ItemID$.jpg
 ```  
 In this case, only one item (likely the first declared in the file) will connect to the destination.  
 Other items will not be connected since the destination only accepts one input PID.  
-There is a special option `clone` allowing filters to be cloned with the same arguments. The cloned filters have the same ID as the original one.  
 Example
 ```
 gpac -i img.heif -o dump_$ItemID$.jpg
@@ -622,7 +621,7 @@ As seen previously, the following options may be set on any filter, but are not 
 * FBT: buffer time in microseconds (unsigned int value)  
 * FBU: buffer units (unsigned int value)  
 * FBD: decode buffer time in microseconds (unsigned int value)  
-* clone: filter cloning flag (no value)  
+* clone: explicitly enable/disable filter cloning flag (no value)  
 * nomux: enable/disable direct file copy (no value)  
 * gfreg: preferred filter registry names for link solving (string value)  
 * gfloc: following options are local to filter declaration, not inherited (no value)  

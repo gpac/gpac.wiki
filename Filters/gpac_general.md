@@ -201,7 +201,7 @@ The [creds](#creds) option allows inspecting or modifying the users and groups i
 * `reset`: deletes the `users.cfg` file (i.e. deletes all users and groups)  
 * `NAME`: show information of user `NAME`  
 * `+NAME`: adds user `NAME`  
-* `+NAME:I1=V1[,I2=V2]`: sets info `I1` with value `V1` to user `NAME`. the info name `password` resets password without prompt.  
+* `+NAME:I1=V1[,I2=V2]`: sets info `I1` with value `V1` to user `NAME`. The info name `password` resets password without prompt.  
 * `-NAME`: removes user `NAME`  
 * `_NAME`: force password change of user `NAME`  
 * `@NAME`: show information of group `NAME`  
