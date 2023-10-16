@@ -17,8 +17,6 @@ The session can be interrupted at any time using `ctrl+c`, which can also be use
   
 The possible options for gpac are:  
   
-<a id="mem-track">__-mem-track__</a>: enable memory tracker  
-<a id="mem-track-stack">__-mem-track-stack__</a>: enable memory tracker with stack dumping  
 <a id="ltf">__-ltf__</a>:      load test-unit filters (used for for unit tests only)  
 <a id="sloop">__-sloop__</a> (int): loop execution of session, creating a session at each loop, mainly used for testing. If no value is given, loops forever  
 <a id="runfor">__-runfor__</a> (int): run for the given amount of milliseconds, exit with full session flush  
