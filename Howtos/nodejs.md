@@ -237,7 +237,7 @@ This will instruct that the destination only accepts PIDs coming from the refram
 
 You can query the number of input and output PIDs of a filter, the source filter of an input PID, the destination filters of an output PID, their possible options, update options, send events, ...
 
-Please check the  [API documentation](https://doxygen.gpac.io/classlibgpac_1_1_filter.html) and refer to the [NodeJS example](https://github.com/gpac/gpac/tree/master/share/nodejs/gpac.js).
+Please check the  [API documentation](https://doxygen.gpac.io/group__nodejs__grp.html) and refer to the [NodeJS example](https://github.com/gpac/gpac/blob/master/share/nodejs/test/gpac.js).
 
 Note that  (as in GPAC JS or Python) properties referring to constant values are not exposed as their native types but as strings. This is the case for these important types:
 
