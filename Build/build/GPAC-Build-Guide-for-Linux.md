@@ -12,21 +12,21 @@ GPAC is a modular piece of software which depends on third-party libraries. Duri
 We first need to install some building tools: 
 
 ```bash
-$ sudo apt install build-essential pkg-config g++ git cmake yasm
+sudo apt install build-essential pkg-config g++ git cmake yasm
 ```
 
 ## Get the code
 
 ```bash
-$ git clone https://github.com/gpac/gpac.git
-$ cd gpac
+git clone https://github.com/gpac/gpac.git
+cd gpac
 ```
 
 ## Build 
 
 ```bash
-$ ./configure
-$ make
+./configure
+make
 ```
 
 _To parallelize the build you can use the ```-j``` option of Make._
@@ -34,8 +34,8 @@ _To parallelize the build you can use the ```-j``` option of Make._
 ## Upgrade
 
 ```bash
-$ git pull
-$ make
+git pull
+make
 ```
 
 If this fails, do ```make clean```.
@@ -56,7 +56,7 @@ You can either:
 Install the development packages for the third-party libraries GPAC is able to leverage: 
 
 ```bash
-$ sudo apt install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libnghttp2-dev libopenjp2-7-dev libcaca-dev libxv-dev x11proto-video-dev libgl1-mesa-dev libglu1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-jackd2-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
+sudo apt install zlib1g-dev libfreetype6-dev libjpeg62-dev libpng-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev libnghttp2-dev libopenjp2-7-dev libcaca-dev libxv-dev x11proto-video-dev libgl1-mesa-dev libglu1-mesa-dev x11proto-gl-dev libxvidcore-dev libssl-dev libjack-jackd2-dev libasound2-dev libpulse-dev libsdl2-dev dvb-apps mesa-utils
 ```
 
 This list should work on Ubuntu from 14.04 (`trusty`) to at least 22.04 (`jammy`). 
@@ -76,20 +76,20 @@ To build only the MP4Box and gpac command line utilities, you need to:
 0. Install build tools
 
 ```bash
-$ sudo apt install build-essential pkg-config git
+sudo apt install build-essential pkg-config git
 ```
 
 1. Install zlib
 
 ```bash
-$ sudo apt install zlib1g-dev
+sudo apt install zlib1g-dev
 ```
 
 2. Get the code
 
 ```bash
-$ git clone https://github.com/gpac/gpac.git gpac_public
-$ cd gpac_public
+git clone https://github.com/gpac/gpac.git gpac_public
+cd gpac_public
 ```
 
 3. Build
@@ -97,8 +97,8 @@ $ cd gpac_public
 _If you are upgrading from a previous version (especially going from below 1.0.0 to 1.0.0+) you should run `make uninstall ; make distclean` before running `./configure`._
 
 ```bash
-$ ./configure --static-bin
-$ make
+./configure --static-bin
+make
 ```
 
 4. Use
@@ -201,5 +201,5 @@ To generate a .deb package, you can use `make deb`.
 You will probably have to install some packaging tools to run it:
 
 ```bash
-$ sudo apt install fakeroot dpkg-dev devscripts debhelper ccache
+sudo apt install fakeroot dpkg-dev devscripts debhelper ccache
 ```

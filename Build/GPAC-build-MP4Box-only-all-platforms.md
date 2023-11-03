@@ -46,7 +46,7 @@ sudo make install
 now when you type
 
 ```
-$ which MP4Box
+which MP4Box
 ```
 
 you should see

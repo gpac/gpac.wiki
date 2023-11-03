@@ -16,7 +16,7 @@ MP4Box does two things for you:
 ###Command-line to get quick summary of key-frames intervals
 
 ```
-$ MP4Box -info TRACK_ID source1.mp4 2>&1 | grep GOP
+MP4Box -info TRACK_ID source1.mp4 2>&1 | grep GOP
 ```
 
 You will get the average key-frame interval computed for the track with ID `TRACK_ID`:
@@ -30,7 +30,7 @@ Having different numbers for the average GOP length on different files mean that
 ###Command-line to get complete key-frames list and indexes to check alignment
 
 ```
-$ MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > 1.txt
+MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > 1.txt
 ```
 
 You'll get:
@@ -49,9 +49,9 @@ You'll get:
 Then do it with another source file, and compare:
 
 ```
-$ MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > sync1
-$ MP4Box -std -diso source2.mp4 2>&1 | grep SyncSampleEntry > sync2
-$ diff sync1 sync2
+MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > sync1
+MP4Box -std -diso source2.mp4 2>&1 | grep SyncSampleEntry > sync2
+diff sync1 sync2
 ```
 
 **Additional resources for encoding properly** Some tutorials are available at:

@@ -13,7 +13,7 @@ In the following, we'll call the main working directory `<GPAC_ROOT_DIR>`.
 We first install the JAVA runtime and development environment, and some useful libs for later: 
 
 ```bash
-$ sudo apt-get install openjdk-8-jdk openjdk-8-jre-headless ant libncurses5 libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 libbz2-1.0:i386 autoconf automake libtool 
+sudo apt-get install openjdk-8-jdk openjdk-8-jre-headless ant libncurses5 libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 libbz2-1.0:i386 autoconf automake libtool 
 ```
 
 ## Android SDK
