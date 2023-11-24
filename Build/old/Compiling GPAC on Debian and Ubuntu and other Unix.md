@@ -70,7 +70,7 @@ If the FFmpeg packages lead to errors, consider rebuilding with [Zenbuild](https
 
 We provide the extra libs as an [zip package. Download it](https://sourceforge.net/p/gpac/code/HEAD/tree/trunk/gpac_extra_libs/gpac_extra_libs.zip) and run the `compile.sh` script. 
 
-If you encounter an issue, [please report a bug](https://gpac.wp.imt.fr/2013/07/16/how-to-file-a-bug-properly/ "How to file a bug properly").
+If you encounter an issue, [please report a bug](https://gpac.io/2013/07/16/how-to-file-a-bug-properly/ "How to file a bug properly").
 
 ## Compilation
 

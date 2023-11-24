@@ -25,13 +25,13 @@ You first need to encrypt your source:
 You can then dash your source(s). If all streams share the same ClearKey licence server URL, specify `ckurl` option of dasher:
 
  ```
- MP4Box -dash 1000 cypted.mp4 -out dash/manifest.mpd:ckurl=http://ck.gpac.io/GetLicence
+ MP4Box -dash 1000 cypted.mp4 -out dash/manifest.mpd:ckurl=https://ck.gpac.io/GetLicence
  ```
 
 
 If each source has its own licence URL:
  ```
- MP4Box -dash 1000 cypted.mp4:#CKUrl=http://ck.gpac.io/GetLicence cypted2.mp4:#CKUrl=http://ck.gpac.io/GetLicence2  -out dash/manifest.mpd
+ MP4Box -dash 1000 cypted.mp4:#CKUrl=https://ck.gpac.io/GetLicence cypted2.mp4:#CKUrl=https://ck.gpac.io/GetLicence2  -out dash/manifest.mpd
  ```
 
 
@@ -40,19 +40,19 @@ If each source has its own licence URL:
 If all streams share the same ClearKey licence server URL, specify `ckurl` option of dasher:
 
 ```
-gpac -i src.mp4 cecrypt:cfile=drm.xml -o dash/manifest.mpd::ckurl=http://ck.gpac.io/GetLicence
+gpac -i src.mp4 cecrypt:cfile=drm.xml -o dash/manifest.mpd::ckurl=https://ck.gpac.io/GetLicence
 ```
 
 Note that we use double colon separator, as the ClearKey URL also uses colons which will break parameter inheritance. One way to avoid this is to use:
 ```
-gpac -i src.mp4 cecrypt:cfile=drm.xml  -o dash/manifest.mpd --ckurl=http://ck.gpac.io/GetLicence
+gpac -i src.mp4 cecrypt:cfile=drm.xml  -o dash/manifest.mpd --ckurl=https://ck.gpac.io/GetLicence
 ```
 
 
 If streams have different ClearKey licence server URL (we assume a single DRM.xml is needed here), specify `CKUrl` pid property on sources:
 
 ```
-gpac -i src.mp4:#CKUrl=http://ck.gpac.io/GetLicence  -i src2.mp4:#CKUrl=http://ck.gpac.io/GetLicence2  cecrypt:cfile=drm.xml -o dash/manifest.mpd
+gpac -i src.mp4:#CKUrl=https://ck.gpac.io/GetLicence  -i src2.mp4:#CKUrl=https://ck.gpac.io/GetLicence2  cecrypt:cfile=drm.xml -o dash/manifest.mpd
 ```
 
 

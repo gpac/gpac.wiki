@@ -66,7 +66,7 @@ This section explains to the GPAC users the features of the default log implemen
 
 Here is a screenshot of gpac playback executed with default logs:
 
-![](https://gpac.wp.imt.fr/files/2011/08/capture_log1.png)
+![](https://gpac.io/files/2011/08/capture_log1.png)
 
 In this example GPAC says a PID from the MPEG2-TS stream is not supported (and therefore won't be decoded).
 

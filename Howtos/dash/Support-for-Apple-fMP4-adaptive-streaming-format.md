@@ -19,6 +19,6 @@ MP4Box -use-template  -mpd source.m3u8
 
 Here is GPAC playing the demo fmp4 stream for Apple (https://developer.apple.com/streaming/examples/advanced-stream-fmp4.html)
 
-[![GPAC_HLS_FMP4](https://gpac.wp.imt.fr/files/2016/06/GPAC_HLS_FMP4-300x188.png)](https://gpac.wp.imt.fr/files/2016/06/GPAC_HLS_FMP4.png)
+[![GPAC_HLS_FMP4](https://gpac.io/files/2016/06/GPAC_HLS_FMP4-300x188.png)](https://gpac.io/files/2016/06/GPAC_HLS_FMP4.png)
 
 This is early stage work, feedback is of course welcome !

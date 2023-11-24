@@ -90,7 +90,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 MP4Box supports all these types as described in the following figure:
 
-[![MP4Box subtitle import/export capabilities](https://gpac.wp.imt.fr/files/2014/09/mp4box-subtitle-support.png)](https://gpac.wp.imt.fr/files/2014/09/mp4box-subtitle-support.png)   
+[![MP4Box subtitle import/export capabilities](https://gpac.io/files/2014/09/mp4box-subtitle-support.png)](https://gpac.io/files/2014/09/mp4box-subtitle-support.png)
 _MP4Box subtitle import/export capabilities_
 
 The associated command lines using MP4Box are as follows:

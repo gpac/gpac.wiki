@@ -1,5 +1,5 @@
 We were at [MMSys 2016](https://mmsys2016.itec.aau.at/) talking about new nice features in GPAC: support for MPEG-DASH Spatial Relation Description and HEVC motion-constrained tiling!
-We had a [quick poster](https://gpac.wp.imt.fr/files/2016/05/ACM-MMSys16-Poster-v1.pdf) presenting our two demos
+We had a [quick poster](https://gpac.io/files/2016/05/ACM-MMSys16-Poster-v1.pdf) presenting our two demos
 
 ## Tile-based adaptation using independent video encoded in H264
 
@@ -13,7 +13,7 @@ The full content of the demo can be [browsed here](http://download.tsi.telecom-p
 
 You can use GPAC player with gui to watch the different tiles quality and stats:
 
-[![ToS_Tile_Screenshot](https://gpac.wp.imt.fr/files/2016/05/ToS_Tile_Screenshot-300x180.png)](https://gpac.wp.imt.fr/files/2016/05/ToS_Tile_Screenshot.png)
+[![ToS_Tile_Screenshot](https://gpac.io/files/2016/05/ToS_Tile_Screenshot-300x180.png)](https://gpac.io/files/2016/05/ToS_Tile_Screenshot.png)
 
 ## HEVC Motion-constrained Tile-based adaptation
 
@@ -23,7 +23,7 @@ The full content of the demo can be [browsed here](http://download.tsi.telecom-p
 
 You can use GPAC player with gui to watch the different tiles quality and stats:
 
-[![gpac_dash_hevc_tile](https://gpac.wp.imt.fr/files/2016/05/gpac_dash_hevc_tile-300x188.png)](https://gpac.wp.imt.fr/files/2016/05/gpac_dash_hevc_tile.png)
+[![gpac_dash_hevc_tile](https://gpac.io/files/2016/05/gpac_dash_hevc_tile-300x188.png)](https://gpac.io/files/2016/05/gpac_dash_hevc_tile.png)
 
 A complete tutorial for HEVC and tiling is available [[here|HEVC Tile-based adaptation guide]].
 

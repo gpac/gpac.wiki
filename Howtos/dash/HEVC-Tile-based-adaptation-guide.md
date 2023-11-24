@@ -38,7 +38,7 @@ MP4Box -rem 3 video_tiled.mp4 -out test_tile_lost.mp4
 
 You should then see a video with a clean cut, green area in place of the removed tile:
 
-[![](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile-300x177.png)](https://gpac.wp.imt.fr/files/2017/02/LostHEVCTile.png)
+[![](https://gpac.io/files/2017/02/LostHEVCTile-300x177.png)](https://gpac.io/files/2017/02/LostHEVCTile.png)
 
 You can also do this in one pass using gpac by combining  [tilesplit](tilesplit)  and  [tileagg](tileagg) filters:
 ```

@@ -2,7 +2,7 @@ Telecom Paris has been generating a set of DASH sequences, and is making them av
 
 These sequences are distributed under the terms of the [Creative Common by-nc-nd Licence](http://creativecommons.org/licenses/by-nc-nd/3.0).
 
-[![CCbyncnd](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd-300x104.jpg)](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd.jpg) 
+[![CCbyncnd](https://gpac.io/files/2012/02/CCbyncnd-300x104.jpg)](https://gpac.io/files/2012/02/CCbyncnd.jpg)
 
 # Sequences Links
 
@@ -44,7 +44,7 @@ The video track consists of an animated pattern showing:
 
 *   a circle becoming alternately white or grey every second
 *   a time counter and a frame counter
-*   information about the generation (frame rate, resolution, generation information)[![](https://gpac.wp.imt.fr/files/2012/02/ConfSnapshot-300x225.png)](https://gpac.wp.imt.fr/files/2012/02/ConfSnapshot.png)
+*   information about the generation (frame rate, resolution, generation information)[![](https://gpac.io/files/2012/02/ConfSnapshot-300x225.png)](https://gpac.io/files/2012/02/ConfSnapshot.png)
 
 The video track is a combination of:
 

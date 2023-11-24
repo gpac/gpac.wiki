@@ -1,6 +1,6 @@
 This section describes how to build GPAC from scratch and how to develop with it. 
 
-You can get pre-compiled binaries on [the GPAC website](https://gpac.wp.imt.fr/downloads/gpac-nightly-builds/).
+You can get pre-compiled binaries on [the GPAC website](https://gpac.io/downloads/gpac-nightly-builds/).
 
 When building GPAC you will have the option to either do a full build with all GPAC applications, or just build a static MP4Box binary if you only want this command line tool. Both method are described for each OS. 
 

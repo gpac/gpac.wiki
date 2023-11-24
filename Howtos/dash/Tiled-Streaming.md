@@ -26,7 +26,7 @@ MP4Box can also generate an MPD with multiple representations by adding more inp
 MP4Box -dash 1000 -rap -frag-rap -profile live -out dash_tiled.mpd video_tiled_rep1.mp4 video_tiled_rep2.mp4
 ```
 
-For more information, please refer [this article](https://gpac.wp.imt.fr/2017/02/01/hevc-tile-based-adaptation-guide/).
+For more information, please refer [this article](https://gpac.io/2017/02/01/hevc-tile-based-adaptation-guide/).
 
 # How to stream 360 video content
 

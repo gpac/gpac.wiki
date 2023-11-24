@@ -55,7 +55,7 @@ http://www.youtube.com/watch?v=6kzK54XiRXw
 
 Side-by-Side version of the Triscope Demo.
 
-[![Triscope Demo 5 views interleaved](https://gpac.wp.imt.fr/files/2011/05/triscope_menu_5views1-300x166.png)](https://gpac.wp.imt.fr/files/2011/05/triscope_menu_5views1.png)[![](http://gpac.wp.imt.fr/files/2011/05/triscope_dino_5views-300x166.png)](http://gpac.wp.imt.fr/files/2011/05/triscope_dino_5views.png)[![](http://gpac.wp.imt.fr/files/2011/05/triscope_nef_5views-300x166.png)](http://gpac.wp.imt.fr/files/2011/05/triscope_nef_5views.png)
+[![Triscope Demo 5 views interleaved](https://gpac.io/files/2011/05/triscope_menu_5views1-300x166.png)](https://gpac.io/files/2011/05/triscope_menu_5views1.png)[![](http://gpac.io/files/2011/05/triscope_dino_5views-300x166.png)](http://gpac.io/files/2011/05/triscope_dino_5views.png)[![](http://gpac.io/files/2011/05/triscope_nef_5views-300x166.png)](http://gpac.io/files/2011/05/triscope_nef_5views.png)
 
 Custom interleaving version of the Triscope Demo for a 5 views display.
 
