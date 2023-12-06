@@ -106,7 +106,7 @@ This will play the session at 2x speed, using 30s of maximum buffering, consumin
 <a id="speed">__speed__</a> (dbl, default: _1.0_): set playback command speed. If negative and start is 0, start is set to -1  
 <a id="start">__start__</a> (dbl, default: _0.0_): set playback start offset. A negative value means percent of media duration with -1 equal to duration  
 <a id="dur">__dur__</a> (frac, default: _0/0_): set inspect duration  
-<a id="analyze">__analyze__</a> (enum, default: _off_, updatable): analyze sample content (NALU, OBU)  
+<a id="analyze">__analyze__</a> (enum, default: _off_, updatable): analyze sample content (NALU, OBU), similar to `-bsdbg` option of reframer filters  
 * off: no analyzing  
 * on: simple analyzing  
 * bs: log bitstream syntax (all elements read from bitstream)  

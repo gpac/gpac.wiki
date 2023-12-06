@@ -224,6 +224,7 @@ xlink | str | D | Remote period URL for DASH - cf dasher help | XLNK
 ClampDur | lfrac | D | Max media duration to process from PID in DASH mode | DCMD    
 HLSPL | str | D | Name of the HLS variant playlist for this media | HLVP    
 HLSGroup | str | D | Name of HLS Group of a stream | HLGI    
+HLSForce | str | D | Force writing EXT-X-STREAM-INF if stream is in a rendition group, value is the name of associated groups (can be empty) | HLFI    
 HLSMExt | strl | D | List of extensions to add to the master playlist for this PID | HLMX    
 HLSVExt | strl | D | List of extensions to add to the variant playlist for this PID | HLVX    
 DCue | str | D | Name of a cue list file for this PID - see dasher help | DCUE    

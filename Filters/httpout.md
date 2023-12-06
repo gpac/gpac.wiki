@@ -40,6 +40,8 @@ Listing can be enabled on server using [dlist](#dlist).
 When disabled, a GET on a directory will fail.  
 When enabled, a GET on a directory will return a simple HTML listing of the content inspired from Apache.  
     
+Custom headers can be specified using [hdrs](#hdrs), they apply to all requests.  
+    
 
 # Simple HTTP server  
   
@@ -159,7 +161,7 @@ When running in server mode, multiple HTTP outputs with same URL/port may be use
   
 Example
 ```
-gpac -i dash.mpd dashin:forward=file:SID=D1 dashin:forward=segb:SID=D2 -o http://localhost:80/live.mpd:SID=D1:rdirs=dash -o http://localhost:80/live_rw.mpd:SID=D2:sigfrag
+gpac -i dash.mpd dashin:forward=file:FID=D1 dashin:forward=segb:FID=D2 -o http://localhost:80/live.mpd:SID=D1:rdirs=dash -o http://localhost:80/live_rw.mpd:SID=D2:sigfrag
 ```  
 This will:  
 - load the HTTP server and forward (through `D1`) the dash session to this server using `live.mpd` as manifest name  
@@ -207,4 +209,5 @@ This will:
 <a id="max_async_buf">__max_async_buf__</a> (uint, default: _100000_): maximum async buffer size in bytes when sharing output over multiple connection without file IO  
 <a id="blockio">__blockio__</a> (bool, default: _false_): use blocking IO in push or source mode or in server mode with no read dir  
 <a id="ka">__ka__</a> (bool, default: _true_): keep input alive if failure in push mode  
+<a id="hdrs">__hdrs__</a> (strl): additional HTTP headers to inject, even values are names, odd values are values   
   
