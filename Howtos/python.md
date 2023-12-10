@@ -754,6 +754,98 @@ File IO wrapping can be useful when you want to distribute produced content thro
 When opening a file, the factory object is cloned and the 'open' callback is called on the clone. 
 This allows handling, with a single wrapper, cases where a URL resolves in multiple URLs when processing, for example DASH or HLS with manifest file(s) and media segments.
 
+
+## HTTP Server
+
+You can override the default behaviour of the httpout filter. See [the documentation](https://doxygen.gpac.io/group__pyhttpout__grp.html) for further details.
+
+The principle is as follows:
+- the script can get notification of each new request being received
+- the script can decide to let GPAC handle the request as usual (typically used for injecting http headers, throttling and monitoring)
+- the script can feed the data to GPAC (GET) or receive the data from GPAC (PUT/POST)
+
+
+```
+class MyHTTPOutRequest(gpac.HTTPOutRequest):
+	def on_request(self, method, url, auth_code, headers):
+		print('got request type ' + str(method) + ' URL ' + str(url) + ' headers ' + str(headers))
+		self.headers_out.append("x-GPAC");
+		self.headers_out.append("toto");
+		//let GPAC handle the request processing
+		self.reply=0
+		self.send();
+
+	def throttle(self, done, total):
+		return 1
+
+	def close(self, err):
+		print("session closed: " + gpac.e2s(err))
+
+#create request handler
+myhandler = MyHTTPOutRequest()
+
+
+#define a custom filter session monitoring the creation of new filters
+class MyFilterSession(gpac.FilterSession):
+	def __init__(self, flags=0, blacklist=None, nb_threads=0, sched_type=0):
+		gpac.FilterSession.__init__(self, flags, blacklist, nb_threads, sched_type)
+
+	def on_filter_new(self, f):
+		#bind the httpout filter to our request handler object
+		if f.name == "httpout":
+			f.bind(myhandler);
+
+#create a session
+fs = MyFilterSession()
+
+#load the server
+f2 = fs.load("httpout:port=8080:rdirs=.")
+if not f2:
+    raise Exception('Failed to load htppout')
+
+#run the session in blocking mode
+fs.run()
+
+```
+
+The following script always serves the same file content using python instead of GPAC for GET, and monitor bytes received for PUT/POST:
+
+```
+class MyHTTPOutRequest(gpac.HTTPOutRequest):
+	def on_request(self, method, url, auth_code, headers):
+		print('got request type ' + str(method) + ' URL ' + str(url) + ' headers ' + str(headers))
+
+		self.headers_out.append("x-GPAC");
+		self.headers_out.append("toto");
+		self.file = open("source.mp4", "r")
+
+		#we will handle the request in python
+		self.reply=200
+		#send the request - this can also be done later on, e.g. in a callback task
+		self.send();
+
+	def throttle(self, done, total):
+		return 1
+
+	def close(self, err):
+		print("session closed: " + gpac.e2s(err))
+		self.file.close()
+
+	def read(self, np_array, _size):
+		tmp = np.fromfile(self.file, dtype=np.ubyte, count=np.size(np_array))
+		size = np.size(tmp)
+		np_array[:size] = tmp
+		return size
+
+	def write(self, np_array, _size):
+		count=np.size(np_array)
+		print('Got bytes: ' + str(count))
+		return 0
+
+```
+
+
+
 # Advanced example
 
 The following is an example showing:

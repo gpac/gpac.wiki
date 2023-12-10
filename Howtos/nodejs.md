@@ -503,6 +503,79 @@ fs.run();
 
 ```
 
+
+## HTTP Server
+
+You can override the default behaviour of the httpout filter. See [the documentation](https://doxygen.gpac.io/group__nodehttp__grp.html) for further details.
+
+The principle is as follows:
+- the script can get notification of each new request being received
+- the script can decide to let GPAC handle the request as usual (typically used for injecting http headers, throttling and monitoring)
+- the script can feed the data to GPAC (GET) or receive the data from GPAC (PUT/POST)
+
+ 
+```
+
+let http_req = {
+	on_request = (request) => {
+		console.log('got request ' + JSON.stringify(request) );
+		request.reply=0;
+		//throttle the connection, always delaying by 100 us
+		request.throttle = function(done, total) {
+			return 100;
+		}
+		//check end of request
+		request.close = function(error) {
+			print('closed with code ' + error_string(error));
+		}
+	};
+};
+
+let fs = new gpac.FilterSession();
+
+fs.on_filter_new = (f) => {
+	if (f.name == "httpout")
+		f.bind(http_req);
+};
+
+//load the server
+let f2 = fs.load("httpout:port=8080:rdirs=.");
+
+//run the session in blocking mode
+fs.run();
+
+```
+
+The following script always serves the same file content using nodejs instead of GPAC for GET, and monitor bytes received for PUT/POST:
+
+```
+let http_req = {
+	on_request = (request) => {
+		console.log('got request ' + JSON.stringify(request) );
+		request.reply=200;
+		this.file = filesys.openSync("source.mp4", "r");
+		request.read = function(ab) {
+			let nb_bytes = 0;
+			try {
+				nb_bytes = filesys.readSync(this.file, ab, 0, ab.length);
+			} catch (e) {
+				console.log('read error: ' + e);
+				return 0;
+			}
+			return nb_bytes;
+		}
+		request.write = function(ab) {
+			console.log("got " + ab.length + " bytes");
+		}
+		//check end of request
+		request.close = function(error) {
+			print('closed with code ' + error_string(error));
+		}
+	};
+};
+```
+
+
 ## FileIO Wrapping
 
 GPAC allows usage of wrappers for file operations (open, close, read, write, seek...), and such wrappers can be constructed from NodeJS.

@@ -210,4 +210,5 @@ This will:
 <a id="blockio">__blockio__</a> (bool, default: _false_): use blocking IO in push or source mode or in server mode with no read dir  
 <a id="ka">__ka__</a> (bool, default: _true_): keep input alive if failure in push mode  
 <a id="hdrs">__hdrs__</a> (strl): additional HTTP headers to inject, even values are names, odd values are values   
+<a id="js">__js__</a> (str):   jaavscript logic for server  
   

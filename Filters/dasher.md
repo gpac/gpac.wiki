@@ -433,6 +433,7 @@ The segmenter adds the following properties to the output PIDs:
 <a id="base">__base__</a> (strl): set base URLs of MPD  
 <a id="refresh">__refresh__</a> (dbl, default: _0_): refresh rate for dynamic manifests, in seconds (a negative value sets the MPD duration, value 0 uses dash duration)  
 <a id="tsb">__tsb__</a> (dbl, default: _30_): time-shift buffer depth in seconds (a negative value means infinity)  
+<a id="keep_segs">__keep_segs__</a> (bool, default: _false_): do not delete segments no longer in time-shift buffer  
 <a id="subdur">__subdur__</a> (dbl, default: _0_): maximum duration of the input file to be segmented. This does not change the segment duration, segmentation stops once segments produced exceeded the duration  
 <a id="ast">__ast__</a> (str): set start date (as xs:date, e.g. YYYY-MM-DDTHH:MM:SSZ) for live mode. Default is now. !! Do not use with multiple periods, nor when DASH duration is not a multiple of GOP size !!  
 <a id="state">__state__</a> (str): path to file used to store/reload state info when simulating live. This is stored as a valid MPD with GPAC XML extensions  
