@@ -528,6 +528,7 @@ let http_req = {
 		request.close = function(error) {
 			print('closed with code ' + error_string(error));
 		}
+		request.send();
 	};
 };
 
@@ -571,6 +572,8 @@ let http_req = {
 		request.close = function(error) {
 			print('closed with code ' + error_string(error));
 		}
+		//send reply - this can also be done later on, e.g. in a user tasjk
+		request.send();
 	};
 };
 ```
