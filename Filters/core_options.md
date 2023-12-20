@@ -37,11 +37,14 @@
 <a id="no-fd">__-no-fd__</a>:  use buffered IO instead of file descriptor for read/write - this can speed up operations on small files  
   
 <a id="no-mx">__-no-mx__</a>:  disable all mutexes, threads and semaphores (do not use if unsure about threading used)  
-<a id="netcap-dst">__-netcap-dst__</a> (string): output packets to indicated file  
-<a id="netcap-src">__-netcap-src__</a> (string): read packets from indicated file, as produced by -netcap-dst or a pcap or pcapng file  
-<a id="netcap-nrt">__-netcap-nrt__</a>: ignore real-time regulation when reading packet from capture file  
-<a id="netcap-loop">__-netcap-loop__</a> (int): set number of loops of capture file, -1 means forever  
-<a id="net-filter">__-net-filter__</a> (string): set packet filtering rules (live or from file). Value is a list of `{OPT,OPT2...}` with OPT in:  
+<a id="netcap">__-netcap__</a> (string): set packet capture and filtering rules formatted as [CFG][RULES]. Each `-netcap` argument will define a configuration  
+[CFG] is an optional comma-separated list of:  
+* id=ID: ID (string) for this configuration. If NULL, configuration will apply to all sockets not specifying a netcap ID  
+* src=F: read packets from `F`, as produced by GPAC or a pcap or pcapng file  
+* dst=F: output packets to `F` (no pcap/pcapng support), cannot be set if src is set  
+* loop[=N]: loop capture file N times, or forever if N is not set or negative  
+* nrt: disable real-time playback  
+[RULES] is an optional list of `[OPT,OPT2...]` with OPT in:  
 * m=N: set rule mode - `N` can be `r` for reception only (default), `w` for send only or `rw` for both  
 * s=N: set packet start range to `N`  
 * e=N: set packet end range to `N` (only used for `r` and `f` rules)  
@@ -54,9 +57,21 @@
   
 Example
 ```
-{p=1234,s=100,n=20}{r=200,s=500,o=10,v=FE}
+-netcap=dst=dump.gpc
 ```  
-This will drop packets 100 to 119 on port 1234 and patch one random packet every 200 starting from packet 500, setting byte 10 to FE  
+This will record packets to dump.gpc  
+  
+Example
+```
+-netcap=src=dump.gpc,id=NC1 -i session1.sdp:NCID=NC1 -i session2.sdp
+```  
+This will read packets from dump.gpc only for session1.sdp and let session2.sdp use regular sockets  
+  
+Example
+```
+-netcap=[p=1234,s=100,n=20][r=200,s=500,o=10,v=FE]
+```  
+This will use regular network interface and drop packets 100 to 119 on port 1234 and patch one random packet every 200 starting from packet 500, setting byte 10 to FE  
   
 <a id="cache">__-cache__</a> (string): cache directory location  
 <a id="proxy-on">__-proxy-on__</a>: enable HTTP proxy  

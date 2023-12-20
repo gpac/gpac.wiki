@@ -88,6 +88,7 @@ Options:
 <a id="wget">__-wget__</a> (string): fetch resource from http(s) URL  
 <a id="dm2ts">__-dm2ts__</a>:  dump timing of an input MPEG-2 TS stream sample timing  
 <a id="check-xml">__-check-xml__</a>: check XML output format for -dnal*, -diso* and -dxml options  
+<a id="fuzz-chk">__-fuzz-chk__</a>: open file without probing and exit (for fuzz tests)  
     
 
 # File splitting  

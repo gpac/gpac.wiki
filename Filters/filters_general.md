@@ -628,6 +628,7 @@ As seen previously, the following options may be set on any filter, but are not 
 * gfopt: following options are not tracked (no value)  
 * gpac: argument separator for URLs (no value)  
 * ccp: filter replacement control (string list value)  
+* NCID: ID of netcap configuration to use (string)  
   
 The buffer control options are used to change the default buffering of PIDs of a filter:  
 - `FBT` controls the maximum buffer time of output PIDs of a filter  

@@ -40,7 +40,9 @@ Listing can be enabled on server using [dlist](#dlist).
 When disabled, a GET on a directory will fail.  
 When enabled, a GET on a directory will return a simple HTML listing of the content inspired from Apache.  
     
-Custom headers can be specified using [hdrs](#hdrs), they apply to all requests.  
+Custom headers can be specified using [hdrs](#hdrs), they apply to all requests. For more advanced control on requests, use a javascript binding (see [js](#js) and howtos).  
+    
+Text files are compressed using gzip or deflate if the client accepts these encodings, unless [no_z](#no_z) is set.  
     
 
 # Simple HTTP server  
@@ -210,5 +212,6 @@ This will:
 <a id="blockio">__blockio__</a> (bool, default: _false_): use blocking IO in push or source mode or in server mode with no read dir  
 <a id="ka">__ka__</a> (bool, default: _true_): keep input alive if failure in push mode  
 <a id="hdrs">__hdrs__</a> (strl): additional HTTP headers to inject, even values are names, odd values are values   
-<a id="js">__js__</a> (str):   jaavscript logic for server  
+<a id="js">__js__</a> (str):   javascript logic for server  
+<a id="zmax">__zmax__</a> (uint, default: _50000_): maximum uncompressed size allowed for gzip or deflate compression for text files (only enabled if client indicates it), 0 will disable compression  
   
