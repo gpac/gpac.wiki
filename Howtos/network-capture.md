@@ -5,7 +5,7 @@ We discuss here how to use network captures with GPAC 2.3-DEV or above
 # Overview
 
 GPAC can:
-- write packets to an internal format called GPC
+- write packets to an custom file format called GPC
 - read packets from pcap, pcapng and gpc files
 
 GPAC uses a concept of network capture rules identified by ID. This allows having a set of filters in GPAC use one capture file while other filters will use either no capture file or another capture file.
