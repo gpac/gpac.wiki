@@ -15,7 +15,7 @@ Network capture rules are defined using the [-netcap](core_options#netcap) optio
 
 # Creating network captures
 
-When capturing packets, output packets are NOT sent over the network, they are only written to file. 
+When creating a network capture with GPAC, output packets are NOT sent over the network, they are only written to file. 
 Use Wireshark if you need to both send and record packets.
 
 
