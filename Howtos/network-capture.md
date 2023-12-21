@@ -19,19 +19,19 @@ When creating a network capture with GPAC, output packets are NOT sent over the 
 Use Wireshark if you need to both send and record packets.
 
 
-To recording UDP output in TS format, use:
+To record UDP output in TS format, use:
  
 ```
 gpac -i source.mp4 reframer:rt=on -o udp://234.0.0.1:1234/:ext=ts -netcap=dst=cap_ts.gpc
 ```
 
-To recording RTP output, use:
+To record RTP output, use:
  
 ```
 gpac -i source.mp4 reframer:rt=on -o session.sdp -netcap=dst=cap_rtp.gpc
 ```
 
-To recording ROUTE output, use:
+To record ROUTE output, use:
  
 ```
 gpac -i source.mp4 reframer:rt=on -o route://234.1.1.1:1234/live.mpd:dynamic -netcap=dst=cap_route.gpc
