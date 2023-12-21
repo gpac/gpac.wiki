@@ -15,8 +15,8 @@ Network capture rules are defined using the [-netcap](core_options#netcap) optio
 
 # Creating network captures
 
-GPAC can write packets to an internal format called GPC. When capturing packets, output packets are NOT sent over the network, they are only written to file. 
-Use Wireshark if you need to both send packets and record them.
+When capturing packets, output packets are NOT sent over the network, they are only written to file. 
+Use Wireshark if you need to both send and record packets.
 
 
 To recording UDP output in TS format, use:
