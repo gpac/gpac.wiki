@@ -52,12 +52,15 @@ gpac -i session.sdp inspect:deep -netcap=src=cap_rtp.gpc
 gpac -i route://234.1.1.1:1234/live.mpd inspect:deep -netcap=src=cap_route.gpc
 ```
 
-By default, the packets from a capture file are made available to the app in real-time. You can disable this using `nrt` flag, which will likely require much more memory if consuming the data in real-time (e.g. playback):
+By default, the packets from a capture file are made available to the app in real-time. You can disable this using `nrt` flag:
 
 ```
 gpac -i session.sdp inspect:deep -netcap=src=cap_rtp.gpc,nrt
 
 ```
+
+_NOTE_  Using `nrt` will likely require much more memory when consuming the data in real-time (e.g. playback).
+
 
 # Assigning network captures to filters
 
