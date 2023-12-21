@@ -12,6 +12,7 @@
 - [MP4Box and filters](mp4box-filters)  
 - [Custom ISOBMFF files](custom-boxes)
 - [Simulating Real-Time sources](realtime)
+- [Working with Network Captures](network-capture)
 - [Playlists/Splicing/Ad Insertion](playlist)  
 - [ROUTE & ATSC3.0 services](route)  
 - [[Logging in GPAC|The GPAC Log System]]  
