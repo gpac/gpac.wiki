@@ -69,7 +69,7 @@ If you need one filter to read from a capture file and others to not use a captu
 For example, playing a route capture and exposing the resulting files to a real HTTP server filter:
 
 ```
-gpac -i route://234.1.1.1:1234/live.mpd:gcache=false:NCID=RTE -netcap-src=id=RTE,route.gpc httpout:port=8080:rdirs=./dash
+gpac -i route://234.1.1.1:1234/live.mpd:gcache=false:NCID=RTE -netcap=src=id=RTE,route.gpc httpout:port=8080:rdirs=./dash
 
 ```
 
