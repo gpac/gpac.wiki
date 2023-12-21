@@ -48,7 +48,7 @@
 * m=N: set rule mode - `N` can be `r` for reception only (default), `w` for send only or `rw` for both  
 * s=N: set packet start range to `N`  
 * e=N: set packet end range to `N` (only used for `r` and `f` rules)  
-* n=N: set number of packets to drop to `N`, 0 or 1 means single packet  
+* n=N: set number of packets to drop to `N` - not set, 0 or 1 means single packet  
 * r=N: random drop one packet every `N`  
 * f=N: drop first packet every `N`  
 * p=P: local port number to filter, if not set the rule applies to all packets  
