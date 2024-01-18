@@ -162,7 +162,12 @@ This will force the text stream to be used as a QT chapter track.
 <a id="moof_first">__moof_first__</a> (bool, default: _true_): generate fragments starting with moof then mdat  
 <a id="abs_offset">__abs_offset__</a> (bool, default: _false_): use absolute file offset in fragments rather than offsets from moof  
 <a id="fsap">__fsap__</a> (bool, default: _true_): split truns in video fragments at SAPs to reduce file size  
-<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx. negative value disables sidx, -2 removes sidx if present in source PID  
+<a id="subs_sidx">__subs_sidx__</a> (sint, default: _-1_): number of subsegments per sidx  
+* 0: single sidx  
+* >0: hierarchical or daisy-chained sidx  
+* <0: disables sidx  
+* -2: removes sidx if present in source PID  
+  
 <a id="m4cc">__m4cc__</a> (str): 4 character code of empty box to append at the end of a segment (DASH mode) or of a fragment (non-DASH mode)  
 <a id="chain_sidx">__chain_sidx__</a> (bool, default: _false_): use daisy-chaining of SIDX  
 <a id="msn">__msn__</a> (uint, default: _1_): sequence number of first moof to N  
