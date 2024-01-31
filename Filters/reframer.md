@@ -146,22 +146,22 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 # Options    
   
 <a id="exporter">__exporter__</a> (bool, default: _false_): compatibility with old exporter, displays export results  
-<a id="rt">__rt__</a> (enum, default: _off_): real-time regulation mode of input  
+<a id="rt">__rt__</a> (enum, default: _off_, updatable): real-time regulation mode of input  
 * off: disables real-time regulation  
 * on: enables real-time regulation, one clock per PID  
 * sync: enables real-time regulation one clock for all PIDs  
   
-<a id="saps">__saps__</a> (uintl, minmax: 0|1|2|3|4): list of SAP types (0,1,2,3,4) to forward, other packets are dropped (forwarding only sap 0 will break the decoding)  
+<a id="saps">__saps__</a> (uintl, minmax: 0|1|2|3|4, updatable): list of SAP types (0,1,2,3,4) to forward, other packets are dropped (forwarding only sap 0 will break the decoding)  
   
-<a id="refs">__refs__</a> (bool, default: _false_): forward only frames used as reference frames, if indicated in the input stream  
-<a id="speed">__speed__</a> (dbl, default: _0.0_): speed for real-time regulation mode, a value of 0 uses speed from play commands  
+<a id="refs">__refs__</a> (bool, default: _false_, updatable): forward only frames used as reference frames, if indicated in the input stream  
+<a id="speed">__speed__</a> (dbl, default: _0.0_, updatable): speed for real-time regulation mode, a value of 0 uses speed from play commands  
 <a id="raw">__raw__</a> (enum, default: _no_): force input AV streams to be in raw format  
 * no: do not force decoding of inputs  
 * av: force decoding of audio and video inputs  
 * a: force decoding of audio inputs  
 * v: force decoding of video inputs  
   
-<a id="frames">__frames__</a> (sintl): drop all except listed frames (first being 1). A negative value `-V` keeps only first frame every `V` frames  
+<a id="frames">__frames__</a> (sintl, updatable): drop all except listed frames (first being 1). A negative value `-V` keeps only first frame every `V` frames  
 <a id="xs">__xs__</a> (strl):  extraction start time(s)  
 <a id="xe">__xe__</a> (strl):  extraction end time(s). If less values than start times, the last time interval extracted is an open range  
 <a id="xround">__xround__</a> (enum, default: _before_): adjust start time of extraction range to I-frame  
@@ -185,10 +185,11 @@ _Note: In these modes, [splitrange](#splitrange) and [xadjust](#xadjust) are imp
 * media: use UTC of media (abort if none found)  
   
 <a id="utc_probe">__utc_probe__</a> (uint, default: _5000_): timeout in milliseconds to try to acquire UTC reference from media  
-<a id="copy">__copy__</a> (bool, default: _false_): try copying frame interface into packets  
-<a id="cues">__cues__</a> (enum, default: _no_): cue filtering mode  
+<a id="copy">__copy__</a> (bool, default: _false_, updatable): try copying frame interface into packets  
+<a id="cues">__cues__</a> (enum, default: _no_, updatable): cue filtering mode  
 * no: do no filter frames based on cue info  
 * segs: only forward frames marked as segment start  
 * frags: only forward frames marked as fragment start  
   
+<a id="rmseek">__rmseek__</a> (bool, default: _false_, updatable): remove seek flag of all sent packets  
   

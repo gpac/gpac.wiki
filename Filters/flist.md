@@ -201,4 +201,5 @@ Directives `mark`, `keep` and `sprops` are reset at the end of the splice period
 * a: force decoding of audio inputs  
 * v: force decoding of video inputs  
   
+<a id="flush">__flush__</a> (bool, default: _false_): send a flush signal once playlist is done before entering keepalive  
   

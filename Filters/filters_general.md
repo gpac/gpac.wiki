@@ -629,6 +629,7 @@ As seen previously, the following options may be set on any filter, but are not 
 * gpac: argument separator for URLs (no value)  
 * ccp: filter replacement control (string list value)  
 * NCID: ID of netcap configuration to use (string)  
+* DBG: debug missing input PID property (`=pid`), missing input packet property (`=pck`) or both (`=all`)  
   
 The buffer control options are used to change the default buffering of PIDs of a filter:  
 - `FBT` controls the maximum buffer time of output PIDs of a filter  
@@ -637,7 +638,7 @@ The buffer control options are used to change the default buffering of PIDs of a
   
 If another filter sends a buffer requirement messages, the maximum value of `FBT` (resp. `FBD`) and the user requested buffer time will be used for output buffer time (resp. decoding buffer time).  
   
-These options can be set:  
+The options `FBT`, `FBU`, `FBD`  and `DBG` can be set:  
 * per filter instance: `fA reframer:FBU=2`  
 * per filter class for the run: `--reframer@FBU=2`  
 * in the GPAC config file in a per-filter section: `[filter@reframer]FBU=2`  

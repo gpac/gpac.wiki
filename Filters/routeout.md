@@ -153,4 +153,5 @@ These will demultiplex the input, re-dash it and send the output of the dasher t
 <a id="brinc">__brinc__</a> (uint, default: _10_): bitrate increase in percent when estimating timing in low latency mode  
 <a id="noreg">__noreg__</a> (bool, default: _false_): disable rate regulation for media segments, pushing them as fast as received  
 <a id="runfor">__runfor__</a> (uint, default: _0_): run for the given time in ms  
+<a id="nozip">__nozip__</a> (bool, default: _false_): do not zip signaling package (STSID+manifest)  
   
