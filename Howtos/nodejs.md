@@ -28,8 +28,7 @@ You can then build using:
 % cd gpac/share/nodejs
 % node-gyp configure
 % node-gyp build
-
-````
+```
 
 If you don't want to install on your system, you will need to modify the `binding.gyp` file to set the include dir to the root of gpac source tree:
 -  "include_dirs": ["<(module_root_dir)/../../include"]
@@ -64,7 +63,7 @@ or if you want to use the provided `index.js`, simply use:
 const gpac = require(path/to/gpac/share/nodejs);
 ```
 
- Check everything is in place running the following JS:
+Check everything is in place running the following JS:
 
 
 ```

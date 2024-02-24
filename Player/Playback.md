@@ -9,19 +9,19 @@ This section of the wiki discusses various use cases for content playback with G
 
 In most cases your content consists of one audio stream and one video stream and composing them together is not needed.
 You can play such content using:
-````gpac -play source```
+```gpac -play source```
 
 The `-play` alias resolves to `-i @{1} aout vout`, so the above is equivalent to:
-````gpac -i source aout vout```
+```gpac -i source aout vout```
 
 If you only want to play the audio, use
-````gpac -i source aout```
+```gpac -i source aout```
 
 If you only want to play the video, use
-````gpac -i source vout```
+```gpac -i source vout```
 
 If you only want to play the video as fast as possible without dropping, use
-````gpac -i source vout:vsync=0```
+```gpac -i source vout:vsync=0```
 
 
 See [this howto](filters-playback) for more details.

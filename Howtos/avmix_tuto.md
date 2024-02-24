@@ -607,7 +607,7 @@ Your module can also control the playlist through several functions:
 __Warning All these functions MUST be called from within the `update()` function.__
 
 
-````
+```
 //resets a playlist to empty, but our module update() function will still be called after that
 reload_playlist([]);
 
@@ -636,7 +636,7 @@ let scene_json = {"id": "s1", "sources": ["seq1"], "width": 60, "height": 60, "s
 let g = get_group("g1");
 let new_scene = parse_scene(scene_json, g);
 //if needed, move new_scene at desired location in g.scenes
-````
+```
 
 A script can also modify elements of a playlist.
 - Scene and group objects can be retrieved using `get_scene` and `get_group`, and properties can be accessed through `elt.get('propName')` and set through `elt.set('propName', value)`.
