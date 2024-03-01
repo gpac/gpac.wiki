@@ -71,6 +71,7 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 * `CropOrigin`: indicates x and y coordinates of video for SRD (size is video size)  
 * `SRD`: indicates SRD position and size of video for SRD, ignored if `CropOrigin` is set  
 * `SRDRef`: indicates global width and height of SRD, ignored if `CropOrigin` is set  
+* `HLSPL`: name of variant playlist, can use templates  
 * `HLSMExt`: list of extensions to add to master playlist entries, ['foo','bar=val'] added as `,foo,bar=val`  
 * `HLSVExt`: list of extensions to add to variant playlist, ['#foo','#bar=val'] added as `#foo \n #bar=val`  
 * Non-dash properties: `Bitrate`, `SAR`, `Language`, `Width`, `Height`, `SampleRate`, `NumChannels`, `Language`, `ID`, `DependencyID`, `FPS`, `Interlaced`, `Codec`. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
@@ -135,8 +136,15 @@ This will layout the `v2` below `v1` using a global SRD size of 1280x720.
   
 The segmenter will create multiplexing filter chains for each representation and will reassign PID IDs so that each media component (video, audio, ...) in an adaptation set has the same ID.  
   
-For HLS, the output PID will deliver the master playlist __and__ the variant playlists.  
+For HLS, the output manifest PID will deliver the master playlist __and__ the variant playlists.  
 The default variant playlist are $NAME_$N.m3u8, where $NAME is the radical of the output file name and $N is the 1-based index of the variant.  
+  
+When HLS mode is enabled, the segment [template](#template) is relative to the variant playlist file, which can also be templated.  
+Example
+```
+gpac -i av.mp4:#HLSPL=$Type$/index.m3u8 -o dash/live.m3u8:dual:template='$Number$'
+```  
+This will put video segments and playlist in `dash/video/` and audio segments and playlist in `dash/audio/`  
   
 ## Segmentation  
 The default behavior of the segmenter is to estimate the theoretical start time of each segment based on target segment duration, and start a new segment when a packet with SAP type 1,2,3 or 4 with time greater than the theoretical time is found.  

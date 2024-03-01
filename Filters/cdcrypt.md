@@ -21,6 +21,9 @@ When the file is set per PID, the first `CryptInfo` with the same ID is used, ot
 * full: decrypt everything, throwing error if keys are not found  
 * nokey: decrypt everything for which a key is found, skip decryption otherwise  
 * skip: decrypt nothing  
+* pad0: decrypt nothing and replace all crypted bits with 0  
+* pad1: decrypt nothing and replace all crypted bits with 1  
+* padsc: decrypt nothing and replace all crypted bytes with start codes  
   
 <a id="drop_keys">__drop_keys__</a> (uintl): consider keys with given 1-based indexes as not available (multi-key debug)  
 <a id="kids">__kids__</a> (strl): define KIDs. If `keys` is empty, consider keys with given KID (as hex string) as not available (debug)  
