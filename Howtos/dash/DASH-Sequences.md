@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 Telecom Paris has been generating a set of DASH sequences, and is making them available for DASH conformance testing. 
 
 These sequences are distributed under the terms of the [Creative Common by-nc-nd Licence](http://creativecommons.org/licenses/by-nc-nd/3.0).

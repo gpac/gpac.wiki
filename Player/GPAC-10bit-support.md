@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 GPAC supports 10bit display and 10bit video decoding. 
 
 The support requires a graphics card capable of driving a 10 bit display; this support is usually enabled via the control application of your GPU. Do not worry, 10-bit video will still show in 8 bit if your graphics card doesn't handle 10 bit output !

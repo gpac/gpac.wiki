@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 ## Context
 
 HEIF is a new image format defined within MPEG, by companies such as Apple, Nokia, Canon, ... and by the GPAC team and Telecom Paris ! 

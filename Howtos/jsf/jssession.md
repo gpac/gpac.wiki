@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 # Overview
 
 We discuss here how to use [gpac](gpac_general) or the [JavaScript Filter](jsf) to query and control from JavaScript the filter session in GPAC.  

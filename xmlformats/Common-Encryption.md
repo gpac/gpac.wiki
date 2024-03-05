@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specification (ISO/IEC 23001-7:2016), including latest pattern encryption tools introduced in the standard. 
 
 In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all information about crypto/DRM system and the information needed to encrypt a given track, hereafter referred as `drm_file`. Sample files are available in [GPAC's test suite](https://github.com/gpac/testsuite/tree/filters/media/encryption). 

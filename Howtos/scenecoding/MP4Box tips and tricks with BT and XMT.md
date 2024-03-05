@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 ## Minimal Stream Descriptors for MP4Box (BT and XMT)
 
 When encoding a BIFS or OD ES\_Descriptor, MP4Box must find at least:

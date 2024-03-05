@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 Apple has announced during WWDC2016 the support for fragmented MP4 files in HLS:
 
 [https://developer.apple.com/videos/play/wwdc2016/504/](https://developer.apple.com/videos/play/wwdc2016/504/)

@@ -1,3 +1,14 @@
+
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
 To build on Windows, you'll need: 
  * [Git](https://git-scm.com/download/win)
  * [Visual Studio](https://visualstudio.microsoft.com/vs/community/) (at least VS2015 is recommended)

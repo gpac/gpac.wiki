@@ -1,4 +1,15 @@
 
+<br>
+> [!WARNING]
+> **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
+> 
+> This github wiki will no longer be updated.
+> 
+> You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
+<br>
+
+
+
 ## Build MP4Box with Visual Studio
 
 We published a minimal solution to build MP4Box.exe only, with zero dependency. No DLL to distribute.
