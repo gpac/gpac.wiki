@@ -1,12 +1,11 @@
 
-<br>
 > [!WARNING]
 > **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
 > 
 > This github wiki will no longer be updated.
 > 
 > You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
-<br>
+
 
 
 MP4Box can be used to generate content compliant to the MPEG-DASH specification, aka ISO/IEC 23009-1 available in [ISO Publicly Available Standards](http://standards.iso.org/ittf/PubliclyAvailableStandards/).

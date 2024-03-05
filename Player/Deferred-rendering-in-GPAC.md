@@ -1,12 +1,11 @@
 
-<br>
 > [!WARNING]
 > **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
 > 
 > This github wiki will no longer be updated.
 > 
 > You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
-<br>
+
 
 
 The GPAC compositor can render content in a special mode allowing to debug deferred rendering in 2D. In this mode, only the rectangular regions of the window that have changed since the previous frame are drawn in each frame. 

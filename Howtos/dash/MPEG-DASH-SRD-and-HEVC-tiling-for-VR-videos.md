@@ -1,12 +1,11 @@
 
-<br>
 > [!WARNING]
 > **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
 > 
 > This github wiki will no longer be updated.
 > 
 > You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
-<br>
+
 
 
 We were at [MMSys 2016](https://mmsys2016.itec.aau.at/) talking about new nice features in GPAC: support for MPEG-DASH Spatial Relation Description and HEVC motion-constrained tiling!

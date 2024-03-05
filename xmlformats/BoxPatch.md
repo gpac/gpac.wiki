@@ -1,12 +1,11 @@
 
-<br>
 > [!WARNING]
 > **GPAC's wiki has moved to [wiki.gpac.io](https://wiki.gpac.io/)**.
 > 
 > This github wiki will no longer be updated.
 > 
 > You can contribute to GPAC's documentation [here](https://github.com/gpac/wiki).
-<br>
+
 
 
 GPAC allows adding or removing boxes in an ISOBMFF file through patches, in order to customize files. This box patching uses an XML description of where the box should be added or removed, and what the new box content is in case of box addition.
